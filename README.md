@@ -56,3 +56,13 @@ The repository includes all required `public` assets. `node_modules`, `.next`, l
 Hostinger's Node.js Web Apps hosting or a configured Node.js VPS is required. A static-only hosting plan does not support all routes and Next.js image optimization in this project.
 
 Hostinger requires Webpack for Next.js 16.3.3 and newer: https://www.hostinger.com/support/how-to-fix-next-js-16-turbopack-build-errors-on-hostinger/
+
+
+### Shared-host process limits
+
+On Hostinger set the following application environment variables, then redeploy:
+
+- `UV_THREADPOOL_SIZE=2`
+- `NODE_OPTIONS=--v8-pool-size=2`
+
+The hosting plan counts threads toward its shared NPROC limit. These settings limit this app's libuv/V8 pools. `next.config.ts` also caps build workers at two and image-processing concurrency at one. This keeps image optimization enabled, with lower parallelism for cold image requests. Do not stop processes belonging to other sites on the hosting plan.
