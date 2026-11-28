@@ -1,0 +1,40 @@
+@layer utilities {
+/* Keep Production typography independent from the IM Pump page's smaller cards. */
+.engineering.engineering :global([data-production-carousel] .lifecycle-step .lifecycle-step-title) {
+  font-size: clamp(15px, 1.041667vw, 20px) !important;
+  line-height: 1.12 !important;
+}
+.engineering.engineering :global([data-production-carousel] .lifecycle-step .lifecycle-step-description) {
+  width: clamp(120px, 8.333333vw, 160px) !important;
+  font-size: clamp(15px, 1.041667vw, 20px) !important;
+  line-height: 1.12 !important;
+}
+.engineering.engineering :global([data-production-carousel] .lifecycle-step--active .lifecycle-step-title) {
+  font-size: clamp(25px, 1.736111vw, 33.333px) !important;
+}
+.engineering.engineering :global([data-production-carousel] .lifecycle-step--active .lifecycle-step-description) {
+  width: clamp(160px, 11.111111vw, 213.333px) !important;
+  font-size: clamp(20px, 1.388889vw, 26.667px) !important;
+  line-height: 1.08 !important;
+}
+.engineering.engineering :global([data-production-carousel] .lifecycle-viewport) {
+  min-height: var(--production-card-height, 0px) !important;
+  padding-block: 24px;
+}
+.engineering.engineering :global([data-production-carousel] .lifecycle-step--active .lifecycle-step-content) {
+  box-shadow: none !important;
+}
+.engineering.engineering :global([data-production-carousel] .lifecycle-step-content) {
+  min-height: 120px;
+}
+.engineering.engineering :global([data-production-carousel] .lifecycle-step--active .lifecycle-step-content) {
+  min-height: clamp(200px, 17.3vw, 249px) !important;
+}
+.engineering.engineering :global([data-production-carousel] .lifecycle-navigation-slot) {
+  height: 64px !important;
+}
+.engineering.engineering :global([data-production-carousel] .lifecycle-step-description) {
+  margin-top: 16px !important;
+}
+
+}
