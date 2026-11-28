@@ -46,7 +46,7 @@ Deploy this repository as a **Next.js / Node.js web app**, rather than a static 
 - Node.js: `22`
 - Package manager: `npm` (lockfile included)
 - Install: `npm ci`
-- Build: `npm run build`
+- Build: `npm run build` (runs `next build --webpack` for Hostinger compatibility)
 - Next.js output directory: `.next`
 - Start: `npm run start` (uses the hosting environment's `PORT`)
 - Domain: `testartech.site`; configure the domain and HTTPS in Hostinger hPanel.
@@ -54,3 +54,5 @@ Deploy this repository as a **Next.js / Node.js web app**, rather than a static 
 The repository includes all required `public` assets. `node_modules`, `.next`, local environment files and temporary work files are excluded from Git and must not be uploaded manually.
 
 Hostinger's Node.js Web Apps hosting or a configured Node.js VPS is required. A static-only hosting plan does not support all routes and Next.js image optimization in this project.
+
+Hostinger requires Webpack for Next.js 16.3.3 and newer: https://www.hostinger.com/support/how-to-fix-next-js-16-turbopack-build-errors-on-hostinger/
