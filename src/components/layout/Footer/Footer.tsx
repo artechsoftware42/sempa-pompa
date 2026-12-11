@@ -1,6 +1,7 @@
 "use client";
 import {useSitePathname} from "@/components/routing/RoutingProvider";
 import {SiteAnchor} from "@/components/routing/SiteLink";
+import HomeMediaVideo from "@/features/home/HomeMediaVideo";
 
 
 import Image from "next/image";
@@ -193,9 +194,9 @@ function GreenPumpFooter() {
       <div className="relative isolate bg-[#101905] sm:bg-[#e3e9e5]">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
           <Image src={asset("mobile-footer-green.jpg")} alt="" fill unoptimized sizes="100vw" className="object-cover object-top sm:hidden!" />
-          <video autoPlay muted loop playsInline preload="metadata" disablePictureInPicture className="absolute inset-0 hidden! h-full w-full object-cover object-center sm:block! lg:scale-[1.02]">
+          <HomeMediaVideo autoPlay muted loop playsInline disablePictureInPicture className="absolute inset-0 hidden! h-full w-full object-cover object-center sm:block! lg:scale-[1.02]">
             <source src={asset("background.mp4")} type="video/mp4" />
-          </video>
+          </HomeMediaVideo>
         </div>
         <div className="relative h-[155vw] sm:h-[590px] lg:h-[42.3vw]">
           <FooterHeading className="absolute left-1/2 top-[26vw] m-0 w-[84%] -translate-x-1/2 text-center text-[7.1vw] font-normal leading-[1.04] tracking-[-0.025em] text-[#00ff13] sm:left-[8.33%] sm:top-12 sm:w-[62%] sm:translate-x-0 sm:text-left sm:text-[28px] sm:text-[#488fba] lg:top-[4.6vw] lg:w-[41.67%] lg:text-[2.5vw] [--footer-title-height:56vw] sm:[--footer-title-height:137px] lg:[--footer-title-height:calc(14vw-24px)]">
@@ -263,12 +264,12 @@ function FoundryFooter() {
       </div>
       <div className="relative isolate bg-[#030604]">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-          <video autoPlay muted loop playsInline preload="metadata" disablePictureInPicture className="absolute inset-0 h-full w-full object-cover object-top sm:hidden!">
+          <HomeMediaVideo autoPlay muted loop playsInline disablePictureInPicture className="absolute inset-0 h-full w-full object-cover object-top sm:hidden!">
             <source src={asset("mobile-footer-red.mp4")} type="video/mp4" />
-          </video>
-          <video autoPlay muted loop playsInline preload="metadata" disablePictureInPicture className="absolute inset-0 hidden! h-full w-full object-cover object-right sm:block! sm:h-[590px] lg:h-full lg:object-center">
+          </HomeMediaVideo>
+          <HomeMediaVideo autoPlay muted loop playsInline disablePictureInPicture className="absolute inset-0 hidden! h-full w-full object-cover object-right sm:block! sm:h-[590px] lg:h-full lg:object-center">
             <source src={asset("background.mp4")} type="video/mp4" />
-          </video>
+          </HomeMediaVideo>
         </div>
         <div className="relative h-[155vw] sm:h-[590px] lg:h-[42.3vw]">
           <FooterHeading className="absolute left-1/2 top-[25vw] m-0 w-[84%] -translate-x-1/2 text-center text-[7.1vw] font-normal leading-[1.04] tracking-[-0.025em] bg-linear-to-b from-[#ff0018] via-[#e40012] to-[#79000b] bg-clip-text text-transparent! sm:left-[8.33%] sm:top-12 sm:w-[62%] sm:translate-x-0 sm:text-left sm:text-[28px] sm:text-[#ed0014] lg:top-[4.6vw] lg:w-[41.67%] lg:text-[2.5vw] [--footer-title-height:56vw] sm:[--footer-title-height:137px] lg:[--footer-title-height:calc(14vw-24px)]">
@@ -438,13 +439,12 @@ export default function Footer({ variant }: FooterProps) {
         "
       >
         {assets.video ? (
-          <video
+          <HomeMediaVideo
             key={assets.video}
             autoPlay
             muted
             loop
             playsInline
-            preload="auto"
             disablePictureInPicture
             className={`
               absolute inset-0
@@ -456,7 +456,7 @@ export default function Footer({ variant }: FooterProps) {
             `}
           >
             <source src={assets.video} type="video/mp4" />
-          </video>
+          </HomeMediaVideo>
         ) : (
           <div
             className="
