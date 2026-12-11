@@ -1,0 +1,602 @@
+{
+  "en": {
+    "hero": {
+      "title": "Our Historical Milestones",
+      "description": "Chronicle of growth from our initial 1972 foundry in Konya to an international pump manufacturing leader.",
+      "heritagePrefix": "SINCE 1972 •",
+      "heritageText": "50+ YEARS OF ENGINEERING HERITAGE",
+      "images": {
+        "background": "/history/history-hero01.webp",
+        "heritageIcon": "/history/sempa-icon.png"
+      }
+    },
+    "milestones": {
+      "allMilestones": "All Milestones",
+      "emptyText": "No milestones are available from this period onward.",
+      "previousLabel": "Previous milestones",
+      "nextLabel": "Next milestones",
+      "groups": [
+        {
+          "id": "80s",
+          "year": "80’S",
+          "label": "EXPANSION",
+          "description": "Expansion into Industrial & Agricultural Pumps",
+          "cards": [
+            {
+              "id": "inception",
+              "year": 1972,
+              "category": "INCEPTION",
+              "title": "Sempa (under the name MSM) was established in Konya.",
+              "description": "SEMPA was founded in 1972 under the name MSM in Konya, Turkey, initially established to meet the surface water pump requirements of the Konya region."
+            },
+            {
+              "id": "turbine",
+              "year": 1989,
+              "category": "DEVELOPMENT",
+              "title": "Deep Well Turbine Pump Manufacturing",
+              "description": "In response to receding vertical shaft surface water levels, commenced the manufacturing of deep well turbine pumps."
+            }
+          ]
+        },
+        {
+          "id": "90s",
+          "year": "90’S",
+          "label": "EXPANSION",
+          "description": "Expansion into Industrial & Agricultural Pumps",
+          "cards": [
+            {
+              "id": "submersible",
+              "year": 1991,
+              "category": "INNOVATION",
+              "title": "Submersible Pump Production Launch",
+              "description": "Initiated the production of high-efficiency submersible pumps and motors tailored for deep borehole agricultural irrigation."
+            },
+            {
+              "id": "foundry",
+              "year": 1994,
+              "category": "FOUNDRY",
+              "title": "\"0 to 1\" Production Philosophy & First In-House Foundry",
+              "description": "Adopted the \"0 to 1\" manufacturing philosophy and established Turkey’s first specialized in-house foundry in the pump manufacturing sector."
+            },
+            {
+              "id": "rebranding",
+              "year": 1996,
+              "category": "REBRANDING",
+              "title": "SEMPA Brand Renewal & ISO 9000 Quality Management",
+              "description": "Rebranded from MSM to SEMPA as part of corporate restructuring and expansion strategies. Established the ISO 9000 Quality Management System."
+            },
+            {
+              "id": "export",
+              "year": 1991,
+              "category": "EXPORT",
+              "title": "First International Export to the United States (USA)",
+              "description": "Achieved landmark first international export to the United States of America (USA), introducing SEMPA engineering to global markets."
+            }
+          ]
+        },
+        {
+          "id": "20s",
+          "year": "20’S",
+          "label": "EXPANSION",
+          "description": "Expansion into Industrial & Agricultural Pumps",
+          "cards": [
+            {
+              "id": "preview-2020",
+              "year": 2020,
+              "category": "PREVIEW",
+              "title": "Digital Pump Monitoring Pilot",
+              "description": "A sample project exploring remote diagnostics, operating data, and connected pump monitoring."
+            },
+            {
+              "id": "preview-2021",
+              "year": 2021,
+              "category": "PREVIEW",
+              "title": "High-Efficiency Hydraulic Design",
+              "description": "A concept milestone for hydraulic simulation and more efficient industrial pumping systems."
+            },
+            {
+              "id": "preview-2022",
+              "year": 2022,
+              "category": "PREVIEW",
+              "title": "Advanced Manufacturing Workshop",
+              "description": "An illustrative manufacturing initiative focused on precision machining and repeatable production quality."
+            },
+            {
+              "id": "preview-2023",
+              "year": 2023,
+              "category": "PREVIEW",
+              "title": "International Engineering Partnerships",
+              "description": "An example collaboration milestone connecting engineering teams and regional service partners."
+            },
+            {
+              "id": "preview-2024",
+              "year": 2024,
+              "category": "PREVIEW",
+              "title": "Circular Production Programme",
+              "description": "A sample programme exploring material recovery and resource efficiency across production."
+            },
+            {
+              "id": "preview-2025",
+              "year": 2025,
+              "category": "PREVIEW",
+              "title": "Smart Service Demonstration",
+              "description": "A demonstration of digital service planning, maintenance insights, and connected technical support."
+            }
+          ]
+        },
+        {
+          "id": "now",
+          "year": "NOW",
+          "label": "EXPANSION",
+          "description": "Expansion into Industrial & Agricultural Pumps",
+          "cards": [
+            {
+              "id": "preview-2026-lab",
+              "year": 2026,
+              "category": "PREVIEW",
+              "title": "Next-Generation Pump Test Lab",
+              "description": "A concept test environment for performance measurement and future pump technology development."
+            },
+            {
+              "id": "preview-2026-network",
+              "year": 2026,
+              "category": "PREVIEW",
+              "title": "Global Service Network Concept",
+              "description": "An illustrative service network linking technical expertise, training, and customer support."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "tr": {
+    "hero": {
+      "title": "Tarihimizdeki Dönüm Noktaları",
+      "description": "Konya’da 1972 yılında başlayan yolculuğumuzdan uluslararası pompa üretim liderliğine uzanan büyüme hikâyemiz.",
+      "heritagePrefix": "1972’DEN BERİ •",
+      "heritageText": "50+ YILLIK MÜHENDİSLİK MİRASI",
+      "images": {
+        "background": "/history/history-hero01.webp",
+        "heritageIcon": "/history/sempa-icon.png"
+      }
+    },
+    "milestones": {
+      "allMilestones": "Tüm Dönüm Noktaları",
+      "emptyText": "Bu dönemden itibaren gösterilecek dönüm noktası bulunmuyor.",
+      "previousLabel": "Önceki dönüm noktaları",
+      "nextLabel": "Sonraki dönüm noktaları",
+      "groups": [
+        {
+          "id": "80s",
+          "year": "80’S",
+          "label": "GENİŞLEME",
+          "description": "Endüstriyel ve tarımsal pompalara genişleme",
+          "cards": [
+            {
+              "id": "inception",
+              "year": 1972,
+              "category": "KURULUŞ",
+              "title": "Sempa (MSM adıyla) Konya’da kuruldu.",
+              "description": "SEMPA, Konya bölgesinin yüzey suyu pompası ihtiyacını karşılamak amacıyla 1972 yılında Türkiye’nin Konya şehrinde MSM adıyla kuruldu."
+            },
+            {
+              "id": "turbine",
+              "year": 1989,
+              "category": "GELİŞİM",
+              "title": "Derin Kuyu Türbin Pompası Üretimi",
+              "description": "Düşen yüzey suyu seviyelerine yanıt olarak dikey milli derin kuyu türbin pompalarının üretimine başlandı."
+            }
+          ]
+        },
+        {
+          "id": "90s",
+          "year": "90’S",
+          "label": "GENİŞLEME",
+          "description": "Endüstriyel ve tarımsal pompalara genişleme",
+          "cards": [
+            {
+              "id": "submersible",
+              "year": 1991,
+              "category": "YENİLİK",
+              "title": "Dalgıç Pompa Üretiminin Başlaması",
+              "description": "Derin kuyu tarımsal sulama uygulamaları için yüksek verimli dalgıç pompaların ve motorların üretimine başlandı."
+            },
+            {
+              "id": "foundry",
+              "year": 1994,
+              "category": "DÖKÜMHANE",
+              "title": "“0’dan 1’e” Üretim Felsefesi ve İlk Şirket İçi Dökümhane",
+              "description": "“0’dan 1’e” üretim felsefesi benimsendi ve Türkiye pompa üretim sektöründeki ilk uzmanlaşmış şirket içi dökümhane kuruldu."
+            },
+            {
+              "id": "rebranding",
+              "year": 1996,
+              "category": "YENİLENME",
+              "title": "SEMPA Markasının Yenilenmesi ve ISO 9000 Kalite Yönetimi",
+              "description": "Kurumsal yeniden yapılanma ve büyüme stratejileri kapsamında MSM markası SEMPA olarak yenilendi. ISO 9000 Kalite Yönetim Sistemi kuruldu."
+            },
+            {
+              "id": "export",
+              "year": 1991,
+              "category": "İHRACAT",
+              "title": "Amerika Birleşik Devletleri’ne (ABD) İlk İhracat",
+              "description": "Amerika Birleşik Devletleri’ne ilk ihracat gerçekleştirilerek SEMPA mühendisliği küresel pazarlara tanıtıldı."
+            }
+          ]
+        },
+        {
+          "id": "20s",
+          "year": "20’S",
+          "label": "GENİŞLEME",
+          "description": "Endüstriyel ve tarımsal pompalara genişleme",
+          "cards": [
+            {
+              "id": "preview-2020",
+              "year": 2020,
+              "category": "ÖNİZLEME",
+              "title": "Dijital Pompa İzleme Pilot Projesi",
+              "description": "Uzaktan teşhis, çalışma verileri ve bağlantılı pompa izlemeyi araştıran örnek bir proje."
+            },
+            {
+              "id": "preview-2021",
+              "year": 2021,
+              "category": "ÖNİZLEME",
+              "title": "Yüksek Verimli Hidrolik Tasarım",
+              "description": "Hidrolik simülasyon ve daha verimli endüstriyel pompalama sistemleri için örnek bir konsept dönüm noktası."
+            },
+            {
+              "id": "preview-2022",
+              "year": 2022,
+              "category": "ÖNİZLEME",
+              "title": "İleri Üretim Atölyesi",
+              "description": "Hassas işleme ve tekrarlanabilir üretim kalitesine odaklanan temsili bir üretim girişimi."
+            },
+            {
+              "id": "preview-2023",
+              "year": 2023,
+              "category": "ÖNİZLEME",
+              "title": "Uluslararası Mühendislik İş Ortaklıkları",
+              "description": "Mühendislik ekiplerini ve bölgesel servis ortaklarını buluşturan örnek bir iş birliği dönüm noktası."
+            },
+            {
+              "id": "preview-2024",
+              "year": 2024,
+              "category": "ÖNİZLEME",
+              "title": "Döngüsel Üretim Programı",
+              "description": "Üretimde malzeme geri kazanımını ve kaynak verimliliğini araştıran örnek bir program."
+            },
+            {
+              "id": "preview-2025",
+              "year": 2025,
+              "category": "ÖNİZLEME",
+              "title": "Akıllı Servis Gösterimi",
+              "description": "Dijital servis planlaması, bakım içgörüleri ve bağlantılı teknik desteğin örnek gösterimi."
+            }
+          ]
+        },
+        {
+          "id": "now",
+          "year": "BUGÜN",
+          "label": "GENİŞLEME",
+          "description": "Endüstriyel ve tarımsal pompalara genişleme",
+          "cards": [
+            {
+              "id": "preview-2026-lab",
+              "year": 2026,
+              "category": "ÖNİZLEME",
+              "title": "Yeni Nesil Pompa Test Laboratuvarı",
+              "description": "Performans ölçümü ve geleceğin pompa teknolojilerinin geliştirilmesi için konsept bir test ortamı."
+            },
+            {
+              "id": "preview-2026-network",
+              "year": 2026,
+              "category": "ÖNİZLEME",
+              "title": "Küresel Servis Ağı Konsepti",
+              "description": "Teknik uzmanlık, eğitim ve müşteri desteğini buluşturan temsili bir servis ağı."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "es": {
+    "hero": {
+      "title": "Nuestros Hitos Históricos",
+      "description": "Una trayectoria de crecimiento desde nuestra fundición de 1972 en Konya hasta el liderazgo internacional en fabricación de bombas.",
+      "heritagePrefix": "DESDE 1972 •",
+      "heritageText": "MÁS DE 50 AÑOS DE TRADICIÓN EN INGENIERÍA",
+      "images": {
+        "background": "/history/history-hero01.webp",
+        "heritageIcon": "/history/sempa-icon.png"
+      }
+    },
+    "milestones": {
+      "allMilestones": "Todos los hitos",
+      "emptyText": "No hay hitos disponibles a partir de este período.",
+      "previousLabel": "Hitos anteriores",
+      "nextLabel": "Hitos siguientes",
+      "groups": [
+        {
+          "id": "80s",
+          "year": "80’S",
+          "label": "EXPANSIÓN",
+          "description": "Expansión hacia bombas industriales y agrícolas",
+          "cards": [
+            {
+              "id": "inception",
+              "year": 1972,
+              "category": "FUNDACIÓN",
+              "title": "Sempa se fundó en Konya bajo el nombre MSM.",
+              "description": "SEMPA se fundó en 1972 bajo el nombre MSM en Konya, Turquía, para satisfacer las necesidades regionales de bombas de aguas superficiales."
+            },
+            {
+              "id": "turbine",
+              "year": 1989,
+              "category": "DESARROLLO",
+              "title": "Fabricación de Bombas de Turbina para Pozos Profundos",
+              "description": "Ante el descenso de los niveles de aguas superficiales, comenzó la fabricación de bombas de turbina de eje vertical para pozos profundos."
+            }
+          ]
+        },
+        {
+          "id": "90s",
+          "year": "90’S",
+          "label": "EXPANSIÓN",
+          "description": "Expansión hacia bombas industriales y agrícolas",
+          "cards": [
+            {
+              "id": "submersible",
+              "year": 1991,
+              "category": "INNOVACIÓN",
+              "title": "Inicio de la Producción de Bombas Sumergibles",
+              "description": "Se inició la producción de bombas y motores sumergibles de alta eficiencia para el riego agrícola de pozos profundos."
+            },
+            {
+              "id": "foundry",
+              "year": 1994,
+              "category": "FUNDICIÓN",
+              "title": "Filosofía de Producción «de 0 a 1» y Primera Fundición Propia",
+              "description": "Se adoptó la filosofía de producción «de 0 a 1» y se estableció la primera fundición propia especializada del sector de bombas en Turquía."
+            },
+            {
+              "id": "rebranding",
+              "year": 1996,
+              "category": "RENOVACIÓN",
+              "title": "Renovación de la Marca SEMPA y Gestión de Calidad ISO 9000",
+              "description": "Como parte de la reestructuración y expansión corporativa, MSM pasó a llamarse SEMPA. Se estableció el Sistema de Gestión de Calidad ISO 9000."
+            },
+            {
+              "id": "export",
+              "year": 1991,
+              "category": "EXPORTACIÓN",
+              "title": "Primera Exportación a Estados Unidos (EE. UU.)",
+              "description": "La primera exportación a Estados Unidos presentó la ingeniería SEMPA en los mercados internacionales."
+            }
+          ]
+        },
+        {
+          "id": "20s",
+          "year": "20’S",
+          "label": "EXPANSIÓN",
+          "description": "Expansión hacia bombas industriales y agrícolas",
+          "cards": [
+            {
+              "id": "preview-2020",
+              "year": 2020,
+              "category": "VISTA PREVIA",
+              "title": "Proyecto Piloto de Monitorización Digital de Bombas",
+              "description": "Proyecto de ejemplo que explora el diagnóstico remoto, los datos operativos y la monitorización conectada de bombas."
+            },
+            {
+              "id": "preview-2021",
+              "year": 2021,
+              "category": "VISTA PREVIA",
+              "title": "Diseño Hidráulico de Alta Eficiencia",
+              "description": "Hito conceptual de ejemplo sobre simulación hidráulica y sistemas de bombeo industrial más eficientes."
+            },
+            {
+              "id": "preview-2022",
+              "year": 2022,
+              "category": "VISTA PREVIA",
+              "title": "Taller de Fabricación Avanzada",
+              "description": "Iniciativa ilustrativa centrada en mecanizado de precisión y calidad de producción repetible."
+            },
+            {
+              "id": "preview-2023",
+              "year": 2023,
+              "category": "VISTA PREVIA",
+              "title": "Alianzas Internacionales de Ingeniería",
+              "description": "Hito de colaboración de ejemplo que conecta equipos de ingeniería y socios regionales de servicio."
+            },
+            {
+              "id": "preview-2024",
+              "year": 2024,
+              "category": "VISTA PREVIA",
+              "title": "Programa de Producción Circular",
+              "description": "Programa de ejemplo sobre recuperación de materiales y eficiencia de recursos en la producción."
+            },
+            {
+              "id": "preview-2025",
+              "year": 2025,
+              "category": "VISTA PREVIA",
+              "title": "Demostración de Servicio Inteligente",
+              "description": "Demostración de planificación digital del servicio, información de mantenimiento y soporte técnico conectado."
+            }
+          ]
+        },
+        {
+          "id": "now",
+          "year": "HOY",
+          "label": "EXPANSIÓN",
+          "description": "Expansión hacia bombas industriales y agrícolas",
+          "cards": [
+            {
+              "id": "preview-2026-lab",
+              "year": 2026,
+              "category": "VISTA PREVIA",
+              "title": "Laboratorio de Ensayos de Bombas de Nueva Generación",
+              "description": "Entorno conceptual de ensayo para medir el rendimiento y desarrollar futuras tecnologías de bombeo."
+            },
+            {
+              "id": "preview-2026-network",
+              "year": 2026,
+              "category": "VISTA PREVIA",
+              "title": "Concepto de Red Global de Servicio",
+              "description": "Red de servicio ilustrativa que conecta conocimientos técnicos, formación y atención al cliente."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "ru": {
+    "hero": {
+      "title": "Наши Исторические Вехи",
+      "description": "Путь роста от первой литейной мастерской в Конье в 1972 году до международного лидера в производстве насосов.",
+      "heritagePrefix": "С 1972 ГОДА •",
+      "heritageText": "БОЛЕЕ 50 ЛЕТ ИНЖЕНЕРНОГО НАСЛЕДИЯ",
+      "images": {
+        "background": "/history/history-hero01.webp",
+        "heritageIcon": "/history/sempa-icon.png"
+      }
+    },
+    "milestones": {
+      "allMilestones": "Все вехи",
+      "emptyText": "Начиная с этого периода вехи отсутствуют.",
+      "previousLabel": "Предыдущие вехи",
+      "nextLabel": "Следующие вехи",
+      "groups": [
+        {
+          "id": "80s",
+          "year": "80’S",
+          "label": "РАСШИРЕНИЕ",
+          "description": "Развитие промышленных и сельскохозяйственных насосов",
+          "cards": [
+            {
+              "id": "inception",
+              "year": 1972,
+              "category": "ОСНОВАНИЕ",
+              "title": "Компания Sempa основана в Конье под названием MSM.",
+              "description": "SEMPA основана в 1972 году под названием MSM в Конье, Турция, для удовлетворения региональных потребностей в насосах для поверхностных вод."
+            },
+            {
+              "id": "turbine",
+              "year": 1989,
+              "category": "РАЗВИТИЕ",
+              "title": "Производство Глубинных Турбинных Насосов",
+              "description": "В ответ на снижение уровня поверхностных вод началось производство глубинных турбинных насосов с вертикальным валом."
+            }
+          ]
+        },
+        {
+          "id": "90s",
+          "year": "90’S",
+          "label": "РАСШИРЕНИЕ",
+          "description": "Развитие промышленных и сельскохозяйственных насосов",
+          "cards": [
+            {
+              "id": "submersible",
+              "year": 1991,
+              "category": "ИННОВАЦИИ",
+              "title": "Начало Производства Погружных Насосов",
+              "description": "Начато производство высокоэффективных погружных насосов и двигателей для сельскохозяйственного орошения из глубоких скважин."
+            },
+            {
+              "id": "foundry",
+              "year": 1994,
+              "category": "ЛИТЕЙНЫЙ ЦЕХ",
+              "title": "Философия Производства «от 0 до 1» и Первый Собственный Литейный Цех",
+              "description": "Принята философия производства «от 0 до 1» и создан первый специализированный собственный литейный цех в насосной отрасли Турции."
+            },
+            {
+              "id": "rebranding",
+              "year": 1996,
+              "category": "ОБНОВЛЕНИЕ",
+              "title": "Обновление Бренда SEMPA и Система Качества ISO 9000",
+              "description": "В рамках реструктуризации и расширения компания MSM переименована в SEMPA. Внедрена система управления качеством ISO 9000."
+            },
+            {
+              "id": "export",
+              "year": 1991,
+              "category": "ЭКСПОРТ",
+              "title": "Первая Экспортная Поставка в США",
+              "description": "Первая экспортная поставка в США представила инженерные решения SEMPA на мировом рынке."
+            }
+          ]
+        },
+        {
+          "id": "20s",
+          "year": "20’S",
+          "label": "РАСШИРЕНИЕ",
+          "description": "Развитие промышленных и сельскохозяйственных насосов",
+          "cards": [
+            {
+              "id": "preview-2020",
+              "year": 2020,
+              "category": "ПРЕДПРОСМОТР",
+              "title": "Пилотный Проект Цифрового Мониторинга Насосов",
+              "description": "Пример проекта, исследующего удалённую диагностику, рабочие данные и сетевой мониторинг насосов."
+            },
+            {
+              "id": "preview-2021",
+              "year": 2021,
+              "category": "ПРЕДПРОСМОТР",
+              "title": "Высокоэффективное Гидравлическое Проектирование",
+              "description": "Пример концептуальной вехи в гидравлическом моделировании и повышении эффективности промышленных насосных систем."
+            },
+            {
+              "id": "preview-2022",
+              "year": 2022,
+              "category": "ПРЕДПРОСМОТР",
+              "title": "Цех Передовых Производственных Технологий",
+              "description": "Иллюстративная производственная инициатива в области точной обработки и стабильного качества."
+            },
+            {
+              "id": "preview-2023",
+              "year": 2023,
+              "category": "ПРЕДПРОСМОТР",
+              "title": "Международное Инженерное Партнёрство",
+              "description": "Пример сотрудничества инженерных команд и региональных сервисных партнёров."
+            },
+            {
+              "id": "preview-2024",
+              "year": 2024,
+              "category": "ПРЕДПРОСМОТР",
+              "title": "Программа Циркулярного Производства",
+              "description": "Пример программы по восстановлению материалов и эффективному использованию производственных ресурсов."
+            },
+            {
+              "id": "preview-2025",
+              "year": 2025,
+              "category": "ПРЕДПРОСМОТР",
+              "title": "Демонстрация Интеллектуального Сервиса",
+              "description": "Демонстрация цифрового планирования обслуживания, анализа технического состояния и сетевой поддержки."
+            }
+          ]
+        },
+        {
+          "id": "now",
+          "year": "СЕГОДНЯ",
+          "label": "РАСШИРЕНИЕ",
+          "description": "Развитие промышленных и сельскохозяйственных насосов",
+          "cards": [
+            {
+              "id": "preview-2026-lab",
+              "year": 2026,
+              "category": "ПРЕДПРОСМОТР",
+              "title": "Испытательная Лаборатория Насосов Нового Поколения",
+              "description": "Концептуальная испытательная среда для измерения характеристик и разработки будущих насосных технологий."
+            },
+            {
+              "id": "preview-2026-network",
+              "year": 2026,
+              "category": "ПРЕДПРОСМОТР",
+              "title": "Концепция Глобальной Сервисной Сети",
+              "description": "Иллюстративная сервисная сеть, объединяющая техническую экспертизу, обучение и поддержку клиентов."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

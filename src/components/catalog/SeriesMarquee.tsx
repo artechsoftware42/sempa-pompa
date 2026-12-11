@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 export const SERIES_LABELS = "ASL | TKF | TKF-M | TKF-AH | TKF-K | DPT-DI | DPT-TR | TKF-KE | MKF-Y | TKF-Y";
 
 /** Alternate straight and spring returns; hidden cards have no running animation. */
-export default function SeriesMarquee() {
+export default function SeriesMarquee({text=SERIES_LABELS}:{text?:string}={}) {
   const root = useRef<HTMLDivElement>(null);
   const copy = useRef<HTMLSpanElement>(null);
   const [visible, setVisible] = useState(false);
@@ -49,7 +49,7 @@ export default function SeriesMarquee() {
       preference.removeEventListener("change", syncPreference);
       document.removeEventListener("visibilitychange", sync);
     };
-  }, []);
+  }, [text]);
 
   useEffect(() => {
     x.set(bounds.right);
@@ -86,9 +86,9 @@ export default function SeriesMarquee() {
   }, [visible, reduced, bounds, x]);
 
   return <div ref={root} data-series-marquee data-running={visible && !reduced && bounds.left < bounds.right} className="absolute right-[7%] bottom-[12%] left-[7%] overflow-hidden text-[10px] text-[#9eb7d0] uppercase md:text-[11px] lg:text-[clamp(11px,.85vw,16px)]">
-    <span className="sr-only">{SERIES_LABELS}</span>
+    <span className="sr-only">{text}</span>
     <motion.div aria-hidden="true" className="flex w-max whitespace-nowrap" style={{ x }}>
-      {Array.from({ length: copies }, (_, index) => <span key={index} ref={index === 0 ? copy : undefined} className="shrink-0 pr-3">{SERIES_LABELS} |</span>)}
+      {Array.from({ length: copies }, (_, index) => <span key={index} ref={index === 0 ? copy : undefined} className="shrink-0 pr-3">{text} |</span>)}
     </motion.div>
   </div>;
 }

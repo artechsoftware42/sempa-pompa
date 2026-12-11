@@ -1,10 +1,12 @@
 "use client";
+import {useHomeContent,useHomeLocale,useHomeNewsItems,useUpcomingEvents,useUpcomingEventContent,useHomeEventDates,homeLines} from "@/features/home/HomeData";
 
 import { useHomeCompact, MobileNews } from "../HomeMobileSections";
 
 import Image from "next/image";
+import type {UpcomingEvent} from "@/lib/content/events";
 
-import Link from "next/link";
+import Link from "@/components/routing/SiteLink";
 
 import type {
   CSSProperties,
@@ -288,41 +290,7 @@ type NewsItem = {
   href: string;
 };
 
-const NEWS_ITEMS: NewsItem[] = [
-  {
-    id: 1,
 
-    category: "Exhibition",
-
-    title: "We're Participating in MCE Milano Fair",
-
-    description:
-      "The MCE Milano Fair is a significant event bringing together industry professionals from March 12 to March 15, ...",
-
-    date: "25.12.2025",
-
-    image: "/home/home-news/news.jpg",
-
-    href: "/news",
-  },
-
-  {
-    id: 2,
-
-    category: "Exhibition",
-
-    title: "We're Participating in MCE Milano Fair",
-
-    description:
-      "The MCE Milano Fair is a significant event bringing together industry professionals from March 12 to March 15, ...",
-
-    date: "25.12.2025",
-
-    image: "/home/home-news/news.jpg",
-
-    href: "/news",
-  },
-];
 
 const CARD_CONTENT = {
   tag: {
@@ -451,6 +419,7 @@ function NewsDiscoverButton({
 
   interactive?: boolean;
 }) {
+  const copy=useHomeContent().home_news;
   const circleStart =
     DISCOVER_BUTTON.width -
     DISCOVER_BUTTON.circleSize -
@@ -490,6 +459,7 @@ function NewsDiscoverButton({
           ...regularFont,
 
           left: DISCOVER_BUTTON.textInset,
+            width:DISCOVER_BUTTON.width-DISCOVER_BUTTON.circleSize-DISCOVER_BUTTON.textInset*2-8,
 
           fontSize: DISCOVER_BUTTON.fontSize,
 
@@ -498,14 +468,14 @@ function NewsDiscoverButton({
           letterSpacing: "-0.04em",
         }}
       >
-        <span
+        <span data-home-fit="1"
           className={`block transition-transform duration-[650ms]
 
             ease-[cubic-bezier(0.22,1,0.36,1)]
 
             ${interactive ? "group-hover:translate-x-[var(--text-move)]" : ""}`}
         >
-          Discover
+          {copy.discoverText}
         </span>
       </span>
 
@@ -616,7 +586,7 @@ function NewsCardContent({
       {/* HEADING */}
 
       <h3
-        className="absolute m-0"
+        className="absolute m-0 line-clamp-2 break-words [overflow-wrap:anywhere]"
         style={{
           ...regularFont,
 
@@ -643,7 +613,7 @@ function NewsCardContent({
       {/* DESCRIPTION */}
 
       <p
-        className="absolute m-0"
+        className="absolute m-0 line-clamp-3 break-words [overflow-wrap:anywhere]"
         style={{
           ...lightFont,
 
@@ -744,7 +714,7 @@ function NewsCardContent({
   );
 }
 
-function useCardDrag(step: number) {
+function useCardDrag(step: number,count=2) {
   const [offset, setOffset] = useState(0);
 
   const [dragging, setDragging] = useState(false);
@@ -765,7 +735,7 @@ function useCardDrag(step: number) {
   const suppressClick = useRef(false);
 
   function moveTo(next: number) {
-    const bounded = Math.max(-step, Math.min(0, next));
+    const bounded = Math.max(-step*Math.max(0,count-1), Math.min(0, next));
 
     offsetRef.current = bounded;
 
@@ -827,9 +797,9 @@ function useCardDrag(step: number) {
     if (cancelled) {
       moveTo(current.startOffset);
     } else if (Math.abs(delta) > 40) {
-      moveTo(delta < 0 ? -step : 0);
+      moveTo(Math.round(current.startOffset/step)*step+(delta<0?-step:step));
     } else {
-      moveTo(current.startOffset < -step / 2 ? -step : 0);
+      moveTo(Math.round(current.startOffset/step)*step);
     }
   }
 
@@ -845,7 +815,7 @@ function useCardDrag(step: number) {
 
   return {
     offset,
-
+    moveTo,
     dragging,
 
     handlers: {
@@ -863,14 +833,14 @@ function useCardDrag(step: number) {
   };
 }
 
-function HomeNewsFirstCard() {
+function HomeNewsCard({item,index}:{item:NewsItem;index:number}) {
   return (
     <article
       className="absolute z-10 overflow-hidden"
       style={{
         boxSizing: "border-box",
 
-        left: NEWS_CARD.left,
+        left: NEWS_CARD.left+index*(SECOND_NEWS_CARD.left-NEWS_CARD.left),
 
         top: NEWS_CARD.top,
 
@@ -885,43 +855,34 @@ function HomeNewsFirstCard() {
         backgroundColor: NEWS_CARD.background,
       }}
     >
-      <NewsCardContent item={NEWS_ITEMS[0]} />
+      <NewsCardContent item={item} />
     </article>
   );
 }
 
-function HomeNewsSecondCard() {
-  return (
-    <article
-      className="absolute z-10 overflow-hidden"
-      style={{
-        boxSizing: "border-box",
-
-        left: SECOND_NEWS_CARD.left,
-
-        top: SECOND_NEWS_CARD.top,
-
-        width: SECOND_NEWS_CARD.width,
-
-        height: SECOND_NEWS_CARD.height,
-
-        borderRadius: NEWS_CARD.radius,
-
-        border: `${NEWS_CARD.borderWidth}px solid ${NEWS_CARD.borderColor}`,
-
-        backgroundColor: NEWS_CARD.background,
-      }}
-    >
-      {/* The card itself stays sharp even while it is dragged. */}
-
-      <NewsCardContent item={NEWS_ITEMS[1]} interactive />
-    </article>
-  );
+function fitNewsText(element:HTMLElement,base:number,maxHeight:number){
+  element.style.setProperty("--news-fit-size",`${base}px`);
+  const fits=()=>element.scrollWidth<=element.clientWidth+1&&element.scrollHeight<=maxHeight+1;
+  if(fits())return;
+  let low=1,high=base;
+  for(let step=0;step<14;step++){
+    const middle=(low+high)/2;element.style.setProperty("--news-fit-size",`${middle}px`);
+    if(fits())low=middle;else high=middle;
+  }
+  element.style.setProperty("--news-fit-size",`${low}px`);
 }
 
 function HomeNewsHeading({ reducedMotion }: { reducedMotion: boolean }) {
+  const copy=useHomeContent().home_news;
+  const headingRef=useRef<HTMLHeadingElement>(null);
+  useLayoutEffect(()=>{
+    let live=true;
+    const fit=()=>{if(live&&headingRef.current)fitNewsText(headingRef.current,HEADING.fontSize,HEADING.height);};
+    fit();void document.fonts.ready.then(fit);
+    return()=>{live=false;};
+  },[copy.heading.title]);
   return (
-    <motion.h2
+    <motion.h2 ref={headingRef} data-home-news-heading
       {...reveal("left", 0, reducedMotion)}
       className="absolute z-10 m-0 bg-clip-text text-transparent"
       style={{
@@ -931,11 +892,11 @@ function HomeNewsHeading({ reducedMotion }: { reducedMotion: boolean }) {
 
         top: HEADING.top,
 
-        width: HEADING.width,
+        width: DESCRIPTION.width,
 
         minHeight: HEADING.height,
 
-        fontSize: HEADING.fontSize,
+        fontSize: `var(--news-fit-size, ${HEADING.fontSize}px)`,
 
         lineHeight: 1,
 
@@ -948,16 +909,15 @@ function HomeNewsHeading({ reducedMotion }: { reducedMotion: boolean }) {
         WebkitTextFillColor: "transparent",
       }}
     >
-      <span className="block whitespace-nowrap">Latest News &</span>
-
-      <span className="block whitespace-nowrap">Announcements</span>
+      {homeLines(copy.heading.title,["Latest News &","Announcements"]).map((line,i)=><span key={i} className="block">{line}</span>)}
     </motion.h2>
   );
 }
 
 function HomeNewsDescription({ reducedMotion }: { reducedMotion: boolean }) {
+  const copy=useHomeContent().home_news;
   return (
-    <motion.p
+    <motion.p data-home-fit="4"
       {...reveal("right", 0.14, reducedMotion)}
       className="absolute z-10 m-0"
       style={{
@@ -980,65 +940,79 @@ function HomeNewsDescription({ reducedMotion }: { reducedMotion: boolean }) {
         color: DESCRIPTION.color,
       }}
     >
-      Stay up-to-date with our latest global projects, technological
-      innovations, and corporate developments. Discover how Sempa is making an
-      impact across industries worldwide.
+      {copy.heading.description}
     </motion.p>
   );
 }
 
 function HomeNewsFeaturedInformation({
-  reducedMotion,
+  reducedMotion,item,index,
 }: {
-  reducedMotion: boolean;
+  reducedMotion:boolean;item?:NewsItem;index:number;
 }) {
+  const titleRef=useRef<HTMLSpanElement>(null);
+  const numberRef=useRef<HTMLSpanElement>(null);
+  useLayoutEffect(()=>{
+    let live=true;
+    const fit=()=>{
+      if(!live)return;
+      if(titleRef.current)fitNewsText(titleRef.current,px(15),FEATURED_NEWS.date.top+FEATURED_NEWS.date.height-FEATURED_NEWS.number.top);
+      if(numberRef.current)fitNewsText(numberRef.current,FEATURED_NEWS.number.fontSize,Infinity);
+    };
+    fit();void document.fonts.ready.then(fit);
+    return()=>{live=false;};
+  },[item?.title,index]);
   return (
     <>
+      <div className="absolute z-10 grid" style={{
+        left:FEATURED_NEWS.number.left,
+        top:FEATURED_NEWS.number.top,
+        gridTemplateColumns:`${FEATURED_NEWS.number.width}px ${FEATURED_NEWS.event.width}px`,
+        columnGap:FEATURED_NEWS.event.left-FEATURED_NEWS.number.left-FEATURED_NEWS.number.width,
+        alignItems:"last baseline",
+      }}>
       <motion.span
         {...reveal("up", 0.18, reducedMotion)}
-        className="absolute z-10 block whitespace-nowrap text-[#0D5792]"
+        ref={numberRef}
+        data-home-news-number
+        className="block whitespace-nowrap text-[#0D5792]"
         style={{
           ...regularFont,
 
-          left: FEATURED_NEWS.number.left,
-
-          top: FEATURED_NEWS.number.top,
-
           width: FEATURED_NEWS.number.width,
 
-          height: FEATURED_NEWS.number.height,
+          height: "auto",
 
-          fontSize: FEATURED_NEWS.number.fontSize,
+          fontSize: `var(--news-fit-size, ${FEATURED_NEWS.number.fontSize}px)`,
 
           lineHeight: 1,
         }}
       >
-        01
+        {item?String(index+1).padStart(2,"0"):"00"}
       </motion.span>
 
       <motion.span
         {...reveal("right", 0.28, reducedMotion)}
-        className="absolute z-10 block text-[#9EB7D0]"
+        ref={titleRef}
+        data-home-news-feature-title
+        className="block whitespace-normal break-words text-[#9EB7D0] [overflow-wrap:anywhere]"
         style={{
           ...lightFont,
 
-          left: FEATURED_NEWS.event.left,
-
-          top: FEATURED_NEWS.event.top,
-
           width: FEATURED_NEWS.event.width,
 
-          height: FEATURED_NEWS.event.height,
+          height: "auto",
 
-          fontSize: px(15),
+          fontSize: `var(--news-fit-size, ${px(15)}px)`,
 
           lineHeight: 1.07,
 
           letterSpacing: "-0.02em",
         }}
       >
-        Frankfurt Fair
+        {item?.title??""}
       </motion.span>
+      </div>
 
       <motion.span
         {...reveal("right", 0.34, reducedMotion)}
@@ -1061,15 +1035,17 @@ function HomeNewsFeaturedInformation({
           letterSpacing: "-0.02em",
         }}
       >
-        25.12.2025
+        {item?.date??""}
       </motion.span>
     </>
   );
 }
 
 function HomeNewsViewAllButton() {
+ const copy=useHomeContent().home_news;
+ const buttonWidth=Math.max(VIEW_ALL_BUTTON.width,copy.viewAll.text.length*VIEW_ALL_BUTTON.fontSize*.65+VIEW_ALL_BUTTON.circleSize+VIEW_ALL_BUTTON.textInset*2+14);
   const circleStart =
-    VIEW_ALL_BUTTON.width -
+    buttonWidth -
     VIEW_ALL_BUTTON.circleSize -
     VIEW_ALL_BUTTON.circleInset;
 
@@ -1086,7 +1062,7 @@ function HomeNewsViewAllButton() {
 
   return (
     <Link
-      href="/news"
+      href={copy.viewAll.href}
       aria-label="View all news"
       className="group absolute z-20 block overflow-hidden
 
@@ -1094,11 +1070,11 @@ function HomeNewsViewAllButton() {
       style={{
         ...vars,
 
-        left: VIEW_ALL_BUTTON.left,
+        left: VIEW_ALL_BUTTON.left-(buttonWidth-VIEW_ALL_BUTTON.width),
 
         top: VIEW_ALL_BUTTON.top,
 
-        width: VIEW_ALL_BUTTON.width,
+        width: buttonWidth,
 
         height: VIEW_ALL_BUTTON.height,
 
@@ -1182,6 +1158,7 @@ function HomeNewsViewAllButton() {
           ...regularFont,
 
           left: VIEW_ALL_BUTTON.textInset,
+          width:buttonWidth-VIEW_ALL_BUTTON.circleSize-VIEW_ALL_BUTTON.textInset*2-14,
 
           fontSize: VIEW_ALL_BUTTON.fontSize,
 
@@ -1190,14 +1167,14 @@ function HomeNewsViewAllButton() {
           letterSpacing: "-0.04em",
         }}
       >
-        <span
+        <span data-home-fit="1"
           className="block transition-transform duration-[650ms]
 
             ease-[cubic-bezier(0.22,1,0.36,1)]
 
             group-hover:translate-x-[var(--text-move)]"
         >
-          View All
+          {copy.viewAll.text}
         </span>
       </span>
 
@@ -1240,7 +1217,7 @@ function HomeNewsViewAllButton() {
   );
 }
 
-function HomeNewsExhibitionTag({ reducedMotion }: { reducedMotion: boolean }) {
+function HomeNewsExhibitionTag({ reducedMotion,item }: { reducedMotion: boolean;item?:NewsItem }) {
   return (
     <motion.div
       {...reveal("right", 0.3, reducedMotion)}
@@ -1274,7 +1251,7 @@ function HomeNewsExhibitionTag({ reducedMotion }: { reducedMotion: boolean }) {
           color: EXHIBITION_TAG.color,
         }}
       >
-        Exhibition
+        {item?.category??""}
       </span>
     </motion.div>
   );
@@ -1282,9 +1259,7 @@ function HomeNewsExhibitionTag({ reducedMotion }: { reducedMotion: boolean }) {
 
 // Dates use UTC calendar fields so month/year boundaries stay stable in every timezone.
 
-const INITIAL_CALENDAR_DATE = Date.UTC(2027, 9, 22);
 
-const ONE_DAY = 24 * 60 * 60 * 1000;
 
 const CALENDAR_DAY_STYLES = [
   {
@@ -1331,29 +1306,29 @@ const CALENDAR_DAY_STYLES = [
 ] as const;
 
 function HomeNewsCalendar({
-  firstDate,
+  dates,
+  firstIndex,
 
   selectedDate,
 
-  onChangeFirstDate,
-
-  onSelectDate,
+  onChangeFirstIndex,
 
   reducedMotion,
 }: {
-  firstDate: number;
+  dates: number[];
+  firstIndex: number;
 
   selectedDate: number;
 
-  onChangeFirstDate: (next: number) => void;
-
-  onSelectDate: (next: number) => void;
+  onChangeFirstIndex: (next: number) => void;
 
   reducedMotion: boolean;
 }) {
+  const locale=useHomeLocale();
   const cal = UPCOMING_EVENTS.calendar;
+  const scheduledDates=new Set(useUpcomingEvents().map(event=>Date.parse(event.date+"T12:00:00Z")));
 
-  const weekdayFormatter = new Intl.DateTimeFormat("en-US", {
+  const weekdayFormatter = new Intl.DateTimeFormat(locale, {
     weekday: "short",
 
     timeZone: "UTC",
@@ -1377,21 +1352,25 @@ function HomeNewsCalendar({
       <button
         type="button"
         aria-label="Previous day"
-        onClick={() => onChangeFirstDate(firstDate - ONE_DAY)}
-        className="absolute top-1/2 flex -translate-y-1/2 items-center justify-center text-[#9EB7D0] transition-colors hover:text-[#005EFF]"
+        disabled={firstIndex===0}
+        onClick={() => onChangeFirstIndex(Math.max(0,firstIndex-1))}
+        className="absolute top-1/2 flex -translate-y-1/2 cursor-pointer items-center justify-center text-[#9EB7D0] transition-colors hover:text-[#005EFF] disabled:cursor-default disabled:opacity-40"
         style={{ left: 0, width: px(25), height: px(34) }}
       >
         <FiArrowLeft size={cal.arrowSize} strokeWidth={3.93} />
       </button>
 
       {Array.from({ length: 6 }, (_, index) => {
-        const dateValue = firstDate + index * ONE_DAY;
+        const dateIndex = firstIndex + index;
+        // Keep all six slots when a late event becomes the first visible day.
+        const dateValue = dates[dateIndex] ?? dates[dates.length - 1] + (dateIndex - dates.length + 1) * 86_400_000;
 
         const date = new Date(dateValue);
 
-        const selected = selectedDate === dateValue;
+        const hasEvent=scheduledDates.has(dateValue);
+        const selected = hasEvent&&selectedDate === dateValue;
 
-        const palette = CALENDAR_DAY_STYLES[index];
+        const palette = selected?CALENDAR_DAY_STYLES[0]:CALENDAR_DAY_STYLES[Math.max(1,index)];
 
         const weekday = weekdayFormatter.format(date);
 
@@ -1399,10 +1378,11 @@ function HomeNewsCalendar({
           <button
             key={dateValue}
             type="button"
-            aria-label={`Select ${date.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric", timeZone: "UTC" })}`}
+            aria-label={`Select ${date.toLocaleDateString(locale, { weekday: "long", month: "long", day: "numeric", year: "numeric", timeZone: "UTC" })}`}
             aria-pressed={selected}
-            onClick={() => onSelectDate(dateValue)}
-            className="absolute top-0 flex flex-col items-center justify-start rounded-[11px] transition-colors"
+            disabled={!hasEvent}
+            onClick={() => onChangeFirstIndex(dateIndex)}
+            className="absolute top-0 flex cursor-pointer flex-col items-center justify-start rounded-[11px] transition-colors disabled:cursor-default"
             style={{
               left: cal.firstDayLeft + index * (cal.dayWidth + cal.dayGap),
 
@@ -1463,8 +1443,9 @@ function HomeNewsCalendar({
       <button
         type="button"
         aria-label="Next day"
-        onClick={() => onChangeFirstDate(firstDate + ONE_DAY)}
-        className="absolute top-1/2 flex -translate-y-1/2 items-center justify-center text-[#9EB7D0] transition-colors hover:text-[#005EFF]"
+        disabled={firstIndex>=dates.length-6}
+        onClick={() => onChangeFirstIndex(Math.min(dates.length-6,firstIndex+1))}
+        className="absolute top-1/2 flex -translate-y-1/2 cursor-pointer items-center justify-center text-[#9EB7D0] transition-colors hover:text-[#005EFF] disabled:cursor-default disabled:opacity-40"
         style={{ right: 0, width: px(25), height: px(34) }}
       >
         <FiArrowRight size={cal.arrowSize} strokeWidth={3.93} />
@@ -1517,7 +1498,8 @@ const EVENT_HOVER = {
   duration: 520,
 };
 
-function UpcomingEventCardContent() {
+function UpcomingEventCardContent({event}:{event:UpcomingEvent}) {
+ const copy=useUpcomingEventContent();
   return (
     <div className="absolute inset-0">
       {/* IMAGE: EXPANDS TO THE RIGHT ON HOVER */}
@@ -1541,8 +1523,8 @@ function UpcomingEventCardContent() {
         }}
       >
         <Image
-          src="/home/home-news/event.webp"
-          alt="IFAT Munich Trade Show"
+          src={copy.images[event.id]}
+          alt={event.title}
           fill
           draggable={false}
           sizes={`${EVENT_CARD_CONTENT.image.width + EVENT_HOVER.imageGrow}px`}
@@ -1570,7 +1552,7 @@ function UpcomingEventCardContent() {
           } as CSSProperties),
         }}
       >
-        <h3
+        <h3 data-home-fit="4"
           className="m-0 max-h-full overflow-hidden text-white [overflow-wrap:anywhere]"
           style={{
             ...regularFont,
@@ -1586,7 +1568,7 @@ function UpcomingEventCardContent() {
             letterSpacing: 0,
           }}
         >
-          We Are Participating in the IFAT Munich Trade Show
+          {event.title}
         </h3>
       </div>
 
@@ -1614,16 +1596,16 @@ function UpcomingEventCardContent() {
           } as CSSProperties),
         }}
       >
-        05.05.2027
+        {event.date.split("-").reverse().join(".")}
       </span>
     </div>
   );
 }
 
-function HomeNewsEventCards({ reducedMotion }: { reducedMotion: boolean }) {
+function HomeNewsEventCards({ reducedMotion,events }: { reducedMotion: boolean;events:UpcomingEvent[] }) {
   const cards = UPCOMING_EVENTS.eventCards;
 
-  const rail = useCardDrag(cards.width + cards.gap);
+  const rail = useCardDrag(cards.width + cards.gap,events.length);
 
   return (
     <motion.div
@@ -1657,10 +1639,10 @@ function HomeNewsEventCards({ reducedMotion }: { reducedMotion: boolean }) {
           willChange: "transform",
         }}
       >
-        {Array.from({ length: 2 }, (_, index) => (
+        {events.map((event,index) => (
           <article
             key={index}
-            aria-label={`Event ${index + 1}: IFAT Munich Trade Show`}
+            aria-label={event.title}
             className="group/event absolute overflow-hidden"
             style={{
               left: index * (cards.width + cards.gap),
@@ -1689,7 +1671,7 @@ function HomeNewsEventCards({ reducedMotion }: { reducedMotion: boolean }) {
             <div
               className={`absolute inset-0 ${index === 1 && rail.offset > -(cards.width + cards.gap) / 2 ? "blur-[5px] transition-[filter] duration-[520ms] group-hover/event:blur-none" : "transition-[filter] duration-[520ms]"}`}
             >
-              <UpcomingEventCardContent />
+              <Link href={event.href} className="absolute inset-0"><UpcomingEventCardContent event={event}/></Link>
             </div>
           </article>
         ))}
@@ -1699,13 +1681,15 @@ function HomeNewsEventCards({ reducedMotion }: { reducedMotion: boolean }) {
 }
 
 function HomeNewsUpcomingHeader({ reducedMotion }: { reducedMotion: boolean }) {
-  const [firstDate, setFirstDate] = useState(INITIAL_CALENDAR_DATE);
-
-  const [selectedDate, setSelectedDate] = useState(INITIAL_CALENDAR_DATE);
-
-  const firstVisible = new Date(firstDate);
-
-  const displayMonth = new Intl.DateTimeFormat("en-US", {
+ const locale=useHomeLocale();
+ const events=useUpcomingEvents();
+ const dates=useHomeEventDates();
+ const [firstIndex,setFirstIndex]=useState(0);
+ const selectedDate=dates[firstIndex] ?? dates[0];
+ const firstVisible=new Date(selectedDate);
+ const selectedEvents=events.filter(event=>Date.parse(event.date+"T12:00:00Z")===selectedDate);
+ const displayedEvents=selectedEvents.length?[...selectedEvents,...events.filter(event=>!selectedEvents.includes(event))]:events;
+  const displayMonth = new Intl.DateTimeFormat(locale, {
     month: "short",
 
     timeZone: "UTC",
@@ -1713,9 +1697,10 @@ function HomeNewsUpcomingHeader({ reducedMotion }: { reducedMotion: boolean }) {
 
   const displayYear = firstVisible.getUTCFullYear();
 
+  const copy=useHomeContent().home_news;
   return (
     <div className="absolute" style={{ top: UPCOMING_EVENTS.top, left: 0 }}>
-      <motion.h2
+      <motion.h2 data-home-fit="2"
         {...reveal("left", 0, reducedMotion)}
         className="absolute m-0"
         style={{
@@ -1738,9 +1723,7 @@ function HomeNewsUpcomingHeader({ reducedMotion }: { reducedMotion: boolean }) {
           color: "#0D5792",
         }}
       >
-        <span className="block whitespace-nowrap">Upcoming Events</span>
-
-        <span className="block whitespace-nowrap">Discover Now</span>
+        {homeLines(copy.eventsTitle,["Upcoming Events","Discover Now"]).map((line,i)=><span key={i} className="block">{line}</span>)}
       </motion.h2>
 
       <motion.span
@@ -1807,21 +1790,13 @@ function HomeNewsUpcomingHeader({ reducedMotion }: { reducedMotion: boolean }) {
         {displayYear}
       </motion.span>
 
-      <HomeNewsEventCards reducedMotion={reducedMotion} />
+      <HomeNewsEventCards key={selectedDate} reducedMotion={reducedMotion} events={displayedEvents} />
 
       <HomeNewsCalendar
-        firstDate={firstDate}
+        dates={dates}
+        firstIndex={firstIndex}
         selectedDate={selectedDate}
-        onChangeFirstDate={(next) => {
-          setFirstDate(next);
-
-          setSelectedDate(next);
-        }}
-        onSelectDate={(next) => {
-          setFirstDate(next);
-
-          setSelectedDate(next);
-        }}
+        onChangeFirstIndex={setFirstIndex}
         reducedMotion={reducedMotion}
       />
     </div>
@@ -1829,6 +1804,7 @@ function HomeNewsUpcomingHeader({ reducedMotion }: { reducedMotion: boolean }) {
 }
 
 function DesktopHomeNews() {
+ const items=useHomeNewsItems();
   const sectionRef = useRef<HTMLElement>(null);
   const [scale, setScale] = useState(1);
   useLayoutEffect(() => {
@@ -1838,13 +1814,13 @@ function DesktopHomeNews() {
     update();
     const observer = new ResizeObserver(update);
     observer.observe(section);
-    return () => observer.disconnect();
+  return () => observer.disconnect();
   }, []);
   const reducedMotion = useReducedMotion() ?? false;
-  const newsRail = useCardDrag(
-    NEWS_CARD.width +
-      (SECOND_NEWS_CARD.left - NEWS_CARD.left - NEWS_CARD.width),
-  );
+  const newsStep=SECOND_NEWS_CARD.left-NEWS_CARD.left;
+  const newsRail=useCardDrag(newsStep,items.length);
+  const activeIndex=Math.min(Math.max(0,items.length-1),Math.max(0,Math.round(-newsRail.offset/newsStep)));
+  const activeItem=items[activeIndex];
 
   return (
     <section
@@ -1870,11 +1846,11 @@ function DesktopHomeNews() {
 
         <HomeNewsDescription reducedMotion={reducedMotion} />
 
-        <HomeNewsFeaturedInformation reducedMotion={reducedMotion} />
+        <HomeNewsFeaturedInformation reducedMotion={reducedMotion} item={activeItem} index={activeIndex} />
 
         <HomeNewsViewAllButton />
 
-        <HomeNewsExhibitionTag reducedMotion={reducedMotion} />
+        <HomeNewsExhibitionTag reducedMotion={reducedMotion} item={activeItem} />
 
         <div className="absolute inset-0" style={{ pointerEvents: "none" }}>
           <motion.div
@@ -1882,6 +1858,8 @@ function DesktopHomeNews() {
             {...newsRail.handlers}
             className="absolute overflow-hidden select-none cursor-grab active:cursor-grabbing"
             aria-label="Drag latest news cards horizontally"
+            tabIndex={0}
+            onKeyDown={event=>{if(event.key!=="ArrowLeft"&&event.key!=="ArrowRight")return;event.preventDefault();newsRail.moveTo(newsRail.offset+(event.key==="ArrowLeft"?newsStep:-newsStep));}}
             style={{
               left: NEWS_CARD.left,
 
@@ -1914,13 +1892,12 @@ function DesktopHomeNews() {
                 className="absolute inset-0"
                 style={{ left: -NEWS_CARD.left, top: -NEWS_CARD.top }}
               >
-                <HomeNewsFirstCard />
-
-                <HomeNewsSecondCard />
+                {items.map((item,index)=><HomeNewsCard key={item.id} item={item} index={index}/>)}
               </div>
             </div>
           </motion.div>
         </div>
+
 
         <HomeNewsUpcomingHeader reducedMotion={reducedMotion} />
       </div>
@@ -1959,5 +1936,6 @@ function DesktopHomeNews() {
 
 export default function HomeNews() {
   const compact = useHomeCompact();
-  return compact ? <MobileNews items={NEWS_ITEMS} /> : <DesktopHomeNews />;
+  const items=useHomeNewsItems();
+  return compact ? <MobileNews items={items} /> : <DesktopHomeNews />;
 }

@@ -1,0 +1,1366 @@
+{
+  "en": {
+    "hero": {
+      "heading": {
+        "title": "You can contact us regarding our products, projects, technical support, and partnerships."
+      },
+      "logistics": {
+        "heading": {
+          "label": "LOGISTICS & TRANSPORTATION GUIDE",
+          "title": "Transportation to the Konya Integrated Plant"
+        },
+        "cards": [
+          {
+            "id": "airport",
+            "title": "Havalimanı",
+            "description": "Konya Havalimanı:",
+            "distance": "12 km (15 dk)"
+          },
+          {
+            "id": "train",
+            "title": "Hızlı Tren (YHT)",
+            "description": "Selçuklu YHT Garı:",
+            "distance": "18 km (20 dk)"
+          },
+          {
+            "id": "road",
+            "title": "Otoyol / Çevre Yolu",
+            "description": "Konya-Ankara Ç. Yolu:",
+            "distance": "2 km mesafede"
+          }
+        ]
+      },
+      "images": {
+        "background": "/contact/contact-hero.webp",
+        "representative": "/contact/musteri-temsilcisi.webp"
+      },
+      "videos": {
+        "sphere": {
+          "src": "/contact/Particle Sphere.webm"
+        },
+        "light": {
+          "src": "/contact/0_Light_Line_1920x1080.webm"
+        }
+      }
+    },
+    "headquarters": {
+      "heading": {
+        "title": "HEADQUARTERS"
+      },
+      "address": {
+        "label": "Address",
+        "text": "Büyükkayacık Organize Sanayi\nBölgesi Mahallesi 22. Sokak No:4\n42250 Selçuklu, Konya / Türkiye"
+      },
+      "email": {
+        "label": "E-Mail",
+        "text": "info@sempapompa.com"
+      },
+      "phone": {
+        "label": "Phone",
+        "text": "444 6 413"
+      },
+      "hours": {
+        "label": "Business Hours",
+        "days": "Monday–Friday:",
+        "time": "8:00 a.m.–6:00 p.m."
+      },
+      "directionsText": "Get Directions",
+      "maps": {
+        "location": {
+          "coordinates": "37.995635,32.6233606",
+          "mode": "interactive"
+        }
+      },
+      "images": {
+        "map": "/contact/map.webp",
+        "yandex": "/contact/yandex.png",
+        "google": "/contact/google.png",
+        "apple": "/contact/apple.png"
+      }
+    },
+    "offices": {
+      "pendingText": "Office contact details will be added soon.",
+      "officeItems": [
+        {
+          "id": "plaza",
+          "title": "SEMPA PLAZA",
+          "address": {
+            "label": "Address",
+            "text": "Büsan Özel Organize Sanayi\nBölgesi 10644. Sk. No:43-45-47\nKaratay, Konya / Türkiye"
+          },
+          "phone": {
+            "label": "Phone",
+            "text": "444 6 413"
+          },
+          "email": {
+            "label": "E-Mail",
+            "text": "info@sempapompa.com"
+          },
+          "hours": {
+            "label": "Business Hours",
+            "days": "Monday–Friday:",
+            "time": "8:00 a.m.–6:00 p.m."
+          },
+          "directionsText": "Get Directions"
+        },
+        {
+          "id": "istanbul",
+          "title": "OFFICE ISTANBUL",
+          "address": {
+            "label": "Address",
+            "text": ""
+          },
+          "phone": {
+            "label": "Phone",
+            "text": ""
+          },
+          "email": {
+            "label": "E-Mail",
+            "text": ""
+          },
+          "hours": {
+            "label": "Business Hours",
+            "days": "",
+            "time": ""
+          },
+          "directionsText": "Get Directions"
+        },
+        {
+          "id": "egypt",
+          "title": "OFFICE EGYPT",
+          "address": {
+            "label": "Address",
+            "text": ""
+          },
+          "phone": {
+            "label": "Phone",
+            "text": ""
+          },
+          "email": {
+            "label": "E-Mail",
+            "text": ""
+          },
+          "hours": {
+            "label": "Business Hours",
+            "days": "",
+            "time": ""
+          },
+          "directionsText": "Get Directions"
+        }
+      ],
+      "maps": {
+        "plaza": {
+          "coordinates": "37.919543,32.542606",
+          "mode": "image"
+        },
+        "istanbul": {
+          "coordinates": "",
+          "mode": "image"
+        },
+        "egypt": {
+          "coordinates": "",
+          "mode": "image"
+        }
+      },
+      "images": {
+        "factory": "/contact/farbrika-logo.webp",
+        "officeMaps": {
+          "plaza": "/contact/map.webp",
+          "istanbul": "",
+          "egypt": ""
+        },
+        "yandex": "/contact/yandex-white.png",
+        "google": "/contact/google-white.png",
+        "apple": "/contact/apple-white.png"
+      }
+    },
+    "sales_team": {
+      "heading": {
+        "title": "Sales Department",
+        "description": "Connect Directly with Engineering Leads: Specialized Divisions"
+      },
+      "regions": [
+        {
+          "id": "all",
+          "label": "ALL"
+        },
+        {
+          "id": "europe",
+          "label": "EUROPE"
+        },
+        {
+          "id": "north-america",
+          "label": "NORTH AMERICA"
+        },
+        {
+          "id": "asian-pacific",
+          "label": "ASIAN PASIFIC"
+        },
+        {
+          "id": "north-africa",
+          "label": "NORTH AFRICA"
+        },
+        {
+          "id": "south-america",
+          "label": "SOUTH AMERICA"
+        },
+        {
+          "id": "middle-east",
+          "label": "MIDDLE EAST"
+        },
+        {
+          "id": "asia",
+          "label": "ASIA"
+        },
+        {
+          "id": "africa",
+          "label": "AFRICA"
+        },
+        {
+          "id": "cis",
+          "label": "CIS"
+        },
+        {
+          "id": "domestic",
+          "label": "DOMECTIC SALES TEAM"
+        }
+      ],
+      "contacts": [
+        {
+          "name": "Sempa Türkiye",
+          "role": "Forwarding By Secretariat",
+          "email": "info@sempapompa.com",
+          "region": "domestic",
+          "id": "sales-1"
+        },
+        {
+          "name": "Sema Nur Topbaş",
+          "role": "Africa Regional Manager",
+          "email": "s.turan@sempapompa.com",
+          "region": "africa",
+          "id": "sales-2"
+        },
+        {
+          "name": "Aslı Bilirgen",
+          "role": "Asia Regional Manager",
+          "email": "a.bilirgen@sempapompa.com",
+          "region": "asia",
+          "id": "sales-3"
+        },
+        {
+          "name": "Muzaffer Ferahkaya",
+          "role": "Export Manager",
+          "email": "mu.ferahkaya@sempapompa.com",
+          "region": "global",
+          "id": "sales-4"
+        },
+        {
+          "name": "Mehmet Toklu",
+          "role": "Middle East Sales Representative",
+          "email": "m.toklu@sempapompa.com",
+          "region": "middle-east",
+          "id": "sales-5"
+        },
+        {
+          "name": "Mehmet Enes İnan",
+          "role": "Export Sales Technical Manager",
+          "email": "e.inan@sempapompa.com",
+          "region": "global",
+          "id": "sales-6"
+        },
+        {
+          "name": "Mehmet Ferahkaya",
+          "role": "Sales Director",
+          "email": "me.ferahkaya@sempapompa.com",
+          "region": "global",
+          "id": "sales-7"
+        },
+        {
+          "name": "İlayda Beyza Onat",
+          "role": "CIS Regional Manager",
+          "email": "ib.ferahkaya@sempapompa.com",
+          "region": "cis",
+          "id": "sales-8"
+        }
+      ],
+      "images": {
+        "domesticFlag": "/contact/flags/tr.png"
+      },
+      "videos": {
+        "earth": {
+          "src": "/contact/earth.webm"
+        }
+      }
+    },
+    "contact_form": {
+      "heading": {
+        "title": "Write To Us"
+      },
+      "contact": {
+        "title": "Contact Information",
+        "fullName": "Full Name",
+        "companyName": "Company Name",
+        "corporateEmail": "Corporate Email",
+        "phoneNumber": "Phone Number",
+        "emailError": "Please enter a valid corporate email address.",
+        "phoneError": "Please enter a valid phone number with 7–15 digits.",
+        "requiredLabel": "required",
+        "requiredError": "Please complete this field."
+      },
+      "project": {
+        "title": "Project Specifications",
+        "industry": "Industry",
+        "fluidType": "Fluid Type",
+        "estimatedFlowRate": "Estimated Flow Rat",
+        "estimatedPressure": "Estimated Pressure"
+      },
+      "details": {
+        "title": "Details & Attachments",
+        "projectDetails": "Project Details & Challenges",
+        "uploadText": "Upload Technical Documents",
+        "typeLabels": {
+          "pdf": "PDF",
+          "image": "JPG",
+          "word": "Word"
+        },
+        "typeError": "Please select PDF, JPG, JPEG, PNG, DOC or DOCX files.",
+        "sizeError": "Each file must be 10 MB or smaller; attachments may total up to 25 MB.",
+        "countError": "You can attach up to 5 files.",
+        "limitsText": "PDF, JPG, PNG, DOC, DOCX · up to 5 files · 10 MB each / 25 MB total"
+      },
+      "submission": {
+        "privacyText": "I have read and agree to the Privacy Policy.",
+        "button": {
+          "text": "Send"
+        },
+        "validationError": "Please complete the required contact fields and agree to the Privacy Policy.",
+        "readyMessage": "Your message and files have been received. Thank you for contacting Sempa.",
+        "sendingMessage": "Sending…",
+        "errorMessage": "Your message could not be sent. Your information is still in the form; please try again."
+      }
+    }
+  },
+  "tr": {
+    "hero": {
+      "heading": {
+        "title": "Ürünlerimiz, projelerimiz, teknik destek ve iş ortaklıkları hakkında bizimle iletişime geçebilirsiniz."
+      },
+      "logistics": {
+        "heading": {
+          "label": "LOJİSTİK VE ULAŞIM REHBERİ",
+          "title": "Konya Entegre Tesisine Ulaşım"
+        },
+        "cards": [
+          {
+            "id": "airport",
+            "title": "Havalimanı",
+            "description": "Konya Havalimanı:",
+            "distance": "12 km (15 dk)"
+          },
+          {
+            "id": "train",
+            "title": "Hızlı Tren (YHT)",
+            "description": "Selçuklu YHT Garı:",
+            "distance": "18 km (20 dk)"
+          },
+          {
+            "id": "road",
+            "title": "Otoyol / Çevre Yolu",
+            "description": "Konya-Ankara Ç. Yolu:",
+            "distance": "2 km mesafede"
+          }
+        ]
+      },
+      "images": {
+        "background": "/contact/contact-hero.webp",
+        "representative": "/contact/musteri-temsilcisi.webp"
+      },
+      "videos": {
+        "sphere": {
+          "src": "/contact/Particle Sphere.webm"
+        },
+        "light": {
+          "src": "/contact/0_Light_Line_1920x1080.webm"
+        }
+      }
+    },
+    "headquarters": {
+      "heading": {
+        "title": "GENEL MERKEZ"
+      },
+      "address": {
+        "label": "Adres",
+        "text": "Büyükkayacık Organize Sanayi\nBölgesi Mahallesi 22. Sokak No:4\n42250 Selçuklu, Konya / Türkiye"
+      },
+      "email": {
+        "label": "E-posta",
+        "text": "info@sempapompa.com"
+      },
+      "phone": {
+        "label": "Telefon",
+        "text": "444 6 413"
+      },
+      "hours": {
+        "label": "Çalışma Saatleri",
+        "days": "Pazartesi–Cuma:",
+        "time": "08.00–18.00"
+      },
+      "directionsText": "Yol Tarifi Al",
+      "maps": {
+        "location": {
+          "coordinates": "37.995635,32.6233606",
+          "mode": "interactive"
+        }
+      },
+      "images": {
+        "map": "/contact/map.webp",
+        "yandex": "/contact/yandex.png",
+        "google": "/contact/google.png",
+        "apple": "/contact/apple.png"
+      }
+    },
+    "offices": {
+      "pendingText": "Ofis iletişim bilgileri yakında eklenecektir.",
+      "officeItems": [
+        {
+          "id": "plaza",
+          "title": "SEMPA PLAZA",
+          "address": {
+            "label": "Adres",
+            "text": "Büsan Özel Organize Sanayi\nBölgesi 10644. Sk. No:43-45-47\nKaratay, Konya / Türkiye"
+          },
+          "phone": {
+            "label": "Telefon",
+            "text": "444 6 413"
+          },
+          "email": {
+            "label": "E-posta",
+            "text": "info@sempapompa.com"
+          },
+          "hours": {
+            "label": "Çalışma Saatleri",
+            "days": "Pazartesi–Cuma:",
+            "time": "08.00–18.00"
+          },
+          "directionsText": "Yol Tarifi Al"
+        },
+        {
+          "id": "istanbul",
+          "title": "İSTANBUL OFİSİ",
+          "address": {
+            "label": "Adres",
+            "text": ""
+          },
+          "phone": {
+            "label": "Telefon",
+            "text": ""
+          },
+          "email": {
+            "label": "E-posta",
+            "text": ""
+          },
+          "hours": {
+            "label": "Çalışma Saatleri",
+            "days": "",
+            "time": ""
+          },
+          "directionsText": "Yol Tarifi Al"
+        },
+        {
+          "id": "egypt",
+          "title": "MISIR OFİSİ",
+          "address": {
+            "label": "Adres",
+            "text": ""
+          },
+          "phone": {
+            "label": "Telefon",
+            "text": ""
+          },
+          "email": {
+            "label": "E-posta",
+            "text": ""
+          },
+          "hours": {
+            "label": "Çalışma Saatleri",
+            "days": "",
+            "time": ""
+          },
+          "directionsText": "Yol Tarifi Al"
+        }
+      ],
+      "maps": {
+        "plaza": {
+          "coordinates": "37.919543,32.542606",
+          "mode": "image"
+        },
+        "istanbul": {
+          "coordinates": "",
+          "mode": "image"
+        },
+        "egypt": {
+          "coordinates": "",
+          "mode": "image"
+        }
+      },
+      "images": {
+        "factory": "/contact/farbrika-logo.webp",
+        "officeMaps": {
+          "plaza": "/contact/map.webp",
+          "istanbul": "",
+          "egypt": ""
+        },
+        "yandex": "/contact/yandex-white.png",
+        "google": "/contact/google-white.png",
+        "apple": "/contact/apple-white.png"
+      }
+    },
+    "sales_team": {
+      "heading": {
+        "title": "Satış Departmanı",
+        "description": "Mühendislik Liderleriyle Doğrudan Bağlantı: Uzmanlaşmış Birimler"
+      },
+      "regions": [
+        {
+          "id": "all",
+          "label": "TÜMÜ"
+        },
+        {
+          "id": "europe",
+          "label": "AVRUPA"
+        },
+        {
+          "id": "north-america",
+          "label": "KUZEY AMERİKA"
+        },
+        {
+          "id": "asian-pacific",
+          "label": "ASYA PASİFİK"
+        },
+        {
+          "id": "north-africa",
+          "label": "KUZEY AFRİKA"
+        },
+        {
+          "id": "south-america",
+          "label": "GÜNEY AMERİKA"
+        },
+        {
+          "id": "middle-east",
+          "label": "ORTA DOĞU"
+        },
+        {
+          "id": "asia",
+          "label": "ASYA"
+        },
+        {
+          "id": "africa",
+          "label": "AFRİKA"
+        },
+        {
+          "id": "cis",
+          "label": "BDT"
+        },
+        {
+          "id": "domestic",
+          "label": "YURT İÇİ SATIŞ EKİBİ"
+        }
+      ],
+      "contacts": [
+        {
+          "name": "Sempa Türkiye",
+          "role": "Sekreterya Yönlendirmesi",
+          "email": "info@sempapompa.com",
+          "region": "domestic",
+          "id": "sales-1"
+        },
+        {
+          "name": "Sema Nur Topbaş",
+          "role": "Afrika Bölge Müdürü",
+          "email": "s.turan@sempapompa.com",
+          "region": "africa",
+          "id": "sales-2"
+        },
+        {
+          "name": "Aslı Bilirgen",
+          "role": "Asya Bölge Müdürü",
+          "email": "a.bilirgen@sempapompa.com",
+          "region": "asia",
+          "id": "sales-3"
+        },
+        {
+          "name": "Muzaffer Ferahkaya",
+          "role": "İhracat Müdürü",
+          "email": "mu.ferahkaya@sempapompa.com",
+          "region": "global",
+          "id": "sales-4"
+        },
+        {
+          "name": "Mehmet Toklu",
+          "role": "Orta Doğu Satış Temsilcisi",
+          "email": "m.toklu@sempapompa.com",
+          "region": "middle-east",
+          "id": "sales-5"
+        },
+        {
+          "name": "Mehmet Enes İnan",
+          "role": "İhracat Satış Teknik Müdürü",
+          "email": "e.inan@sempapompa.com",
+          "region": "global",
+          "id": "sales-6"
+        },
+        {
+          "name": "Mehmet Ferahkaya",
+          "role": "Satış Direktörü",
+          "email": "me.ferahkaya@sempapompa.com",
+          "region": "global",
+          "id": "sales-7"
+        },
+        {
+          "name": "İlayda Beyza Onat",
+          "role": "BDT Bölge Müdürü",
+          "email": "ib.ferahkaya@sempapompa.com",
+          "region": "cis",
+          "id": "sales-8"
+        }
+      ],
+      "images": {
+        "domesticFlag": "/contact/flags/tr.png"
+      },
+      "videos": {
+        "earth": {
+          "src": "/contact/earth.webm"
+        }
+      }
+    },
+    "contact_form": {
+      "heading": {
+        "title": "Bize Yazın"
+      },
+      "contact": {
+        "title": "İletişim Bilgileri",
+        "fullName": "Ad Soyad",
+        "companyName": "Şirket Adı",
+        "corporateEmail": "Kurumsal E-posta",
+        "phoneNumber": "Telefon Numarası",
+        "emailError": "Geçerli bir kurumsal e-posta adresi girin.",
+        "phoneError": "7–15 haneli geçerli bir telefon numarası girin.",
+        "requiredLabel": "zorunlu",
+        "requiredError": "Lütfen bu alanı doldurun."
+      },
+      "project": {
+        "title": "Proje Bilgileri",
+        "industry": "Sektör",
+        "fluidType": "Akışkan Türü",
+        "estimatedFlowRate": "Tahmini Debi",
+        "estimatedPressure": "Tahmini Basınç"
+      },
+      "details": {
+        "title": "Detaylar ve Ekler",
+        "projectDetails": "Proje Detayları ve İhtiyaçlar",
+        "uploadText": "Teknik Doküman Yükle",
+        "typeLabels": {
+          "pdf": "PDF",
+          "image": "JPG",
+          "word": "Word"
+        },
+        "typeError": "PDF, JPG, JPEG, PNG, DOC veya DOCX dosyaları seçin.",
+        "sizeError": "Her dosya en fazla 10 MB, eklerin toplamı en fazla 25 MB olmalıdır.",
+        "countError": "En fazla 5 dosya ekleyebilirsiniz.",
+        "limitsText": "PDF, JPG, PNG, DOC, DOCX · En fazla 5 dosya · Dosya başına 10 MB / Toplam 25 MB"
+      },
+      "submission": {
+        "privacyText": "Gizlilik Politikasını okudum ve kabul ediyorum.",
+        "button": {
+          "text": "Gönder"
+        },
+        "validationError": "Zorunlu iletişim alanlarını doldurun ve Gizlilik Politikasını kabul edin.",
+        "readyMessage": "Mesajınız ve dosyalarınız alındı. Sempa ile iletişime geçtiğiniz için teşekkür ederiz.",
+        "sendingMessage": "Gönderiliyor…",
+        "errorMessage": "Mesaj gönderilemedi. Bilgileriniz formda duruyor; lütfen tekrar deneyin."
+      }
+    }
+  },
+  "es": {
+    "hero": {
+      "heading": {
+        "title": "Puede contactarnos sobre nuestros productos, proyectos, soporte técnico y colaboraciones."
+      },
+      "logistics": {
+        "heading": {
+          "label": "GUÍA DE LOGÍSTICA Y TRANSPORTE",
+          "title": "Cómo llegar a la planta integrada de Konya"
+        },
+        "cards": [
+          {
+            "id": "airport",
+            "title": "Aeropuerto",
+            "description": "Aeropuerto de Konya:",
+            "distance": "12 km (15 min)"
+          },
+          {
+            "id": "train",
+            "title": "Tren de alta velocidad",
+            "description": "Estación Selçuklu YHT:",
+            "distance": "18 km (20 min)"
+          },
+          {
+            "id": "road",
+            "title": "Autopista / Circunvalación",
+            "description": "Carretera Konya–Ankara:",
+            "distance": "A 2 km"
+          }
+        ]
+      },
+      "images": {
+        "background": "/contact/contact-hero.webp",
+        "representative": "/contact/musteri-temsilcisi.webp"
+      },
+      "videos": {
+        "sphere": {
+          "src": "/contact/Particle Sphere.webm"
+        },
+        "light": {
+          "src": "/contact/0_Light_Line_1920x1080.webm"
+        }
+      }
+    },
+    "headquarters": {
+      "heading": {
+        "title": "SEDE CENTRAL"
+      },
+      "address": {
+        "label": "Dirección",
+        "text": "Büyükkayacık Organize Sanayi\nBölgesi Mahallesi 22. Sokak No:4\n42250 Selçuklu, Konya / Türkiye"
+      },
+      "email": {
+        "label": "Correo electrónico",
+        "text": "info@sempapompa.com"
+      },
+      "phone": {
+        "label": "Teléfono",
+        "text": "444 6 413"
+      },
+      "hours": {
+        "label": "Horario de atención",
+        "days": "Lunes–viernes:",
+        "time": "08:00–18:00"
+      },
+      "directionsText": "Cómo llegar",
+      "maps": {
+        "location": {
+          "coordinates": "37.995635,32.6233606",
+          "mode": "interactive"
+        }
+      },
+      "images": {
+        "map": "/contact/map.webp",
+        "yandex": "/contact/yandex.png",
+        "google": "/contact/google.png",
+        "apple": "/contact/apple.png"
+      }
+    },
+    "offices": {
+      "pendingText": "Los datos de contacto de esta oficina se añadirán próximamente.",
+      "officeItems": [
+        {
+          "id": "plaza",
+          "title": "SEMPA PLAZA",
+          "address": {
+            "label": "Dirección",
+            "text": "Büsan Özel Organize Sanayi\nBölgesi 10644. Sk. No:43-45-47\nKaratay, Konya / Türkiye"
+          },
+          "phone": {
+            "label": "Teléfono",
+            "text": "444 6 413"
+          },
+          "email": {
+            "label": "Correo electrónico",
+            "text": "info@sempapompa.com"
+          },
+          "hours": {
+            "label": "Horario de atención",
+            "days": "Lunes–viernes:",
+            "time": "08:00–18:00"
+          },
+          "directionsText": "Cómo llegar"
+        },
+        {
+          "id": "istanbul",
+          "title": "OFICINA ESTAMBUL",
+          "address": {
+            "label": "Dirección",
+            "text": ""
+          },
+          "phone": {
+            "label": "Teléfono",
+            "text": ""
+          },
+          "email": {
+            "label": "Correo electrónico",
+            "text": ""
+          },
+          "hours": {
+            "label": "Horario de atención",
+            "days": "",
+            "time": ""
+          },
+          "directionsText": "Cómo llegar"
+        },
+        {
+          "id": "egypt",
+          "title": "OFICINA EGIPTO",
+          "address": {
+            "label": "Dirección",
+            "text": ""
+          },
+          "phone": {
+            "label": "Teléfono",
+            "text": ""
+          },
+          "email": {
+            "label": "Correo electrónico",
+            "text": ""
+          },
+          "hours": {
+            "label": "Horario de atención",
+            "days": "",
+            "time": ""
+          },
+          "directionsText": "Cómo llegar"
+        }
+      ],
+      "maps": {
+        "plaza": {
+          "coordinates": "37.919543,32.542606",
+          "mode": "image"
+        },
+        "istanbul": {
+          "coordinates": "",
+          "mode": "image"
+        },
+        "egypt": {
+          "coordinates": "",
+          "mode": "image"
+        }
+      },
+      "images": {
+        "factory": "/contact/farbrika-logo.webp",
+        "officeMaps": {
+          "plaza": "/contact/map.webp",
+          "istanbul": "",
+          "egypt": ""
+        },
+        "yandex": "/contact/yandex-white.png",
+        "google": "/contact/google-white.png",
+        "apple": "/contact/apple-white.png"
+      }
+    },
+    "sales_team": {
+      "heading": {
+        "title": "Departamento de Ventas",
+        "description": "Conecte directamente con líderes de ingeniería: divisiones especializadas"
+      },
+      "regions": [
+        {
+          "id": "all",
+          "label": "TODOS"
+        },
+        {
+          "id": "europe",
+          "label": "EUROPA"
+        },
+        {
+          "id": "north-america",
+          "label": "NORTEAMÉRICA"
+        },
+        {
+          "id": "asian-pacific",
+          "label": "ASIA PACÍFICO"
+        },
+        {
+          "id": "north-africa",
+          "label": "NORTE DE ÁFRICA"
+        },
+        {
+          "id": "south-america",
+          "label": "SUDAMÉRICA"
+        },
+        {
+          "id": "middle-east",
+          "label": "ORIENTE MEDIO"
+        },
+        {
+          "id": "asia",
+          "label": "ASIA"
+        },
+        {
+          "id": "africa",
+          "label": "ÁFRICA"
+        },
+        {
+          "id": "cis",
+          "label": "CEI"
+        },
+        {
+          "id": "domestic",
+          "label": "EQUIPO NACIONAL"
+        }
+      ],
+      "contacts": [
+        {
+          "name": "Sempa Türkiye",
+          "role": "Derivación por Secretaría",
+          "email": "info@sempapompa.com",
+          "region": "domestic",
+          "id": "sales-1"
+        },
+        {
+          "name": "Sema Nur Topbaş",
+          "role": "Responsable regional de África",
+          "email": "s.turan@sempapompa.com",
+          "region": "africa",
+          "id": "sales-2"
+        },
+        {
+          "name": "Aslı Bilirgen",
+          "role": "Responsable regional de Asia",
+          "email": "a.bilirgen@sempapompa.com",
+          "region": "asia",
+          "id": "sales-3"
+        },
+        {
+          "name": "Muzaffer Ferahkaya",
+          "role": "Director de Exportación",
+          "email": "mu.ferahkaya@sempapompa.com",
+          "region": "global",
+          "id": "sales-4"
+        },
+        {
+          "name": "Mehmet Toklu",
+          "role": "Representante de Oriente Medio",
+          "email": "m.toklu@sempapompa.com",
+          "region": "middle-east",
+          "id": "sales-5"
+        },
+        {
+          "name": "Mehmet Enes İnan",
+          "role": "Responsable técnico de ventas de exportación",
+          "email": "e.inan@sempapompa.com",
+          "region": "global",
+          "id": "sales-6"
+        },
+        {
+          "name": "Mehmet Ferahkaya",
+          "role": "Director de Ventas",
+          "email": "me.ferahkaya@sempapompa.com",
+          "region": "global",
+          "id": "sales-7"
+        },
+        {
+          "name": "İlayda Beyza Onat",
+          "role": "Responsable regional de la CEI",
+          "email": "ib.ferahkaya@sempapompa.com",
+          "region": "cis",
+          "id": "sales-8"
+        }
+      ],
+      "images": {
+        "domesticFlag": "/contact/flags/tr.png"
+      },
+      "videos": {
+        "earth": {
+          "src": "/contact/earth.webm"
+        }
+      }
+    },
+    "contact_form": {
+      "heading": {
+        "title": "Escríbanos"
+      },
+      "contact": {
+        "title": "Información de contacto",
+        "fullName": "Nombre completo",
+        "companyName": "Empresa",
+        "corporateEmail": "Correo corporativo",
+        "phoneNumber": "Teléfono",
+        "emailError": "Introduzca un correo corporativo válido.",
+        "phoneError": "Introduzca un teléfono válido de 7 a 15 dígitos.",
+        "requiredLabel": "obligatorio",
+        "requiredError": "Complete este campo."
+      },
+      "project": {
+        "title": "Especificaciones del proyecto",
+        "industry": "Sector",
+        "fluidType": "Tipo de fluido",
+        "estimatedFlowRate": "Caudal estimado",
+        "estimatedPressure": "Presión estimada"
+      },
+      "details": {
+        "title": "Detalles y adjuntos",
+        "projectDetails": "Detalles y retos del proyecto",
+        "uploadText": "Subir documentos técnicos",
+        "typeLabels": {
+          "pdf": "PDF",
+          "image": "JPG",
+          "word": "Word"
+        },
+        "typeError": "Seleccione archivos PDF, JPG, JPEG, PNG, DOC o DOCX.",
+        "sizeError": "Cada archivo debe ser de 10 MB como máximo; el total no debe superar los 25 MB.",
+        "countError": "Puede adjuntar hasta 5 archivos.",
+        "limitsText": "PDF, JPG, PNG, DOC, DOCX · Hasta 5 archivos · 10 MB por archivo / 25 MB total"
+      },
+      "submission": {
+        "privacyText": "He leído y acepto la Política de Privacidad.",
+        "button": {
+          "text": "Enviar"
+        },
+        "validationError": "Complete los campos obligatorios y acepte la Política de Privacidad.",
+        "readyMessage": "Hemos recibido su mensaje y archivos. Gracias por contactar con Sempa.",
+        "sendingMessage": "Enviando…",
+        "errorMessage": "No se pudo enviar el mensaje. Sus datos siguen en el formulario; inténtelo de nuevo."
+      }
+    }
+  },
+  "ru": {
+    "hero": {
+      "heading": {
+        "title": "Свяжитесь с нами по вопросам продукции, проектов, технической поддержки и сотрудничества."
+      },
+      "logistics": {
+        "heading": {
+          "label": "ЛОГИСТИКА И ТРАНСПОРТ",
+          "title": "Как добраться до комплекса в Конье"
+        },
+        "cards": [
+          {
+            "id": "airport",
+            "title": "Аэропорт",
+            "description": "Аэропорт Коньи:",
+            "distance": "12 км (15 мин)"
+          },
+          {
+            "id": "train",
+            "title": "Скоростной поезд (YHT)",
+            "description": "Вокзал Сельчуклу YHT:",
+            "distance": "18 км (20 мин)"
+          },
+          {
+            "id": "road",
+            "title": "Автомагистраль / Объездная",
+            "description": "Дорога Конья–Анкара:",
+            "distance": "В 2 км"
+          }
+        ]
+      },
+      "images": {
+        "background": "/contact/contact-hero.webp",
+        "representative": "/contact/musteri-temsilcisi.webp"
+      },
+      "videos": {
+        "sphere": {
+          "src": "/contact/Particle Sphere.webm"
+        },
+        "light": {
+          "src": "/contact/0_Light_Line_1920x1080.webm"
+        }
+      }
+    },
+    "headquarters": {
+      "heading": {
+        "title": "ГОЛОВНОЙ ОФИС"
+      },
+      "address": {
+        "label": "Адрес",
+        "text": "Büyükkayacık Organize Sanayi\nBölgesi Mahallesi 22. Sokak No:4\n42250 Selçuklu, Konya / Türkiye"
+      },
+      "email": {
+        "label": "Электронная почта",
+        "text": "info@sempapompa.com"
+      },
+      "phone": {
+        "label": "Телефон",
+        "text": "444 6 413"
+      },
+      "hours": {
+        "label": "Часы работы",
+        "days": "Понедельник–пятница:",
+        "time": "08:00–18:00"
+      },
+      "directionsText": "Проложить маршрут",
+      "maps": {
+        "location": {
+          "coordinates": "37.995635,32.6233606",
+          "mode": "interactive"
+        }
+      },
+      "images": {
+        "map": "/contact/map.webp",
+        "yandex": "/contact/yandex.png",
+        "google": "/contact/google.png",
+        "apple": "/contact/apple.png"
+      }
+    },
+    "offices": {
+      "pendingText": "Контактные данные офиса будут добавлены позже.",
+      "officeItems": [
+        {
+          "id": "plaza",
+          "title": "SEMPA PLAZA",
+          "address": {
+            "label": "Адрес",
+            "text": "Büsan Özel Organize Sanayi\nBölgesi 10644. Sk. No:43-45-47\nKaratay, Konya / Türkiye"
+          },
+          "phone": {
+            "label": "Телефон",
+            "text": "444 6 413"
+          },
+          "email": {
+            "label": "Электронная почта",
+            "text": "info@sempapompa.com"
+          },
+          "hours": {
+            "label": "Часы работы",
+            "days": "Понедельник–пятница:",
+            "time": "08:00–18:00"
+          },
+          "directionsText": "Проложить маршрут"
+        },
+        {
+          "id": "istanbul",
+          "title": "ОФИС В СТАМБУЛЕ",
+          "address": {
+            "label": "Адрес",
+            "text": ""
+          },
+          "phone": {
+            "label": "Телефон",
+            "text": ""
+          },
+          "email": {
+            "label": "Электронная почта",
+            "text": ""
+          },
+          "hours": {
+            "label": "Часы работы",
+            "days": "",
+            "time": ""
+          },
+          "directionsText": "Проложить маршрут"
+        },
+        {
+          "id": "egypt",
+          "title": "ОФИС В ЕГИПТЕ",
+          "address": {
+            "label": "Адрес",
+            "text": ""
+          },
+          "phone": {
+            "label": "Телефон",
+            "text": ""
+          },
+          "email": {
+            "label": "Электронная почта",
+            "text": ""
+          },
+          "hours": {
+            "label": "Часы работы",
+            "days": "",
+            "time": ""
+          },
+          "directionsText": "Проложить маршрут"
+        }
+      ],
+      "maps": {
+        "plaza": {
+          "coordinates": "37.919543,32.542606",
+          "mode": "image"
+        },
+        "istanbul": {
+          "coordinates": "",
+          "mode": "image"
+        },
+        "egypt": {
+          "coordinates": "",
+          "mode": "image"
+        }
+      },
+      "images": {
+        "factory": "/contact/farbrika-logo.webp",
+        "officeMaps": {
+          "plaza": "/contact/map.webp",
+          "istanbul": "",
+          "egypt": ""
+        },
+        "yandex": "/contact/yandex-white.png",
+        "google": "/contact/google-white.png",
+        "apple": "/contact/apple-white.png"
+      }
+    },
+    "sales_team": {
+      "heading": {
+        "title": "Отдел продаж",
+        "description": "Прямой контакт с ведущими инженерами: специализированные подразделения"
+      },
+      "regions": [
+        {
+          "id": "all",
+          "label": "ВСЕ"
+        },
+        {
+          "id": "europe",
+          "label": "ЕВРОПА"
+        },
+        {
+          "id": "north-america",
+          "label": "СЕВЕРНАЯ АМЕРИКА"
+        },
+        {
+          "id": "asian-pacific",
+          "label": "АЗИЯ И ОКЕАНИЯ"
+        },
+        {
+          "id": "north-africa",
+          "label": "СЕВЕРНАЯ АФРИКА"
+        },
+        {
+          "id": "south-america",
+          "label": "ЮЖНАЯ АМЕРИКА"
+        },
+        {
+          "id": "middle-east",
+          "label": "БЛИЖНИЙ ВОСТОК"
+        },
+        {
+          "id": "asia",
+          "label": "АЗИЯ"
+        },
+        {
+          "id": "africa",
+          "label": "АФРИКА"
+        },
+        {
+          "id": "cis",
+          "label": "СНГ"
+        },
+        {
+          "id": "domestic",
+          "label": "ВНУТРЕННИЕ ПРОДАЖИ"
+        }
+      ],
+      "contacts": [
+        {
+          "name": "Sempa Türkiye",
+          "role": "Перенаправление через секретариат",
+          "email": "info@sempapompa.com",
+          "region": "domestic",
+          "id": "sales-1"
+        },
+        {
+          "name": "Sema Nur Topbaş",
+          "role": "Региональный менеджер по Африке",
+          "email": "s.turan@sempapompa.com",
+          "region": "africa",
+          "id": "sales-2"
+        },
+        {
+          "name": "Aslı Bilirgen",
+          "role": "Региональный менеджер по Азии",
+          "email": "a.bilirgen@sempapompa.com",
+          "region": "asia",
+          "id": "sales-3"
+        },
+        {
+          "name": "Muzaffer Ferahkaya",
+          "role": "Руководитель экспорта",
+          "email": "mu.ferahkaya@sempapompa.com",
+          "region": "global",
+          "id": "sales-4"
+        },
+        {
+          "name": "Mehmet Toklu",
+          "role": "Представитель по продажам на Ближнем Востоке",
+          "email": "m.toklu@sempapompa.com",
+          "region": "middle-east",
+          "id": "sales-5"
+        },
+        {
+          "name": "Mehmet Enes İnan",
+          "role": "Технический менеджер экспортных продаж",
+          "email": "e.inan@sempapompa.com",
+          "region": "global",
+          "id": "sales-6"
+        },
+        {
+          "name": "Mehmet Ferahkaya",
+          "role": "Директор по продажам",
+          "email": "me.ferahkaya@sempapompa.com",
+          "region": "global",
+          "id": "sales-7"
+        },
+        {
+          "name": "İlayda Beyza Onat",
+          "role": "Региональный менеджер по СНГ",
+          "email": "ib.ferahkaya@sempapompa.com",
+          "region": "cis",
+          "id": "sales-8"
+        }
+      ],
+      "images": {
+        "domesticFlag": "/contact/flags/tr.png"
+      },
+      "videos": {
+        "earth": {
+          "src": "/contact/earth.webm"
+        }
+      }
+    },
+    "contact_form": {
+      "heading": {
+        "title": "Напишите нам"
+      },
+      "contact": {
+        "title": "Контактная информация",
+        "fullName": "Имя и фамилия",
+        "companyName": "Название компании",
+        "corporateEmail": "Корпоративная почта",
+        "phoneNumber": "Номер телефона",
+        "emailError": "Введите корректный корпоративный адрес почты.",
+        "phoneError": "Введите корректный телефон из 7–15 цифр.",
+        "requiredLabel": "обязательно",
+        "requiredError": "Заполните это поле."
+      },
+      "project": {
+        "title": "Параметры проекта",
+        "industry": "Отрасль",
+        "fluidType": "Тип жидкости",
+        "estimatedFlowRate": "Расчётный расход",
+        "estimatedPressure": "Расчётное давление"
+      },
+      "details": {
+        "title": "Подробности и вложения",
+        "projectDetails": "Описание проекта и задач",
+        "uploadText": "Загрузить технические документы",
+        "typeLabels": {
+          "pdf": "PDF",
+          "image": "JPG",
+          "word": "Word"
+        },
+        "typeError": "Выберите файлы PDF, JPG, JPEG, PNG, DOC или DOCX.",
+        "sizeError": "Каждый файл должен быть не более 10 МБ, общий размер — не более 25 МБ.",
+        "countError": "Можно прикрепить до 5 файлов.",
+        "limitsText": "PDF, JPG, PNG, DOC, DOCX · До 5 файлов · 10 МБ на файл / Всего 25 МБ"
+      },
+      "submission": {
+        "privacyText": "Я прочитал(а) и принимаю Политику конфиденциальности.",
+        "button": {
+          "text": "Отправить"
+        },
+        "validationError": "Заполните обязательные поля и примите Политику конфиденциальности.",
+        "readyMessage": "Ваше сообщение и файлы получены. Спасибо за обращение в Sempa.",
+        "sendingMessage": "Отправка…",
+        "errorMessage": "Сообщение не отправлено. Данные остались в форме; попробуйте ещё раз."
+      }
+    }
+  }
+}

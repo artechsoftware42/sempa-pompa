@@ -1,4 +1,6 @@
 "use client";
+import {SiteAnchor} from "@/components/routing/SiteLink";
+
 
 import { useEffect, useRef, useState } from "react";
 import "leaflet/dist/leaflet.css";
@@ -254,7 +256,7 @@ export default function ContactInteractiveMap({
       // Position the surrounding industrial-site labels at the same relative
       // screen locations as the supplied design, then bind them to the map.
       const dimensions = map.getSize();
-      for (const label of figmaLabels) {
+      for (const label of (Math.abs(latitude - 37.995635) < 0.00001 && Math.abs(longitude - 32.6233606) < 0.00001 ? figmaLabels : [])) {
         const anchor = map.containerPointToLatLng([
           label.x * dimensions.x,
           label.y * dimensions.y,
@@ -338,32 +340,32 @@ export default function ContactInteractiveMap({
         {creditsExpanded && (
           <div className="mb-1 rounded-md bg-[#101923]/90 px-2.5 py-1.5 text-[10px] leading-4 text-[#c1cbd7] shadow-lg backdrop-blur-md">
             ©{" "}
-            <a
+            <SiteAnchor
               className="underline decoration-white/30 hover:text-white"
               href="https://queeniemella.cc/"
               target="_blank"
               rel="noopener noreferrer"
             >
               queeniemella
-            </a>
+            </SiteAnchor>
             {" · "}©{" "}
-            <a
+            <SiteAnchor
               className="underline decoration-white/30 hover:text-white"
               href="https://www.openstreetmap.org/copyright"
               target="_blank"
               rel="noopener noreferrer"
             >
               OpenStreetMap
-            </a>
+            </SiteAnchor>
             {" · "}©{" "}
-            <a
+            <SiteAnchor
               className="underline decoration-white/30 hover:text-white"
               href="https://openfreemap.org/"
               target="_blank"
               rel="noopener noreferrer"
             >
               OpenFreeMap
-            </a>
+            </SiteAnchor>
           </div>
         )}
         <button

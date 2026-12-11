@@ -1,7 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import {useNews,useNewsItems,newsUi,type NewsCard} from "./NewsData";
+import type {NewsCategory} from "@/lib/content/news";
+import Link from "@/components/routing/SiteLink";
 import { useState } from "react";
 import { FiArrowDownRight, FiCheck } from "react-icons/fi";
 import NewsletterSubscription from "@/components/newsletter/NewsletterSubscription";
@@ -29,9 +31,9 @@ const styles = {
     "tw-news-photo object-cover [filter:grayscale(1)] [transition:filter_700ms_ease-out,scale_700ms_ease-out] motion-reduce:[transition:none]",
   logo: "tw-news-logo absolute [z-index:1] [right:-20px] [top:50%] [width:48px] h-auto [transform:translateY(-50%)_rotate(-90deg)] [transition:transform_400ms_ease,_filter_400ms_ease] max-md:[top:auto] max-md:[bottom:-10px] max-md:[right:15px] max-md:[transform:rotate(-90deg)] motion-reduce:[transition:none]",
   featuredText:
-    "tw-news-featuredText min-w-0 flex flex-1 items-start flex-col [padding-top:25px] [&_h3]:m-0 [&_h3]:[color:#27272a]! [&_h3]:[font-size:15px]! [&_h3]:[font-weight:410] [&_h3]:[line-height:1]! [&_h3]:[transition:color_400ms_ease] max-md:[padding-top:28px] max-md:[&_h3]:[line-height:1.12]! motion-reduce:[&_h3]:[transition:none]",
+    "tw-news-featuredText min-w-0 max-w-full [&_h3]:w-full [&_h3]:line-clamp-3 [&_h3]:[overflow-wrap:anywhere] flex flex-1 items-start flex-col [padding-top:25px] [&_h3]:m-0 [&_h3]:[color:#27272a]! [&_h3]:[font-size:15px]! [&_h3]:[font-weight:410] [&_h3]:[line-height:1]! [&_h3]:[transition:color_400ms_ease] max-md:[padding-top:28px] max-md:[&_h3]:[line-height:1.12]! motion-reduce:[&_h3]:[transition:none]",
   metadata:
-    "tw-news-metadata flex items-center flex-wrap [gap:8px] [margin-top:auto] [margin-bottom:18px] [color:#9eb7d0]! [font-size:12px]! [line-height:1.12]! [transition:color_400ms_ease] max-md:[margin-top:25px] motion-reduce:[transition:none]",
+    "tw-news-metadata min-w-0 max-w-full [&_span]:[overflow-wrap:anywhere] [&_time]:shrink-0 flex items-center flex-wrap [gap:8px] [margin-top:auto] [margin-bottom:18px] [color:#9eb7d0]! [font-size:12px]! [line-height:1.12]! [transition:color_400ms_ease] max-md:[margin-top:25px] motion-reduce:[transition:none]",
   separator:
     "tw-news-separator [width:1px] [height:12px] [background:currentColor]",
   previewActive:
@@ -73,109 +75,13 @@ const styles = {
   newsletter: "tw-news-newsletter [margin-top:90px]  max-md:[margin-top:60px]",
 } as const;
 
-const categories = [
-  "Exhibition",
-  "Company",
-  "Event",
-  "Product",
-  "Press",
-  "Awards",
-  "Career",
-] as const;
-type Category = (typeof categories)[number];
-type NewsItem = {
-  id: string;
-  title: string;
-  category: Category;
-  date: string;
-  dateLabel: string;
-  image: string;
-  href: string;
-};
-
-// Share the colour photo with news-detail; CSS supplies the grayscale resting state.
-const news: NewsItem[] = [
-  {
-    id: "brazil",
-    title:
-      "Our SCE Series Pumps Have Been Converted into an NFPA 20-Compliant Fire Pump Set in Brazil",
-    category: "Exhibition",
-    date: "2025-06-10",
-    dateLabel: "10/06/2025",
-    image: "/news-detail/news1.jpg",
-    href: "/news-detail",
-  },
-  {
-    id: "syria",
-    title: "We Participated in SYRIA BUILDEX 2025",
-    category: "Exhibition",
-    date: "2025-06-10",
-    dateLabel: "10/06/2025",
-    image: "/news-detail/news1.jpg",
-    href: "/news-detail",
-  },
-  {
-    id: "russia",
-    title: "New Project Delivery | Russia – Baltic...",
-    category: "Company",
-    date: "2025-05-28",
-    dateLabel: "28/05/2025",
-    image: "/news-detail/news1.jpg",
-    href: "/news-detail",
-  },
-  {
-    id: "siee",
-    title: "We proudly took part in the SIEE-Pol...",
-    category: "Exhibition",
-    date: "2025-05-23",
-    dateLabel: "23/05/2025",
-    image: "/news-detail/news1.jpg",
-    href: "/news-detail",
-  },
-];
-
-type SectionId = "exhibition" | "company" | "event";
-type CollectionItem = NewsItem & { description: string; status: string };
-const statusIcons = [
-  "/news/status-scheduled.png",
-  "/news/status-in-progress.png",
-  "/news/status-completed.png",
-];
-const collectionSections = [
-  {
-    id: "exhibition",
-    title: "Exhibition",
-    filters: ["Scheduled", "In Progress", "Completed"],
-  },
-  {
-    id: "company",
-    title: "Company",
-    filters: ["Announcements", "Corporate", "Investments"],
-  },
-  { id: "event", title: "Event", filters: [] },
-] as const;
-
-// Twelve previews per filter let every capsule exercise the six-card expansion.
-const collectionNews: CollectionItem[] = collectionSections.flatMap((section) =>
-  (section.filters.length ? [...section.filters] : ["Event"]).flatMap(
-    (status) =>
-      Array.from({ length: 12 }, (_, index) => ({
-        id: `${section.id}-${status.toLowerCase().replaceAll(" ", "-")}-${index + 1}`,
-        category: section.title,
-        status,
-        title:
-          "We are Participating in IFAT Saudi Arabia (January 26–28, 2026)",
-        description:
-          "We are preparing to showcase the quality of Sempa Pompa at the IFAT Saudi Arabia exhibition, which will take place between January 26–28, 2026.",
-        date: "2025-06-10",
-        dateLabel: "10/06/2025",
-        image: "/news-detail/news1.jpg",
-        href: "/news-detail?slug=ifat-saudi-arabia",
-      })),
-  ),
-);
+type NewsItem=NewsCard;
+type CollectionItem=NewsCard;
+const statusIcons=["/news/status-scheduled.png","/news/status-in-progress.png","/news/status-completed.png"];
+function NewsPhoto({item,active,sizes}:{item:NewsItem;active:boolean;sizes:string}){return <><Image src={item.grayscale} alt="" fill sizes={sizes} unoptimized className="object-cover"/><Image src={item.image} alt={item.title} fill sizes={sizes} unoptimized className={"object-cover transition-opacity duration-700 motion-reduce:transition-none "+(active?"opacity-100":"opacity-0")}/></>;}
 
 function CollectionCard({ item }: { item: CollectionItem }) {
+  const {content,locale}=useNews();
   const [touchPreview, setTouchPreview] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
@@ -190,19 +96,13 @@ function CollectionCard({ item }: { item: CollectionItem }) {
         if (!event.currentTarget.contains(event.relatedTarget))
           setFocused(false);
       }}
-      data-news-id={item.id}
+      data-news-id={item.id} data-uploaded-at={item.createdAt}
       className={`${styles.featured} ${styles.collectionCard} ${touchPreview ? styles.previewActive : ""}`}
       aria-labelledby={`${item.id}-title`}
     >
       <div className={`${styles.featuredMedia} ${styles.collectionMedia}`}>
         <div className={styles.photoFrame}>
-          <Image
-            src={item.image}
-            alt="Sempa industrial pump system"
-            fill
-            sizes="(min-width: 1280px) 350px, (min-width: 768px) 42vw, calc(100vw - 84px)"
-            className={styles.photo}
-          />
+          <NewsPhoto item={item} active={hovered||focused||touchPreview} sizes="(min-width:768px) 350px, 90vw"/>
         </div>
         <Image
           src="/news/sempa-icon.png"
@@ -219,18 +119,19 @@ function CollectionCard({ item }: { item: CollectionItem }) {
           onClick={() => setTouchPreview((value) => !value)}
           aria-label="Haber kartının renkli görünümünü göster"
         >
-          {touchPreview ? "Normal görünüm" : "Renkli görünüm"}
+          {touchPreview ? newsUi[locale].normal : newsUi[locale].preview}
         </button>
       </div>
       <div className={`${styles.featuredText} ${styles.collectionText}`}>
         <h3 id={`${item.id}-title`}>{item.title}</h3>
-        <p className={styles.collectionDescription}>{item.description}</p>
+        <p className={styles.collectionDescription+" w-full min-w-0 max-w-full shrink-0 line-clamp-3 [overflow-wrap:anywhere]"}>{item.description}</p>
         <div className={styles.metadata}>
           <span>{item.category}</span>
           <span className={styles.separator} aria-hidden="true" />
           <time dateTime={item.date}>{item.dateLabel}</time>
         </div>
         <SlidingCircleButton
+          label={content.news_common.viewAll.text}
           active={hovered || focused || touchPreview}
           href={item.href}
           className="mt-auto bg-[#f7f7f7]!"
@@ -248,16 +149,14 @@ function NewsCollection({
   onFilter,
   onExpand,
 }: {
-  section: (typeof collectionSections)[number];
+  section: NewsCategory;
   filter?: string;
   expanded: boolean;
   onFilter: (value: string) => void;
   onExpand: () => void;
 }) {
-  const items = collectionNews.filter(
-    (item) =>
-      item.category === section.title && (!filter || item.status === filter),
-  );
+  const {content,locale}=useNews(),news=useNewsItems(),ui=newsUi[locale];
+  const items=news.filter(item=>item.categoryId===section.id&&(!filter||item.filterId===filter));
   const visible = expanded ? items : items.slice(0, 6);
   return (
     <section
@@ -267,7 +166,7 @@ function NewsCollection({
       <header className={styles.collectionHeader}>
         <h2 id={`${section.id}-heading`}>
           {section.title}
-          <span aria-label={`${items.length} news`}>{items.length} News</span>
+          <span aria-label={`${items.length} news`}>{items.length} {ui.count}</span>
         </h2>
         {section.filters.length > 0 && (
           <div
@@ -277,12 +176,12 @@ function NewsCollection({
           >
             {section.filters.map((option, index) => (
               <button
-                key={option}
+                key={option.id}
                 type="button"
-                className={`group ${filter === option ? styles.activeFilter : ""}`}
-                aria-pressed={filter === option}
+                className={`group ${filter === option.id ? styles.activeFilter : ""}`}
+                aria-pressed={filter === option.id}
                 aria-controls={`${section.id}-cards`}
-                onClick={() => onFilter(option)}
+                onClick={() => onFilter(filter===option.id?"":option.id)}
               >
                 <Image
                   src={statusIcons[index]}
@@ -290,9 +189,9 @@ function NewsCollection({
                   width={20}
                   height={20}
                   unoptimized
-                  className={`size-4 shrink-0 object-contain md:size-5 ${index === 0 ? "" : "group-aria-pressed:brightness-0 group-aria-pressed:invert"}`}
+                  className="size-4 shrink-0 object-contain brightness-0 group-aria-pressed:invert md:size-5"
                 />
-                {option}
+                {option.title}
               </button>
             ))}
           </div>
@@ -303,12 +202,13 @@ function NewsCollection({
           <CollectionCard key={item.id} item={item} />
         ))}
       </div>
+      {!items.length&&<p className={styles.empty}>{ui.empty}</p>}
       <p className="sr-only" role="status" aria-live="polite">
         {section.title}: {visible.length} / {items.length} haber görüntüleniyor.
       </p>
       {items.length > 6 && (
         <SlidingCircleButton
-          label={expanded ? "Show Less" : "View All"}
+          label={content.news_common.viewAll.text}
           width={170}
           className={styles.expandButton}
           aria-expanded={expanded}
@@ -321,22 +221,19 @@ function NewsCollection({
 }
 
 function FeaturedNews({ item }: { item: NewsItem }) {
+  const {content,locale}=useNews();
+  const [hovered,setHovered]=useState(false),[focused,setFocused]=useState(false);
   const [touchPreview, setTouchPreview] = useState(false);
   return (
     <article
       className={`${styles.featured} ${touchPreview ? styles.previewActive : ""}`}
+      onPointerEnter={event=>{if(event.pointerType==="mouse")setHovered(true);}} onPointerLeave={()=>setHovered(false)} onFocusCapture={()=>setFocused(true)} onBlurCapture={event=>{if(!event.currentTarget.contains(event.relatedTarget))setFocused(false);}}
+      data-news-id={item.id} data-uploaded-at={item.createdAt}
       aria-labelledby="featured-news-title"
     >
       <div className={styles.featuredMedia}>
         <div className={styles.photoFrame}>
-          <Image
-            src={item.image}
-            alt="Sempa industrial pump system"
-            fill
-            preload
-            sizes="(min-width: 1280px) 330px, (min-width: 768px) 50vw, calc(100vw - 84px)"
-            className={styles.photo}
-          />
+          <NewsPhoto item={item} active={hovered||focused||touchPreview} sizes="(min-width:768px) 350px, 90vw"/>
         </div>
         <Image
           src="/news/sempa-icon.png"
@@ -353,17 +250,18 @@ function FeaturedNews({ item }: { item: NewsItem }) {
           aria-pressed={touchPreview}
           aria-label="Haber kartının renkli görünümünü göster"
         >
-          {touchPreview ? "Normal görünüm" : "Renkli görünüm"}
+          {touchPreview ? newsUi[locale].normal : newsUi[locale].preview}
         </button>
       </div>
       <div className={styles.featuredText}>
-        <h3 id="featured-news-title">{item.title}</h3>
+        <h3 id="featured-news-title">{item.title}</h3><p className="my-4 w-full min-w-0 max-w-full shrink-0 line-clamp-3 text-[13px] leading-snug text-[#9eb7d0] [overflow-wrap:anywhere]">{item.description}</p>
         <div className={styles.metadata}>
           <span>{item.category}</span>
           <span className={styles.separator} aria-hidden="true" />
           <time dateTime={item.date}>{item.dateLabel}</time>
         </div>
         <SlidingCircleButton
+          label={content.news_common.viewAll.text}
           href={item.href}
           className="mt-auto"
           aria-label={`View news: ${item.title}`}
@@ -374,30 +272,19 @@ function FeaturedNews({ item }: { item: NewsItem }) {
 }
 
 export default function NewsPage() {
+  const {content,locale}=useNews(),news=useNewsItems(),categories=content.news_categories.categories,collectionSections=categories;
   const titleRef = useRepeatingTitle();
   const pageRef = useScrollReveal(
     ".tw-news-sectionHeader, .tw-news-featured, .tw-news-smallCard, .tw-news-filters, .tw-news-empty, .tw-news-collectionHeader, .tw-news-expandButton, .tw-news-newsletter",
   );
-  const [selected, setSelected] = useState<Category[]>([]);
-  const [expandedSection, setExpandedSection] = useState<SectionId | null>(
+  const [selected, setSelected] = useState<string[]>([]);
+  const [expandedSection, setExpandedSection] = useState<string | null>(
     null,
   );
-  const [sectionFilters, setSectionFilters] = useState({
-    exhibition: "Scheduled",
-    company: "Announcements",
-  });
-  const filtered = news.filter(
-    (item) => selected.length === 0 || selected.includes(item.category),
-  );
-  const featured = filtered[0];
-  const latest = filtered.slice(1);
-  function toggleCategory(category: Category) {
-    setSelected((previous) =>
-      previous.includes(category)
-        ? previous.filter((item) => item !== category)
-        : [...previous, category],
-    );
-  }
+  const [sectionFilters,setSectionFilters]=useState<Record<string,string>>({});
+  const filtered=news.filter(item=>!selected.length||selected.includes(item.categoryId));
+  const featured=news[0],latest=selected.length?filtered.slice(0,3):news.slice(1,4);
+  function toggleCategory(category:string){setSelected(previous=>previous.includes(category)?previous.filter(item=>item!==category):[...previous,category]);}
   return (
     <main
       ref={pageRef}
@@ -411,11 +298,7 @@ export default function NewsPage() {
       />
       <div className="mx-auto w-full max-w-[1200px]">
         <h1 ref={titleRef} className={styles.title}>
-          <span className="news-color-reveal">İşte dünden bugüne</span>
-          <br />
-          <span className="news-color-reveal news-color-reveal-last">
-            Sempa’nın köklü yolculuğu
-          </span>
+          <span className="news-color-reveal whitespace-pre-line">{content.news_hero.heading.title}</span>
         </h1>
         <style>{`
           @media (prefers-reduced-motion: no-preference) {
@@ -447,12 +330,8 @@ export default function NewsPage() {
         `}</style>
         <section aria-labelledby="latest-news-title">
           <header className={styles.sectionHeader}>
-            <h2 id="latest-news-title">Son Yüklenen Haberler</h2>
-            <p>
-              Küresel fuarlar, yeni lansmanlar, sektörel seminerler...
-              <br />
-              Üretimin ötesine geçiyor, sektöre yön veriyoruz.
-            </p>
+            <h2 id="latest-news-title">{content.news_hero.latest.title}</h2>
+            <p className="whitespace-pre-line">{content.news_hero.latest.description}</p>
           </header>
           <div className={styles.newsGrid}>
             <div className={styles.featuredColumn}>
@@ -460,7 +339,7 @@ export default function NewsPage() {
                 <FeaturedNews key={featured.id} item={featured} />
               ) : (
                 <p className={styles.empty}>
-                  Seçtiğiniz kategorilerde henüz haber bulunmuyor.
+                  {newsUi[locale].empty}
                 </p>
               )}
             </div>
@@ -490,12 +369,12 @@ export default function NewsPage() {
             <fieldset className={styles.filters}>
               <legend className="sr-only">Haber kategorilerini filtrele</legend>
               {categories.map((category) => (
-                <label key={category} className={styles.filter}>
+                <label key={category.id} className={styles.filter}>
                   <input
                     type="checkbox"
                     className="peer sr-only"
-                    checked={selected.includes(category)}
-                    onChange={() => toggleCategory(category)}
+                    checked={selected.includes(category.id)}
+                    onChange={() => toggleCategory(category.id)}
                     aria-controls="news-filter-status"
                   />
                   <span
@@ -508,7 +387,7 @@ export default function NewsPage() {
                     />
                   </span>
                   <span className="peer-checked:text-[#0d5792]">
-                    {category}
+                    {category.title}
                   </span>
                 </label>
               ))}
@@ -527,9 +406,7 @@ export default function NewsPage() {
           <NewsCollection
             key={section.id}
             section={section}
-            filter={
-              section.id === "event" ? undefined : sectionFilters[section.id]
-            }
+            filter={sectionFilters[section.id]}
             expanded={expandedSection === section.id}
             onExpand={() =>
               setExpandedSection((previous) =>
@@ -537,7 +414,6 @@ export default function NewsPage() {
               )
             }
             onFilter={(value) => {
-              if (section.id === "event") return;
               setSectionFilters((previous) => ({
                 ...previous,
                 [section.id]: value,

@@ -1,10 +1,11 @@
 "use client";
+import {useHomeContent} from "@/features/home/HomeData";
 
 import { useHomeCompact, MobileStack } from "../HomeMobileSections";
 
 import Image from "next/image";
-import Link from "next/link";
-import { useEffect, useRef, type CSSProperties } from "react";
+import Link from "@/components/routing/SiteLink";
+import { useEffect, useMemo,useRef, type CSSProperties } from "react";
 import { FiArrowUpRight } from "react-icons/fi";
 
 /* =========================================================
@@ -388,7 +389,7 @@ function interpolateGeometry(
 function StackCardTags({ tags, color }: { tags: ContentTag[]; color: string }) {
   return (
     <div
-      className="absolute flex items-center"
+      className="absolute flex max-w-[calc(100%-100px)] items-center overflow-hidden"
       style={{
         left: px(65),
         top: px(230),
@@ -399,7 +400,7 @@ function StackCardTags({ tags, color }: { tags: ContentTag[]; color: string }) {
       {tags.map((tag) => (
         <span
           key={tag.id}
-          className="flex shrink-0 items-center justify-center whitespace-nowrap"
+          className="flex min-w-0 shrink items-center justify-center overflow-hidden whitespace-nowrap"
           style={{
             boxSizing: "border-box",
             width: px(tag.width),
@@ -418,7 +419,7 @@ function StackCardTags({ tags, color }: { tags: ContentTag[]; color: string }) {
             letterSpacing: 0,
           }}
         >
-          {tag.text}
+          <span className="min-w-0 truncate">{tag.text}</span>
         </span>
       ))}
     </div>
@@ -444,6 +445,9 @@ function StackCardDescription({
         left: px(65),
         top: px(270),
         width: px(554),
+        maxHeight: px(75),
+        overflow: "hidden",
+        display:"-webkit-box",WebkitLineClamp:5,WebkitBoxOrient:"vertical",
         minHeight: px(60),
         fontSize: px(15),
         lineHeight: 1,
@@ -477,11 +481,11 @@ function StackCardButton({ text, href }: { text: string; href: string }) {
       />
 
       {/* BUTTON TEXT */}
-      <span
+      <span data-home-button-label
         className="absolute left-[18px] top-1/2 z-[2] -translate-y-1/2 whitespace-nowrap text-[#F7F7F7] transition-[transform,color] duration-[650ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-[29px] group-hover:text-[#27272A]"
         style={{
           ...sfExpandedRegular,
-          fontSize: "15px",
+          fontSize: px(15),
           lineHeight: "1.07",
           letterSpacing: "-0.04em",
         }}
@@ -570,7 +574,7 @@ function StackCardContent({ card }: { card: StackCard }) {
     <div className="pointer-events-none absolute inset-0">
       {/* HEADING */}
       <h2
-        className="absolute m-0 whitespace-nowrap"
+        className="absolute m-0 whitespace-nowrap overflow-hidden text-ellipsis"
         style={{
           ...sfExpandedHeading,
           left: px(65),
@@ -614,7 +618,10 @@ function StackCardContent({ card }: { card: StackCard }) {
    MAIN COMPONENT
 ========================================================= */
 
+
+function useStackCards(){const copy=useHomeContent().home_capabilities;return useMemo(()=>CARDS.map(card=>{const id='capability-'+card.id,text=copy.cards.find(c=>c.id===id)!;return {...card,title:text.title,description:text.description,buttonText:text.button.text,href:text.button.href,image:copy.images[id],tags:text.tags.map((tag,index)=>({...tag,width:card.tags[index]?.width??200}))};}),[copy]);}
 function DesktopStackCards() {
+ const cardsData=useStackCards();
   const sectionRef = useRef<HTMLElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
 
@@ -628,7 +635,7 @@ function DesktopStackCards() {
 
     const cards = cardRefs.current;
 
-    if (cards.length !== CARDS.length || cards.some((card) => !card)) {
+    if (cards.length !== cardsData.length || cards.some((card) => !card)) {
       return;
     }
 
@@ -719,7 +726,7 @@ function DesktopStackCards() {
       ----------------------------------------------- */
 
       if (cardIndex >= 0) {
-        const cardData = CARDS[cardIndex];
+        const cardData = cardsData[cardIndex];
 
         const originalSlot = CARD_SLOTS[cardIndex];
         const frontSlot = CARD_SLOTS[0];
@@ -784,7 +791,7 @@ function DesktopStackCards() {
     ----------------------------------------------------- */
 
     const applyProgress = (progress: number) => {
-      const transitions = CARDS.length - 1;
+      const transitions = cardsData.length - 1;
       const scaledProgress = clamp(progress) * transitions;
 
       const phase = Math.min(Math.floor(scaledProgress), transitions);
@@ -945,7 +952,7 @@ function DesktopStackCards() {
       reducedMotionQuery.removeEventListener("change", handleReducedMotion);
       if (animationFrame !== null) cancelAnimationFrame(animationFrame);
     };
-  }, []);
+  }, [cardsData]);
 
   /* =======================================================
      RENDER
@@ -977,7 +984,7 @@ function DesktopStackCards() {
           }
         >
           {/* RENDER CARDS BACK TO FRONT */}
-          {[...CARDS].reverse().map((card) => {
+          {[...cardsData].reverse().map((card) => {
             const index = card.id - 1;
             const slot = CARD_SLOTS[index];
 
@@ -1023,5 +1030,6 @@ function DesktopStackCards() {
 
 export default function StackCards() {
   const compact = useHomeCompact();
-  return compact ? <MobileStack cards={CARDS} /> : <DesktopStackCards />;
+  const cardsData=useStackCards();
+  return compact ? <MobileStack cards={cardsData} /> : <DesktopStackCards />;
 }

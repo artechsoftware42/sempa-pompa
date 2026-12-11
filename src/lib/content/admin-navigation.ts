@@ -1,0 +1,15 @@
+import {EVENT_SECTIONS} from "./events";
+import {SOLUTION_RECORD_SECTIONS,SOLUTION_CATEGORY_SECTIONS} from './about-us';
+import {BLOG_RECORD_SECTIONS,BLOG_CATEGORY_SECTIONS,NEWS_RECORD_SECTIONS,NEWS_CATEGORY_SECTIONS,PRODUCT_RECORD_SECTIONS,PRODUCT_SERIES_SECTIONS,PRODUCT_APPLICATION_SECTIONS} from './about-us';
+export type AdminGroup='pages'|'updates'|'components'|'settings';
+export const ADMIN_GROUPS=[{id:'pages',label:'Sayfalar'},{id:'updates',label:'Güncellemeler'},{id:'components',label:'Componentler'},{id:'settings',label:'Ayarlar'}] as const;
+export const ADMIN_UPDATE_GROUPS=[
+ {id:"events",label:"Yaklaşan Etkinlikler",items:[{mode:"event-records",label:"Etkinlikler",href:"/admin/updates/events",sections:EVENT_SECTIONS}]},
+ {id:'solutions',label:'Çözüm',items:[{mode:'solution-categories',label:'Çözüm Kategorileri',href:'/admin/updates/solution-categories',sections:SOLUTION_CATEGORY_SECTIONS},{mode:'solution-records',label:'Çözümler',href:'/admin/updates/solutions',sections:SOLUTION_RECORD_SECTIONS}]},
+ {id:'blog',label:'Blog',items:[{mode:'blog-categories',label:'Blog Kategorileri',href:'/admin/updates/blog-categories',sections:BLOG_CATEGORY_SECTIONS},{mode:'blog-records',label:'Bloglar',href:'/admin/updates/blog',sections:BLOG_RECORD_SECTIONS}]},
+ {id:'news',label:'Haber',items:[{mode:'news-categories',label:'Haber Kategorileri',href:'/admin/updates/news-categories',sections:NEWS_CATEGORY_SECTIONS},{mode:'news-records',label:'Haberler',href:'/admin/updates/news',sections:NEWS_RECORD_SECTIONS}]},
+ {id:'products',label:'Ürün',items:[{mode:'product-records',label:'Ürünler',href:'/admin/updates/products',sections:PRODUCT_RECORD_SECTIONS},{mode:'product-series',label:'Ürün Serileri',href:'/admin/updates/product-series',sections:PRODUCT_SERIES_SECTIONS},{mode:'product-applications',label:'Ürün Kullanım Alanları',href:'/admin/updates/product-applications',sections:PRODUCT_APPLICATION_SECTIONS}]},
+] as const;
+export function adminGroupForTab(tab:string):AdminGroup{return tab==='updates'?'updates':['components','solutions-map','robot-hand','related-products','newsletter','newsletter-content','chrome'].includes(tab)?'components':['links','library'].includes(tab)?'settings':'pages';}
+export const ADMIN_COMPONENT_ITEMS=[{id:'solutions-map',label:'Solutions Map',href:'/admin/components/solutions-map'},{id:'robot-hand',label:'Robot Hand',href:'/admin/components/robot-hand'},{id:'related-products',label:'Related Products',href:'/admin/components/related-products'},{id:'components',label:'Sempa Global',href:'/admin/components/sempa-global'},{id:'newsletter-content',label:'Newsletter İçerikleri',href:'/admin/components/newsletter'},{id:'newsletter',label:'Newsletter Aboneleri ve Gönderim',href:'/admin/newsletter'},{id:'chrome',label:'Header & Footer',href:'/admin/components/header-footer'}] as const;
+export const ADMIN_SETTINGS_ITEMS=[{id:'links',label:'Sayfa Bağlantıları',href:'/admin/page-links'},{id:'library',label:'Kütüphane',href:'/admin/library'}] as const;

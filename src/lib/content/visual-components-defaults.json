@@ -1,0 +1,2322 @@
+{
+  "en": {
+    "solutions_map": {
+      "heading": {
+        "title": "Solutions",
+        "description": "Explore our wide range of high-performance pumps and choose the ideal solution tailored to your specific operational needs."
+      },
+      "entries": [
+        {
+          "id": "water",
+          "applicationId": "water-treatment",
+          "label": "Water Treatment",
+          "points": [
+            {
+              "id": "point-1",
+              "label": "Marine and coastal systems",
+              "x": "85",
+              "y": "327",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-2",
+              "label": "Industrial facilities",
+              "x": "226",
+              "y": "126",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-3",
+              "label": "Infrastructure systems",
+              "x": "257",
+              "y": "42",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-4",
+              "label": "Energy and process plants",
+              "x": "421",
+              "y": "69",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-5",
+              "label": "Fluid transfer networks",
+              "x": "474",
+              "y": "236",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-6",
+              "label": "Urban water systems",
+              "x": "539",
+              "y": "320",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-7",
+              "label": "Mountain installations",
+              "x": "607",
+              "y": "133",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "agriculture",
+          "applicationId": "agricultural-irrigation",
+          "label": "Agricultural Irrigation & Drainage",
+          "points": [
+            {
+              "id": "point-1",
+              "label": "Irrigation intake",
+              "x": "135",
+              "y": "275",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-2",
+              "label": "Field distribution",
+              "x": "305",
+              "y": "140",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-3",
+              "label": "Drainage station",
+              "x": "470",
+              "y": "285",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-4",
+              "label": "Reservoir supply",
+              "x": "580",
+              "y": "100",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "buildings",
+          "applicationId": "building-systems",
+          "label": "Building Systems",
+          "points": [
+            {
+              "id": "point-1",
+              "label": "Coastal building supply",
+              "x": "90",
+              "y": "310",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-2",
+              "label": "Service plant",
+              "x": "165",
+              "y": "160",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-3",
+              "label": "Building water treatment",
+              "x": "270",
+              "y": "70",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-4",
+              "label": "Pressure boosting",
+              "x": "350",
+              "y": "235",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-5",
+              "label": "Cooling systems",
+              "x": "435",
+              "y": "85",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-6",
+              "label": "Heating network",
+              "x": "515",
+              "y": "190",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-7",
+              "label": "Urban supply",
+              "x": "585",
+              "y": "325",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-8",
+              "label": "Elevated installations",
+              "x": "625",
+              "y": "135",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-9",
+              "label": "Fire protection",
+              "x": "240",
+              "y": "330",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "power",
+          "applicationId": "power-plants",
+          "label": "Power Plants",
+          "points": [
+            {
+              "id": "point-1",
+              "label": "Process intake",
+              "x": "120",
+              "y": "235",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-2",
+              "label": "Cooling water",
+              "x": "285",
+              "y": "100",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-3",
+              "label": "Plant circulation",
+              "x": "400",
+              "y": "205",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-4",
+              "label": "Energy production",
+              "x": "535",
+              "y": "70",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-5",
+              "label": "Process discharge",
+              "x": "605",
+              "y": "285",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "images": {
+        "water": {
+          "map": "/components/solutions-map/1.webp",
+          "tabIcon": "/pump-series/Water Treatment.mp4",
+          "points": {
+            "point-1": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-2": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-3": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-4": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-5": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-6": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-7": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            }
+          }
+        },
+        "agriculture": {
+          "map": "/components/solutions-map/2.jpeg",
+          "tabIcon": "/pump-series/Agricultural Irrigation & Drainage.mp4",
+          "points": {
+            "point-1": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-2": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-3": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-4": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            }
+          }
+        },
+        "buildings": {
+          "map": "/components/solutions-map/3.jpeg",
+          "tabIcon": "/pump-series/Building System.mp4",
+          "points": {
+            "point-1": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-2": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-3": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-4": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-5": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-6": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-7": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-8": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-9": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            }
+          }
+        },
+        "power": {
+          "map": "/components/solutions-map/4.png",
+          "tabIcon": "/pump-series/powerplant.mp4",
+          "points": {
+            "point-1": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-2": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-3": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-4": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-5": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            }
+          }
+        }
+      }
+    },
+    "robot_hand": {
+      "title": "Smart Pump Selection Assistant",
+      "description": "Discover the most efficient pumping solution in seconds. Simply enter your technical parameters such as flow rate, pressure, and fluid type, and let our advanced configurator select the ideal Sempa pump for your specific industry needs.",
+      "cardTitle": "Find the Perfect Match for Your Project",
+      "button": {
+        "text": "Pump Selection",
+        "href": "/contact"
+      },
+      "images": {
+        "hand": "/components/robot-hand/robot-hand.webp",
+        "buttonIcon": ""
+      },
+      "videos": {
+        "coordinates": "/components/robot-hand/coordinates.mp4"
+      }
+    }
+  },
+  "tr": {
+    "solutions_map": {
+      "heading": {
+        "title": "Çözümler",
+        "description": "Yüksek performanslı geniş pompa yelpazemizi keşfedin ve işletmenizin ihtiyaçlarına uygun ideal çözümü seçin."
+      },
+      "entries": [
+        {
+          "id": "water",
+          "applicationId": "water-treatment",
+          "label": "Su Arıtma",
+          "points": [
+            {
+              "id": "point-1",
+              "label": "Deniz ve Kıyı Sistemleri",
+              "x": "85",
+              "y": "327",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-2",
+              "label": "Endüstriyel Tesisler",
+              "x": "226",
+              "y": "126",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-3",
+              "label": "Altyapı Sistemleri",
+              "x": "257",
+              "y": "42",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-4",
+              "label": "Enerji ve Proses Tesisleri",
+              "x": "421",
+              "y": "69",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-5",
+              "label": "Akışkan Transfer Ağları",
+              "x": "474",
+              "y": "236",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-6",
+              "label": "Kentsel Su Sistemleri",
+              "x": "539",
+              "y": "320",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-7",
+              "label": "Dağ Tesisatları",
+              "x": "607",
+              "y": "133",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "agriculture",
+          "applicationId": "agricultural-irrigation",
+          "label": "Tarımsal Sulama ve Drenaj",
+          "points": [
+            {
+              "id": "point-1",
+              "label": "Sulama Su Alma Noktası",
+              "x": "135",
+              "y": "275",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-2",
+              "label": "Tarla Dağıtım Sistemi",
+              "x": "305",
+              "y": "140",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-3",
+              "label": "Drenaj İstasyonu",
+              "x": "470",
+              "y": "285",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-4",
+              "label": "Rezervuar Beslemesi",
+              "x": "580",
+              "y": "100",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "buildings",
+          "applicationId": "building-systems",
+          "label": "Bina Sistemleri",
+          "points": [
+            {
+              "id": "point-1",
+              "label": "Kıyı Yapıları Su Temini",
+              "x": "90",
+              "y": "310",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-2",
+              "label": "Servis Tesisi",
+              "x": "165",
+              "y": "160",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-3",
+              "label": "Bina Su Arıtma Sistemi",
+              "x": "270",
+              "y": "70",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-4",
+              "label": "Basınçlandırma",
+              "x": "350",
+              "y": "235",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-5",
+              "label": "Soğutma Sistemleri",
+              "x": "435",
+              "y": "85",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-6",
+              "label": "Isıtma Ağı",
+              "x": "515",
+              "y": "190",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-7",
+              "label": "Kentsel Su Temini",
+              "x": "585",
+              "y": "325",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-8",
+              "label": "Yüksek Kotlu Tesisatlar",
+              "x": "625",
+              "y": "135",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-9",
+              "label": "Yangın Koruma",
+              "x": "240",
+              "y": "330",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "power",
+          "applicationId": "power-plants",
+          "label": "Enerji Santralleri",
+          "points": [
+            {
+              "id": "point-1",
+              "label": "Proses Su Alma Noktası",
+              "x": "120",
+              "y": "235",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-2",
+              "label": "Soğutma Suyu",
+              "x": "285",
+              "y": "100",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-3",
+              "label": "Tesis Sirkülasyonu",
+              "x": "400",
+              "y": "205",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-4",
+              "label": "Enerji Üretimi",
+              "x": "535",
+              "y": "70",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-5",
+              "label": "Proses Deşarjı",
+              "x": "605",
+              "y": "285",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "images": {
+        "water": {
+          "map": "/components/solutions-map/1.webp",
+          "tabIcon": "/pump-series/Water Treatment.mp4",
+          "points": {
+            "point-1": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-2": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-3": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-4": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-5": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-6": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-7": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            }
+          }
+        },
+        "agriculture": {
+          "map": "/components/solutions-map/2.jpeg",
+          "tabIcon": "/pump-series/Agricultural Irrigation & Drainage.mp4",
+          "points": {
+            "point-1": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-2": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-3": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-4": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            }
+          }
+        },
+        "buildings": {
+          "map": "/components/solutions-map/3.jpeg",
+          "tabIcon": "/pump-series/Building System.mp4",
+          "points": {
+            "point-1": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-2": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-3": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-4": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-5": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-6": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-7": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-8": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-9": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            }
+          }
+        },
+        "power": {
+          "map": "/components/solutions-map/4.png",
+          "tabIcon": "/pump-series/powerplant.mp4",
+          "points": {
+            "point-1": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-2": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-3": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-4": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-5": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            }
+          }
+        }
+      }
+    },
+    "robot_hand": {
+      "title": "Akıllı Pompa Seçim Asistanı",
+      "description": "En verimli pompa çözümünü saniyeler içinde keşfedin. Debi, basınç ve akışkan türü gibi teknik parametrelerinizi girin; gelişmiş yapılandırıcımız sektörünüz için ideal Sempa pompasını seçsin.",
+      "cardTitle": "Projeniz İçin En Uygun Pompayı Bulun",
+      "button": {
+        "text": "Pompa Seçimi",
+        "href": "/contact"
+      },
+      "images": {
+        "hand": "/components/robot-hand/robot-hand.webp",
+        "buttonIcon": ""
+      },
+      "videos": {
+        "coordinates": "/components/robot-hand/coordinates.mp4"
+      }
+    }
+  },
+  "es": {
+    "solutions_map": {
+      "heading": {
+        "title": "Soluciones",
+        "description": "Explore nuestra amplia gama de bombas de alto rendimiento y elija la solución ideal para sus necesidades operativas."
+      },
+      "entries": [
+        {
+          "id": "water",
+          "applicationId": "water-treatment",
+          "label": "Tratamiento de Agua",
+          "points": [
+            {
+              "id": "point-1",
+              "label": "Sistemas Marinos y Costeros",
+              "x": "85",
+              "y": "327",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-2",
+              "label": "Instalaciones Industriales",
+              "x": "226",
+              "y": "126",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-3",
+              "label": "Sistemas de Infraestructura",
+              "x": "257",
+              "y": "42",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-4",
+              "label": "Plantas de Energía y Procesos",
+              "x": "421",
+              "y": "69",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-5",
+              "label": "Redes de Transferencia de Fluidos",
+              "x": "474",
+              "y": "236",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-6",
+              "label": "Sistemas Urbanos de Agua",
+              "x": "539",
+              "y": "320",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-7",
+              "label": "Instalaciones de Montaña",
+              "x": "607",
+              "y": "133",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "agriculture",
+          "applicationId": "agricultural-irrigation",
+          "label": "Riego Agrícola y Drenaje",
+          "points": [
+            {
+              "id": "point-1",
+              "label": "Captación para Riego",
+              "x": "135",
+              "y": "275",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-2",
+              "label": "Distribución en el Campo",
+              "x": "305",
+              "y": "140",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-3",
+              "label": "Estación de Drenaje",
+              "x": "470",
+              "y": "285",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-4",
+              "label": "Suministro al Depósito",
+              "x": "580",
+              "y": "100",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "buildings",
+          "applicationId": "building-systems",
+          "label": "Sistemas de Edificios",
+          "points": [
+            {
+              "id": "point-1",
+              "label": "Abastecimiento de Edificios Costeros",
+              "x": "90",
+              "y": "310",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-2",
+              "label": "Planta de Servicio",
+              "x": "165",
+              "y": "160",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-3",
+              "label": "Tratamiento de Agua del Edificio",
+              "x": "270",
+              "y": "70",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-4",
+              "label": "Aumento de Presión",
+              "x": "350",
+              "y": "235",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-5",
+              "label": "Sistemas de Refrigeración",
+              "x": "435",
+              "y": "85",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-6",
+              "label": "Red de Calefacción",
+              "x": "515",
+              "y": "190",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-7",
+              "label": "Abastecimiento Urbano",
+              "x": "585",
+              "y": "325",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-8",
+              "label": "Instalaciones Elevadas",
+              "x": "625",
+              "y": "135",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-9",
+              "label": "Protección contra Incendios",
+              "x": "240",
+              "y": "330",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "power",
+          "applicationId": "power-plants",
+          "label": "Centrales Eléctricas",
+          "points": [
+            {
+              "id": "point-1",
+              "label": "Captación de Agua de Proceso",
+              "x": "120",
+              "y": "235",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-2",
+              "label": "Agua de Refrigeración",
+              "x": "285",
+              "y": "100",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-3",
+              "label": "Circulación de la Planta",
+              "x": "400",
+              "y": "205",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-4",
+              "label": "Producción de Energía",
+              "x": "535",
+              "y": "70",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-5",
+              "label": "Descarga de Proceso",
+              "x": "605",
+              "y": "285",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "images": {
+        "water": {
+          "map": "/components/solutions-map/1.webp",
+          "tabIcon": "/pump-series/Water Treatment.mp4",
+          "points": {
+            "point-1": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-2": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-3": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-4": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-5": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-6": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-7": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            }
+          }
+        },
+        "agriculture": {
+          "map": "/components/solutions-map/2.jpeg",
+          "tabIcon": "/pump-series/Agricultural Irrigation & Drainage.mp4",
+          "points": {
+            "point-1": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-2": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-3": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-4": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            }
+          }
+        },
+        "buildings": {
+          "map": "/components/solutions-map/3.jpeg",
+          "tabIcon": "/pump-series/Building System.mp4",
+          "points": {
+            "point-1": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-2": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-3": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-4": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-5": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-6": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-7": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-8": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-9": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            }
+          }
+        },
+        "power": {
+          "map": "/components/solutions-map/4.png",
+          "tabIcon": "/pump-series/powerplant.mp4",
+          "points": {
+            "point-1": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-2": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-3": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-4": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-5": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            }
+          }
+        }
+      }
+    },
+    "robot_hand": {
+      "title": "Asistente de Selección de Bombas",
+      "description": "Descubra la solución de bombeo más eficiente en segundos. Introduzca caudal, presión y tipo de fluido, y nuestro configurador avanzado seleccionará la bomba Sempa ideal para su industria.",
+      "cardTitle": "Encuentre la Bomba Ideal para su Proyecto",
+      "button": {
+        "text": "Selección de Bombas",
+        "href": "/contact"
+      },
+      "images": {
+        "hand": "/components/robot-hand/robot-hand.webp",
+        "buttonIcon": ""
+      },
+      "videos": {
+        "coordinates": "/components/robot-hand/coordinates.mp4"
+      }
+    }
+  },
+  "ru": {
+    "solutions_map": {
+      "heading": {
+        "title": "Решения",
+        "description": "Откройте широкий ассортимент высокоэффективных насосов и выберите идеальное решение для ваших эксплуатационных задач."
+      },
+      "entries": [
+        {
+          "id": "water",
+          "applicationId": "water-treatment",
+          "label": "Водоочистка",
+          "points": [
+            {
+              "id": "point-1",
+              "label": "Морские и Прибрежные Системы",
+              "x": "85",
+              "y": "327",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-2",
+              "label": "Промышленные Объекты",
+              "x": "226",
+              "y": "126",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-3",
+              "label": "Инфраструктурные Системы",
+              "x": "257",
+              "y": "42",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-4",
+              "label": "Энергетические и Технологические Установки",
+              "x": "421",
+              "y": "69",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-5",
+              "label": "Сети Перекачивания Жидкостей",
+              "x": "474",
+              "y": "236",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-6",
+              "label": "Городские Системы Водоснабжения",
+              "x": "539",
+              "y": "320",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-7",
+              "label": "Горные Установки",
+              "x": "607",
+              "y": "133",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "agriculture",
+          "applicationId": "agricultural-irrigation",
+          "label": "Сельскохозяйственное Орошение и Дренаж",
+          "points": [
+            {
+              "id": "point-1",
+              "label": "Водозабор для Орошения",
+              "x": "135",
+              "y": "275",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-2",
+              "label": "Распределение Воды на Поле",
+              "x": "305",
+              "y": "140",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-3",
+              "label": "Дренажная Станция",
+              "x": "470",
+              "y": "285",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-4",
+              "label": "Подача Воды в Резервуар",
+              "x": "580",
+              "y": "100",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "buildings",
+          "applicationId": "building-systems",
+          "label": "Инженерные Системы Зданий",
+          "points": [
+            {
+              "id": "point-1",
+              "label": "Водоснабжение Прибрежных Зданий",
+              "x": "90",
+              "y": "310",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-2",
+              "label": "Сервисная Установка",
+              "x": "165",
+              "y": "160",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-3",
+              "label": "Водоочистка Здания",
+              "x": "270",
+              "y": "70",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-4",
+              "label": "Повышение Давления",
+              "x": "350",
+              "y": "235",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-5",
+              "label": "Системы Охлаждения",
+              "x": "435",
+              "y": "85",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-6",
+              "label": "Тепловая Сеть",
+              "x": "515",
+              "y": "190",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-7",
+              "label": "Городское Водоснабжение",
+              "x": "585",
+              "y": "325",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-8",
+              "label": "Высотные Установки",
+              "x": "625",
+              "y": "135",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-9",
+              "label": "Противопожарная Защита",
+              "x": "240",
+              "y": "330",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "power",
+          "applicationId": "power-plants",
+          "label": "Электростанции",
+          "points": [
+            {
+              "id": "point-1",
+              "label": "Забор Технологической Воды",
+              "x": "120",
+              "y": "235",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-2",
+              "label": "Охлаждающая Вода",
+              "x": "285",
+              "y": "100",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-3",
+              "label": "Циркуляция на Предприятии",
+              "x": "400",
+              "y": "205",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-4",
+              "label": "Производство Энергии",
+              "x": "535",
+              "y": "70",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "point-5",
+              "label": "Отвод Технологической Воды",
+              "x": "605",
+              "y": "285",
+              "products": [
+                {
+                  "id": "pump-1",
+                  "label": "DPT"
+                },
+                {
+                  "id": "pump-2",
+                  "label": "DPT-DI"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "images": {
+        "water": {
+          "map": "/components/solutions-map/1.webp",
+          "tabIcon": "/pump-series/Water Treatment.mp4",
+          "points": {
+            "point-1": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-2": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-3": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-4": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-5": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-6": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-7": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            }
+          }
+        },
+        "agriculture": {
+          "map": "/components/solutions-map/2.jpeg",
+          "tabIcon": "/pump-series/Agricultural Irrigation & Drainage.mp4",
+          "points": {
+            "point-1": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-2": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-3": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-4": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            }
+          }
+        },
+        "buildings": {
+          "map": "/components/solutions-map/3.jpeg",
+          "tabIcon": "/pump-series/Building System.mp4",
+          "points": {
+            "point-1": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-2": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-3": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-4": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-5": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-6": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-7": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-8": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-9": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            }
+          }
+        },
+        "power": {
+          "map": "/components/solutions-map/4.png",
+          "tabIcon": "/pump-series/powerplant.mp4",
+          "points": {
+            "point-1": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-2": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-3": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-4": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            },
+            "point-5": {
+              "pump-1": "/pump-series/02.webp",
+              "pump-2": "/pump-series/03.png"
+            }
+          }
+        }
+      }
+    },
+    "robot_hand": {
+      "title": "Умный Подбор Насосов",
+      "description": "Найдите самое эффективное насосное решение за секунды. Укажите расход, давление и тип жидкости, и наш конфигуратор подберёт идеальный насос Sempa для вашей отрасли.",
+      "cardTitle": "Найдите Идеальный Насос для Проекта",
+      "button": {
+        "text": "Подбор Насоса",
+        "href": "/contact"
+      },
+      "images": {
+        "hand": "/components/robot-hand/robot-hand.webp",
+        "buttonIcon": ""
+      },
+      "videos": {
+        "coordinates": "/components/robot-hand/coordinates.mp4"
+      }
+    }
+  }
+}

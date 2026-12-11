@@ -1,13 +1,12 @@
 "use client";
 import Image from "next/image";
+import {useVisualComponents} from "@/components/VisualComponentsData";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
-import Link from "next/link";
+import Link from "@/components/routing/SiteLink";
 import { useId, useRef, type CSSProperties, type ReactNode } from "react";
 import { FiArrowUpRight } from "react-icons/fi";
 import useViewportVideo from "@/components/media/useViewportVideo";
 
-const ROBOT_HAND_IMAGE = "/components/robot-hand/robot-hand.webp";
-const ROBOT_HAND_VIDEO = "/components/robot-hand/coordinates.mp4";
 
 type RevealDirection = "up" | "left" | "right";
 const revealVariants: Variants = {
@@ -51,9 +50,9 @@ function reveal(
 }
 
 function CoordinatesVideo({
-  filterId,
+  filterId,src,
 }: {
-  filterId: string;
+  filterId: string;src:string;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
   useViewportVideo(ref);
@@ -70,7 +69,7 @@ function CoordinatesVideo({
       className="size-full object-contain"
     >
       <source
-        data-video-src={ROBOT_HAND_VIDEO}
+        data-video-src={src}
         type="video/mp4"
       />
     </video>
@@ -80,19 +79,19 @@ function CoordinatesVideo({
 function AssistantLink({
   href,
   children,
-  className = "",
+  className = "",icon="",
 }: {
   href: string;
   children: ReactNode;
-  className?: string;
+  className?: string;icon?:string;
 }) {
   return (
     <Link
       href={href}
-      className={`group relative inline-flex h-[43px] min-h-[43px] w-[192px] shrink-0 items-center overflow-hidden rounded-[19px] border-[0.5px] border-[#9eb7d0] bg-white/20 text-left text-[15px] text-[#252525] backdrop-blur-[11px] transition-[background-color] duration-[350ms] hover:bg-[#f7f7f7] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#005eff] motion-reduce:transition-none ${className}`}
+      className={`group relative inline-flex min-h-[43px] h-auto py-3 max-w-full min-w-[192px] w-max shrink-0 px-[14px] pr-[52px] items-center overflow-hidden rounded-[19px] border-[0.5px] border-[#9eb7d0] bg-white/20 text-left text-[15px] text-[#252525] backdrop-blur-[11px] transition-[background-color] duration-[350ms] hover:bg-[#f7f7f7] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#005eff] motion-reduce:transition-none ${className}`}
     >
       <span
-        className="absolute left-[14px] top-1/2 z-[2] -translate-y-1/2 whitespace-nowrap transition-transform duration-[650ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-[34px] group-focus-visible:translate-x-[34px] motion-reduce:transition-none"
+        className="relative z-[2] break-words [overflow-wrap:anywhere] transition-transform duration-[650ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-[34px] group-focus-visible:translate-x-[34px] motion-reduce:transition-none"
         style={{
           fontFamily: "var(--font-sf-pro), sans-serif",
           fontWeight: 410,
@@ -108,11 +107,11 @@ function AssistantLink({
         aria-hidden="true"
         className="pointer-events-none absolute left-[calc(100%_-_38px)] top-1/2 z-[3] flex size-[33px] -translate-y-1/2 items-center justify-center rounded-full bg-[linear-gradient(180deg,#005eff_0%,#001ea2_100%)] transition-[left] duration-[650ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:left-[5px] group-focus-visible:left-[5px] motion-reduce:transition-none"
       >
-        <FiArrowUpRight
+        {icon?<Image src={icon} alt="" width={20} height={20} className="size-5 object-contain"/>:<FiArrowUpRight
           size={20}
           strokeWidth={3.2}
           className="scale-[0.8] text-white opacity-0 transition-[opacity,transform] duration-[350ms] group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
-        />
+        />}
       </span>
     </Link>
   );
@@ -120,6 +119,7 @@ function AssistantLink({
 
 /** Shared Robot Hand section; copy, media and interactions are identical on all pages. */
 export default function RobotHand({ headingId }: { headingId?: string }) {
+  const content=useVisualComponents().robot_hand;
   const reduced = useReducedMotion() ?? false;
   const instanceId = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const filterId = `assistant-coordinates-${instanceId}`;
@@ -131,7 +131,7 @@ export default function RobotHand({ headingId }: { headingId?: string }) {
       aria-labelledby={titleId}
       style={
         {
-          "--assistant-art": `url("${ROBOT_HAND_IMAGE}")`,
+          "--assistant-art": `url("${content.images.hand}")`,
         } as CSSProperties
       }
       className="relative isolate mx-auto mt-20 text-[#0d5792] [container-type:inline-size] w-full max-w-[1700px] overflow-hidden px-5 pt-8 pb-6 md:mt-16 md:w-[94%] md:px-8 md:py-8 lg:mt-16 lg:w-[94%] lg:px-6 lg:py-8 xl:px-10"
@@ -165,23 +165,17 @@ export default function RobotHand({ headingId }: { headingId?: string }) {
           <motion.h2
             {...reveal("left", 0, reduced, 0.28)}
             id={titleId}
-            className="max-md:order-1 text-[clamp(32px,3.5vw,50px)] leading-none tracking-[-.04em] md:text-[clamp(30px,3.5vw,50px)]"
+            className="max-md:order-1 text-[clamp(32px,3.5vw,50px)] leading-none break-words [overflow-wrap:anywhere] tracking-[-.04em] md:text-[clamp(30px,3.5vw,50px)]"
           >
-            Smart Pump
-            <br />
-            Selection Assistant
+            {content.title==="Smart Pump Selection Assistant"?<>Smart Pump<br/>Selection Assistant</>:content.title}
           </motion.h2>
           <motion.p
             {...reveal("up", 0.08, reduced, 0.28)}
-            className="max-md:order-2 max-md:text-[#9eb7d0] mt-8 max-w-[510px] text-[15px] leading-[1.15] text-[#648caa] md:mt-7 md:text-[13px] lg:mt-10 lg:text-[15px]"
+            className="max-md:order-2 max-md:text-[#9eb7d0] mt-8 break-words [overflow-wrap:anywhere] max-w-[510px] text-[15px] leading-[1.15] text-[#648caa] md:mt-7 md:text-[13px] lg:mt-10 lg:text-[15px]"
           >
-            Discover the most efficient pumping solution in seconds. Simply
-            enter your technical parameters such as flow rate, pressure, and
-            fluid type, and let our advanced configurator select the ideal Sempa
-            pump for your specific industry needs.
+            {content.description}
           </motion.p>
-          <motion.div
-            {...reveal("left", 0.09, reduced, 0.2)}
+          <div
             data-assistant-long-card
             className="relative isolate max-md:order-5 max-md:mt-0 max-md:mb-12 mt-8 rounded-[30px] border border-white/40 bg-white/20 p-6 shadow-[0_4px_45px_#005eff10] backdrop-blur-[20px] md:mt-8 md:p-5 lg:mt-10 lg:flex lg:w-[100cqw] lg:items-center lg:gap-6 lg:px-[42px] lg:py-[56px] lg:border-transparent lg:shadow-none lg:bg-transparent! lg:backdrop-blur-none"
           >
@@ -191,38 +185,33 @@ export default function RobotHand({ headingId }: { headingId?: string }) {
               className="pointer-events-none absolute inset-0 z-0 hidden rounded-[30px] border border-white/60 bg-white/25 backdrop-blur-[20px] [mask-image:linear-gradient(90deg,#000_0%,#000_20%,rgba(0,0,0,.85)_38%,transparent_62%)] lg:block"
             />
             <div className="relative z-10 flex items-center gap-3 lg:min-w-0 lg:w-[56cqw] lg:flex-none lg:gap-[35px]">
-              <h3 className="max-md:text-[25px] min-w-0 flex-1 text-[clamp(20px,2vw,25px)] leading-none md:text-[18px] lg:w-[225px] lg:flex-none lg:text-[25px]">
-                Find the Perfect
-                <br />
-                Match for Your
-                <br />
-                Project
+              <h3 className="max-md:text-[25px] min-w-0 flex-1 break-words [overflow-wrap:anywhere] text-[clamp(20px,2vw,25px)] leading-none md:text-[18px] lg:w-[225px] lg:flex-none lg:text-[25px]">
+                {content.cardTitle}
               </h3>
               <div className="aspect-[130/96] w-[90px] shrink-0 overflow-hidden bg-transparent sm:w-[110px] md:w-[72px] lg:w-[110px] max-md:w-[130px]">
-                <CoordinatesVideo filterId={filterId} />
+                <CoordinatesVideo key={content.videos.coordinates} filterId={filterId} src={content.videos.coordinates} />
               </div>
             </div>
             <AssistantLink
-              href="/contact"
-              className="max-md:hidden relative z-20 mt-6 lg:mt-0 lg:w-[192px] lg:text-[15px]"
+              href={content.button.href} icon={content.images.buttonIcon}
+              className="max-md:hidden relative z-20 mt-6 lg:mt-0 lg:min-w-[192px] lg:text-[15px]"
             >
-              Pump Selection
+              {content.button.text}
             </AssistantLink>
-          </motion.div>
+          </div>
         </div>
-        <motion.div
-          {...reveal("up", 0.1, reduced, 0.28)}
+        <div
           className="relative z-10 order-3 mt-12 w-fit md:hidden"
         >
-          <AssistantLink href="/contact">Pump Selection</AssistantLink>
-        </motion.div>
+          <AssistantLink href={content.button.href} icon={content.images.buttonIcon}>{content.button.text}</AssistantLink>
+        </div>
         <motion.div
           {...reveal("right", 0.07, reduced, 0.22)}
           data-selection-art
           className="max-md:order-4 max-md:-mt-16 max-md:aspect-[1/1.1] pointer-events-none relative mx-auto aspect-square w-full max-w-[700px] min-w-0 md:mx-0 md:aspect-[1/1.2] lg:aspect-[1/1.05]"
         >
           <Image
-            src={ROBOT_HAND_IMAGE}
+            src={content.images.hand}
             alt="Robotic hand holding a blue SEMPA pump"
             fill
             sizes="(min-width:1440px) 660px, (min-width:1024px) 48vw, 90vw"

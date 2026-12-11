@@ -1,28 +1,22 @@
 "use client";
+import {usePageContentLayout} from "@/hooks/usePageContentLayout";
+
 // Quality page motion is coordinated with the About Us reveal language.
 import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { LuArrowLeft, LuArrowRight, LuShieldCheck } from "react-icons/lu";
+import {useQuality} from "./QualityData";
+import {imCopyLines} from "@/lib/content/im-pump";
+import {useMemo} from "react";
 import LoadMoreButton from "@/components/ui/LoadMoreButton";
 import NewsletterSubscription from "@/components/newsletter/NewsletterSubscription";
 
 type QualityDirection = "up" | "left" | "right";
 const qualityEase = [0.22, 1, 0.36, 1] as [number, number, number, number];
-const heroWords = ["Quality", "Management", "Certifications"];
-const certificationSequence = [
-  "Certifications",
-  "ISO 14001",
-  "Certifications",
-  "TSE",
-  "Certifications",
-  "NFPA",
-  "Certifications",
-  "EAC",
-] as const;
 const hackerCharacters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
 
-function useCertificationScramble(reduced: boolean) {
+function useCertificationScramble(reduced: boolean,certificationSequence:string[]) {
   const [label, setLabel] = useState<string>(certificationSequence[0]);
   const [scrambling, setScrambling] = useState(false);
 
@@ -98,7 +92,7 @@ function useCertificationScramble(reduced: boolean) {
       window.clearTimeout(timeoutId);
       window.cancelAnimationFrame(frameId);
     };
-  }, [reduced]);
+  }, [reduced,certificationSequence]);
 
   return { label: reduced ? certificationSequence[0] : label, scrambling: !reduced && scrambling };
 }
@@ -149,197 +143,9 @@ const isoAnchors = [
   { left: "67.01%", top: "49.76%" },
   { left: "77.64%", top: "38.51%" },
 ];
-const qualityCards = [
-  {
-    value: "%100",
-    title: "Hydraulic Test Coverage",
-    description:
-      "Every manufactured pump is verified in our ISO 9906 closed-loop test facility.",
-  },
-  {
-    value: "14+",
-    title: "Global Type Approvals & Systems",
-    description:
-      "TÜV NORD, TÜRKAK, TSE, CE, ErP, NFPA 20, EAC, SASO certified.",
-  },
-  {
-    value: "EN 10204",
-    title: "3.1 / 3.2 Material Traceability",
-    description:
-      "Full chemical and mechanical traceability from melt heat to finished pump.",
-  },
-  {
-    value: "Class 1 & 2",
-    title: "ISO 9906 Grade 1 & 2 Testing",
-    description:
-      "TÜV NORD, TÜRKAK, TSE, CE, ErP, NFPA 20, EAC, SASO certified.",
-  },
-];
-type QualityStage = {
-  id: number;
-  number: string;
-  title: string;
-  titleLines?: string[];
-  image: string;
-  description: string;
-  equipment: string;
-  checks: string[];
-  standards: string[];
-  caption: string;
-};
-const exampleQualityStage: QualityStage = {
-  id: 1,
-  number: "01",
-  title: "Spectrometric & Metallurgical Ingot Analysis",
-  titleLines: ["Spectrometric &", "Metallurgical Ingot", "Analysis"],
-  // Pre-encoded copy of the supplied PNG avoids repeated processing of the 38MB source.
-  image: "/quality/Kalite kontrol-01.webp",
-  description:
-    "In-house chemical composition and microstructure verification before casting",
-  equipment:
-    "Optical Emission Spectrometer & Metallurgical Microstructure Analyzer",
-  checks: [
-    "Calibrated Metrology & SCADA Logging",
-    "Lifetime Digital Traceability & Archiving",
-  ],
-  standards: [
-    "ASTM A890 / A995",
-    "EN 1561 / EN 1563",
-    "DIN 17007 / All Standards",
-  ],
-  caption:
-    "Before induction melting, optical emission spectrometers verify the exact alloy composition of ductile iron, bronze, duplex stainless, and alloy steels in compliance with EN and ASTM standards.",
-};
-// 02 and 03 deliberately repeat the first stage for the slider preview.
-const qualityStages: (QualityStage | null)[] = [
-  ...[1, 2, 3].map((id) => ({
-    ...exampleQualityStage,
-    id,
-    number: String(id).padStart(2, "0"),
-  })),
-  null,
-  null,
-];
-const certificateIcons = {
-  iso: "/quality/ISO.png",
-  ce: "/quality/Group%20(4).png",
-  erp: "/quality/ErP%202009%20125%20EC%201.png",
-  tse: "/quality/Group%20(6).png",
-  nfpa: "/quality/NFPA_logo%201.png",
-  eac: "/quality/EAC_b-on-w%201.png",
-};
-const certificates = [
-  {
-    title: "ISO 9001:2015",
-    description: "Quality Management System Certificate",
-    icon: certificateIcons.iso,
-  },
-  {
-    title: "ISO 14001:2015",
-    description: "Environmental Management System Certificate",
-    icon: certificateIcons.iso,
-  },
-  {
-    title: "ISO 45001:2018",
-    description: "Occupational Health & Safety Management System",
-    icon: certificateIcons.iso,
-  },
-  {
-    title: "ISO 50001:2018",
-    description: "Energy Management System Certificate",
-    icon: certificateIcons.iso,
-  },
-  {
-    title: "ISO 14064-1:2018",
-    description: "Corporate GHG (Carbon Footprint) Verification Statement",
-    icon: certificateIcons.iso,
-  },
-  {
-    title: "CE 2006/42/AT",
-    description: "EU Machinery Directive 2006/42/EC Declaration of Conformity",
-    icon: certificateIcons.ce,
-  },
-  {
-    title: "ErP 2009/125/EC",
-    description: "Ecodesign Directive & MEI Minimum Efficiency Index",
-    icon: certificateIcons.erp,
-  },
-  {
-    title: "TSE & TSEK",
-    description: "Turkish Standards Institute (TSE) Product Conformity",
-    icon: certificateIcons.tse,
-  },
-  {
-    title: "NFPA 20 & UL/FM",
-    description: "Fire Protection Systems & NFPA 20 Standards Compliance",
-    icon: certificateIcons.nfpa,
-  },
-  {
-    title: "EAC & GOST-R",
-    description: "Eurasian Customs Union (EAC) & GOST-R Conformity",
-    icon: certificateIcons.eac,
-  },
-];
-const qualityPolicyImage = "/quality/policy.webp";
-const exampleQualityPolicy = {
-  id: "quality-management",
-  title: "Quality Management System",
-  image: qualityPolicyImage,
-  imageAlt: "Silver and blue first-place quality medal with two ribbons",
-  progress: 21,
-  statements: [
-    "To be a reliable and sought-after company in all processes, adopting an approach that fully meets customer needs and expectations,",
-    "To closely follow and implement technological developments in order to reduce costs and increase market share and profitability,",
-    "To continuously improve the quality management system within the framework of quality systems by emphasizing teamwork, enabling all employees to become more competent individuals who can utilize their abilities at the highest level,",
-    "To establish awareness of quality, environment, and occupational health and safety among all employees,",
-    "To maintain strong cooperation based on commercial relationships with customers and suppliers,",
-    "To produce the most appropriate, most accurate, and most economical solutions in the fastest way possible and to prevent potential nonconformities,",
-    "To complete every order undertaken in a timely manner, using the highest level of technical methods and in accordance with the required quality standards,",
-    "To comply with nuclear safety requirements and ensure that other priorities do not compromise nuclear safety,",
-    "To be an exemplary organization that commits to fulfilling all applicable requirements with respect for the society and the environment in which we operate, has adopted this as its QUALITY POLICY.",
-  ],
-  signatoryRole: "Chairman of the Board",
-  signatory: "Seyit Mehmet Ferahkaya",
-};
-// Each view has its own editorial perspective. The medal image stays constant.
-const qualityPolicies = [
-  { ...exampleQualityPolicy, id: "quality-management-1" },
-  {
-    ...exampleQualityPolicy,
-    id: "quality-management-2",
-    statements: [
-      "To embed quality into every engineering decision, from initial hydraulic design reviews to the final verification of finished products,",
-      "To strengthen process capability through documented controls, measurable targets, and consistent manufacturing practices,",
-      "To preserve material and component traceability throughout procurement, production, inspection, and delivery,",
-      "To use testing, calibration, and objective performance data as the foundation for reliable technical decisions,",
-      "To examine nonconformities systematically, address their root causes, and prevent recurrence through effective corrective action,",
-      "To connect design, foundry, machining, assembly, and quality teams around shared requirements and clear communication,",
-      "To foster a working environment where safety, accountability, and responsible use of resources are considered at every stage,",
-      "To maintain open, solution-oriented relationships with customers and suppliers while honoring agreed specifications and timelines,",
-      "To make continuous improvement an everyday engineering discipline, delivering dependable and repeatable outcomes for every project.",
-    ],
-    signatoryRole: "Quality & Engineering Perspective",
-    signatory: "Muzaffer Ferahkaya",
-  },
-  {
-    ...exampleQualityPolicy,
-    id: "quality-management-3",
-    statements: [
-      "To listen attentively to customers and translate their expectations into clear, achievable quality objectives across the organization,",
-      "To encourage employees to question established processes, share ideas, and take ownership of meaningful improvements,",
-      "To promote a culture of trust in which accurate documentation, transparent communication, and ethical conduct guide our work,",
-      "To invest in the development of people and the transfer of knowledge between experienced specialists and emerging talent,",
-      "To reduce preventable waste and use energy, materials, and other resources with care throughout the product lifecycle,",
-      "To evaluate feedback and service insights as opportunities to enhance products, processes, and the customer experience,",
-      "To maintain constructive partnerships with suppliers and stakeholders built on mutual respect and long-term reliability,",
-      "To place occupational health, environmental responsibility, and applicable requirements alongside product excellence,",
-      "To carry a shared commitment to quality into the future through learning, collaboration, and lasting value for the communities we serve.",
-    ],
-    signatoryRole: "People & Continuous Improvement Perspective",
-    signatory: "Almila Ferahkaya",
-  },
-];
 function CertificatesSection() {
+  const {certificates:copy}=useQuality();
+  const certificates=copy.cards.map(card=>({...card,icon:copy.images.icons[card.id as keyof typeof copy.images.icons]}));
   const reduced = useReducedMotion() ?? false;
   const [visibleCount, setVisibleCount] = useState(10);
   const [feedback, setFeedback] = useState("");
@@ -368,7 +174,7 @@ function CertificatesSection() {
       setVisibleCount(Math.min(visibleCount + 10, certificates.length));
       setFeedback("");
     } else {
-      setFeedback("All certificates are displayed.");
+      setFeedback(copy.allDisplayedText);
     }
   };
   return (
@@ -381,10 +187,10 @@ function CertificatesSection() {
           id="quality-certificates-title"
           {...qualityReveal("left", 0.02, reduced, 0.18)}
         >
-          Accredited Certificates &amp; Compliance Portfolio
+          {copy.heading.title}
         </motion.h2>
         <motion.p {...qualityReveal("right", 0.12, reduced, 0.18)}>
-          Showing {visibleCertificates.length} Certificates
+          {copy.countPrefix} {visibleCertificates.length} {copy.countSuffix}
         </motion.p>
       </div>
       <div
@@ -407,7 +213,7 @@ function CertificatesSection() {
         {visibleCertificates.map((certificate, index) => (
           <article
             className="quality-certificate [.quality-page_&]:[min-width:0] [.quality-page_&]:[min-height:calc(149_*_var(--compliance-unit))] [.quality-page_&]:[padding-top:calc(23_*_var(--compliance-unit))] [.quality-page_&]:[padding-right:calc(25_*_var(--compliance-unit))] [.quality-page_&]:[padding-bottom:calc(23_*_var(--compliance-unit))] [.quality-page_&]:[padding-left:calc(25_*_var(--compliance-unit))] [.quality-page_&]:[border:1px_solid_#9eb7d0] [.quality-page_&]:[border-radius:calc(15_*_var(--compliance-unit))] [.quality-page_&]:[background:linear-gradient(145deg,#ffffffd9,#edf5ffcc)] [.quality-page_&]:[transition:transform_300ms_ease,_background-color_300ms_ease,_border-color_300ms_ease,_box-shadow_300ms_ease] [.quality-page_&_h3]:[margin-top:0] [.quality-page_&_h3]:[margin-right:0] [.quality-page_&_h3]:[margin-bottom:0] [.quality-page_&_h3]:[margin-left:0] [.quality-page_&_h3]:[color:#0d5792]! [.quality-page_&_h3]:[font-size:calc(15_*_var(--compliance-unit))]! [.quality-page_&_h3]:[font-weight:410]! [.quality-page_&_h3]:[line-height:1]! [.quality-page_&_h3]:[white-space:pre-line] [.quality-page_&_img]:[flex-shrink:0] [.quality-page_&_img]:[width:calc(30_*_var(--compliance-unit))] [.quality-page_&_img]:[height:calc(30_*_var(--compliance-unit))] [.quality-page_&_img]:[object-fit:contain] [.quality-page_&_>_p]:[margin-top:calc(20_*_var(--compliance-unit))] [.quality-page_&_>_p]:[margin-right:0] [.quality-page_&_>_p]:[margin-bottom:0] [.quality-page_&_>_p]:[margin-left:0] [.quality-page_&_>_p]:[color:#27272a]! [.quality-page_&_>_p]:[font-size:calc(12_*_var(--compliance-unit))]! [.quality-page_&_>_p]:[line-height:1]! [@media(hover:_hover)_and_(pointer:_fine)]:[.quality-page_&:hover]:[background:#ffffff80] [@media(hover:_hover)_and_(pointer:_fine)]:[.quality-page_&:hover]:[border-color:#4687b8] [@media(hover:_hover)_and_(pointer:_fine)]:[.quality-page_&:hover]:[transform:translateY(-4px)] [@media(hover:_hover)_and_(pointer:_fine)]:[.quality-page_&:hover]:[box-shadow:0_8px_24px_#005eff1a] max-md:[.quality-page_&]:[padding-top:20px] max-md:[.quality-page_&]:[padding-right:18px] max-md:[.quality-page_&]:[padding-bottom:20px] max-md:[.quality-page_&]:[padding-left:18px] max-md:[.quality-page_&]:[min-height:145px] max-md:[.quality-page_&_h3]:[flex:1_1_85px]      motion-reduce:[.quality-page_&]:[transition:none] max-md:[.quality-page_&]:[order:var(--mobile-certificate-order)] max-md:[.quality-page_&]:[flex:0_0_66%] max-md:[.quality-page_&]:[scroll-snap-align:start] max-md:[.quality-page_&_h3]:[font-size:13px]! max-md:[.quality-page_&_>_p]:[font-size:11px]! max-md:[.quality-page_&_img]:[width:27px] max-md:[.quality-page_&_img]:[height:27px]"
-            key={certificate.title}
+            key={certificate.id}
             style={
               {
                 "--mobile-certificate-order":
@@ -449,7 +255,7 @@ function CertificatesSection() {
         initial={false}
         className="quality-certificate-actions [.quality-page_&]:[position:relative] [.quality-page_&]:[display:flex]! [.quality-page_&]:[justify-content:center] [.quality-page_&]:[margin-top:calc(70_*_var(--compliance-unit))] max-md:[.quality-page_&]:[margin-top:28px]"
       >
-        <LoadMoreButton onClick={loadMore} />
+        <LoadMoreButton width={"calc("+Math.max(170,copy.button.text.length*9+64)+" * var(--quality-button-unit,1px))"} className="max-w-full xl:[--quality-button-unit:var(--compliance-unit)]" label={copy.button.text} onClick={loadMore} icon={<Image src={copy.images.loadMoreIcon} alt="" width={20} height={20} className="h-[55%] w-[55%] object-contain"/>} />
         <p
           className="quality-certificate-status [.quality-page_&]:[position:absolute] [.quality-page_&]:[top:calc(100%_+_12px)] [.quality-page_&]:[left:0] [.quality-page_&]:[right:0] [.quality-page_&]:[margin-top:0] [.quality-page_&]:[margin-right:0] [.quality-page_&]:[margin-bottom:0] [.quality-page_&]:[margin-left:0] [.quality-page_&]:[color:#0d5792]! [.quality-page_&]:[font-size:12px]! [.quality-page_&]:[text-align:center]"
           role="status"
@@ -461,19 +267,24 @@ function CertificatesSection() {
   );
 }
 function QualityPolicySection() {
+  const {policies:copy}=useQuality();
+  const qualityPolicies=copy.cards;
   const reduced = useReducedMotion() ?? false;
   const [activePolicy, setActivePolicy] = useState(0);
   const [direction, setDirection] = useState(1);
-  const policy = qualityPolicies[activePolicy];
+  const selectedIndex=Math.min(activePolicy,Math.max(qualityPolicies.length-1,0));
+  const policy = qualityPolicies[selectedIndex];
   const changePolicy = (index: number) => {
     if (!qualityPolicies[index]) return;
     setDirection(index > activePolicy ? 1 : -1);
     setActivePolicy(index);
   };
+  if(!policy)return null;
   return (
     <motion.section
       {...qualityReveal("up", 0.04, reduced, 0.12)}
       className="quality-policy [.quality-page_&]:[margin-top:calc(100_*_var(--compliance-unit))] max-md:[.quality-page_&]:[margin-top:70px]"
+      id="quality-policy"
       aria-label="Quality policies"
       aria-roledescription="carousel"
     >
@@ -484,8 +295,8 @@ function QualityPolicySection() {
       >
         <div className="quality-policy-image [.quality-page_&]:[position:relative] [.quality-page_&]:[width:100%] [.quality-page_&]:[height:calc(424_*_var(--compliance-unit))] [.quality-page_&]:[margin-top:calc(35_*_var(--compliance-unit))] [.quality-page_&]:[filter:drop-shadow(0_12px_12px_#0d579212)] [.quality-page_&_img]:[object-fit:contain] max-md:[.quality-page_&]:[width:min(420px,_calc(100%_+_40px))] max-md:[.quality-page_&]:[max-width:none] max-md:[.quality-page_&]:[height:auto] max-md:[.quality-page_&]:[margin-top:0] max-md:[.quality-page_&]:[margin-right:auto] max-md:[.quality-page_&]:[margin-bottom:0] max-md:[.quality-page_&]:[margin-left:50%] max-md:[.quality-page_&]:[aspect-ratio:1920_/_2192] max-md:[.quality-page_&]:[transform:translateX(-50%)] md:max-lg:[.quality-page_&]:[width:310px] md:max-lg:[.quality-page_&]:[max-width:100%] md:max-lg:[.quality-page_&]:[height:354px] md:max-lg:[.quality-page_&]:[margin-top:0] md:max-lg:[.quality-page_&]:[margin-right:auto] md:max-lg:[.quality-page_&]:[margin-bottom:0] md:max-lg:[.quality-page_&]:[margin-left:auto]">
           <Image
-            src={qualityPolicyImage}
-            alt={exampleQualityPolicy.imageAlt}
+            src={copy.images[policy.id as keyof typeof copy.images]}
+            alt={policy.title}
             fill
             unoptimized
             sizes="(max-width: 1023px) 310px, 26vw"
@@ -497,17 +308,17 @@ function QualityPolicySection() {
             <div className="quality-policy-arrows [.quality-page_&]:[display:flex]! [.quality-page_&]:[flex-shrink:0] [.quality-page_&]:[gap:20px] [.quality-page_&_button]:[display:grid]! [.quality-page_&_button]:[place-items:center] [.quality-page_&_button]:[width:24px] [.quality-page_&_button]:[height:28px] [.quality-page_&_button]:[padding-top:0] [.quality-page_&_button]:[padding-right:0] [.quality-page_&_button]:[padding-bottom:0] [.quality-page_&_button]:[padding-left:0] [.quality-page_&_button]:[border:0] [.quality-page_&_button]:[background:transparent] [.quality-page_&_button]:[color:#9eb7d0]! [.quality-page_&_button]:[cursor:pointer] [.quality-page_&_button]:[transition:color_250ms_ease] [.quality-page_&_svg]:[width:22px] [.quality-page_&_svg]:[height:22px] [.quality-page_&_button:disabled]:[opacity:.5] [.quality-page_&_button:disabled]:[cursor:not-allowed] [.quality-page_&_button:not(:disabled):hover]:[color:#0d5792]! max-md:[.quality-page_&]:[gap:24px] max-md:[.quality-page_&_button]:[width:36px] max-md:[.quality-page_&_button]:[height:36px] max-md:[.quality-page_&_svg]:[width:32px] max-md:[.quality-page_&_svg]:[height:32px]">
               <button
                 type="button"
-                aria-label="Previous quality policy"
-                disabled={activePolicy === 0}
-                onClick={() => changePolicy(activePolicy - 1)}
+                aria-label={copy.previousLabel}
+                disabled={selectedIndex === 0}
+                onClick={() => changePolicy(selectedIndex - 1)}
               >
                 <LuArrowLeft aria-hidden="true" />
               </button>
               <button
                 type="button"
-                aria-label="Next quality policy"
-                disabled={activePolicy === qualityPolicies.length - 1}
-                onClick={() => changePolicy(activePolicy + 1)}
+                aria-label={copy.nextLabel}
+                disabled={selectedIndex === qualityPolicies.length - 1}
+                onClick={() => changePolicy(selectedIndex + 1)}
               >
                 <LuArrowRight aria-hidden="true" />
               </button>
@@ -520,15 +331,13 @@ function QualityPolicySection() {
             aria-valuemin={0}
             aria-valuemax={100}
             aria-valuenow={
-              qualityPolicies.length === 1
-                ? policy.progress
-                : ((activePolicy + 1) / qualityPolicies.length) * 100
+              ((selectedIndex + 1) / qualityPolicies.length) * 100
             }
           >
             <motion.span
               initial={false}
               animate={{
-                width: `${qualityPolicies.length === 1 ? policy.progress : ((activePolicy + 1) / qualityPolicies.length) * 100}%`,
+                width: `${((selectedIndex + 1) / qualityPolicies.length) * 100}%`,
               }}
               transition={{ duration: reduced ? 0 : 0.65, ease: qualityEase }}
             />
@@ -563,7 +372,7 @@ function QualityPolicySection() {
                 <ul className="quality-policy-statements [.quality-page_&]:[display:grid]! [.quality-page_&]:[gap:calc(2_*_var(--compliance-unit))] [.quality-page_&]:[margin-top:0] [.quality-page_&]:[margin-right:0] [.quality-page_&]:[margin-bottom:0] [.quality-page_&]:[margin-left:0] [.quality-page_&]:[padding-top:0] [.quality-page_&]:[padding-right:0] [.quality-page_&]:[padding-bottom:0] [.quality-page_&]:[padding-left:17px] [.quality-page_&]:[color:#000]! [.quality-page_&]:[font-size:calc(15_*_var(--compliance-unit))]! [.quality-page_&]:[line-height:1]! [.quality-page_&]:[list-style:disc] max-md:[.quality-page_&]:[line-height:1.05]! max-md:[.quality-page_&]:[gap:2px] max-md:[.quality-page_&]:[font-size:14px]! md:max-lg:[.quality-page_&]:[line-height:1.2]! md:max-lg:[.quality-page_&]:[gap:10px]">
                   {policy.statements.map((statement, index) => (
                     <motion.li
-                      key={statement}
+                      key={index}
                       initial={reduced ? false : { opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{
@@ -654,19 +463,27 @@ const qualityResponsive = [
 ].join(" ");
 
 export default function QualityPage() {
+ usePageContentLayout("quality");
+
+  const {hero,inspection}=useQuality();
+  const heroWords=useMemo(()=>imCopyLines(hero.heading.title,["Quality","Management","Certifications"]),[hero.heading.title]);
+  const sequence=useMemo(()=>[heroWords.at(-1)??"",...hero.labels.flatMap(label=>[label,heroWords.at(-1)??""])],[heroWords,hero.labels]);
+  const qualityCards=hero.cards;
+  const qualityStages=inspection.cards.map((card,index)=>({...card,number:String(index+1).padStart(2,"0"),image:inspection.images[card.id as keyof typeof inspection.images],titleLines:imCopyLines(card.title,["Spectrometric &","Metallurgical Ingot","Analysis"])}));
   const reduced = useReducedMotion() ?? false;
   const { label: certificationLabel, scrambling: certificationScrambling } =
-    useCertificationScramble(reduced);
+    useCertificationScramble(reduced,sequence);
   const pageRef = useRef<HTMLElement>(null);
   const [stageIndex, setStageIndex] = useState(0);
   const [stagePickerOpen, setStagePickerOpen] = useState(false);
   const [stageDirection, setStageDirection] = useState(1);
-  const stage = qualityStages[stageIndex]!;
+  const currentStage=Math.min(stageIndex,Math.max(qualityStages.length-1,0));
+  const stage = qualityStages[currentStage];
   const previousStage = qualityStages.findLastIndex(
-    (item, index) => item !== null && index < stageIndex,
+    (item, index) => item !== null && index < currentStage,
   );
   const nextStage = qualityStages.findIndex(
-    (item, index) => item !== null && index > stageIndex,
+    (item, index) => item !== null && index > currentStage,
   );
   const selectStage = (index: number) => {
     if (!qualityStages[index]) return;
@@ -693,7 +510,7 @@ export default function QualityPage() {
     return () => observer.disconnect();
   }, [pageRef]);
   return (
-    <main
+    <main data-content-page="quality"
       ref={pageRef}
       className={`${qualityResponsive} quality-page font-sans [html:has(&)]:[overflow-x:clip] [body:has(&)]:[overflow-x:clip] [--quality-unit:clamp(0.833333px,_0.0694444444vw,_1.777778px)] [--quality-header-offset:97px] [width:100%] [min-height:100svh] [margin-top:calc(-1_*_var(--quality-header-offset))] [background:#f7fbff] [letter-spacing:-0.04em] max-xl:[--quality-unit:1px] max-md:[background:linear-gradient(180deg,_#f7fbff,_transparent_580px),_linear-gradient(110deg,_#e2f1ff,_#c8e4ff_65%,_#e5f3ff)] [font-weight:410]! [font-stretch:125%]! [font-variation-settings:'wght'_410,_'wdth'_125]! [font-optical-sizing:auto]`}
     >
@@ -703,7 +520,7 @@ export default function QualityPage() {
       >
         <div className="quality-scene [.quality-page_&]:[--quality-scene-unit:0.0694444444vw] [.quality-page_&]:[position:absolute] [.quality-page_&]:[z-index:0] [.quality-page_&]:[top:0] [.quality-page_&]:[left:0] [.quality-page_&]:[width:100%] [.quality-page_&]:[aspect-ratio:4168_/_2443] max-md:[.quality-page_&]:[--quality-scene-unit:min(0.125vw,_0.5px)] max-md:[.quality-page_&]:[top:180px] max-md:[.quality-page_&]:[left:50%] max-md:[.quality-page_&]:[width:min(180%,_720px)] max-md:[.quality-page_&]:[transform:translateX(-67.2222%)]">
           <Image
-            src="/quality/kalite-yonetimi.webp"
+            src={hero.images.background}
             alt="Three ascending white certification pillars with blue glass surfaces"
             fill
             unoptimized
@@ -719,7 +536,7 @@ export default function QualityPage() {
               aria-hidden="true"
             >
               <Image
-                src="/quality/ISO.png"
+                src={[hero.images.iso1,hero.images.iso2,hero.images.iso3][index]}
                 alt=""
                 width={210}
                 height={208}
@@ -732,16 +549,14 @@ export default function QualityPage() {
           ))}
           <div className="quality-certification-badge [.quality-page_&]:[position:absolute] [.quality-page_&]:[z-index:2] [.quality-page_&]:[top:70.8%] [.quality-page_&]:[left:75.4%] [.quality-page_&]:[display:flex]! [.quality-page_&]:[align-items:center] [.quality-page_&]:[gap:calc(8_*_var(--quality-scene-unit))] [.quality-page_&]:[width:calc(225_*_var(--quality-scene-unit))] [.quality-page_&]:[min-height:calc(47_*_var(--quality-scene-unit))] [.quality-page_&]:[padding-top:calc(6_*_var(--quality-scene-unit))] [.quality-page_&]:[padding-right:calc(10_*_var(--quality-scene-unit))] [.quality-page_&]:[padding-bottom:calc(6_*_var(--quality-scene-unit))] [.quality-page_&]:[padding-left:calc(10_*_var(--quality-scene-unit))] [.quality-page_&]:[border:0.25px_solid_#fff] [.quality-page_&]:[border-radius:calc(8_*_var(--quality-scene-unit))] [.quality-page_&]:[background:#ffffff26] [.quality-page_&]:[backdrop-filter:blur(12px)] [.quality-page_&]:[color:#4687b8]! [.quality-page_&]:[font-size:calc(12_*_var(--quality-scene-unit))]! [.quality-page_&]:[line-height:1.12]! [.quality-page_&_img]:[flex-shrink:0] [.quality-page_&_img]:[width:calc(34_*_var(--quality-scene-unit))] [.quality-page_&_img]:[height:auto] max-md:[.quality-page_&]:[left:50%] max-md:[.quality-page_&]:[top:84%] max-md:[.quality-page_&]:[width:270px] max-md:[.quality-page_&]:[min-height:56px] max-md:[.quality-page_&]:[gap:10px] max-md:[.quality-page_&]:[padding-top:8px] max-md:[.quality-page_&]:[padding-right:12px] max-md:[.quality-page_&]:[padding-bottom:8px] max-md:[.quality-page_&]:[padding-left:12px] max-md:[.quality-page_&]:[border-radius:10px] max-md:[.quality-page_&]:[font-size:12px]! max-md:[.quality-page_&_img]:[width:36px] max-md:[.quality-page_&]:[line-height:1.12]! max-md:[.quality-page_&]:[background:#ffffff40] max-sm:[.quality-page_&]:[width:235px] max-sm:[.quality-page_&]:[font-size:11px]!">
             <Image
-              src="/quality/Frame%202398.png"
+              src={hero.images.badgeIcon}
               alt=""
               width={160}
               height={157}
               sizes="34px"
             />
             <span>
-              TÜV NORD • TÜRKAK
-              <br className="quality-badge-break [.quality-page_&]:[display:none]! max-md:[.quality-page_&]:[display:block]!" />{" "}
-              • TSE • CE
+              {hero.badge}
             </span>
           </div>
         </div>
@@ -749,7 +564,7 @@ export default function QualityPage() {
         <div className="quality-introduction [.quality-page_&_h1_>_span]:[display:block]! [.quality-page_&]:[position:absolute] [.quality-page_&]:[z-index:2] [.quality-page_&]:[top:calc(190_*_var(--quality-unit))] [.quality-page_&]:[left:calc(120_*_var(--quality-unit))] [.quality-page_&]:[max-width:calc(560_*_var(--quality-unit))] [.quality-page_&_h1]:[margin-top:0] [.quality-page_&_h1]:[margin-right:0] [.quality-page_&_h1]:[margin-bottom:0] [.quality-page_&_h1]:[margin-left:0] [.quality-page_&_h1]:[color:#005eff]! [.quality-page_&_h1]:[font-size:calc(80_*_var(--quality-unit))]! [.quality-page_&_h1]:[font-weight:410]! [.quality-page_&_h1]:[line-height:1]! [.quality-page_&_h1]:[letter-spacing:-0.04em] [.quality-page_&_>_p]:[width:calc(440_*_var(--quality-unit))] [.quality-page_&_>_p]:[max-width:100%] [.quality-page_&_>_p]:[margin-top:calc(30_*_var(--quality-unit))] [.quality-page_&_>_p]:[margin-right:0] [.quality-page_&_>_p]:[margin-bottom:0] [.quality-page_&_>_p]:[margin-left:0] [.quality-page_&_>_p]:[color:#9eb7d0]! [.quality-page_&_>_p]:[font-size:calc(15_*_var(--quality-unit))]! [.quality-page_&_>_p]:[line-height:1]! max-xl:[.quality-page_&]:[top:170px] max-xl:[.quality-page_&]:[left:7%] max-xl:[.quality-page_&]:[max-width:47%] max-xl:[.quality-page_&_h1]:[font-size:clamp(44px,_5.5vw,_66px)]! max-xl:[.quality-page_&_>_p]:[width:360px] max-xl:[.quality-page_&_>_p]:[font-size:14px]! max-xl:[.quality-page_&_>_p]:[line-height:1.2]! max-md:[.quality-page_&]:[top:130px] max-md:[.quality-page_&]:[left:24px] max-md:[.quality-page_&]:[max-width:calc(100%_-_48px)] max-md:[.quality-page_&_h1]:[font-size:clamp(24px,_6.7vw,_36px)]! max-md:[.quality-page_&_>_p]:[width:340px] max-md:[.quality-page_&_>_p]:[margin-top:22px] max-md:[.quality-page_&_>_p]:[font-size:14px]! max-md:[.quality-page_&_h1]:[line-height:1]! max-md:[.quality-page_&_h1_>_span:nth-child(-n+2)]:[display:inline]! max-md:[.quality-page_&_h1_>_span:first-child::after]:[content:'_'] max-md:[.quality-page_&_>_p]:[display:none]!">
           <motion.h1
             id="quality-title"
-            aria-label="Quality Management Certifications"
+            aria-label={hero.heading.title}
             initial={reduced ? false : "hidden"}
             animate="visible"
             variants={{
@@ -762,9 +577,9 @@ export default function QualityPage() {
               },
             }}
           >
-            {heroWords.map((word) => (
+            {heroWords.map((word,wordIndex) => (
               <span
-                key={word}
+                key={wordIndex}
                 aria-hidden="true"
                 className="block overflow-hidden pb-[0.09em] -mb-[0.09em]"
               >
@@ -791,13 +606,14 @@ export default function QualityPage() {
                     },
                   }}
                 >
-                  {word === "Certifications" ? (
+                  {wordIndex === heroWords.length-1 ? (
                     <span className="relative inline-block whitespace-nowrap align-baseline">
                       <span className="invisible" aria-hidden="true">
-                        Certifications
+                        {word}
                       </span>
                       <span
                         className="absolute inset-0 whitespace-nowrap"
+                        data-content-layout-ignore
                         aria-hidden="true"
                       >
                         {certificationLabel}
@@ -816,8 +632,7 @@ export default function QualityPage() {
             ))}
           </motion.h1>
           <motion.p {...qualityHeroEnter(reduced, 0.8, 22)}>
-            Quality standards verified and audited by international independent
-            certification bodies from design to dispatch.
+            {hero.heading.description}
           </motion.p>
         </div>
 
@@ -833,7 +648,7 @@ export default function QualityPage() {
             <motion.article
               {...qualityReveal("up", index * 0.085, reduced, 0.22)}
               className="quality-card [container-type:inline-size] [.quality-page_&]:[position:relative] [.quality-page_&]:[isolation:isolate] [.quality-page_&]:[min-width:0] [.quality-page_&]:[min-height:calc(185_*_var(--quality-unit))] [.quality-page_&]:[overflow:hidden] [.quality-page_&]:[padding-top:calc(18_*_var(--quality-unit))] [.quality-page_&]:[padding-right:calc(25_*_var(--quality-unit))] [.quality-page_&]:[padding-bottom:calc(18_*_var(--quality-unit))] [.quality-page_&]:[padding-left:calc(25_*_var(--quality-unit))] [.quality-page_&]:[border:0.5px_solid_#f7f7f7] [.quality-page_&]:[border-radius:calc(30_*_var(--quality-unit))] [.quality-page_&]:[background:#ffffff26] [.quality-page_&]:[backdrop-filter:blur(14px)] [.quality-page_&]:[box-shadow:inset_0_1px_15px_#ffffff26,_0_8px_24px_#4274a30a] [.quality-page_&]:[transition:box-shadow_450ms_cubic-bezier(0.22,_1,_0.36,_1),_border-color_450ms_cubic-bezier(0.22,_1,_0.36,_1)] [.quality-page_&::before]:[content:''] [.quality-page_&::before]:[position:absolute] [.quality-page_&::before]:[z-index:-1] [.quality-page_&::before]:[top:0] [.quality-page_&::before]:[right:0] [.quality-page_&::before]:[bottom:0] [.quality-page_&::before]:[left:0] [.quality-page_&::before]:[border-radius:inherit] [.quality-page_&::before]:[background:linear-gradient(180deg,_#ffffff2e_0%,_#a3c8fa73_45%,_#4084ffe6_100%)] [.quality-page_&::before]:[opacity:0] [.quality-page_&::before]:[transition:opacity_450ms_cubic-bezier(0.22,_1,_0.36,_1)] [.quality-page_&_h2]:[margin-top:0] [.quality-page_&_h2]:[margin-right:0] [.quality-page_&_h2]:[margin-bottom:calc(12_*_var(--quality-unit))] [.quality-page_&_h2]:[margin-left:0] [.quality-page_&_h2]:[color:#4687b8]! [.quality-page_&_h2]:[font-size:calc(20_*_var(--quality-unit))]! [.quality-page_&_h2]:[font-weight:410]! [.quality-page_&_h2]:[line-height:1]! [.quality-page_&_h2]:[letter-spacing:-0.04em] [.quality-page_&[data-highlighted='true']::before]:[opacity:1] [.quality-page_&[data-highlighted='true']]:[border-color:#ffffffcc] [.quality-page_&[data-highlighted='true']]:[box-shadow:inset_0_1px_15px_#ffffff26,_0_10px_30px_#005eff26] [@media(hover:_hover)_and_(pointer:_fine)]:[.quality-page_&:hover::before]:[opacity:1] [@media(hover:_hover)_and_(pointer:_fine)]:[.quality-page_&:hover]:[border-color:#ffffffcc] [@media(hover:_hover)_and_(pointer:_fine)]:[.quality-page_&:hover]:[box-shadow:inset_0_1px_15px_#ffffff26,_0_10px_30px_#005eff26] max-md:[.quality-page_&]:[min-height:155px] max-md:[.quality-page_&]:[padding-top:20px] max-md:[.quality-page_&]:[padding-right:22px] max-md:[.quality-page_&]:[padding-bottom:20px] max-md:[.quality-page_&]:[padding-left:22px] max-md:[.quality-page_&_h2]:[font-size:17px]! max-md:[.quality-page_&]:[background:#ffffff33] max-md:[.quality-page_&]:[box-shadow:inset_0_0_28px_#ffffff40,_0_10px_25px_#0d579212] max-md:[.quality-page_&:nth-child(1)]:[order:4] max-md:[.quality-page_&_h2]:[margin-bottom:10px] max-md:[.quality-page_&[data-highlighted='true']_h2]:[color:#f7f7f7]! motion-reduce:[.quality-page_&]:[transition:none] motion-reduce:[.quality-page_&::before]:[transition:none]"
-              key={card.value}
+              key={card.id}
               aria-labelledby={`quality-card-${index}-title`}
             >
               <p className="quality-card-value [font-size:min(30px,18cqw)]! md:[font-size:min(calc(36_*_var(--quality-unit)),18cqw)]! [.quality-page_&]:[margin-top:0] [.quality-page_&]:[margin-right:0] [.quality-page_&]:[margin-bottom:calc(10_*_var(--quality-unit))] [.quality-page_&]:[margin-left:0] [.quality-page_&]:[color:#0d5792]! [.quality-page_&]:[font-size:calc(36_*_var(--quality-unit))]! [.quality-page_&]:[line-height:1]! [.quality-page_&]:[white-space:nowrap] max-md:[.quality-page_&]:[font-size:30px]! max-md:[.quality-page_&]:[margin-bottom:7px]">
@@ -858,11 +673,7 @@ export default function QualityPage() {
               id="quality-inspection-title"
               {...qualityReveal("left", 0.05, reduced, 0.25)}
             >
-              5-Stage Zero-Defect
-              <br />
-              Quality Inspection &amp;
-              <br />
-              Verification Journey
+              {imCopyLines(inspection.heading.title,["5-Stage Zero-Defect","Quality Inspection &","Verification Journey"]).map((line,index)=><span className="block" key={index}>{line}</span>)}
             </motion.h2>
             <div className="quality-inspection-intro [.quality-page_&]:[padding-top:6px] [.quality-page_&_>_p]:[margin-top:38px] [.quality-page_&_>_p]:[margin-right:0] [.quality-page_&_>_p]:[margin-bottom:0] [.quality-page_&_>_p]:[margin-left:0] [.quality-page_&_>_p]:[color:#000]! [.quality-page_&_>_p]:[font-size:15px]! [.quality-page_&_>_p]:[line-height:1]! max-md:[.quality-page_&_>_p]:[max-width:349px] max-md:[.quality-page_&_>_p]:[margin-top:24px] max-md:[.quality-page_&_>_p]:[line-height:1.2]! max-md:[.quality-page_&_>_p]:[font-size:13px]!">
               <div
@@ -877,7 +688,7 @@ export default function QualityPage() {
                   aria-controls="quality-stage-options"
                   onClick={() => setStagePickerOpen(!stagePickerOpen)}
                 >
-                  Select a Stage to Explore
+                  {inspection.selectText}
                 </button>
                 {stagePickerOpen && (
                   <div
@@ -901,13 +712,12 @@ export default function QualityPage() {
                 )}
               </div>
               <motion.p {...qualityReveal("right", 0.16, reduced, 0.25)}>
-                Rigorous tolerances and digital verification from ingot
-                spectrometry to dynamic balancing and final test certificates.
+                {inspection.heading.description}
               </motion.p>
             </div>
           </div>
 
-          <motion.div
+          {stage&&<motion.div
             {...qualityReveal("up", 0.12, reduced, 0.11)}
             className="quality-inspection-slider [.quality-page_&]:[position:relative] [.quality-page_&]:[height:520px] [.quality-page_&]:[overflow:hidden] [.quality-page_&]:[border-radius:30px] [.quality-page_&]:[background:#222] max-md:[.quality-page_&]:[height:auto] max-md:[.quality-page_&]:[min-height:760px] max-md:[.quality-page_&]:[border-radius:22px] max-md:[.quality-page_&]:[background:#141a20]"
             role="region"
@@ -942,8 +752,8 @@ export default function QualityPage() {
                 </span>
                 <h3>
                   {stage.titleLines
-                    ? stage.titleLines.map((line) => (
-                        <span key={line}>{line}</span>
+                    ? stage.titleLines.map((line,lineIndex) => (
+                        <span key={lineIndex}>{line}</span>
                       ))
                     : stage.title}
                 </h3>
@@ -952,12 +762,12 @@ export default function QualityPage() {
                 </p>
                 <div className="quality-stage-equipment [.quality-page_&]:[margin-top:30px] [.quality-page_&_p]:[margin-top:0] [.quality-page_&_p]:[margin-right:0] [.quality-page_&_p]:[margin-bottom:0] [.quality-page_&_p]:[margin-left:0] [.quality-page_&_p]:[color:#9eb7d0]! [.quality-page_&_p]:[font-size:15px]! [.quality-page_&_p]:[line-height:1.12]! [.quality-page_&_ul]:[display:grid]! [.quality-page_&_ul]:[gap:10px] [.quality-page_&_ul]:[padding-top:0] [.quality-page_&_ul]:[padding-right:0] [.quality-page_&_ul]:[padding-bottom:0] [.quality-page_&_ul]:[padding-left:0] [.quality-page_&_ul]:[margin-top:18px] [.quality-page_&_ul]:[margin-right:0] [.quality-page_&_ul]:[margin-bottom:0] [.quality-page_&_ul]:[margin-left:0] [.quality-page_&_ul]:[list-style:none] [.quality-page_&_li]:[display:flex]! [.quality-page_&_li]:[align-items:center] [.quality-page_&_li]:[gap:10px] [.quality-page_&_li]:[color:#f7f7f7]! [.quality-page_&_li]:[font-size:11px]! [.quality-page_&_li]:[line-height:1.12]! [.quality-page_&_svg]:[flex-shrink:0] [.quality-page_&_svg]:[color:#00ff26]! max-md:[.quality-page_&]:[margin-top:36px] max-md:[.quality-page_&_p]:[font-size:12px]! max-md:[.quality-page_&_li]:[font-size:9px]! max-md:[.quality-page_&_li]:[gap:8px]">
                   <p className="quality-stage-equipment-label [.quality-page_.quality-stage-equipment_&]:[margin-bottom:12px] [.quality-page_.quality-stage-equipment_&]:[color:#00ff26]! [.quality-page_.quality-stage-equipment_&]:[font-size:10px]! max-md:[.quality-page_.quality-stage-equipment_&]:[font-size:8px]!">
-                    TESTING METROLOGY &amp; EQUIPMENT
+                    {stage.equipmentLabel}
                   </p>
                   <p>{stage.equipment}</p>
                   <ul>
-                    {stage.checks.map((check) => (
-                      <li key={check}>
+                    {stage.checks.map((check,checkIndex) => (
+                      <li key={checkIndex}>
                         <LuShieldCheck size={24} aria-hidden="true" />
                         <span>{check}</span>
                       </li>
@@ -967,10 +777,10 @@ export default function QualityPage() {
               </div>
               <div className="quality-stage-footer [.quality-page_&]:[position:absolute] [.quality-page_&]:[z-index:1] [.quality-page_&]:[left:35px] [.quality-page_&]:[right:35px] [.quality-page_&]:[bottom:30px] [.quality-page_&]:[display:flex]! [.quality-page_&]:[align-items:end] [.quality-page_&]:[justify-content:space-between] [.quality-page_&]:[gap:30px] max-xl:[.quality-page_&]:[align-items:start] max-md:[.quality-page_&]:[position:relative] max-md:[.quality-page_&]:[top:auto] max-md:[.quality-page_&]:[right:auto] max-md:[.quality-page_&]:[bottom:auto] max-md:[.quality-page_&]:[left:auto] max-md:[.quality-page_&]:[padding-top:120px] max-md:[.quality-page_&]:[padding-right:22px] max-md:[.quality-page_&]:[padding-bottom:35px] max-md:[.quality-page_&]:[padding-left:22px] max-md:[.quality-page_&]:[flex-direction:column] max-md:[.quality-page_&]:[gap:30px]">
                 <div className="quality-stage-standards [.quality-page_&]:[display:flex]! [.quality-page_&]:[align-items:center] [.quality-page_&]:[gap:14px] [.quality-page_&]:[min-width:0] [.quality-page_&_>_span]:[color:#9eb7d0]! [.quality-page_&_>_span]:[font-size:9px]! [.quality-page_&_>_span]:[white-space:nowrap] [.quality-page_&_ul]:[display:flex]! [.quality-page_&_ul]:[flex-wrap:wrap] [.quality-page_&_ul]:[gap:10px] [.quality-page_&_ul]:[margin-top:0] [.quality-page_&_ul]:[margin-right:0] [.quality-page_&_ul]:[margin-bottom:0] [.quality-page_&_ul]:[margin-left:0] [.quality-page_&_ul]:[padding-top:0] [.quality-page_&_ul]:[padding-right:0] [.quality-page_&_ul]:[padding-bottom:0] [.quality-page_&_ul]:[padding-left:0] [.quality-page_&_ul]:[list-style:none] [.quality-page_&_li]:[padding-top:7px] [.quality-page_&_li]:[padding-right:12px] [.quality-page_&_li]:[padding-bottom:7px] [.quality-page_&_li]:[padding-left:12px] [.quality-page_&_li]:[border:1px_solid_#9eb7d0] [.quality-page_&_li]:[border-radius:9px] [.quality-page_&_li]:[color:#9eb7d0]! [.quality-page_&_li]:[font-size:10px]! [.quality-page_&_li]:[line-height:1.12]! max-xl:[.quality-page_&]:[flex-direction:column] max-xl:[.quality-page_&]:[align-items:start] max-xl:[.quality-page_&]:[gap:10px] max-md:[.quality-page_&]:[gap:24px] max-md:[.quality-page_&_li]:[font-size:9px]! max-md:[.quality-page_&_li]:[padding-top:7px] max-md:[.quality-page_&_li]:[padding-right:10px] max-md:[.quality-page_&_li]:[padding-bottom:7px] max-md:[.quality-page_&_li]:[padding-left:10px]">
-                  <span>APPLIED STANDARTS</span>
+                  <span>{stage.standardsLabel}</span>
                   <ul>
-                    {stage.standards.map((standard) => (
-                      <li key={standard}>{standard}</li>
+                    {stage.standards.map((standard,standardIndex) => (
+                      <li key={standardIndex}>{standard}</li>
                     ))}
                   </ul>
                 </div>
@@ -982,7 +792,7 @@ export default function QualityPage() {
             <div className="quality-stage-arrows [.quality-page_&]:[position:absolute] [.quality-page_&]:[z-index:2] [.quality-page_&]:[top:30px] [.quality-page_&]:[right:35px] [.quality-page_&]:[display:flex]! [.quality-page_&]:[gap:20px] [.quality-page_&_button]:[display:grid]! [.quality-page_&_button]:[place-items:center] [.quality-page_&_button]:[padding-top:0] [.quality-page_&_button]:[padding-right:0] [.quality-page_&_button]:[padding-bottom:0] [.quality-page_&_button]:[padding-left:0] [.quality-page_&_button]:[width:24px] [.quality-page_&_button]:[height:24px] [.quality-page_&_button]:[border:0] [.quality-page_&_button]:[background:transparent] [.quality-page_&_button]:[color:#9eb7d0]! [.quality-page_&_button]:[cursor:pointer] [.quality-page_&_button]:[transition:color_250ms_ease,_transform_250ms_ease] [.quality-page_&_svg]:[width:24px] [.quality-page_&_svg]:[height:24px] [.quality-page_&_svg]:[stroke-width:3px] [.quality-page_&_button:disabled]:[opacity:0.45] [.quality-page_&_button:disabled]:[cursor:not-allowed] [.quality-page_&_button:not(:disabled):hover]:[color:#fff]! [.quality-page_&_button:not(:disabled):hover]:[transform:scale(1.1)] max-md:[.quality-page_&]:[top:420px] max-md:[.quality-page_&]:[right:auto] max-md:[.quality-page_&]:[left:22px] max-md:[.quality-page_&]:[gap:20px] max-md:[.quality-page_&_button]:[width:34px] max-md:[.quality-page_&_button]:[height:34px] max-md:[.quality-page_&_svg]:[width:30px] max-md:[.quality-page_&_svg]:[height:30px] max-md:[.quality-page_&_svg]:[stroke-width:2px]">
               <button
                 type="button"
-                aria-label="Previous inspection stage"
+                aria-label={inspection.previousLabel}
                 disabled={previousStage < 0}
                 onClick={() => selectStage(previousStage)}
               >
@@ -990,14 +800,14 @@ export default function QualityPage() {
               </button>
               <button
                 type="button"
-                aria-label="Next inspection stage"
+                aria-label={inspection.nextLabel}
                 disabled={nextStage < 0}
                 onClick={() => selectStage(nextStage)}
               >
                 <LuArrowRight aria-hidden="true" />
               </button>
             </div>
-          </motion.div>
+          </motion.div>}
         </div>
       </section>
 

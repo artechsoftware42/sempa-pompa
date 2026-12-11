@@ -1,8 +1,13 @@
 "use client";
+import HumanVerification from "@/components/security/HumanVerification";
+import {FORM_SECURITY_COPY} from "@/lib/content/form-security";
+import {useCareerSiteKey} from "./CareerData";
+import {SiteAnchor} from "@/components/routing/SiteLink";
+
 
 import Image from "next/image";
 import ApplyButton from "@/components/ui/ApplyButton";
-import Link from "next/link";
+import Link from "@/components/routing/SiteLink";
 import {
   AnimatePresence,
   motion,
@@ -25,14 +30,12 @@ import {
   FiCheck,
   FiFileText,
   FiLinkedin,
-  FiMail,
   FiMapPin,
   FiSearch,
-  FiSend,
-  FiUploadCloud,
   FiX,
 } from "react-icons/fi";
-import { menuItems } from "@/lib/navigation";
+import {useCareer,useCareerLocale} from "./CareerData";
+import {filterCareerPositions,careerApplicationOptions,careerSelectionText,type CareerPosition} from "@/lib/content/career";
 import NewsletterSubscription from "@/components/newsletter/NewsletterSubscription";
 import useRepeatingTitle from "@/components/ui/useRepeatingTitle";
 
@@ -81,135 +84,12 @@ function reveal(
   };
 }
 
-type CareerPosition = {
-  id: string;
-
-  title: string;
-
-  department: string;
-
-  employmentType: string;
-
-  location: string;
-
-  keywords: string[];
-};
-
-// Frontend sample vacancies. Replace this array when the vacancies API is connected.
-const positions: CareerPosition[] = [
-  {
-    id: "hydraulic-design",
-    title: "Senior Hydraulic Design & CFD Simulation Engineer",
-    department: "Engineering & R&D",
-    employmentType: "Full-time",
-    location: "Konya",
-    keywords: ["CFD", "fluid dynamics", "design", "research"],
-  },
-
-  {
-    id: "mechanical-design",
-    title: "Mechanical Design Engineer",
-    department: "Engineering & R&D",
-    employmentType: "Full-time",
-    location: "Konya",
-    keywords: ["CAD", "product development", "pumps"],
-  },
-
-  {
-    id: "production-engineer",
-    title: "Production Planning Engineer",
-    department: "Production",
-    employmentType: "Full-time",
-    location: "Konya",
-    keywords: ["manufacturing", "operations", "planning"],
-  },
-
-  {
-    id: "export-sales",
-    title: "Regional Export Sales Specialist",
-    department: "Sales & Export",
-    employmentType: "Full-time",
-    location: "Istanbul",
-    keywords: ["international", "business development", "sales"],
-  },
-
-  {
-    id: "quality-specialist",
-    title: "Quality Assurance Specialist",
-    department: "Quality",
-    employmentType: "Full-time",
-    location: "Konya",
-    keywords: ["testing", "inspection", "quality control"],
-  },
-
-  {
-    id: "hr-specialist",
-    title: "Human Resources Specialist",
-    department: "Human Resources",
-    employmentType: "Part-time",
-    location: "Konya",
-    keywords: ["recruitment", "people", "HR"],
-  },
-
-  {
-    id: "engineering-intern",
-    title: "Engineering & Research Intern",
-    department: "Engineering & R&D",
-    employmentType: "Internship",
-    location: "Konya",
-    keywords: ["student", "graduate", "research", "R&D"],
-  },
-];
-
-const departments = [
-  ...new Set(positions.map((position) => position.department)),
-];
-
-const employmentTypes = [
-  ...new Set(positions.map((position) => position.employmentType)),
-];
-
-const competencies = [
-  "Strategy & Direction Setting",
-  "Embracing Team Power",
-  "Effective Communication",
-
-  "Business Development",
-  "Result Orientation",
-  "Creativity & Entrepreneurship",
-
-  "Self & Team Development",
-  "Adaptability & Change Agility",
-  "Customer Sensitivity",
-];
-
-const educationLevels = [
-  "High School",
-  "Associate Degree",
-  "Bachelor",
-  "Master",
-  "PhD",
-];
-
-const experienceLevels = [
-  "0–1 Year",
-  "1–3 Years",
-  "3–5 Years",
-  "5–10 Years",
-  "10+ Years",
-];
-
-const privacyHref = menuItems
-  .flatMap((item) => item.children ?? [])
-  .find(
-    (item) => item.label === "Law on the Protection of Personal Data",
-  )?.href;
-
 const inputStyle =
   "min-h-11 w-full min-w-0 rounded-lg border border-[#d3e3f2] bg-white px-3.5 py-2.5 text-[12px]! leading-[1.2]! text-[#27272a]! outline-none placeholder:text-[#9eb7d0] shadow-[0_2px_4px_#0d579205] transition-[border-color,box-shadow] duration-250 focus:border-[#005eff] focus:ring-2 focus:ring-[#005eff]/15 aria-invalid:border-red-500 md:min-h-[38px] md:py-2 motion-reduce:transition-none";
 
 const formDropdownStyle =
-  "flex min-h-[44px] w-full min-w-0 cursor-pointer items-center justify-between gap-3 rounded-[12px] border border-[#bdd5e8]/90 bg-[linear-gradient(160deg,rgba(255,255,255,.96),rgba(239,248,255,.82))] px-3.5 py-2.5 text-left text-[12px] leading-[1.2] text-[#27272a] shadow-[inset_0_1px_0_rgba(255,255,255,.95),0_3px_14px_rgba(0,94,255,.055)] outline-none transition-[border-color,box-shadow,background-color] duration-300 hover:border-[#8dbbe3] hover:bg-white focus-visible:border-[#005eff] focus-visible:ring-2 focus-visible:ring-[#005eff]/15";
+  inputStyle.replace("text-[#27272a]!", "text-[#1E293B]!") +
+  " flex cursor-pointer items-center justify-between gap-3 text-left";
 
 // Custom accessible listbox: unlike native <select>, the expanded menu is fully
 // stylable and stays consistent on Chrome, Safari, Windows and mobile.
@@ -351,12 +231,12 @@ function CareerDropdown({
         onKeyDown={handleKeyDown}
         className={
           variant === "filter"
-            ? "group/filter flex h-[27px] max-[639px]:h-[38px] w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-[8px] bg-transparent px-2 text-left text-[11px] font-[410] leading-none text-[#27272a] outline-none transition-colors duration-200 hover:bg-white/35 focus-visible:bg-white/45 focus-visible:ring-2 focus-visible:ring-[#005eff]/25"
+            ? "group/filter flex min-h-[38px] sm:min-h-[27px] w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-[8px] bg-transparent px-2 py-1 text-left text-[16px]! sm:text-[9px]! font-[410] leading-none text-[#27272a] outline-none transition-colors duration-200 hover:bg-white/35 focus-visible:bg-white/45 focus-visible:ring-2 focus-visible:ring-[#005eff]/25"
             : formDropdownStyle
         }
       >
         <span
-          className={`min-w-0 flex-1 truncate ${variant === "form" && !value ? "text-[#91aec8]" : ""}`}
+          className={`min-w-0 flex-1 ${variant === "filter" ? "whitespace-normal [overflow-wrap:anywhere]" : "truncate"} ${variant === "form" ? "text-[#1E293B]" : ""}`}
         >
           {selected?.label ?? label}
         </span>
@@ -369,7 +249,7 @@ function CareerDropdown({
         ) : (
           <span
             aria-hidden="true"
-            className="grid size-7 shrink-0 place-items-center rounded-[8px] border border-white/85 bg-white/65 text-[#005eff] shadow-[0_2px_8px_rgba(0,94,255,.08)]"
+            className="grid size-[15px] shrink-0 place-items-center text-[#64748B]"
           >
             <FiChevronDown
               className={`size-4 transition-transform duration-300 ${open ? "rotate-180" : ""}`}
@@ -456,15 +336,7 @@ type FormErrors = Partial<Record<ApplicationErrorKey, string>>;
 
 const maxFileBytes = 10 * 1024 * 1024;
 
-const allowedMimeTypes: Record<string, string[]> = {
-  pdf: ["application/pdf"],
-
-  doc: ["application/msword"],
-
-  docx: [
-    "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-  ],
-};
+const allowedResumeExtensions=new Set(["pdf","doc","docx"]);
 
 function RequiredMark() {
   return (
@@ -522,6 +394,18 @@ function CareerApplicationForm({
 
   onTargetPositionChange: (id: string) => void;
 }) {
+  const {application:copy,vacancies}=useCareer();
+  const locale=useCareerLocale();
+  const [sending,setSending]=useState(false);
+  const sendLock=useRef(false);
+  const uploadRequest=useRef<{id:string;fingerprint:string}|null>(null);
+  const positions=careerApplicationOptions({application:copy,vacancies}).map(option=>({id:option.id,title:option.label}));
+  const competencyLimit=copy.competencies.maxSelections;
+  const competencies=copy.competencies.options;
+  const educationLevels=copy.education.level.options;
+  const experienceLevels=copy.education.experience.options;
+  const privacyHref=copy.submission.href;
+  const privacyParts=copy.submission.privacyText.split("{link}");
   const [details, setDetails] = useState<ApplicationDetails>(initialDetails);
 
   const [selectedCompetencies, setSelectedCompetencies] = useState<string[]>(
@@ -532,6 +416,7 @@ function CareerApplicationForm({
 
   const [resume, setResume] = useState<File | null>(null);
 
+  const turnstileSiteKey=useCareerSiteKey(),[turnstileToken,setTurnstileToken]=useState(""),[turnstileReset,setTurnstileReset]=useState(0);
   const [privacyAccepted, setPrivacyAccepted] = useState(false);
 
   const [dragging, setDragging] = useState(false);
@@ -543,6 +428,7 @@ function CareerApplicationForm({
   const fileInput = useRef<HTMLInputElement>(null);
 
   const form = useRef<HTMLFormElement>(null);
+  useEffect(()=>{if(!sending)return;const before=(event:BeforeUnloadEvent)=>event.preventDefault();window.addEventListener("beforeunload",before);return()=>window.removeEventListener("beforeunload",before);},[sending]);
 
   function changeDetail(name: keyof ApplicationDetails, value: string) {
     setDetails((previous) => ({ ...previous, [name]: value }));
@@ -559,13 +445,13 @@ function CareerApplicationForm({
       );
 
       setCompetencyMessage("");
-    } else if (selectedCompetencies.length < 3) {
+    } else if (selectedCompetencies.length < competencyLimit) {
       setSelectedCompetencies((previous) => [...previous, value]);
 
       setCompetencyMessage("");
     } else {
       setCompetencyMessage(
-        "You can select up to 3 competencies. Remove a selection to choose another.",
+        careerSelectionText(copy.competencies.limitError,competencyLimit),
       );
     }
 
@@ -583,16 +469,15 @@ function CareerApplicationForm({
 
     const extension = file.name.split(".").pop()?.toLowerCase() ?? "";
 
-    if (files.length !== 1) error = "Please select one resume file.";
+    if (files.length !== 1) error = copy.resume.oneFileError;
     else if (
-      !allowedMimeTypes[extension] ||
-      (file.type && !allowedMimeTypes[extension].includes(file.type))
+      !allowedResumeExtensions.has(extension)
     )
-      error = "Please upload a PDF, DOC, or DOCX file.";
+      error = copy.resume.typeError;
     else if (file.size === 0)
-      error = "This file is empty. Please choose your resume again.";
+      error = copy.resume.emptyError;
     else if (file.size > maxFileBytes)
-      error = "Your resume must be 10 MB or smaller.";
+      error = copy.resume.sizeError;
 
     if (!error) setResume(file);
 
@@ -601,20 +486,20 @@ function CareerApplicationForm({
     if (fileInput.current) fileInput.current.value = "";
   }
 
-  function submitApplication(event: FormEvent<HTMLFormElement>) {
+  async function submitApplication(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if(sendLock.current)return;
 
     const nextErrors: FormErrors = {};
 
     if (
-      !positions.some((position) => position.id === targetPosition) &&
-      targetPosition !== "general-talent"
+      !positions.some((position) => position.id === targetPosition)
     )
       nextErrors.targetPosition =
-        "Please select a position or the General Talent Database.";
+        copy.target.error;
 
     if (details.fullName.trim().length < 2)
-      nextErrors.fullName = "Please enter your full name.";
+      nextErrors.fullName = copy.personal.fullName.error;
 
     const digits = details.phone.replace(/\D/g, "");
 
@@ -623,35 +508,36 @@ function CareerApplicationForm({
       digits.length < 10 ||
       digits.length > 15
     )
-      nextErrors.phone = "Please enter a valid phone number with 10–15 digits.";
+      nextErrors.phone = copy.personal.phone.error;
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(details.email.trim()))
-      nextErrors.email = "Please enter a valid email address.";
+      nextErrors.email = copy.personal.email.error;
 
     if (details.portfolio.trim()) {
       try {
         const url = new URL(details.portfolio.trim());
 
         if (!["https:", "http:"].includes(url.protocol))
-          nextErrors.portfolio = "Please enter an http:// or https:// URL.";
+          nextErrors.portfolio = copy.education.portfolio.protocolError;
       } catch {
         nextErrors.portfolio =
-          "Please enter a complete URL, including https://.";
+          copy.education.portfolio.urlError;
       }
     }
 
-    if (!resume) nextErrors.resume = "Please upload your resume.";
+    if(selectedCompetencies.length>competencyLimit){setCompetencyMessage(careerSelectionText(copy.competencies.limitError,competencyLimit));return;}
+    if (!resume) nextErrors.resume = copy.resume.missingError;
     else if (errors.resume) nextErrors.resume = errors.resume;
 
     if (!privacyAccepted)
       nextErrors.privacy =
-        "Please agree to the Privacy Policy before continuing.";
+        copy.submission.privacyError;
 
     setErrors(nextErrors);
 
     if (Object.keys(nextErrors).length > 0) {
       setFeedback(
-        "Please check the highlighted fields. Your application has not been sent.",
+        copy.submission.validationError,
       );
 
       form.current
@@ -661,11 +547,24 @@ function CareerApplicationForm({
       return;
     }
 
-    // Future API integration receives { targetPosition, ...details, competencies: selectedCompetencies, resume, privacyAccepted } here.
-    // Keep all draft fields intact until a real backend confirms receipt.
-    setFeedback(
-      "Your profile is ready. Online application submission is not enabled yet; no information or file has been sent or saved.",
-    );
+    if(!resume)return;
+    if(!turnstileToken){setFeedback(FORM_SECURITY_COPY[locale].required);return;}
+    const fingerprint=JSON.stringify({details,targetPosition,selectedCompetencies,locale,file:[resume.name,resume.size,resume.lastModified]});
+    if(uploadRequest.current?.fingerprint!==fingerprint)uploadRequest.current={id:crypto.randomUUID(),fingerprint};
+    const body=new FormData();
+    for(const [key,value] of Object.entries(details))body.set(key,value);
+    body.set("targetPosition",targetPosition);body.set("competencies",JSON.stringify(selectedCompetencies));body.set("privacyAccepted",String(privacyAccepted));body.set("locale",locale);body.set("requestId",uploadRequest.current.id);body.set("resume",resume);
+    sendLock.current=true;setSending(true);setFeedback("");
+    try{
+      const response=await fetch("/api/career/applications",{method:"POST",headers:{"x-turnstile-token":turnstileToken,"x-form-locale":locale},body});
+      if(!response.headers.get("content-type")?.includes("application/json"))throw new Error(copy.submission.errorMessage);
+      const data=await response.json();
+      if(!response.ok){if(data.fields)setErrors(data.fields);throw new Error(data.error??copy.submission.errorMessage);}
+      setPrivacyAccepted(false);setResume(null);setDetails(initialDetails);setSelectedCompetencies([]);setCompetencyMessage("");setErrors({});
+      if(fileInput.current)fileInput.current.value="";
+      setFeedback(copy.submission.readyMessage);
+    }catch(error){setFeedback(error instanceof Error?error.message:copy.submission.errorMessage);}
+    finally{sendLock.current=false;setSending(false);setTurnstileToken("");setTurnstileReset(value=>value+1);}
   }
 
   function fieldProps(name: keyof ApplicationDetails) {
@@ -690,40 +589,40 @@ function CareerApplicationForm({
 
   return (
     <form
+      aria-busy={sending}
       ref={form}
       noValidate
       onSubmit={submitApplication}
-      aria-label="Career application"
-      className="min-w-0 space-y-7 rounded-[24px] border border-white/85 bg-[linear-gradient(145deg,rgba(255,255,255,.78),rgba(244,250,255,.85))] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,.92),0_20px_60px_rgba(13,87,146,.09)] backdrop-blur-[22px] max-md:rounded-[18px] max-md:p-5 md:p-9"
+      aria-label={copy.heading.title}
+      className="min-w-0 space-y-7 rounded-[24px] border border-white/85 bg-[linear-gradient(180deg,rgba(255,255,255,.12)_0px,rgba(225,239,255,.24)_140px,rgba(244,250,255,.42)_320px)] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,.92),0_20px_60px_rgba(13,87,146,.09)] backdrop-blur-[22px] max-md:rounded-[18px] max-md:p-5 md:p-9"
     >
-      <fieldset className={sectionStyle}>
+      <fieldset disabled={sending} className={sectionStyle}>
         <legend className={`${legendStyle} w-full`}>
           <span className="flex items-center justify-between gap-4">
             <span>
-              1. TARGET POSITION <RequiredMark />
+              1. {copy.target.title} <RequiredMark />
             </span>
             <span className="text-[11px] font-[410] text-[#9eb7d0]">
-              Tekil Açık Rol
+              {copy.target.help}
             </span>
           </span>
         </legend>
 
         <label htmlFor="career-target-position" className="sr-only">
-          Target Position
+          {copy.target.title}
         </label>
 
         <CareerDropdown
           id="career-target-position"
           name="targetPosition"
-          label="Target Position"
+          label={copy.target.title}
           value={targetPosition}
           options={[
-            { value: "", label: "Select an open position" },
+            { value: "", label: copy.target.placeholder },
             ...positions.map((position) => ({
               value: position.id,
               label: position.title,
             })),
-            { value: "general-talent", label: "General Talent Database" },
           ]}
           onChange={(value) => {
             onTargetPositionChange(value);
@@ -740,10 +639,10 @@ function CareerApplicationForm({
         />
         {targetPosition && (
           <p className="mt-2 text-[11px] leading-[1.35] text-[#597c9c]">
-            Selected position:{" "}
+            {copy.target.selectedLabel}{" "}
             <span className="font-[540] text-[#0d5792]">
               {positions.find((position) => position.id === targetPosition)
-                ?.title ?? "General Talent Database"}
+                ?.title ?? ""}
             </span>
           </p>
         )}
@@ -758,22 +657,22 @@ function CareerApplicationForm({
         )}
       </fieldset>
 
-      <fieldset className={sectionStyle}>
+      <fieldset disabled={sending} className={sectionStyle}>
         <legend className={legendStyle}>
-          2. PERSONAL & CONTACT DETAILS <RequiredMark />
+          2. {copy.personal.title} <RequiredMark />
         </legend>
 
         <div className="grid gap-4 md:grid-cols-2">
           <FormField
             name="fullName"
-            label="Full Name"
+            label={copy.personal.fullName.label}
             required
             error={errors.fullName}
           >
             <input
               {...fieldProps("fullName")}
               autoComplete="name"
-              placeholder="e.g. John Doe"
+              placeholder={copy.personal.fullName.placeholder}
               required
               maxLength={160}
             />
@@ -781,7 +680,7 @@ function CareerApplicationForm({
 
           <FormField
             name="email"
-            label="Email Address"
+            label={copy.personal.email.label}
             required
             error={errors.email}
           >
@@ -789,7 +688,7 @@ function CareerApplicationForm({
               {...fieldProps("email")}
               type="email"
               autoComplete="email"
-              placeholder="ad.soyad@example.com"
+              placeholder={copy.personal.email.placeholder}
               required
               maxLength={254}
             />
@@ -797,7 +696,7 @@ function CareerApplicationForm({
 
           <FormField
             name="phone"
-            label="Phone Number"
+            label={copy.personal.phone.label}
             required
             error={errors.phone}
           >
@@ -805,63 +704,63 @@ function CareerApplicationForm({
               {...fieldProps("phone")}
               type="tel"
               autoComplete="tel"
-              placeholder="+90 (5XX) XXX XX XX"
+              placeholder={copy.personal.phone.placeholder}
               required
               maxLength={30}
             />
           </FormField>
 
-          <FormField name="city" label="Current City">
+          <FormField name="city" label={copy.personal.city.label}>
             <input
               {...fieldProps("city")}
               autoComplete="address-level2"
-              placeholder="City of residence"
+              placeholder={copy.personal.city.placeholder}
               maxLength={120}
             />
           </FormField>
         </div>
       </fieldset>
 
-      <fieldset className={sectionStyle}>
-        <legend className={legendStyle}>3. EDUCATION & EXPERIENCE</legend>
+      <fieldset disabled={sending} className={sectionStyle}>
+        <legend className={legendStyle}>3. {copy.education.title}</legend>
 
         <div className="grid gap-4 md:grid-cols-3">
-          <FormField name="education" label="Education Level">
+          <FormField name="education" label={copy.education.level.label}>
             <CareerDropdown
               id="career-education"
               name="education"
-              label="Education Level"
+              label={copy.education.level.label}
               value={details.education}
               options={[
-                { value: "", label: "Select education level" },
+                { value: "", label: copy.education.level.placeholder },
                 ...educationLevels.map((level) => ({
-                  value: level,
-                  label: level,
+                  value: level.id,
+                  label: level.label,
                 })),
               ]}
               onChange={(value) => changeDetail("education", value)}
             />
           </FormField>
 
-          <FormField name="school" label="University / School">
+          <FormField name="school" label={copy.education.school.label}>
             <input
               {...fieldProps("school")}
-              placeholder="University or school name"
+              placeholder={copy.education.school.placeholder}
               maxLength={200}
             />
           </FormField>
 
-          <FormField name="experience" label="Experience Years">
+          <FormField name="experience" label={copy.education.experience.label}>
             <CareerDropdown
               id="career-experience"
               name="experience"
-              label="Experience Years"
+              label={copy.education.experience.label}
               value={details.experience}
               options={[
-                { value: "", label: "Select experience" },
+                { value: "", label: copy.education.experience.placeholder },
                 ...experienceLevels.map((level) => ({
-                  value: level,
-                  label: level,
+                  value: level.id,
+                  label: level.label,
                 })),
               ]}
               onChange={(value) => changeDetail("experience", value)}
@@ -871,7 +770,7 @@ function CareerApplicationForm({
           <div className="md:col-span-3">
             <FormField
               name="portfolio"
-              label="LinkedIn / Portfolio URL"
+              label={copy.education.portfolio.label}
               error={errors.portfolio}
             >
               <div className="relative">
@@ -882,7 +781,7 @@ function CareerApplicationForm({
                 <input
                   {...fieldProps("portfolio")}
                   type="url"
-                  placeholder="https://linkedin.com/in/your-profile"
+                  placeholder={copy.education.portfolio.placeholder}
                   className={`${inputStyle} pl-10`}
                   maxLength={2000}
                 />
@@ -893,25 +792,26 @@ function CareerApplicationForm({
       </fieldset>
 
       <fieldset
+        disabled={sending}
         className={sectionStyle}
-        aria-describedby="career-competency-help"
+        aria-describedby={competencyMessage?"career-competency-help":undefined}
       >
         <legend className={`${legendStyle} w-full`}>
           <span className="flex items-center justify-between gap-4">
-            <span>4. YOUR TOP SEMPA COMPETENCIES (SELECT UP TO 3)</span>
+            <span>4. {copy.competencies.title}<span className="ml-2 text-[11px] font-normal text-[#597c9c]">{careerSelectionText(copy.competencies.selectionText,competencyLimit)}</span></span>
             <span className="shrink-0 rounded bg-[#f7f7f7] px-2 py-1 text-[11px] font-[410] text-[#597c9c]">
-              {selectedCompetencies.length}/3
+              {careerSelectionText(copy.competencies.counterText,competencyLimit,selectedCompetencies.length)}
             </span>
           </span>
         </legend>
 
         <div className="grid gap-4 md:grid-cols-2 md:gap-2.5 lg:grid-cols-3">
-          {competencies.map((value) => (
+          {competencies.map(({id:value,label}) => (
             <label
               key={value}
               className={`flex min-h-12 cursor-pointer items-center justify-between gap-3 rounded-lg border p-3 text-[11px] leading-[1.2] transition-colors duration-250 md:min-h-10 ${selectedCompetencies.includes(value) ? "border-[#005eff]/40 bg-[#005eff]/8 text-[#0d5792]" : "border-[#d3e3f2]/70 bg-white/70 text-[#597c9c] hover:bg-white"}`}
             >
-              <span>{value}</span>
+              <span>{label}</span>
 
               <input
                 type="checkbox"
@@ -925,23 +825,12 @@ function CareerApplicationForm({
           ))}
         </div>
 
-        <p
-          id="career-competency-help"
-          role="status"
-          className={
-            competencyMessage
-              ? "mt-3 text-[12px] leading-[1.3] text-[#0d5792]"
-              : "sr-only"
-          }
-        >
-          {competencyMessage ||
-            `${selectedCompetencies.length}/3 competencies selected.`}
-        </p>
+        {competencyMessage&&<p id="career-competency-help" role="status" className="mt-3 text-[12px] leading-[1.3] text-[#0d5792]">{competencyMessage}</p>}
       </fieldset>
 
-      <fieldset className={sectionStyle}>
+      <fieldset disabled={sending} className={sectionStyle}>
         <legend className={legendStyle}>
-          5. UPLOAD RESUME / CV <RequiredMark />
+          5. {copy.resume.title} <RequiredMark />
         </legend>
 
         <div
@@ -967,21 +856,18 @@ function CareerApplicationForm({
             className="flex min-h-[190px] cursor-pointer flex-col items-start justify-center gap-3 px-8 py-6 text-left text-[14px] leading-[1.1] text-[#597c9c] focus-within:ring-2 focus-within:ring-[#005eff] md:min-h-[150px] md:items-center md:p-6 md:text-center md:text-[13px] md:leading-[1.3]"
           >
             <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#e4ebf3]">
-              <FiUploadCloud
-                aria-hidden="true"
-                className="h-5 w-5 text-[#597c9c]"
-              />
+              <Image src={copy.images.resumeIcon} alt="" width={20} height={20} unoptimized className="h-5 w-5 object-contain"/>
             </span>
 
             <span className="text-[#27272a]">
-              Click to upload your CV or drag and drop here
+              {copy.resume.prompt}
             </span>
 
             <span
               id="career-resume-help"
               className="text-[11px] text-[#9eb7d0]"
             >
-              PDF preferred · DOC / DOCX accepted · Maximum 10 MB
+              {copy.resume.help}
             </span>
 
             <input
@@ -1016,7 +902,7 @@ function CareerApplicationForm({
 
             <button
               type="button"
-              aria-label="Remove resume"
+              aria-label={copy.resume.removeLabel}
               onClick={() => {
                 setResume(null);
                 setErrors((previous) => ({ ...previous, resume: undefined }));
@@ -1040,18 +926,18 @@ function CareerApplicationForm({
         )}
       </fieldset>
 
-      <fieldset className="min-w-0">
+      <fieldset disabled={sending} className="min-w-0">
         <legend className={legendStyle}>
-          6. BRIEF COVER LETTER / YOUR AMBITIONS
+          6. {copy.letter.title}
         </legend>
 
         <label htmlFor="career-coverLetter" className="sr-only">
-          Brief Cover Letter
+          {copy.letter.label}
         </label>
 
         <textarea
           {...fieldProps("coverLetter")}
-          placeholder="Share your motivations, technical interests, and why you wish to contribute to Sempa..."
+          placeholder={copy.letter.placeholder}
           rows={4}
           maxLength={5000}
           className={`${inputStyle} min-h-[110px]! resize-y`}
@@ -1060,13 +946,15 @@ function CareerApplicationForm({
 
       <div>
         <label className="flex min-h-11 cursor-pointer items-center gap-3 text-[12px] leading-[1.4] text-[#597c9c]">
-          <input
+          <span className="relative flex h-4 w-4 shrink-0"><input
+            disabled={sending}
             name="privacy"
             type="checkbox"
             required
             checked={privacyAccepted}
             onChange={(event) => {
               setPrivacyAccepted(event.target.checked);
+              setTurnstileToken("");
               setErrors((previous) => ({ ...previous, privacy: undefined }));
               setFeedback("");
             }}
@@ -1074,25 +962,13 @@ function CareerApplicationForm({
             aria-describedby={
               errors.privacy ? "career-privacy-error" : undefined
             }
-            className="h-4 w-4 shrink-0 cursor-pointer accent-[#005eff]"
-          />
+            className="peer h-4 w-4 shrink-0 cursor-pointer appearance-none rounded-xs border border-[#9eb7d0] bg-white checked:border-[#005eff] checked:bg-[#005eff] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#005eff]"
+          /><Image src={copy.images.privacyIcon} alt="" width={14} height={14} unoptimized className="pointer-events-none absolute inset-0 m-auto hidden h-3.5 w-3.5 object-contain peer-checked:block"/></span>
 
           <span>
-            I have read the{" "}
-            {privacyHref ? (
-              <Link
-                href={privacyHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[#0d5792]! underline! underline-offset-2"
-              >
-                Personal Data Notice
-              </Link>
-            ) : (
-              "Personal Data Notice"
-            )}{" "}
-            and consent to the processing of my application data for Sempa
-            recruitment evaluations.
+            {privacyParts[0]}{!copy.submission.privacyText.includes("{link}")&&" "}
+            <Link href={privacyHref} target="_blank" rel="noopener noreferrer" className="text-[#0d5792]! underline! underline-offset-2">{copy.submission.linkText}</Link>
+            {privacyParts.slice(1).join("{link}")}
           </span>
         </label>
 
@@ -1105,25 +981,23 @@ function CareerApplicationForm({
           </p>
         )}
 
+        {privacyAccepted&&<div className="mt-6 min-w-0"><HumanVerification enabled={privacyAccepted} action="career" siteKey={turnstileSiteKey} locale={locale} resetKey={turnstileReset} onTokenChange={setTurnstileToken}/></div>}
         <div className="mt-7 flex flex-col items-center justify-between gap-5 border-t border-[#9eb7d0]/15 pt-6 sm:flex-row sm:items-center">
-          <a
-            href="mailto:insankaynaklari@sempapompa.com"
+          <SiteAnchor
+            href={"mailto:"+copy.submission.email}
             className="flex min-w-0 items-center gap-2 text-[12px] text-[#597c9c]! [overflow-wrap:anywhere]"
           >
-            <FiMail className="h-4 w-4 shrink-0" aria-hidden="true" />{" "}
-            insankaynaklari@sempapompa.com
-          </a>
+            <Image src={copy.images.contactIcon} alt="" width={16} height={16} unoptimized className="h-4 w-4 shrink-0 object-contain"/>{" "}
+            {copy.submission.email}
+          </SiteAnchor>
 
           <button
             type="submit"
-            disabled={!privacyAccepted}
+            disabled={!privacyAccepted||!turnstileToken||sending}
             className="group/submit inline-flex min-h-11 cursor-pointer items-center justify-center gap-3 rounded-lg border border-[#005eff] bg-[#005eff] px-7 py-3 text-[12px]! leading-[1.2]! text-white! shadow-[0_5px_20px_#005eff25] transition-[background-color,border-color,color,box-shadow,transform] duration-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-transparent hover:bg-[#f7f7f7] hover:text-[#005eff]! hover:shadow-[0_9px_25px_rgba(0,94,255,0.17)] active:translate-y-0 focus-visible:border-transparent focus-visible:bg-[#f7f7f7] focus-visible:text-[#005eff]! focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#005eff] disabled:pointer-events-none disabled:opacity-50 motion-reduce:transform-none motion-reduce:transition-none"
           >
-            <FiSend
-              aria-hidden="true"
-              className="h-4 w-4 transition-transform duration-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/submit:translate-x-0.5 group-hover/submit:-translate-y-0.5 motion-reduce:transition-none"
-            />{" "}
-            Submit Application
+            <Image src={copy.images.submitIcon} alt="" width={16} height={16} unoptimized className="h-4 w-4 object-contain brightness-0 invert transition-transform duration-[450ms] group-hover/submit:translate-x-0.5 group-hover/submit:-translate-y-0.5 group-hover/submit:brightness-100 group-hover/submit:invert-0 motion-reduce:transition-none"/>{" "}
+            {sending?copy.submission.sendingMessage:copy.submission.button.text}
           </button>
         </div>
 
@@ -1139,36 +1013,11 @@ function CareerApplicationForm({
   );
 }
 
-// The role list is demo data supplied with the original component.
-// Descriptions are display summaries, not additional live job postings.
-const roleDescriptions: Record<string, string> = {
-  "hydraulic-design":
-    "Seeking a senior engineer to drive hydraulic design and numerical flow simulations (CFD) for next-generation high-efficiency centrifugal and split-case pumps in our certified R&D Center.",
-  "mechanical-design":
-    "Contribute to mechanical design and product development, from CAD modeling and technical drawings to engineering improvements across pump systems.",
-  "production-engineer":
-    "Support production planning, manufacturing coordination and efficient workshop operations for precision-engineered pump products.",
-  "export-sales":
-    "Work with international customers and partners, supporting regional export relationships, sales processes and business development.",
-  "quality-specialist":
-    "Support product quality through inspection, testing, documentation and continuous improvement in manufacturing processes.",
-  "hr-specialist":
-    "Support recruitment, people operations and employee experience across teams and departments.",
-  "engineering-intern":
-    "Gain practical experience by supporting engineering research, technical analysis and development projects alongside the team.",
-};
-
 const searchInputStyle =
-  "h-[25px] w-full min-w-0 appearance-none rounded-[7px] border border-white/85 bg-white/95 py-0 pl-[29px] pr-2 text-[10px] min-[640px]:text-[9px] tracking-[-0.025em] leading-none text-[#31577b] shadow-[0_3px_13px_rgba(0,94,255,.14)] outline-none transition-[box-shadow,border-color] duration-300 placeholder:text-[#99b9d5] focus:border-[#8cc2ff] focus:shadow-[0_3px_16px_rgba(0,94,255,.22)] max-[639px]:h-[38px] max-[639px]:text-[12px]";
+  "h-[38px] sm:h-[25px] w-full min-w-0 appearance-none rounded-[7px] border border-white/85 bg-white/95 py-0 pl-[29px] pr-2 text-[16px]! sm:text-[9px]! tracking-[-0.025em] leading-none text-[#31577b] shadow-[0_3px_13px_rgba(0,94,255,.14)] outline-none transition-[box-shadow,border-color] duration-300 placeholder:text-[#99b9d5] focus:border-[#8cc2ff] focus:shadow-[0_3px_16px_rgba(0,94,255,.22)]";
 
 const blueOrb =
   "grid size-8 shrink-0 place-items-center rounded-full bg-[linear-gradient(155deg,#0877ff_0%,#005eff_54%,#001ba8_100%)] text-white shadow-[0_0_18px_rgba(0,94,255,.36),0_5px_15px_rgba(0,42,155,.14)]";
-
-const careerTitle = [
-  "Our Strength is People,",
-  "Our Horizon the World:",
-  "Shape Your Career at Sempa",
-];
 
 function JobRow({
   position,
@@ -1185,15 +1034,10 @@ function JobRow({
   index: number;
   reduced: boolean;
 }) {
-  const contentId = `career-role-content-${position.id}`;
-  const departmentLabel =
-    position.department === "Engineering & R&D"
-      ? "R&D and Engineering Center"
-      : position.department;
-  const locationLabel =
-    position.department === "Engineering & R&D" && position.location === "Konya"
-      ? "Konya / HQ R&D Center"
-      : `${position.location} / Sempa`;
+  const {vacancies}=useCareer();
+  const contentId=`career-role-content-${position.id}`;
+  const departmentLabel=position.department;
+  const locationLabel=position.location;
 
   return (
     <motion.li
@@ -1272,12 +1116,18 @@ function JobRow({
                   </span>
                 </div>
                 <p className="my-6 max-w-[550px] text-[13px] leading-[1.22] text-[#27323d] md:my-7 md:text-[14px]">
-                  {roleDescriptions[position.id]}
+                  {position.description}
                 </p>
                 <ApplyButton
-                  label="Apply"
-                  type="button"
-                  onClick={() => onApply(position.id)}
+                  label={vacancies.button.text}
+                  href={vacancies.button.href||"/career#career-application"}
+                  onClick={(event:React.MouseEvent<HTMLAnchorElement>)=>{
+                    if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+                    const target=new URL(vacancies.button.href||"/career#career-application",window.location.href);
+                    if(target.origin===window.location.origin&&target.pathname==="/career"&&target.hash==="#career-application"){
+                      event.preventDefault();onApply(position.id);
+                    }
+                  }}
                   width={120}
                   height={43}
                   fontSize={15}
@@ -1292,33 +1142,23 @@ function JobRow({
 }
 
 export default function CareerPage() {
+  const {hero,vacancies,application:applicationCopy}=useCareer();
+  const positions=vacancies.positions;
+  const departments=[...new Set(positions.map(position=>position.department))];
+  const employmentTypes=[...new Set(positions.map(position=>position.employmentType))];
+  const careerTitle=[hero.heading.title];
   const heading = useRepeatingTitle(1100);
   const reduced = useReducedMotion() ?? false;
   const [query, setQuery] = useState("");
   const [department, setDepartment] = useState("");
   const [employmentType, setEmploymentType] = useState("");
   const [targetPosition, setTargetPosition] = useState("");
-  const [expandedId, setExpandedId] = useState<string | null>(
-    "hydraulic-design",
-  );
+  const [expandedId, setExpandedId] = useState<string | null>(null);
   const application = useRef<HTMLElement>(null);
 
-  const search = query.trim().toLocaleLowerCase("en");
-  const matchingPositions = positions.filter(
-    (position) =>
-      (!department || position.department === department) &&
-      (!employmentType || position.employmentType === employmentType) &&
-      (!search ||
-        [
-          position.title,
-          position.location,
-          position.department,
-          ...position.keywords,
-        ]
-          .join(" ")
-          .toLocaleLowerCase("en")
-          .includes(search)),
-  );
+  const activeDepartment=departments.includes(department)?department:"";
+  const activeEmploymentType=employmentTypes.includes(employmentType)?employmentType:"";
+  const matchingPositions=filterCareerPositions(positions,query,activeDepartment,activeEmploymentType);
 
   function applyFor(id: string) {
     setTargetPosition(id);
@@ -1338,26 +1178,27 @@ export default function CareerPage() {
   return (
     <main
       data-header-underlay
-      className="-mt-[var(--site-header-height,97px)] w-full overflow-x-clip bg-[radial-gradient(ellipse_at_20%_15%,#ffffffd9_0%,transparent_55%),radial-gradient(ellipse_at_95%_60%,#c5e2ff99_0%,transparent_65%),linear-gradient(120deg,#e7f4ff_0%,#d6ebff_48%,#c5e2ff_100%)] px-3 pt-10 pb-32 font-sans text-[#27272a] [font-weight:410] [font-stretch:125%] [font-variation-settings:'wght'_410,'wdth'_125] tracking-[-0.04em] max-md:bg-[linear-gradient(115deg,#e7f4ff_0%,#d6ebff_48%,#c5e2ff_100%)] md:px-8 md:pt-16 lg:pb-40"
+      className="-mt-[var(--site-header-height,97px)] w-full overflow-x-clip bg-[radial-gradient(ellipse_at_20%_15%,#ffffffd9_0%,transparent_55%),radial-gradient(ellipse_at_95%_60%,#c5e2ff99_0%,transparent_65%),linear-gradient(120deg,#e7f4ff_0%,#d6ebff_48%,#c5e2ff_100%)] px-3 pt-10 pb-32 font-sans text-[#27272a] [font-weight:410] [font-stretch:125%] [font-variation-settings:'wght'_410,'wdth'_125] tracking-[-0.04em] max-md:bg-[linear-gradient(115deg,#e7f4ff_0%,#d6ebff_48%,#c5e2ff_100%)] md:px-8 md:pt-16 lg:pb-40 xl:px-0 xl:pt-[6.25vw]"
     >
       <div
         data-header-spacer
         aria-hidden="true"
         className="h-[var(--site-header-height,97px)] shrink-0"
       />
-      <div className="mx-auto max-w-[1200px]">
+      <div className="mx-auto max-w-[1200px] xl:w-5/6 xl:max-w-none xl:[container-type:inline-size]">
+        <div data-career-intro className="xl:w-[1200px] xl:[zoom:calc(100cqw/1200px)]">
         <motion.header
           {...reveal("left", 0, reduced, 0.25)}
-          className="hidden md:mb-24 md:block min-[75rem]:mb-28"
+          className="hidden md:mb-24 md:block xl:mb-[120px]"
         >
           <p className="text-[30px] leading-none text-[#0d5792] md:text-[36px]">
-            Sempa Career
+            {hero.heading.label}
           </p>
         </motion.header>
 
         <section
           aria-labelledby="career-heading"
-          className="relative z-20 grid items-start gap-0 md:grid-cols-2 md:gap-8 min-[75rem]:grid-cols-[minmax(0,390fr)_minmax(0,290fr)_minmax(0,520fr)] min-[75rem]:gap-0"
+          className="relative z-20 grid items-start gap-0 md:grid-cols-2 md:gap-8 xl:grid-cols-[minmax(0,390fr)_minmax(0,290fr)_minmax(0,520fr)] xl:gap-0"
         >
           <motion.div
             {...reveal("left", 0.06, reduced, 0.15)}
@@ -1376,7 +1217,7 @@ export default function CareerPage() {
                     <span key={`${phraseIndex}-${wordIndex}`}>
                       {wordIndex > 0 && " "}
                       <span
-                        className="career-title-word inline-block"
+                        className="career-title-word inline-block max-w-full [overflow-wrap:anywhere]"
                         style={{
                           animationDelay: `${phraseIndex * 200 + wordIndex * 35}ms`,
                         }}
@@ -1401,42 +1242,42 @@ export default function CareerPage() {
             `}</style>
             <motion.p
               {...reveal("up", 0.19, reduced, 0.15)}
-              className="mx-auto mt-6 max-w-[340px] text-[16px] leading-[1.07] text-[#9eb7d0] md:mx-0 md:max-w-[390px] md:text-[20px]"
+              className="mx-auto mt-6 max-w-[340px] text-[16px] leading-[1.07] text-[#9eb7d0] md:mx-0 md:max-w-[390px] md:text-[20px] xl:w-[470px] xl:max-w-none"
             >
-              Browse current opportunities at our Konya 4th OIZ complex,
-              certified R&amp;D Center, and regional export offices.
+              {hero.heading.description}
             </motion.p>
           </motion.div>
 
           <motion.div
             {...reveal("up", 0.08, reduced, 0.12)}
-            className="relative mx-auto mt-12 h-[380px] w-full max-w-[360px] md:mt-0 md:h-[500px] md:max-w-[400px] min-[75rem]:mx-0 min-[75rem]:w-[calc(100%+90px)]"
+            className="relative mx-auto mt-12 h-[380px] w-full max-w-[360px] md:mt-0 md:h-[500px] md:max-w-[400px] xl:mx-0 xl:w-[calc(100%+90px)]"
           >
             <Image
-              src="/career/01.webp"
+              src={hero.images.hero}
+              unoptimized
               alt="Sempa team member standing in front of the blue Sempa symbol"
               fill
               preload
-              sizes="(min-width:1200px) 380px, (min-width:768px) 45vw, 90vw"
+              sizes="(min-width:1280px) 27vw, (min-width:768px) 45vw, 90vw"
               className="object-contain object-top"
             />
           </motion.div>
 
-          <div className="relative z-10 min-w-0 md:col-span-2 min-[75rem]:col-span-1">
+          <div className="relative z-10 min-w-0 md:col-span-2 xl:col-span-1 xl:pt-[14px]">
             <motion.div
               {...reveal("right", 0.08, reduced, 0.15)}
               data-career-filters
-              className="relative z-30 mx-auto grid w-full max-w-[520px] grid-cols-1 items-center gap-1.5 rounded-[12px] border border-white/70 bg-[#f7f7f7]/95 px-[9px] py-[7px] shadow-[0_8px_25px_rgba(0,94,255,.045)] backdrop-blur-[15px] min-[640px]:max-w-none min-[640px]:grid-cols-[minmax(0,1.55fr)_minmax(0,.86fr)_minmax(0,1.03fr)] min-[640px]:gap-2 min-[640px]:py-[7px]"
+              className="relative z-30 mx-auto grid w-full max-w-[520px] grid-cols-1 items-center gap-1.5 rounded-[12px] border border-white/70 bg-[#f7f7f7]/95 px-[9px] py-[7px] shadow-[0_8px_25px_rgba(0,94,255,.045)] backdrop-blur-[15px] sm:max-w-none sm:grid-cols-[minmax(0,1.55fr)_minmax(0,.86fr)_minmax(0,1.03fr)] sm:gap-2 sm:py-[7px]"
             >
               <label className="relative block min-w-0">
-                <span className="sr-only">Search positions</span>
+                <span className="sr-only">{vacancies.filters.searchPlaceholder}</span>
                 <FiSearch
                   aria-hidden="true"
                   className="pointer-events-none absolute left-[8px] top-1/2 size-[13px] -translate-y-1/2 text-[#8aaed0]"
                 />
                 <input
                   type="search"
-                  placeholder="Search job title, keyword or location..."
+                  placeholder={vacancies.filters.searchPlaceholder}
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
                   aria-controls="career-vacancies"
@@ -1444,22 +1285,22 @@ export default function CareerPage() {
                 />
               </label>
               <CareerDropdown
-                label="Department"
-                value={department}
+                label={vacancies.filters.departmentLabel}
+                value={activeDepartment}
                 variant="filter"
                 options={[
-                  { value: "", label: "All Departments" },
+                  { value: "", label: vacancies.filters.allDepartments },
                   ...departments.map((value) => ({ value, label: value })),
                 ]}
                 onChange={setDepartment}
               />
               <CareerDropdown
-                label="Employment Type"
+                label={vacancies.filters.employmentLabel}
                 align="right"
-                value={employmentType}
+                value={activeEmploymentType}
                 variant="filter"
                 options={[
-                  { value: "", label: "All Employment Types" },
+                  { value: "", label: vacancies.filters.allEmploymentTypes },
                   ...employmentTypes.map((value) => ({ value, label: value })),
                 ]}
                 onChange={setEmploymentType}
@@ -1470,9 +1311,9 @@ export default function CareerPage() {
               {...reveal("up", 0.12, reduced, 0.1)}
               role="status"
               aria-live="polite"
-              className="mt-4 mb-6 text-center text-[11px] leading-none text-[#86a9c5] md:mt-3 md:mb-5 md:text-right"
+              className="mt-4 mb-6 text-center text-[11px] leading-none text-[#86a9c5] md:mt-3 md:mb-5 md:text-right xl:mb-3"
             >
-              Listing {matchingPositions.length} Open Positions
+              {vacancies.counter.before} {matchingPositions.length} {vacancies.counter.after}
             </motion.p>
 
             <motion.div
@@ -1480,7 +1321,7 @@ export default function CareerPage() {
               className="mb-3 flex min-h-[64px] items-center justify-between gap-5 rounded-[13px] border border-white/60 bg-[linear-gradient(110deg,rgba(137,192,252,.38),rgba(148,196,254,.52))] px-5 py-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,.6),0_8px_22px_rgba(0,94,255,.08)] backdrop-blur-[22px]"
             >
               <h2 className="text-[17px] leading-[1.1] font-[560] text-[#005eff] [font-variation-settings:'wght'_560,'wdth'_125]">
-                Our Relevant Departments
+                {vacancies.heading.title}
               </h2>
               <span
                 aria-hidden="true"
@@ -1509,13 +1350,14 @@ export default function CareerPage() {
             </ul>
             {matchingPositions.length === 0 && (
               <div className="rounded-[17px] border border-white/70 bg-white/50 p-6 text-[14px] leading-[1.4] text-[#0d5792] backdrop-blur-[14px]">
-                No positions match your search. Try another keyword or filter,
-                or select the General Talent Database below.
+                {vacancies.counter.empty}
               </div>
             )}
           </div>
         </section>
 
+        </div>
+        <div className="mx-auto max-w-[1200px]">
         <section
           ref={application}
           id="career-application"
@@ -1525,10 +1367,11 @@ export default function CareerPage() {
           <div className="grid items-end gap-0 md:grid-cols-[minmax(0,450fr)_minmax(0,750fr)]">
             <motion.div
               {...reveal("left", 0.04, reduced, 0.15)}
-              className="relative mx-auto -mb-8 h-[390px] w-[calc(100%/1.2)] max-w-[380px] md:-mb-12 md:h-[530px] md:w-full md:max-w-[460px]"
+              className="relative mx-auto -mb-8 h-[390px] w-[calc(100%/1.2)] max-w-[380px] md:-mb-24 md:h-[530px] md:w-full md:max-w-[460px] xl:-mb-28"
             >
               <Image
-                src="/career/02.webp"
+                src={applicationCopy.images.team}
+                unoptimized
                 alt="Two Sempa team members"
                 fill
                 sizes="(min-width:1440px) 600px, (min-width:768px) 460px, 90vw"
@@ -1543,21 +1386,17 @@ export default function CareerPage() {
                 id="application-heading"
                 className="mx-auto max-w-[360px] text-[30px] leading-none font-[410] text-[#0d5792] md:mx-0 md:max-w-none md:text-[clamp(30px,3.5vw,50px)]"
               >
-                Submit Your Resume &amp;
-                <br className="hidden min-[75rem]:block" /> Profile to the Sempa
-                Family
+                {applicationCopy.heading.title}
               </h2>
               <p className="mx-auto mt-5 max-w-[340px] text-[15px] leading-[1.07] text-[#9eb7d0] md:mx-0 md:mt-6 md:max-w-[510px]">
-                Select an open vacancy or register in our General Talent
-                Database. You can prepare your application here; online
-                submission will be available once the recruitment system is
-                connected.
+                {applicationCopy.heading.description}
               </p>
             </motion.header>
           </div>
           <motion.div
             {...reveal("up", 0, reduced, 0.07)}
-            className="relative z-10"
+            variants={{...revealVariants, visible:{opacity:1,x:0,y:0,filter:"blur(0px)",transitionEnd:{filter:"none"}}}}
+            className="relative z-10 md:-mt-24"
           >
             <CareerApplicationForm
               targetPosition={targetPosition}
@@ -1572,6 +1411,7 @@ export default function CareerPage() {
         >
           <NewsletterSubscription />
         </motion.div>
+        </div>
       </div>
     </main>
   );

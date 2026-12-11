@@ -1,6 +1,12 @@
 "use client";
+import {SiteAnchor} from "@/components/routing/SiteLink";
+
 
 import Image from "next/image";
+import HumanVerification from "@/components/security/HumanVerification";
+import {FORM_SECURITY_COPY} from "@/lib/content/form-security";
+import {useEService,useEServiceFormContext} from "@/features/digital-pages/DigitalData";
+import {headingLines,type EServiceContent} from "@/lib/content/digital-pages";
 
 import {
   useEffect,
@@ -131,50 +137,7 @@ function revealOnLoad(delay = 0, reduced = false) {
 
 // ============================================================
 
-const FEATURES = [
-  {
-    id: "cloud",
-
-    icon: "/e-service/cloud.webp",
-
-    title: "Sempa Cloud Platform",
-
-    description: "Centralized ticket processing and live status tracking.",
-  },
-
-  {
-    id: "serial",
-
-    icon: "/e-service/qr.webp",
-
-    title: "Product Serial ID",
-
-    description:
-      "Instant access to warranty, hydraulic curve and history by serial number.",
-  },
-
-  {
-    id: "parts",
-
-    icon: "/e-service/shield.webp",
-
-    title: "Original Spare Parts",
-
-    description:
-      "100% genuine factory-certified impellers, shafts and mechanical seals.",
-  },
-
-  {
-    id: "network",
-
-    icon: "/e-service/tool.webp",
-
-    title: "Certified Service Network",
-
-    description:
-      "Rigorously scored, trained and audited technical service teams.",
-  },
-];
+type Feature=EServiceContent["advantages"]["cards"][number]&{icon:string};
 
 // ============================================================
 
@@ -200,7 +163,8 @@ const serviceHeroLineVariants: Variants = {
 };
 
 function ServiceSignalTitle({ reduced }: { reduced: boolean }) {
-  const lines = ["What is Sempa", "e-service Team?"];
+  const {hero}=useEService();
+  const lines=headingLines(hero.heading.title,"What is Sempa");
 
   return (
     <motion.h2
@@ -239,7 +203,7 @@ function FeatureCard({
 
   index,
 }: {
-  feature: (typeof FEATURES)[number];
+  feature: Feature;
 
   index: number;
 }) {
@@ -277,6 +241,8 @@ function FeatureCard({
 // ============================================================
 
 function EServiceHero() {
+ const {hero,advantages}=useEService();
+ const FEATURES=advantages.cards.map(card=>({...card,icon:advantages.images[card.id as keyof typeof advantages.images]}));
   const reduced = useReducedMotion() ?? false;
 
   const [imageUnavailable, setImageUnavailable] = useState(false);
@@ -314,11 +280,11 @@ function EServiceHero() {
           <picture>
             <source
               media="(max-width: 767px)"
-              srcSet="/e-service/e-service%20hero.webp"
+              srcSet={hero.images.background}
             />
 
             <Image
-              src="/e-service/e-service%20hero.webp"
+              src={hero.images.background}
               fill
               preload
               sizes="100vw"
@@ -335,7 +301,7 @@ function EServiceHero() {
         id="service-page-heading"
         className="service-page-title"
       >
-        E-Service
+        {hero.heading.label}
       </motion.h1>
 
       <div className="service-inner">
@@ -343,10 +309,7 @@ function EServiceHero() {
           <ServiceSignalTitle reduced={reduced} />
 
           <motion.p {...revealOnLoad(0.62, reduced)}>
-            Your digital gateway to uninterrupted performance. The Sempa
-            e-service Team provides rapid online technical support, remote
-            troubleshooting, and expert guidance to keep your critical systems
-            running smoothly worldwide.
+            {hero.heading.description}
           </motion.p>
         </div>
 
@@ -461,89 +424,13 @@ type Values = {
   details: string;
 };
 
-const FORM_COPY = {
-  request: {
-    expertiseLabel: "Pump Model / Type",
-
-    expertisePlaceholder: "Örn: TKF-K 100-250, ARS veya Dikey Milli",
-
-    serialLabel: "Serial Number (If available)",
-
-    serialPlaceholder: "Örn: 2024-88421 veya etiket no",
-
-    typeLabel: "Request Type",
-
-    options: [
-      "Breakdown & Urgent Repair",
-
-      "Maintenance Request",
-
-      "Spare Parts Request",
-
-      "Technical Support",
-
-      "Installation & Commissioning",
-
-      "Other",
-    ],
-
-    locationLabel: "City / Plant Location",
-
-    locationPlaceholder: "Örn: Konya, İstanbul, İzmir veya Ülke",
-
-    detailsLabel: "Issue / Request Details",
-
-    detailsPlaceholder:
-      "Describe the issue (vibration, pressure drop, leak, or required part details).",
-
-    notice: "For critical emergencies, call our hotline directly:",
-  },
-
-  network: {
-    expertiseLabel: "Service Expertise / Specialization",
-
-    expertisePlaceholder: "Örn: Pompa bakımı, mekanik onarım veya devreye alma",
-
-    serialLabel: "Certification / Registration No (If available)",
-
-    serialPlaceholder: "Örn: Servis sertifikası veya firma kayıt numarası",
-
-    typeLabel: "Application Type",
-
-    options: [
-      "Authorized Service Partnership",
-
-      "Maintenance & Repair Partner",
-
-      "Installation & Commissioning Partner",
-
-      "Spare Parts Partner",
-
-      "Technical Support Partner",
-
-      "Other",
-    ],
-
-    locationLabel: "Service Region / City",
-
-    locationPlaceholder: "Örn: Konya, İstanbul, İzmir veya hizmet bölgeniz",
-
-    detailsLabel: "Service Network Application Details",
-
-    detailsPlaceholder:
-      "Describe your technical experience, team, facilities and service coverage.",
-
-    notice: "For service network enquiries, call our team directly:",
-  },
-};
-
-function emptyValues(tab: Tab): Values {
+function emptyValues(options:{id:string}[]): Values {
   return {
     expertise: "",
 
     serial: "",
 
-    requestType: FORM_COPY[tab].options[0],
+    requestType: options[0]?.id??"",
 
     location: "",
 
@@ -592,16 +479,19 @@ function formatPhone(value: string) {
 // ============================================================
 
 function RequestTabs({
+  disabled=false,
   activeTab,
 
   onSelect,
 }: {
   activeTab: Tab;
+  disabled?:boolean;
 
   onSelect: (value: Tab) => void;
 }) {
   const reduced = useReducedMotion() ?? false;
 
+  const {service_form}=useEService();
   const tabs: {
     id: Tab;
 
@@ -612,17 +502,17 @@ function RequestTabs({
     {
       id: "request",
 
-      label: "Quick Service Request",
+      label: service_form.request.label,
 
-      icon: "/e-service/arrow.webp",
+      icon: service_form.images.request,
     },
 
     {
       id: "network",
 
-      label: "Join Service Network",
+      label: service_form.network.label,
 
-      icon: "/e-service/puzzle.webp",
+      icon: service_form.images.network,
     },
   ];
 
@@ -637,6 +527,7 @@ function RequestTabs({
         <button
           type="button"
           role="tab"
+          disabled={disabled}
           key={tab.id}
           id={`service-tab-${tab.id}`}
           aria-selected={activeTab === tab.id}
@@ -713,7 +604,7 @@ function ServiceSelect({
 
   value: string;
 
-  options: string[];
+  options: {id:string;label:string}[];
 
   onChange: (name: keyof Values, value: string) => void;
 }) {
@@ -753,7 +644,7 @@ function ServiceSelect({
   const choose = (index: number) => {
     if (!options[index]) return;
 
-    onChange(name, options[index]);
+    onChange(name, options[index].id);
 
     setOpen(false);
   };
@@ -780,7 +671,7 @@ function ServiceSelect({
         aria-labelledby={`${id}-label`}
         aria-activedescendant={open ? `${id}-option-${highlighted}` : undefined}
         onClick={() => {
-          setHighlighted(Math.max(0, options.indexOf(value)));
+          setHighlighted(Math.max(0, options.findIndex(option=>option.id===value)));
 
           setOpen(!open);
         }}
@@ -798,7 +689,7 @@ function ServiceSelect({
 
             const current = open
               ? highlighted
-              : Math.max(0, options.indexOf(value));
+              : Math.max(0, options.findIndex(option=>option.id===value));
 
             setHighlighted(
               event.key === "Home"
@@ -823,7 +714,7 @@ function ServiceSelect({
             choose(highlighted);
           } else if (event.key.length === 1 && event.key !== " ") {
             const index = options.findIndex((option) =>
-              option.toLowerCase().startsWith(event.key.toLowerCase()),
+              option.label.toLowerCase().startsWith(event.key.toLowerCase()),
             );
 
             if (index >= 0) {
@@ -836,7 +727,7 @@ function ServiceSelect({
           }
         }}
       >
-        <span>{value}</span>
+        <span>{options.find(option=>option.id===value)?.label??""}</span>
 
         <FiChevronDown aria-hidden="true" />
       </button>
@@ -850,18 +741,18 @@ function ServiceSelect({
         >
           {options.map((option, index) => (
             <li
-              key={option}
+              key={option.id}
               id={`${id}-option-${index}`}
               role="option"
-              aria-selected={value === option}
+              aria-selected={value === option.id}
               data-highlighted={highlighted === index}
               onPointerDown={(event) => event.preventDefault()}
               onPointerMove={() => setHighlighted(index)}
               onClick={() => choose(index)}
             >
-              <span>{option}</span>
+              <span>{option.label}</span>
 
-              {value === option && <FiCheck aria-hidden="true" />}
+              {value === option.id && <FiCheck aria-hidden="true" />}
             </li>
           ))}
         </ul>
@@ -889,7 +780,7 @@ type FieldProps = {
 
   required?: boolean;
 
-  options?: string[];
+  options?: {id:string;label:string}[];
 
   type?: "text" | "tel";
 
@@ -923,6 +814,7 @@ function FormField({
 
   autoComplete,
 }: FieldProps) {
+  const {common}=useEService().service_form;
   const id = `service-field-${name}`;
 
   return (
@@ -970,7 +862,7 @@ function FormField({
             }
             title={
               type === "tel"
-                ? "Telefon numarasını 05XX XXX XX XX formatında giriniz."
+                ? common.phoneError
                 : undefined
             }
             onChange={(event) =>
@@ -995,10 +887,11 @@ function FormField({
 
 // ============================================================
 
-function SendButton() {
+function SendButton({disabled=false}:{disabled?:boolean}) {
+ const {common}=useEService().service_form;
   return (
-    <button type="submit" className="send-button">
-      <span className="send-label">Send</span>
+    <button type="submit" disabled={disabled} className="send-button disabled:cursor-not-allowed disabled:opacity-50 disabled:pointer-events-none">
+      <span className="send-label">{common.sendText}</span>
 
       <span className="send-orb" aria-hidden="true">
         <FiArrowUpRight strokeWidth={3.2} />
@@ -1014,23 +907,31 @@ function SendButton() {
 // ============================================================
 
 function EServiceRequestSection() {
+ const formCopy=useEService().service_form,common=formCopy.common;
+ const {locale,siteKey}=useEServiceFormContext();
+ const [isSending,setIsSending]=useState(false),[token,setToken]=useState(""),[verificationReset,setVerificationReset]=useState(0);
+ const [submitted,setSubmitted]=useState<Record<Tab,boolean>>({request:false,network:false});
+ const lock=useRef(false),requests=useRef<Record<Tab,{id:string;fingerprint:string}|null>>({request:null,network:null});
   const reduced = useReducedMotion() ?? false;
 
   const [activeTab, setActiveTab] = useState<Tab>("request");
 
   const [forms, setForms] = useState<Record<Tab, Values>>(() => ({
-    request: emptyValues("request"),
+    request: emptyValues(formCopy.request.options),
 
-    network: emptyValues("network"),
+    network: emptyValues(formCopy.network.options),
   }));
 
   const [feedback, setFeedback] = useState("");
 
-  const copy = FORM_COPY[activeTab];
+  const copy = formCopy[activeTab];
 
-  const values = forms[activeTab];
+  const storedValues=forms[activeTab];
+  const values={...storedValues,requestType:copy.options.some(option=>option.id===storedValues.requestType)?storedValues.requestType:copy.options[0]?.id??""};
 
   const update = (name: keyof Values, value: string) => {
+    if(lock.current)return;
+    setSubmitted(previous=>({...previous,[activeTab]:false}));
     setForms((previous) => ({
       ...previous,
 
@@ -1044,18 +945,23 @@ function EServiceRequestSection() {
     setFeedback("");
   };
 
-  function submit(event: FormEvent<HTMLFormElement>) {
+  async function submit(event:FormEvent<HTMLFormElement>){
     event.preventDefault();
-
-    if (!event.currentTarget.reportValidity()) {
-      return;
-    }
-
-    // Backend henüz bağlı değil.
-
-    // Gerçek e-posta veya API isteği yapılmaz.
-
-    setFeedback("Form gönderimi henüz aktif değil. Bilgileriniz gönderilmedi.");
+    if(lock.current||submitted[activeTab]||!event.currentTarget.reportValidity())return;
+    if(!token){setFeedback(FORM_SECURITY_COPY[locale].required);return;}
+    const type=activeTab,fingerprint=JSON.stringify({values,locale,type});
+    if(requests.current[type]?.fingerprint!==fingerprint)requests.current[type]={id:crypto.randomUUID(),fingerprint};
+    const body=new FormData();for(const [name,value] of Object.entries(values))body.set(name,value);
+    body.set("applicationType",type);body.set("requestId",requests.current[type]!.id);
+    lock.current=true;setIsSending(true);setFeedback(common.sendingMessage);
+    try{
+      const response=await fetch("/api/e-service/applications",{method:"POST",headers:{"x-form-locale":locale,"x-turnstile-token":token},body});
+      const result=await response.json();
+      if(!response.ok||result.ok!==true)throw new Error(result.error||common.errorMessage);
+      setSubmitted(previous=>({...previous,[type]:true}));setForms(previous=>({...previous,[type]:emptyValues(formCopy[type].options)}));
+      requests.current[type]=null;setToken("");setFeedback(common.successMessage);
+    }catch(error){setFeedback(error instanceof Error?error.message:common.errorMessage);setToken("");setVerificationReset(value=>value+1);}
+    finally{lock.current=false;setIsSending(false);}
   }
 
   return (
@@ -1066,10 +972,11 @@ function EServiceRequestSection() {
       <div className="request-inner">
         <RequestTabs
           activeTab={activeTab}
+          disabled={isSending}
           onSelect={(tab) => {
-            setActiveTab(tab);
-
-            setFeedback("");
+            if(lock.current||tab===activeTab)return;
+            setActiveTab(tab);setToken("");setVerificationReset(value=>value+1);
+            setFeedback(submitted[tab]?common.successMessage:"");
           }}
         />
 
@@ -1078,7 +985,8 @@ function EServiceRequestSection() {
           role="tabpanel"
           aria-labelledby={`service-tab-${activeTab}`}
         >
-          <form className="request-form" noValidate onSubmit={submit}>
+          <form className="request-form" aria-busy={isSending} noValidate onSubmit={submit} onInvalid={event=>{const input=event.target as HTMLInputElement;if(input.validity.valueMissing)input.setCustomValidity(common.requiredError);}} onInput={event=>{const input=event.target;if(input instanceof HTMLInputElement||input instanceof HTMLTextAreaElement)input.setCustomValidity("");}}>
+            <fieldset disabled={isSending} className="contents">
             <motion.div
               {...reveal("left", 0.04, reduced, true)}
               className="form-row two"
@@ -1131,8 +1039,8 @@ function EServiceRequestSection() {
             >
               <FormField
                 name="contact"
-                label="Contact Person"
-                placeholder="Adınız Soyadınız"
+                label={common.contactLabel}
+                placeholder={common.contactPlaceholder}
                 autoComplete="name"
                 required
                 value={values.contact}
@@ -1141,8 +1049,8 @@ function EServiceRequestSection() {
 
               <FormField
                 name="company"
-                label="Company Name"
-                placeholder="Örn: XYZ Sanayi A.Ş."
+                label={common.companyLabel}
+                placeholder={common.companyPlaceholder}
                 autoComplete="organization"
                 value={values.company}
                 onChange={update}
@@ -1150,8 +1058,8 @@ function EServiceRequestSection() {
 
               <FormField
                 name="phone"
-                label="Phone Number"
-                placeholder="05XX XXX XX XX"
+                label={common.phoneLabel}
+                placeholder={common.phonePlaceholder}
                 autoComplete="tel-national"
                 type="tel"
                 required
@@ -1179,22 +1087,27 @@ function EServiceRequestSection() {
               {...reveal("up", 0.02, reduced, true)}
               className="form-footer"
             >
-              <p>
+              <p className="min-w-0 flex-1">
                 <FiAlertTriangle aria-hidden="true" />
 
                 <span>
-                  {copy.notice} <a href="tel:4446413">444 6 413.</a>
+                  {copy.notice} <SiteAnchor href={"tel:"+copy.supportPhone.replace(/[^+\d]/g,"")}>{copy.supportPhone}</SiteAnchor>
                 </span>
               </p>
 
-              <SendButton />
+              <div className="service-submit-actions flex w-full min-w-0 flex-col items-stretch gap-4 lg:w-auto lg:flex-row lg:items-center lg:gap-5 lg:shrink-0">
+                <div className="w-full min-w-0 lg:w-[330px]">
+                  <HumanVerification siteKey={siteKey} locale={locale} action="e-service" enabled={!submitted[activeTab]} resetKey={verificationReset} onTokenChange={setToken}/>
+                </div>
+                <SendButton disabled={isSending||!token||submitted[activeTab]}/>
+              </div>
             </motion.div>
+            </fieldset>
 
             <p
               className="form-feedback"
               role="status"
               aria-live="polite"
-              lang="tr"
             >
               {feedback}
             </p>
@@ -1212,6 +1125,7 @@ function EServiceRequestSection() {
 // ============================================================
 
 function ClosingTextMotion() {
+ const {closing}=useEService();
   const root = useRef<HTMLDivElement>(null);
 
   const reduced = useReducedMotion() ?? false;
@@ -1303,10 +1217,8 @@ function ClosingTextMotion() {
     <div ref={root}>
       <UncompromisingPerformance
         wideDescription
-        titleLines={["if we stop,", "life stops!"]}
-        description={
-          "Water is the lifeblood of the world, and our pumps are its beating heart.\nWe ensure uninterrupted flow for cities, industries, and critical systems 24/7."
-        }
+        titleLines={headingLines(closing.heading.title,"if we stop,")}
+        description={closing.heading.description}
       />
     </div>
   );
@@ -1358,7 +1270,7 @@ export default function EServicePage() {
   }, []);
 
   return (
-    <main ref={pageRef} className="e-service-page">
+    <main data-content-page="e-service" ref={pageRef} className="e-service-page">
       <style>{serviceStyles}</style>
 
       <EServiceHero />

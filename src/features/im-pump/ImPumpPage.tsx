@@ -1,10 +1,14 @@
 "use client";
 import Image from "next/image";
+import {useImPump} from "./ImPumpData";
+import {imCopyLines} from "@/lib/content/im-pump";
+import {IM_PUMP_DEFAULTS} from "@/lib/content/digital-pages";
 import HomeElasticGallery from "@/features/home/product/HomeElasticGallery";
 import NewsletterSubscription from "@/components/newsletter/NewsletterSubscription";
 import useViewportVideo from "@/components/media/useViewportVideo";
 import useRepeatingTitle from "@/components/ui/useRepeatingTitle";
 import {
+  useMemo,
   useCallback,
   useEffect,
   useLayoutEffect,
@@ -18,11 +22,9 @@ import {
   FiArrowRight,
   FiArrowUpRight,
   FiCheck,
-  FiCpu,
   FiImage,
   FiShield,
 } from "react-icons/fi";
-import { IoDiamondOutline, IoFingerPrintOutline } from "react-icons/io5";
 import {
   motion,
   useReducedMotion,
@@ -82,8 +84,7 @@ function imHeroEnter(reduced: boolean, delay: number, y = 22) {
   };
 }
 // The neon title and water ring are part of the supplied video artwork.
-const HERO_VIDEO = "/im-pump/im-pump-hero.webm";
-const SCROLL_VIDEO = "/im-pump/scroll-down.webm";
+
 
 /** Keep the existing video artwork ready, but only play around the viewport. */
 function useDecorativeVideo() {
@@ -92,6 +93,7 @@ function useDecorativeVideo() {
   return videoRef;
 }
 function HeroBackgroundVideo() {
+ const {hero}=useImPump();
   const videoRef = useDecorativeVideo();
   return (
     <div
@@ -109,13 +111,14 @@ function HeroBackgroundVideo() {
         tabIndex={-1}
         className="h-full w-full object-cover object-top"
       >
-        <source src={HERO_VIDEO} type="video/webm" />
+        <source src={hero.videos.background} />
       </video>
       <div className="im-pump-video-fade absolute inset-x-0 bottom-0 [.im-pump-page_&]:[height:calc(40_*_var(--im-pump-unit))] [.im-pump-page_&]:[background:linear-gradient(transparent,_#141a32aa)]" />
     </div>
   );
 }
 function HeroPhilosophyBadge() {
+ const {hero}=useImPump();const badge=imCopyLines(hero.badge,["I'M PUMP TECHNOLOGY ·","THE SEMPA ENGINEERING PHILOSOPHY"]);
   return (
     <div className="im-pump-badge absolute left-1/2 z-10 flex -translate-x-1/2 items-center rounded-[8px] border-[0.25px] border-white/40 bg-white/15 text-[#F7F7F7] backdrop-blur-[8px] [.im-pump-page_&]:[top:calc(273_*_var(--im-pump-x-unit)_-_800_*_(var(--im-pump-x-unit)_-_var(--im-pump-unit)))] [.im-pump-page_&]:[width:calc(351_*_var(--im-pump-unit))] [.im-pump-page_&]:[height:calc(47.42_*_var(--im-pump-unit))] [.im-pump-page_&]:[padding-top:calc(7_*_var(--im-pump-unit))] [.im-pump-page_&]:[padding-right:calc(16_*_var(--im-pump-unit))] [.im-pump-page_&]:[padding-bottom:calc(7_*_var(--im-pump-unit))] [.im-pump-page_&]:[padding-left:calc(16_*_var(--im-pump-unit))] [.im-pump-page_&]:[gap:calc(12_*_var(--im-pump-unit))] max-[768px]:[.im-pump-page_&]:[top:clamp(450px,_120vw,_840px)] max-[768px]:[.im-pump-page_&]:[width:186px] max-[768px]:[.im-pump-page_&]:[height:80px] max-[768px]:[.im-pump-page_&]:[padding-top:8px] max-[768px]:[.im-pump-page_&]:[padding-right:16px] max-[768px]:[.im-pump-page_&]:[padding-bottom:8px] max-[768px]:[.im-pump-page_&]:[padding-left:16px] max-[768px]:[.im-pump-page_&]:[gap:12px]">
       <span
@@ -141,8 +144,8 @@ function HeroPhilosophyBadge() {
         </svg>
       </span>
       <p className="im-pump-badge-text [.im-pump-page_&]:[font-size:calc(12_*_var(--im-pump-unit))]! [.im-pump-page_&]:[line-height:1.05]! [.im-pump-page_&]:[letter-spacing:-0.04em] max-[768px]:[.im-pump-page_&]:[font-size:12px]! [font-weight:410]! [font-stretch:125%]! [font-variation-settings:'wght'_410,_'wdth'_125]! [font-optical-sizing:auto]">
-        <span className="block">I&apos;M PUMP TECHNOLOGY ·</span>
-        <span className="block">THE SEMPA ENGINEERING PHILOSOPHY</span>
+        <span className="block">{badge[0]}</span>
+        <span className="block">{badge[1]}</span>
       </p>
     </div>
   );
@@ -194,20 +197,21 @@ function PixelHeadingWords({
 }
 
 function HeroIntroduction() {
+ const {hero}=useImPump();const lines=imCopyLines(hero.title,["Every Pump is a Mechanical Product; But Every","Pump Produced by Sempa is a Commitment"]);
   const title = useRepeatingTitle(2900);
   return (
     <div className="im-pump-introduction absolute inset-x-0 z-10 mx-auto text-center [.im-pump-page_&]:[top:calc(699_*_var(--im-pump-unit))] [.im-pump-page_&]:[width:calc(732_*_var(--im-pump-unit))] [.im-pump-page_&]:[max-width:calc(100%_-_48px)] max-[768px]:[.im-pump-page_&]:[position:absolute] max-[768px]:[.im-pump-page_&]:[top:0] max-[768px]:[.im-pump-page_&]:[width:100%] max-[768px]:[.im-pump-page_&]:[max-width:none] max-[768px]:[.im-pump-page_&]:[padding-top:0] max-[768px]:[.im-pump-page_&]:[padding-right:0] max-[768px]:[.im-pump-page_&]:[padding-bottom:0] max-[768px]:[.im-pump-page_&]:[padding-left:0]">
       <h1
         ref={title}
-        aria-label="Every Pump is a Mechanical Product; But Every Pump Produced by Sempa is a Commitment"
+        aria-label={hero.title}
         id="im-pump-heading"
         className="im-pump-heading text-[#F7F7F7] [.im-pump-page_&]:[font-size:calc(25_*_var(--im-pump-unit))]! [.im-pump-page_&]:[line-height:1.12]! [.im-pump-page_&]:[letter-spacing:0] max-[768px]:[.im-pump-page_&]:[position:absolute] max-[768px]:[.im-pump-page_&]:[top:clamp(130px,_36vw,_240px)] max-[768px]:[.im-pump-page_&]:[left:28px] max-[768px]:[.im-pump-page_&]:[right:28px] max-[768px]:[.im-pump-page_&]:[font-size:clamp(16px,_4.3vw,_25px)]! max-[768px]:[.im-pump-page_&]:[font-weight:410]! max-[768px]:[.im-pump-page_&]:[font-variation-settings:'wght'_410,_'wdth'_125]! max-[768px]:[.im-pump-page_&]:[line-height:1.07]! [font-weight:540]! [font-stretch:125%]! [font-variation-settings:'wght'_540,_'wdth'_125]! [font-optical-sizing:auto]"
       >
         <span aria-hidden="true">
-          <PixelHeadingWords text="Every Pump is a Mechanical Product; But Every" />{" "}
+          <PixelHeadingWords text={lines[0]??""} />{" "}
           <br className="hidden md:block" />
           <PixelHeadingWords
-            text="Pump Produced by Sempa is a Commitment"
+            text={lines[1]??""}
             offset={8}
           />
         </span>
@@ -242,16 +246,13 @@ function HeroIntroduction() {
         }
       `}</style>
       <p className="im-pump-description text-[#9EB7D0] [.im-pump-page_&]:[margin-top:calc(29_*_var(--im-pump-unit))] [.im-pump-page_&]:[font-size:calc(15_*_var(--im-pump-unit))]! [.im-pump-page_&]:[line-height:1]! [.im-pump-page_&]:[letter-spacing:-0.04em] max-[768px]:[.im-pump-page_&]:[position:absolute] max-[768px]:[.im-pump-page_&]:[top:clamp(568px,_150vw,_1030px)] max-[768px]:[.im-pump-page_&]:[left:28px] max-[768px]:[.im-pump-page_&]:[right:28px] max-[768px]:[.im-pump-page_&]:[margin-top:0] max-[768px]:[.im-pump-page_&]:[margin-right:0] max-[768px]:[.im-pump-page_&]:[margin-bottom:0] max-[768px]:[.im-pump-page_&]:[margin-left:0] max-[768px]:[.im-pump-page_&]:[font-size:16px]! max-[768px]:[.im-pump-page_&]:[line-height:1]! [font-weight:410]! [font-stretch:125%]! [font-variation-settings:'wght'_410,_'wdth'_125]! [font-optical-sizing:auto]">
-        Sempa does not merely fabricate machinery; we deliver technology backed
-        by human <br className="hidden md:block" />
-        intellect, engineering excellence, and future responsibility. Moving not
-        just fluids, but <br className="hidden md:block" />
-        global industries.
+        {hero.description}
       </p>
     </div>
   );
 }
 function HeroScrollIndicator() {
+ const {hero}=useImPump();
   const videoRef = useDecorativeVideo();
   return (
     <video
@@ -268,7 +269,7 @@ function HeroScrollIndicator() {
       height={61}
       className="im-pump-scroll pointer-events-none absolute left-1/2 z-10 -translate-x-1/2 object-contain mix-blend-screen [.im-pump-page_&]:[top:calc(869_*_var(--im-pump-unit))] [.im-pump-page_&]:[width:calc(61_*_var(--im-pump-unit))] [.im-pump-page_&]:[height:calc(61_*_var(--im-pump-unit))] max-[768px]:[.im-pump-page_&]:[display:none]!"
     >
-      <source src={SCROLL_VIDEO} type="video/webm" />
+      <source src={hero.videos.scroll} />
     </video>
   );
 }
@@ -301,86 +302,59 @@ function ImPumpHero() {
   );
 }
 type PhilosophyCardData = {
-  word: "I'M" | "PUMP" | "TECHNOLOGY";
+  id:string;
+  word:string;
   variant: "primary" | "light";
-  eyebrow: [string, string];
-  title: [string, string];
+  eyebrow: string[];
+  title: string[];
   description: string;
 };
-const philosophyCards: PhilosophyCardData[] = [
-  {
-    word: "I'M",
-    variant: "primary",
-    eyebrow: ["IDENTITY, UNIQUENESS &", "CHARACTER"],
-    title: ["Every Pump Has Its Own", "Unique Identity"],
-    description:
-      "Every single Sempa pump carries a unique identity like an individual; rigorously tested, certified, and engineered...",
-  },
-  {
-    word: "PUMP",
-    variant: "light",
-    eyebrow: ["CORE EXPERTISE &", "THE BEATING HEART"],
-    title: ["Our Sole Core Focus and the", "Heart of Critical Systems"],
-    description:
-      "To us, a pump is not just a spare component; it is our primary domain, our heritage, and the vital heart of entir...",
-  },
-  {
-    word: "TECHNOLOGY",
-    variant: "light",
-    eyebrow: ["INNOVATION, SIMULATION &", "DIGITAL FUTURE"],
-    title: ["End-to-End Technological", "Engineering"],
-    description:
-      "Technology at Sempa is not merely a machining process; it is an end-to-end digital discipline spanning advanced CF...",
-  },
-];
-const engineeringProofs = [
-  "Hydraulic optimization tailored to project specifications",
-  "EN 10204 3.1 certified material metallurgical traceability",
-  "Individual hydraulic test performance curve & digital QR passport",
-  "Customized metallurgy and mechanical seal configurations",
-];
+
+
 function EngineeringPhilosophyHeading() {
+ const {engineering_identity:data}=useImPump();const lines=imCopyLines(data.heading.title,["Three Words, One Identity:","Journey to the Core of","Engineering"]);
   return (
-    <div className="engineering-philosophy-heading [.im-pump-page_&]:[display:grid]! [.im-pump-page_&]:[grid-template-columns:650fr_396fr] [.im-pump-page_&]:[gap:calc(146_*_var(--philosophy-unit))] [.im-pump-page_&]:[padding-right:calc(10_*_var(--philosophy-unit))] [.im-pump-page_&]:[align-items:start] [.im-pump-page_&_h2]:[font-size:calc(50_*_var(--philosophy-unit))]! [.im-pump-page_&_h2]:[line-height:1]! [.im-pump-page_&_h2]:[font-weight:410]! [.im-pump-page_&_>_p]:[margin-top:calc(92_*_var(--philosophy-unit))] [.im-pump-page_&_>_p]:[font-size:calc(15_*_var(--philosophy-unit))]! [.im-pump-page_&_>_p]:[line-height:1]! [.im-pump-page_&_>_p]:[color:#9eb7d0]! max-[1200px]:[.im-pump-page_&]:[grid-template-columns:1.5fr_1fr] max-[1200px]:[.im-pump-page_&]:[gap:32px] max-[1200px]:[.im-pump-page_&]:[padding-right:0] max-[1200px]:[.im-pump-page_&_h2]:[font-size:clamp(32px,_4.2vw,_50px)]! max-[1200px]:[.im-pump-page_&_>_p]:[margin-top:64px] max-[1200px]:[.im-pump-page_&_>_p]:[line-height:1.2]! max-[768px]:[.im-pump-page_&]:[grid-template-columns:1fr] max-[768px]:[.im-pump-page_&]:[gap:20px] max-[768px]:[.im-pump-page_&_h2]:[font-size:clamp(27px,_7.3vw,_42px)]! max-[768px]:[.im-pump-page_&_h2]:[line-height:1]! max-[768px]:[.im-pump-page_&_>_p]:[margin-top:0] max-[768px]:[.im-pump-page_&_>_p]:[max-width:396px] max-[768px]:[.im-pump-page_&]:[text-align:center] max-[768px]:[.im-pump-page_&_h2]:[max-width:340px] max-[768px]:[.im-pump-page_&_h2]:[margin-left:auto] max-[768px]:[.im-pump-page_&_h2]:[margin-right:auto] max-[768px]:[.im-pump-page_&_>_p]:[margin-left:auto] max-[768px]:[.im-pump-page_&_>_p]:[margin-right:auto] max-[768px]:[.im-pump-page_&_>_p]:[line-height:1]!">
+    <div className="engineering-philosophy-heading [.im-pump-page_&]:[display:grid]! [.im-pump-page_&]:[grid-template-columns:minmax(0,_760fr)_minmax(0,_396fr)] [.im-pump-page_&]:[gap:calc(36_*_var(--philosophy-unit))] [.im-pump-page_&]:[padding-right:calc(10_*_var(--philosophy-unit))] [.im-pump-page_&]:[align-items:start] [.im-pump-page_&_h2]:[font-size:calc(50_*_var(--philosophy-unit))]! [.im-pump-page_&_h2]:[line-height:1]! [.im-pump-page_&_h2]:[min-width:0] [.im-pump-page_&_h2]:[overflow-wrap:anywhere] [.im-pump-page_&_h2]:[font-weight:410]! [.im-pump-page_&_>_p]:[margin-top:calc(92_*_var(--philosophy-unit))] [.im-pump-page_&_>_p]:[font-size:calc(15_*_var(--philosophy-unit))]! [.im-pump-page_&_>_p]:[line-height:1]! [.im-pump-page_&_>_p]:[color:#9eb7d0]! max-[1200px]:[.im-pump-page_&]:[grid-template-columns:1.5fr_1fr] max-[1200px]:[.im-pump-page_&]:[gap:32px] max-[1200px]:[.im-pump-page_&]:[padding-right:0] max-[1200px]:[.im-pump-page_&_h2]:[font-size:clamp(32px,_4.2vw,_50px)]! max-[1200px]:[.im-pump-page_&_>_p]:[margin-top:64px] max-[1200px]:[.im-pump-page_&_>_p]:[line-height:1.2]! max-[768px]:[.im-pump-page_&]:[grid-template-columns:1fr] max-[768px]:[.im-pump-page_&]:[gap:20px] max-[768px]:[.im-pump-page_&_h2]:[font-size:clamp(27px,_7.3vw,_42px)]! max-[768px]:[.im-pump-page_&_h2]:[line-height:1]! max-[768px]:[.im-pump-page_&_>_p]:[margin-top:0] max-[768px]:[.im-pump-page_&_>_p]:[max-width:396px] max-[768px]:[.im-pump-page_&]:[text-align:center] max-[768px]:[.im-pump-page_&_h2]:[max-width:340px] max-[768px]:[.im-pump-page_&_h2]:[margin-left:auto] max-[768px]:[.im-pump-page_&_h2]:[margin-right:auto] max-[768px]:[.im-pump-page_&_>_p]:[margin-left:auto] max-[768px]:[.im-pump-page_&_>_p]:[margin-right:auto] max-[768px]:[.im-pump-page_&_>_p]:[line-height:1]!">
       <h2 id="engineering-philosophy-title">
-        <span className="philosophy-heading-line [.im-pump-page_&]:[white-space:nowrap] max-[1200px]:[.im-pump-page_&]:[white-space:normal]">
-          Three Words, One Identity:
+        <span className="philosophy-heading-line [.im-pump-page_&]:[white-space:normal] max-[1200px]:[.im-pump-page_&]:[white-space:normal]">
+          {lines[0]}
         </span>{" "}
         <br className="philosophy-desktop-break max-[768px]:[.im-pump-page_&]:[display:none]!" />
-        <span className="philosophy-heading-line [.im-pump-page_&]:[white-space:nowrap] max-[1200px]:[.im-pump-page_&]:[white-space:normal]">
-          Journey to the Core of
+        <span className="philosophy-heading-line [.im-pump-page_&]:[white-space:normal] max-[1200px]:[.im-pump-page_&]:[white-space:normal]">
+          {lines[1]}
         </span>{" "}
         <br className="philosophy-desktop-break max-[768px]:[.im-pump-page_&]:[display:none]!" />
-        <span className="philosophy-heading-line [.im-pump-page_&]:[white-space:nowrap] max-[1200px]:[.im-pump-page_&]:[white-space:normal]">
-          Engineering
+        <span className="philosophy-heading-line [.im-pump-page_&]:[white-space:normal] max-[1200px]:[.im-pump-page_&]:[white-space:normal]">
+          {lines[2]}
         </span>
       </h2>
       <p>
-        Every single word in our philosophy represents an exact engineering
-        commitment spanning raw metallurgy to real-time IoT monitoring.
+        {data.heading.description}
       </p>
     </div>
   );
 }
 function PhilosophyCard({ card }: { card: PhilosophyCardData }) {
-  const Icon =
-    card.word === "I'M"
-      ? IoFingerPrintOutline
-      : card.word === "PUMP"
-        ? IoDiamondOutline
-        : FiCpu;
+  const { engineering_identity: { images } } = useImPump();
+  const iconSource = images[card.id as keyof typeof images];
+  const iconPath = iconSource?.split(/[?#]/)[0];
+  // These three uploads include different amounts of transparent padding.
+  const iconScale = iconPath?.endsWith("-finger-print.png") ? 1.7
+    : iconPath?.endsWith("-diamong.png") ? 1.45
+    : iconPath?.endsWith("-technology.png") ? 1.6
+    : 1;
   return (
     <article
       className={twImPumpPage(
         `philosophy-card philosophy-card--${card.variant}`,
       )}
     >
-      <div className="philosophy-card-top [.im-pump-page_&]:[display:flex]! [.im-pump-page_&]:[align-items:center] [.im-pump-page_&]:[justify-content:space-between] [.im-pump-page_&]:[gap:calc(12_*_var(--philosophy-unit))] [.im-pump-page_&]:[height:calc(38_*_var(--philosophy-unit))]">
+      <div className="philosophy-card-top [.im-pump-page_&]:[display:flex]! [.im-pump-page_&]:[align-items:center] [.im-pump-page_&]:[justify-content:space-between] [.im-pump-page_&]:[gap:calc(12_*_var(--philosophy-unit))] [.im-pump-page_&]:[height:calc(50_*_var(--philosophy-unit))]">
         <span
-          className="philosophy-card-icon [.im-pump-page_&]:[display:grid]! [.im-pump-page_&]:[place-items:center] [.im-pump-page_&]:[flex-shrink:0] [.im-pump-page_&]:[width:calc(38_*_var(--philosophy-unit))] [.im-pump-page_&]:[height:calc(38_*_var(--philosophy-unit))] [.im-pump-page_&]:[border-radius:calc(11_*_var(--philosophy-unit))] [.im-pump-page_&]:[color:#c7e6ff]! [.im-pump-page_&]:[background:linear-gradient(135deg,_#86c7ff_0%,_#0065f5_52%,_#153fae_100%)] [.im-pump-page_&]:[box-shadow:inset_0_1px_2px_#ffffff80,_0_3px_12px_#005eff26] [.im-pump-page_&_svg]:[width:72%] [.im-pump-page_&_svg]:[height:72%] [.im-pump-page_&_svg]:[stroke-width:1.5]"
+          className="philosophy-card-icon [.im-pump-page_&]:[display:grid]! [.im-pump-page_&]:[place-items:center] [.im-pump-page_&]:[flex-shrink:0] [.im-pump-page_&]:[width:calc(38_*_var(--philosophy-unit))] [.im-pump-page_&]:[height:calc(38_*_var(--philosophy-unit))] [.im-pump-page_&]:[color:#c7e6ff]! [.im-pump-page_&]:[background:transparent] [.im-pump-page_&]:[box-shadow:none] [.im-pump-page_&_svg]:[width:72%] [.im-pump-page_&_svg]:[height:72%] [.im-pump-page_&_svg]:[stroke-width:1.5]"
           aria-hidden="true"
         >
-          <Icon />
+          <Image src={iconSource} width={76} height={76} alt="" className="h-full w-full object-contain" style={{ scale: iconScale }} />
         </span>
         <span className="philosophy-card-word [.im-pump-page_&]:[font-size:calc(27_*_var(--philosophy-unit))]! [.im-pump-page_&]:[line-height:1]! max-[768px]:[.im-pump-page_&]:[font-size:15px]!">
           {card.word}
@@ -403,12 +377,14 @@ function PhilosophyCard({ card }: { card: PhilosophyCardData }) {
   );
 }
 function PhilosophyCards() {
+ const {engineering_identity:data}=useImPump();
+ const philosophyCards=data.cards.map((card,index)=>({...card,variant:index===0?"primary" as const:"light" as const,eyebrow:imCopyLines(card.eyebrow,[["IDENTITY, UNIQUENESS &","CHARACTER"],["CORE EXPERTISE &","THE BEATING HEART"],["INNOVATION, SIMULATION &","DIGITAL FUTURE"]][index]),title:imCopyLines(card.title,[["Every Pump Has Its Own","Unique Identity"],["Our Sole Core Focus and the","Heart of Critical Systems"],["End-to-End Technological","Engineering"]][index])}));
   const reduced = useReducedMotion() ?? false;
   return (
     <div className="philosophy-cards [.im-pump-page_&]:[display:grid]! [.im-pump-page_&]:[grid-template-columns:repeat(3,_minmax(0,_1fr))] [.im-pump-page_&]:[gap:calc(19_*_var(--philosophy-unit))] [.im-pump-page_&]:[margin-top:calc(57_*_var(--philosophy-unit))] max-[1200px]:[.im-pump-page_&]:[grid-template-columns:repeat(2,_minmax(0,_1fr))] max-[768px]:[.im-pump-page_&]:[grid-template-columns:1fr] max-[768px]:[.im-pump-page_&]:[margin-top:36px] max-[768px]:[.im-pump-page_&]:[gap:18px]">
       {philosophyCards.map((card, index) => (
         <motion.div
-          key={card.word}
+          key={card.id}
           {...imReveal("up", 0.07 + index * 0.1, reduced, 0.15)}
         >
           <PhilosophyCard card={card} />
@@ -440,17 +416,15 @@ function EngineeringProofItem({ children }: { children: string }) {
   );
 }
 function EngineeringProofPanel() {
+ const {engineering_identity:{proof}}=useImPump();const engineeringProofs=proof.highlights;
   return (
     <div className="engineering-proof-panel [.im-pump-page_&]:[display:flex]! [.im-pump-page_&]:[flex-direction:column] [.im-pump-page_&]:[gap:calc(29_*_var(--philosophy-unit))] [.im-pump-page_&]:[min-height:calc(336.26_*_var(--philosophy-unit))] [.im-pump-page_&]:[margin-top:calc(34_*_var(--philosophy-unit))] [.im-pump-page_&]:[padding-top:calc(51_*_var(--philosophy-unit))] [.im-pump-page_&]:[padding-right:calc(43_*_var(--philosophy-unit))] [.im-pump-page_&]:[padding-bottom:calc(51_*_var(--philosophy-unit))] [.im-pump-page_&]:[padding-left:calc(43_*_var(--philosophy-unit))] [.im-pump-page_&]:[border-radius:calc(30_*_var(--philosophy-unit))] [.im-pump-page_&]:[background:#fff] [.im-pump-page_&_>_h3]:[font-size:calc(25_*_var(--philosophy-unit))]! [.im-pump-page_&_>_h3]:[line-height:1.12]! [.im-pump-page_&_>_h3]:[font-weight:540]! [.im-pump-page_&_>_h3]:[font-variation-settings:'wght'_540,_'wdth'_125]! max-[1200px]:[.im-pump-page_&]:[height:auto] max-[768px]:[.im-pump-page_&]:[margin-top:28px] max-[768px]:[.im-pump-page_&]:[padding-top:32px] max-[768px]:[.im-pump-page_&]:[padding-right:24px] max-[768px]:[.im-pump-page_&]:[padding-bottom:32px] max-[768px]:[.im-pump-page_&]:[padding-left:24px] max-[768px]:[.im-pump-page_&]:[gap:24px] max-[768px]:[.im-pump-page_&_>_h3]:[font-size:23px]! max-[768px]:[.im-pump-page_&_>_h3]:[line-height:1.15]!">
-      <h3>Far More Than a Serial Number: Purpose-Built Character</h3>
+      <h3>{proof.title}</h3>
       <p className="engineering-proof-description [.im-pump-page_&]:[font-size:calc(15_*_var(--philosophy-unit))]! [.im-pump-page_&]:[line-height:1.12]! [.im-pump-page_&]:[color:#9eb7d0]! max-[768px]:[.im-pump-page_&]:[line-height:1.3]!">
-        No pump leaving Sempa&apos;s production floor is a generic commodity.
-        Every unit&apos;s hydraulic profile, fluid chemistry, and operating
-        temperature are tailored to precise specifications, backed by certified
-        performance charts.
+        {proof.description}
       </p>
       <div className="engineering-proof-highlights [.im-pump-page_&_h4]:[font-size:calc(12_*_var(--philosophy-unit))]! [.im-pump-page_&_h4]:[line-height:1.12]! [.im-pump-page_&_h4]:[font-weight:410]! [.im-pump-page_&_ul]:[display:grid]! [.im-pump-page_&_ul]:[grid-template-columns:repeat(2,_minmax(0,_1fr))] [.im-pump-page_&_ul]:[gap:calc(8_*_var(--philosophy-unit))_calc(18_*_var(--philosophy-unit))] [.im-pump-page_&_ul]:[margin-top:calc(12_*_var(--philosophy-unit))] [.im-pump-page_&_ul]:[list-style:none] [.im-pump-page_&_ul]:[padding-top:0] [.im-pump-page_&_ul]:[padding-right:0] [.im-pump-page_&_ul]:[padding-bottom:0] [.im-pump-page_&_ul]:[padding-left:0] max-[768px]:[.im-pump-page_&_ul]:[grid-template-columns:1fr]">
-        <h4>ENGINEERING HIGHLIGHTS &amp; PRACTICAL PROOFS</h4>
+        <h4>{proof.highlightsTitle}</h4>
         <ul>
           {engineeringProofs.map((proof) => (
             <EngineeringProofItem key={proof}>{proof}</EngineeringProofItem>
@@ -483,70 +457,30 @@ type EngineeringPromise = {
   eyebrow: string;
   title: string;
   description: string;
-  highlights: [string, string];
+  highlights: string[];
 };
-const engineeringPromises: EngineeringPromise[] = [
-  {
-    eyebrow: "35%+ Energy Savings",
-    title: "High Efficiency",
-    description:
-      "Targets reduced energy consumption to directly lower operational expenses.",
-    highlights: [
-      "Zero turbulence and friction losses via advanced CFD",
-      "Full compliance with EU ErP Ecodesign directives",
-    ],
-  },
-  {
-    eyebrow: "30+ Years of Service Life",
-    title: "Heavy-Duty Durability",
-    description:
-      "Delivers proven operational longevity even under severe, aggressive operating conditions.",
-    highlights: [
-      "High-purity metallurgies cast in our dedicated foundry",
-      "Heavy-duty oil/grease lubricated long-life bearing arrangements",
-    ],
-  },
-  {
-    eyebrow: "Modular & Smart Integration",
-    title: "System Compatibility",
-    description:
-      "Ensures fluid compatibility and seamless plug-and-play integration with automation systems.",
-    highlights: [
-      "Variable speed drive (VFD) intelligent automation compatibility",
-      "Full integration with central SCADA and building management (BMS)",
-    ],
-  },
-  {
-    eyebrow: "100% Tested & Certified",
-    title: "Certified Reliability",
-    description:
-      "Instills uncompromising confidence through 132,000 m² integrated production and global standards.",
-    highlights: [
-      "132,000 m² integrated manufacturing eliminating third-party reliance",
-      "100% verified performance with ISO 9906 Grade 1 & 2 witnessed testing",
-    ],
-  },
-];
+
 function EngineeringPromisesHeader() {
+ const {core_promises:data}=useImPump();const lines=imCopyLines(data.heading.title,["Efficiency, Durability,","Compatibility & Reliability"]);
   return (
     <div className="engineering-promises-header [.im-pump-page_&]:[display:grid]! [.im-pump-page_&]:[grid-template-columns:minmax(0,_650fr)_minmax(0,_463fr)] [.im-pump-page_&]:[gap:calc(79_*_var(--promise-unit))] [.im-pump-page_&]:[padding-right:calc(12_*_var(--promise-unit))] [.im-pump-page_&]:[min-height:calc(130_*_var(--promise-unit))] [.im-pump-page_&]:[align-items:start] max-[1200px]:[.im-pump-page_&]:[grid-template-columns:1fr] max-[1200px]:[.im-pump-page_&]:[gap:32px] max-[1200px]:[.im-pump-page_&]:[padding-right:0] max-[768px]:[.im-pump-page_&]:[gap:24px]">
       <div className="engineering-promises-heading [.im-pump-page_&_h2]:[margin-top:calc(20_*_var(--promise-unit))] [.im-pump-page_&_h2]:[font-size:calc(50_*_var(--promise-unit))]! [.im-pump-page_&_h2]:[font-weight:410]! [.im-pump-page_&_h2]:[line-height:1]! max-[1200px]:[.im-pump-page_&_h2]:[font-size:clamp(32px,_4.2vw,_50px)]! max-[768px]:[.im-pump-page_&_h2]:[font-size:clamp(40px,_11vw,_56px)]! max-[768px]:[.im-pump-page_&_h2]:[line-height:1]! max-[768px]:[.im-pump-page_&_h2]:[width:min(304px,_100%)] max-[768px]:[.im-pump-page_&_h2]:[margin-top:0] max-[768px]:[.im-pump-page_&_h2]:[overflow-wrap:anywhere]">
         <p className="engineering-promises-eyebrow [.im-pump-page_&]:[margin-left:calc(6_*_var(--promise-unit))] [.im-pump-page_&]:[font-size:calc(9_*_var(--promise-unit))]! [.im-pump-page_&]:[line-height:1.12]! [.im-pump-page_&]:[color:#f7f7f7]! max-[768px]:[.im-pump-page_&]:[display:none]!">
-          THE 4 CORE ENGINEERING PROMISES
+          {data.heading.eyebrow}
         </p>
         <h2 id="engineering-promises-title">
-          <span className="engineering-promises-heading-line [.im-pump-page_&]:[white-space:nowrap] max-[768px]:[.im-pump-page_&]:[white-space:normal]">
-            Efficiency, Durability,
+          <span className="engineering-promises-heading-line [.im-pump-page_&]:[white-space:normal] max-[768px]:[.im-pump-page_&]:[white-space:normal]">
+            {lines[0]}
           </span>{" "}
           <br className="engineering-promises-desktop-break max-[768px]:[.im-pump-page_&]:[display:none]!" />
-          <span className="engineering-promises-heading-line [.im-pump-page_&]:[white-space:nowrap] max-[768px]:[.im-pump-page_&]:[white-space:normal]">
-            Compatibility &amp; Reliability
+          <span className="engineering-promises-heading-line [.im-pump-page_&]:[white-space:normal] max-[768px]:[.im-pump-page_&]:[white-space:normal]">
+            {lines[1]}
           </span>
         </h2>
       </div>
       <div className="engineering-promises-introduction [.im-pump-page_&_>_p]:[margin-top:calc(10_*_var(--promise-unit))] [.im-pump-page_&_>_p]:[font-size:calc(15_*_var(--promise-unit))]! [.im-pump-page_&_>_p]:[line-height:1]! [.im-pump-page_&_>_p]:[color:#f7f7f7]! max-[1200px]:[.im-pump-page_&]:[max-width:463px] max-[1200px]:[.im-pump-page_&_>_p]:[line-height:1.2]! max-[768px]:[.im-pump-page_&]:[order:-1]">
         <Image
-          src="/im-pump/im-pump%20icon.png"
+          src={data.images.logo}
           alt="I'm Pump Technology"
           width={680}
           height={128}
@@ -554,9 +488,7 @@ function EngineeringPromisesHeader() {
           className="engineering-promises-logo [.im-pump-page_&]:[width:calc(170_*_var(--promise-unit))] [.im-pump-page_&]:[height:auto]"
         />
         <p>
-          Reliability Our promises deliver measurable impact: slashing power
-          bills, preventing catastrophic shutdowns, and delivering 30-year
-          lifecycle confidence.
+          {data.heading.description}
         </p>
       </div>
     </div>
@@ -581,7 +513,7 @@ function EngineeringPromiseChecklist({
 function EngineeringPromiseCard({ promise }: { promise: EngineeringPromise }) {
   return (
     <article className="engineering-promise-card [.im-pump-page_&]:[display:flex]! [.im-pump-page_&]:[flex-direction:column] [.im-pump-page_&]:[justify-content:space-between] [.im-pump-page_&]:[gap:calc(32_*_var(--promise-unit))] [.im-pump-page_&]:[min-width:0] [.im-pump-page_&]:[min-height:calc(277_*_var(--promise-unit))] [.im-pump-page_&]:[padding-top:calc(31_*_var(--promise-unit))] [.im-pump-page_&]:[padding-right:calc(20_*_var(--promise-unit))] [.im-pump-page_&]:[padding-bottom:calc(31_*_var(--promise-unit))] [.im-pump-page_&]:[padding-left:calc(20_*_var(--promise-unit))] [.im-pump-page_&]:[border:0.5px_solid_#9eb7d0] [.im-pump-page_&]:[border-radius:calc(30_*_var(--promise-unit))] [.im-pump-page_&]:[background:linear-gradient(35deg,_#ffffff_0%,_#ffffffb3_43%,_#ffffff00_100%)] max-[768px]:[.im-pump-page_&]:[min-height:277px]">
-      <div className="engineering-promise-information [.im-pump-page_&_h3]:[margin-top:calc(13_*_var(--promise-unit))] [.im-pump-page_&_h3]:[font-size:calc(20_*_var(--promise-unit))]! [.im-pump-page_&_h3]:[font-weight:410]! [.im-pump-page_&_h3]:[line-height:1.07]! [.im-pump-page_&_h3]:[white-space:nowrap] max-[768px]:[.im-pump-page_&_h3]:[white-space:normal]">
+      <div className="engineering-promise-information [.im-pump-page_&_h3]:[margin-top:calc(13_*_var(--promise-unit))] [.im-pump-page_&_h3]:[font-size:calc(20_*_var(--promise-unit))]! [.im-pump-page_&_h3]:[font-weight:410]! [.im-pump-page_&_h3]:[line-height:1.07]! [.im-pump-page_&_h3]:[white-space:normal] [.im-pump-page_&_h3]:[overflow-wrap:anywhere]">
         <p className="engineering-promise-eyebrow [.im-pump-page_&]:[font-size:calc(12_*_var(--promise-unit))]! [.im-pump-page_&]:[line-height:1.12]! [.im-pump-page_&]:[color:#4687b8]!">
           {promise.eyebrow}
         </p>
@@ -595,12 +527,13 @@ function EngineeringPromiseCard({ promise }: { promise: EngineeringPromise }) {
   );
 }
 function EngineeringPromisesGrid() {
+ const {core_promises:{cards:engineeringPromises}}=useImPump();
   const reduced = useReducedMotion() ?? false;
   return (
     <div className="engineering-promises-grid [.im-pump-page_&]:[display:grid]! [.im-pump-page_&]:[grid-template-columns:repeat(4,_minmax(0,_1fr))] [.im-pump-page_&]:[gap:calc(13_*_var(--promise-unit))] [.im-pump-page_&]:[max-width:calc(1199_*_var(--promise-unit))] [.im-pump-page_&]:[margin-top:calc(60_*_var(--promise-unit))] max-[1200px]:[.im-pump-page_&]:[grid-template-columns:repeat(2,_minmax(0,_1fr))] max-[1200px]:[.im-pump-page_&]:[gap:20px] max-[768px]:[.im-pump-page_&]:[grid-template-columns:1fr] max-[768px]:[.im-pump-page_&]:[margin-top:60px] max-[768px]:[.im-pump-page_&]:[gap:18px]">
       {engineeringPromises.map((promise, index) => (
         <motion.div
-          key={promise.title}
+          key={promise.id}
           {...imReveal("up", 0.05 + index * 0.08, reduced, 0.13)}
         >
           <EngineeringPromiseCard promise={promise} />
@@ -625,7 +558,7 @@ function EngineeringPromisesSection() {
     </section>
   );
 }
-type StandardCategory = "all" | "en733" | "iso2858" | "nfpa20" | "iso9906";
+type StandardCategory = string;
 type Standard = {
   id: string;
   category: Exclude<StandardCategory, "all">;
@@ -635,78 +568,25 @@ type Standard = {
   applicationTitle: string;
   applicationDescription: string;
 };
-const standardFilters: {
-  category: StandardCategory;
-  label: string;
-}[] = [
-  { category: "all", label: "Tümü" },
-  { category: "en733", label: "EN 733" },
-  { category: "iso2858", label: "ISO 2858" },
-  { category: "nfpa20", label: "NFPA 20" },
-  { category: "iso9906", label: "ISO 9906" },
-];
-const standards: Standard[] = [
-  {
-    id: "ts-en-733",
-    category: "en733",
-    code: "TS EN 733",
-    title: "End-Suction Centrifugal Pumps (10 bar)",
-    description:
-      "Rated operating points, principal dimensions, and modular casing standards.",
-    applicationTitle: "SEMPA APPLICATION & PRODUCT SERIES",
-    applicationDescription:
-      "100% implemented across TKF and TKF-M series end-suction monoblock pumps.",
-  },
-  {
-    id: "iso-2858-5199",
-    category: "iso2858",
-    code: "ISO 2858 / ISO 5199",
-    title: "Chemical & Industrial Heavy-Duty Process Pumps",
-    description:
-      "16-bar heavy process benchmarks, shaft deflection, bearing life, and flange ratings.",
-    applicationTitle: "SEMPA APPLICATION & PRODUCT SERIES",
-    applicationDescription:
-      "Standard baseline for petrochemical, industrial process, and aggressive liquid lines.",
-  },
-  {
-    id: "nfpa-20-ul-fm",
-    category: "nfpa20",
-    code: "NFPA 20 / UL / FM",
-    title: "Stationary Pumps for Fire Protection Service",
-    description:
-      "Strict mandate guaranteeing at least 65% head at 150% rated flow capacity.",
-    applicationTitle: "SEMPA APPLICATION & PRODUCT SERIES",
-    applicationDescription:
-      "Certified across SEMPA UL-listed and FM-approved split-case & end-suction fire sets.",
-  },
-  {
-    id: "iso-9906",
-    category: "iso9906",
-    code: "ISO 9906 Grade 1 & 2",
-    title: "Hydraulic Flow Acceptance Performance Tests",
-    description:
-      "High-precision laboratory verification of flow rate, head, absorbed power and efficiency",
-    applicationTitle: "SEMPA APPLICATION & PRODUCT SERIES",
-    applicationDescription:
-      "Applied to every manufactured pump in our 1,500 m³ SCADA-controlled test bay.",
-  },
-];
+
+
 function StandardsHeading() {
+ const {international_standards:data}=useImPump();const mobileLines=imCopyLines(data.heading.title,["100% Conformance","to International","Standards"]);const lines=imCopyLines(data.heading.title,["100% Conformance to","International Standards"]);
   return (
     <div className="standards-heading max-md:w-full max-md:text-center! max-md:[&_h2]:text-center! max-md:[&_h2]:text-balance [.im-pump-page_&_>_p]:[font-size:calc(9_*_var(--standard-unit))]! [.im-pump-page_&_>_p]:[line-height:1.12]! [.im-pump-page_&_>_p]:[color:#9eb7d0]! [.im-pump-page_&_h2]:[margin-top:calc(20_*_var(--standard-unit))] [.im-pump-page_&_h2]:[font-size:calc(50_*_var(--standard-unit))]! [.im-pump-page_&_h2]:[font-weight:410]! [.im-pump-page_&_h2]:[line-height:1]! max-[1200px]:[.im-pump-page_&_h2]:[font-size:clamp(32px,_4.2vw,_50px)]! max-[768px]:[.im-pump-page_&_h2]:[font-size:clamp(27px,_7.4vw,_42px)]! max-[768px]:[.im-pump-page_&_h2]:[line-height:1]! max-[768px]:[.im-pump-page_&]:[text-align:center]">
-      <p>GLOBAL NORMS &amp; ACCREDITATION MATRIX</p>
+      <p>{data.heading.eyebrow}</p>
       <h2 id="standards-title">
         <span className="md:hidden">
-          <span className="block">100% Conformance</span>
-          <span className="block">to International</span>
-          <span className="block">Standards</span>
+          <span className="block">{mobileLines[0]}</span>
+          <span className="block">{mobileLines[1]}</span>
+          <span className="block">{mobileLines[2]}</span>
         </span>
-        <span className="standards-heading-line hidden md:inline [.im-pump-page_&]:[white-space:nowrap] max-[768px]:[.im-pump-page_&]:[white-space:normal]">
-          100% Conformance to
+        <span className="standards-heading-line hidden md:inline [.im-pump-page_&]:[white-space:normal] max-[768px]:[.im-pump-page_&]:[white-space:normal]">
+          {lines[0]}
         </span>{" "}
         <br className="standards-desktop-break max-[768px]:[.im-pump-page_&]:[display:none]!" />
-        <span className="standards-heading-line hidden md:inline [.im-pump-page_&]:[white-space:nowrap] max-[768px]:[.im-pump-page_&]:[white-space:normal]">
-          International Standards
+        <span className="standards-heading-line hidden md:inline [.im-pump-page_&]:[white-space:normal] max-[768px]:[.im-pump-page_&]:[white-space:normal]">
+          {lines[1]}
         </span>
       </h2>
     </div>
@@ -721,6 +601,7 @@ function StandardsFilter({
   onSelect: (category: StandardCategory) => void;
   onNext: () => void;
 }) {
+  const {international_standards:data}=useImPump();const standardFilters=data.standardFilters.map(item=>({...item,category:item.id}));
   const optionsRef = useRef<HTMLDivElement>(null);
   const [scrollIndicator, setScrollIndicator] = useState({ left: 0, width: 100 });
   useEffect(() => {
@@ -743,7 +624,7 @@ function StandardsFilter({
     <div
       className="standards-filter max-md:relative max-md:w-full max-md:max-w-full! max-md:h-auto! max-md:min-h-11 [.im-pump-page_&]:[display:flex]! [.im-pump-page_&]:[align-items:center] [.im-pump-page_&]:[gap:calc(15_*_var(--standard-unit))] [.im-pump-page_&]:[min-width:0] [.im-pump-page_&]:[height:calc(34_*_var(--standard-unit))] [.im-pump-page_&]:[margin-top:calc(68_*_var(--standard-unit))] [.im-pump-page_&]:[padding-top:calc(2_*_var(--standard-unit))] [.im-pump-page_&]:[padding-right:calc(10_*_var(--standard-unit))] [.im-pump-page_&]:[padding-bottom:calc(2_*_var(--standard-unit))] [.im-pump-page_&]:[padding-left:calc(10_*_var(--standard-unit))] [.im-pump-page_&]:[border-radius:calc(8_*_var(--standard-unit))] [.im-pump-page_&]:[background:#f5f5f4] [.im-pump-page_&]:[box-shadow:0_3px_12px_#0d579210] [.im-pump-page_&_button:focus-visible]:[outline:2px_solid_#005eff] [.im-pump-page_&_button:focus-visible]:[outline-offset:2px] max-[1200px]:[.im-pump-page_&]:[max-width:509px] max-[1200px]:[.im-pump-page_&]:[margin-top:0] max-[768px]:[.im-pump-page_&]:[gap:10px]"
       role="group"
-      aria-label="Filter international standards"
+      aria-label={data.filterLabel}
     >
       <div ref={optionsRef} className="standards-filter-options max-md:overflow-x-auto max-md:overflow-y-hidden max-md:[scrollbar-width:none]! max-md:[&::-webkit-scrollbar]:hidden! max-md:[&::-webkit-scrollbar]:h-1 max-md:[&::-webkit-scrollbar-thumb]:rounded-full max-md:[&::-webkit-scrollbar-thumb]:bg-[#9eb7d0]/50 max-md:[&::-webkit-scrollbar-track]:bg-transparent [.im-pump-page_&]:[display:flex]! [.im-pump-page_&]:[flex:1] [.im-pump-page_&]:[align-items:center] [.im-pump-page_&]:[justify-content:space-between] [.im-pump-page_&]:[gap:calc(15_*_var(--standard-unit))] [.im-pump-page_&]:[min-width:0] [.im-pump-page_&_button]:[flex-shrink:0] [.im-pump-page_&_button]:[padding-top:calc(5_*_var(--standard-unit))] [.im-pump-page_&_button]:[padding-right:calc(8_*_var(--standard-unit))] [.im-pump-page_&_button]:[padding-bottom:calc(5_*_var(--standard-unit))] [.im-pump-page_&_button]:[padding-left:calc(8_*_var(--standard-unit))] [.im-pump-page_&_button]:[border:0] [.im-pump-page_&_button]:[border-radius:calc(5_*_var(--standard-unit))] [.im-pump-page_&_button]:[background:transparent] [.im-pump-page_&_button]:[color:#27272a]! [.im-pump-page_&_button]:[font-size:calc(12_*_var(--standard-unit))]! [.im-pump-page_&_button]:[line-height:1.08]! [.im-pump-page_&_button]:[white-space:nowrap] [.im-pump-page_&_button]:[cursor:pointer] [.im-pump-page_&_button:hover]:[background:#ffffff80] [.im-pump-page_&_button[aria-pressed='true']]:[background:#fff] [.im-pump-page_&_button[aria-pressed='true']]:[box-shadow:0_1px_4px_#0d579214] max-[1200px]:[.im-pump-page_&]:[overflow-x:auto] max-[1200px]:[.im-pump-page_&]:[justify-content:flex-start] max-[1200px]:[.im-pump-page_&]:[scrollbar-width:thin] max-[768px]:[.im-pump-page_&]:[gap:8px]  ">
         {standardFilters.map((filter) => (
@@ -764,7 +645,7 @@ function StandardsFilter({
       <button
         className="standards-filter-next [.im-pump-page_&]:[display:grid]! [.im-pump-page_&]:[place-items:center] [.im-pump-page_&]:[flex-shrink:0] [.im-pump-page_&]:[width:calc(23_*_var(--standard-unit))] [.im-pump-page_&]:[height:calc(23_*_var(--standard-unit))] [.im-pump-page_&]:[padding-top:0] [.im-pump-page_&]:[padding-right:0] [.im-pump-page_&]:[padding-bottom:0] [.im-pump-page_&]:[padding-left:0] [.im-pump-page_&]:[border:0] [.im-pump-page_&]:[border-radius:50%] [.im-pump-page_&]:[color:#fff]! [.im-pump-page_&]:[background:linear-gradient(135deg,_#005eff,_#001ea2)] [.im-pump-page_&]:[box-shadow:0_0_8px_#005eff40] [.im-pump-page_&]:[cursor:pointer] [.im-pump-page_&_svg]:[width:65%] [.im-pump-page_&_svg]:[height:65%] [.im-pump-page_&_svg]:[stroke-width:2]"
         type="button"
-        aria-label="Select next standard filter"
+        aria-label={data.nextFilterLabel}
         aria-controls="standards-grid"
         onClick={onNext}
       >
@@ -810,26 +691,49 @@ function StandardsGrid({ visibleStandards }: { visibleStandards: Standard[] }) {
     </div>
   );
 }
+function LifecycleHeadingTitle({text}:{text:string}){
+ const heading=useRef<HTMLHeadingElement>(null),copy=useRef<HTMLSpanElement>(null);
+ const lines=imCopyLines(text,["From 3D CFD Simulation to","1,500 m³ Accredited Bay"]);
+ // Keep a capacity and its unit together when balancing the two lines.
+ const capacity=lines[0]?.match(/\s(\d+(?:[.,]\d{3})?)$/);
+ if(capacity&&/^(?:m³|м³)(?:\s|$)/u.test(lines[1]??"")){lines[0]=lines[0].slice(0,-capacity[0].length);lines[1]=capacity[1]+" "+lines[1];}
+
+ useLayoutEffect(()=>{
+  const title=heading.current,content=copy.current;if(!title||!content)return;
+  let frame=0,disposed=false;
+  const fit=()=>{
+   if(!title.clientWidth)return;
+   // Measure at the original heading size, independent of the fitted result.
+   const probe=content.cloneNode(true) as HTMLSpanElement;
+   Object.assign(probe.style,{position:"absolute",visibility:"hidden",pointerEvents:"none",width:"max-content",maxWidth:"none",fontSize:"1em"});
+   probe.setAttribute("aria-hidden","true");title.appendChild(probe);
+   const available=title.clientWidth-1;
+   let low=0,high=1;
+   if(Math.max(probe.offsetWidth,probe.scrollWidth)<=available)low=1;
+   else for(let step=0;step<12;step++){
+    const middle=(low+high)/2;probe.style.fontSize=middle+"em";
+    if(Math.max(probe.offsetWidth,probe.scrollWidth)<=available)low=middle;else high=middle;
+   }
+   probe.remove();content.style.fontSize=low+"em";
+  };
+  fit();const observer=new ResizeObserver(()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(fit);});observer.observe(title);
+  document.fonts.ready.then(()=>{if(!disposed)fit();});
+  return()=>{disposed=true;cancelAnimationFrame(frame);observer.disconnect();};
+ },[text]);
+ return <h2 ref={heading} id="engineering-lifecycle-title" aria-label={text} className="min-w-0"><span ref={copy} aria-hidden="true" className="block">{lines.map((line,index)=><span key={index} className="block" style={{whiteSpace:"nowrap"}}>{line}</span>)}</span></h2>;
+}
 function EngineeringLifecycleHeading() {
+ const {production_process:data}=useImPump();
   return (
     <div className="engineering-lifecycle-heading [.im-pump-page_&]:[display:grid]! [.im-pump-page_&]:[grid-template-columns:minmax(0,_702fr)_minmax(0,_376fr)] [.im-pump-page_&]:[gap:calc(124_*_var(--standard-unit))] [.im-pump-page_&]:[width:100%] [.im-pump-page_&]:[max-width:calc(1204_*_var(--standard-unit))] [.im-pump-page_&]:[margin-top:calc(95_*_var(--standard-unit))] [.im-pump-page_&]:[padding-right:calc(2_*_var(--standard-unit))] [.im-pump-page_&]:[align-items:start] [.im-pump-page_&_h2]:[margin-top:calc(20_*_var(--standard-unit))] [.im-pump-page_&_h2]:[font-size:calc(50_*_var(--standard-unit))]! [.im-pump-page_&_h2]:[font-weight:410]! [.im-pump-page_&_h2]:[line-height:1]! [.im-pump-page_&_h2]:[letter-spacing:-0.04em] [.im-pump-page_&_h2]:[color:#0d5792]! max-[1200px]:[.im-pump-page_&]:[grid-template-columns:1fr] max-[1200px]:[.im-pump-page_&]:[gap:24px] max-[1200px]:[.im-pump-page_&]:[margin-top:80px] max-[1200px]:[.im-pump-page_&]:[padding-right:0] max-[1200px]:[.im-pump-page_&_h2]:[font-size:clamp(32px,_4.2vw,_50px)]! max-[768px]:[.im-pump-page_&]:[margin-top:64px] max-[768px]:[.im-pump-page_&_h2]:[font-size:clamp(27px,_7.3vw,_42px)]! max-[768px]:[.im-pump-page_&_h2]:[line-height:1]! max-[768px]:[.im-pump-page_&]:[text-align:center] max-[768px]:[.im-pump-page_&]:[gap:20px] max-[768px]:[.im-pump-page_&_h2]:[max-width:320px] max-[768px]:[.im-pump-page_&_h2]:[margin-left:auto] max-[768px]:[.im-pump-page_&_h2]:[margin-right:auto]">
-      <div>
+      <div className="min-w-0">
         <p className="engineering-lifecycle-eyebrow [.im-pump-page_&]:[font-size:calc(9_*_var(--standard-unit))]! [.im-pump-page_&]:[line-height:1.12]! [.im-pump-page_&]:[color:#9eb7d0]!">
-          ENGINEERING LIFECYCLE · 6-STEP QUALITY JOURNEY
+          {data.heading.eyebrow}
         </p>
-        <h2 id="engineering-lifecycle-title">
-          <span className="engineering-lifecycle-heading-line [.im-pump-page_&]:[white-space:nowrap] max-[768px]:[.im-pump-page_&]:[white-space:normal]">
-            From 3D CFD Simulation to
-          </span>{" "}
-          <br className="engineering-lifecycle-desktop-break max-[768px]:[.im-pump-page_&]:[display:none]!" />
-          <span className="engineering-lifecycle-heading-line [.im-pump-page_&]:[white-space:nowrap] max-[768px]:[.im-pump-page_&]:[white-space:normal]">
-            1,500 m³ Accredited Bay
-          </span>
-        </h2>
+        <LifecycleHeadingTitle text={data.heading.title}/>
       </div>
       <p className="engineering-lifecycle-description [.im-pump-page_&]:[margin-top:calc(82_*_var(--standard-unit))] [.im-pump-page_&]:[font-size:calc(15_*_var(--standard-unit))]! [.im-pump-page_&]:[line-height:1]! [.im-pump-page_&]:[color:#9eb7d0]! max-[1200px]:[.im-pump-page_&]:[max-width:376px] max-[1200px]:[.im-pump-page_&]:[margin-top:0] max-[1200px]:[.im-pump-page_&]:[line-height:1.2]! max-[768px]:[.im-pump-page_&]:[margin-left:auto] max-[768px]:[.im-pump-page_&]:[margin-right:auto] max-[768px]:[.im-pump-page_&]:[line-height:1]!">
-        Every pump undergoes seamless digital CFD validation, in-house
-        metallurgical verification, and full-scale hydrodynamic testing.
+        {data.heading.description}
       </p>
     </div>
   );
@@ -841,50 +745,7 @@ type LifecycleStepData = {
   // null explicitly represents a missing photo; set a real public URL when supplied.
   image: string | null;
 };
-const lifecycleStages: LifecycleStepData[] = [
-  {
-    id: "hydraulic-cfd",
-    title: "Advanced Hydraulic Design & CFD Simulation",
-    description:
-      "Every pump genesis begins with 3D computational fluid simulations. Liquid velocity vectors through the impeller and volute casing are refined to eliminate cavitation (NPSH) and vortex turbulence.",
-    image: "/im-pump/photo-1.jpg",
-  },
-  {
-    id: "foundry-spectrometry",
-    title: "Dedicated Foundry Casting & Spectrometry Inspection",
-    description:
-      "Raw charges are melted in our induction furnaces. Prior to pouring, optical emission spectrometers confirm the exact chemical composition of grey iron, ductile iron, bronze, and stainless steels.",
-    image: "/im-pump/photo-2.jpg",
-  },
-  {
-    id: "multi-axis-cnc",
-    title: "360° Multi-Axis High-Precision CNC Machining",
-    description:
-      "Raw castings, impellers, and shafts pass into our 5-axis CNC machining bays, shaped to micron tolerances. This surgical alignment prevents mechanical seal wear and bearing runout.",
-    image: "/im-pump/photo-3.jpg",
-  },
-  {
-    id: "dynamic-balancing",
-    title: "Dynamic Balancing & Vibration Analysis (ISO 1940)",
-    description:
-      "Rotating assemblies—impellers, shafts, and flexible couplings—are dynamically balanced on electronic balancers under ISO 1940 criteria, securing vibration-free performance at maximum RPM.",
-    image: "/im-pump/photo-4.jpg",
-  },
-  {
-    id: "accredited-test-bay",
-    title: "100% Hydraulic Verification in 1,500 m³ Accredited Test Bay",
-    description:
-      "Prior to dispatch, every single pump is submerged and coupled in our 1,500 m³ accredited testing bay under ISO 9906 Grade 1/2 protocols, verifying flow, head, power, and NPSH curves.",
-    image: "/im-pump/photo-5.jpg",
-  },
-  {
-    id: "digital-iot",
-    title: "Digital Solutions, Selection Software & IoT Tracking",
-    description:
-      "Our proprietary digital pump sizing software calculates the ideal duty point. Furthermore, integrated smart sensors monitor real-time temperature, vibration, and flow for predictive maintenance.",
-    image: "/im-pump/photo-6.jpg",
-  },
-];
+const lifecycleStages:LifecycleStepData[]=IM_PUMP_DEFAULTS.en.production_process.cards.map(card=>({...card,image:IM_PUMP_DEFAULTS.en.production_process.images[card.id as keyof typeof IM_PUMP_DEFAULTS.en.production_process.images]}));
 function getLifecycleVisibleIndices(
   activeIndex: number,
   total: number,
@@ -1032,6 +893,7 @@ function LifecycleNavigation({
   onPrevious: () => void;
   onNext: () => void;
 }) {
+  const {production_process:data}=useImPump();
   return (
     <div
       className="lifecycle-navigation [.im-pump-page_&]:[display:flex]! [.im-pump-page_&]:[justify-content:center] [.im-pump-page_&]:[gap:calc(15_*_var(--standard-unit))] [.im-pump-page_&]:[margin-top:calc(12_*_var(--standard-unit))] [.im-pump-page_&_button]:[display:grid]! [.im-pump-page_&_button]:[place-items:center] [.im-pump-page_&_button]:[width:calc(34_*_var(--standard-unit))] [.im-pump-page_&_button]:[height:calc(34_*_var(--standard-unit))] [.im-pump-page_&_button]:[border:0] [.im-pump-page_&_button]:[padding-top:0] [.im-pump-page_&_button]:[padding-right:0] [.im-pump-page_&_button]:[padding-bottom:0] [.im-pump-page_&_button]:[padding-left:0] [.im-pump-page_&_button]:[background:transparent] [.im-pump-page_&_button]:[color:#9eb7d0]! [.im-pump-page_&_button]:[cursor:pointer] [.im-pump-page_&_svg]:[width:65%] [.im-pump-page_&_svg]:[height:65%] [.im-pump-page_&_button:hover:not(:disabled)]:[color:#0d5792]! [.im-pump-page_&_button:disabled]:[opacity:0.35] [.im-pump-page_&_button:disabled]:[cursor:default] max-xl:[.im-pump-page_&]:[margin-top:42px] max-xl:[.im-pump-page_&_svg]:[width:90%] max-xl:[.im-pump-page_&_svg]:[height:90%]"
@@ -1039,7 +901,7 @@ function LifecycleNavigation({
     >
       <button
         type="button"
-        aria-label="Rotate carousel left"
+        aria-label={data.previousLabel}
         disabled={!canRotate}
         onClick={onPrevious}
       >
@@ -1047,7 +909,7 @@ function LifecycleNavigation({
       </button>
       <button
         type="button"
-        aria-label="Rotate carousel right"
+        aria-label={data.nextLabel}
         disabled={!canRotate}
         onClick={onNext}
       >
@@ -1073,7 +935,6 @@ function LifecycleStep({
 }) {
   const itemRef = useRef<HTMLLIElement>(null);
   const previousActive = useRef(active);
-  const previousText = useRef<Array<{ node: HTMLElement; left: number; top: number; width: number; height: number }>>([]);
   useLayoutEffect(() => {
     const item = itemRef.current;
     if (!item) return;
@@ -1082,40 +943,8 @@ function LifecycleStep({
     const changed = previousActive.current !== active;
     previousActive.current = active;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const itemBounds = item.getBoundingClientRect();
-    // Store the fully laid-out text, so old and new line breaks can crossfade
-    // without animating font sizes or paragraph widths.
-    const nextText = surfaces.map((surface) => {
-      const bounds = surface.getBoundingClientRect();
-      const node = surface.cloneNode(true) as HTMLElement;
-      const originals = [surface, ...surface.querySelectorAll("*")];
-      const copies = [node, ...node.querySelectorAll("*")];
-      originals.forEach((original, index) => {
-        const computed = getComputedStyle(original);
-        (copies[index] as HTMLElement).style.cssText = Array.from(computed)
-          .map((property) => `${property}:${computed.getPropertyValue(property)} !important;`).join("");
-      });
-      return { node, left: bounds.left - itemBounds.left, top: bounds.top - itemBounds.top, width: bounds.width, height: bounds.height };
-    });
+    // Match Solutions Detail: animate incoming content without an outgoing copy.
     if (changed && !reduced) {
-        previousText.current.forEach(({ node, left, top, width, height }) => {
-          node.classList.add("lifecycle-text-ghost");
-          node.setAttribute("aria-hidden", "true");
-          node.inert = true;
-          const geometry = { position: "absolute", left: `${left}px`, top: `${top}px`, width: `${width}px`, height: `${height}px`, margin: "0", transform: "none", opacity: "1", transition: "none", pointerEvents: "none", zIndex: "2" };
-          Object.entries(geometry).forEach(([property, value]) => {
-            node.style.setProperty(property.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`), value, "important");
-          });
-          // Animation owns opacity/transform; all other snapshot styles stay frozen.
-          node.style.removeProperty("opacity");
-          node.style.removeProperty("transform");
-          item.appendChild(node);
-          const animation = node.animate([
-            { opacity: 1, transform: "translateY(0)" },
-            { opacity: 0, transform: `translateY(${active ? -8 : 8}px)` },
-          ], { duration: 550, easing: "cubic-bezier(0.4, 0, 0.2, 1)", fill: "forwards" });
-          animation.onfinish = () => node.remove();
-        });
         surfaces.forEach((surface) => {
           surface.getAnimations().forEach((animation) => animation.cancel());
           surface.animate([
@@ -1125,7 +954,6 @@ function LifecycleStep({
           ], { duration: 900, easing: "cubic-bezier(0.4, 0, 0.2, 1)" });
         });
     }
-    previousText.current = nextText;
   }, [active]);
   return (
     <li
@@ -1174,9 +1002,10 @@ export function EngineeringLifecycleCarousel({
   steps?: LifecycleStepData[];
   production?: boolean;
 }) {
-  const [selectedIndex, setSelectedIndex] = useState(() =>
-    Math.min(2, Math.max(steps.length - 1, 0)),
-  );
+  const {production_process:data}=useImPump();
+  const lastIndex = Math.max(0, steps.length - 1);
+  const initialIndex = production ? lastIndex : Math.min(2, lastIndex);
+  const [selectedIndex, setSelectedIndex] = useState(initialIndex);
   const [moving, setMoving] = useState(false);
   const movement = useRef(false);
   const movementTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -1194,9 +1023,11 @@ export function EngineeringLifecycleCarousel({
     if (movementTimer.current) clearTimeout(movementTimer.current);
   }, []);
 
-  const [productionControlValue, setProductionControlValue] = useState(2);
-  const productionTarget = useRef(2);
-  const productionCurrent = useRef(2);
+  const productionLastIndex = Math.max(0, steps.length - 1);
+  // The visual ruler runs in the opposite order from the wrapping card track.
+  const [productionControlValue, setProductionControlValue] = useState(() => productionLastIndex - selectedIndex);
+  const productionTarget = useRef(initialIndex);
+  const productionCurrent = useRef(initialIndex);
   const productionWake = useRef<() => void>(() => {});
   const [visibleCount, setVisibleCount] = useState(6);
   const [compact, setCompact] = useState(false);
@@ -1218,7 +1049,7 @@ export function EngineeringLifecycleCarousel({
     >(),
   );
   const setProductionPosition = useCallback((value: number, syncControl = true) => {
-    const position = Math.max(0, Math.min(steps.length - 1, value));
+    const position = Math.max(0, Math.min(productionLastIndex, value));
     if (Math.abs(productionTarget.current - position) > 0.0001) {
       movement.current = true;
       setMoving(true);
@@ -1231,9 +1062,9 @@ export function EngineeringLifecycleCarousel({
     productionTarget.current = position;
     const index = Math.round(position);
     setSelectedIndex((current) => current === index ? current : index);
-    if (syncControl) setProductionControlValue(position);
+    if (syncControl) setProductionControlValue(productionLastIndex - position);
     productionWake.current();
-  }, [steps.length]);
+  }, [productionLastIndex]);
   useLayoutEffect(() => {
     if (!production) return;
     const track = trackRef.current;
@@ -1512,7 +1343,7 @@ export function EngineeringLifecycleCarousel({
         aria-live="polite"
         aria-atomic="true"
       >
-        Stage {activeIndex + 1} of {steps.length}: {steps[activeIndex].title}
+        {data.stageLabel} {production ? productionLastIndex - activeIndex + 1 : activeIndex + 1} {data.ofLabel} {steps.length}: {steps[activeIndex].title}
       </p>
       <div
         className="lifecycle-viewport [.im-pump-page_&]:[position:relative] [.im-pump-page_&]:[isolation:isolate] [.im-pump-page_&]:[min-height:calc(872.23_*_var(--standard-unit))] [.im-pump-page_&]:[overflow:clip] max-xl:[.im-pump-page_&]:[min-height:850px] max-xl:[.im-pump-page_&]:[touch-action:pan-y]"
@@ -1579,7 +1410,7 @@ export function EngineeringLifecycleCarousel({
           count={steps.length}
           label="Engineering gallery position"
           blueThumb
-          onChange={(position) => setProductionPosition(position, false)}
+          onChange={(position) => setProductionPosition(productionLastIndex - position, false)}
         />
       </div>}
       {!production && <div
@@ -1600,6 +1431,10 @@ export function EngineeringLifecycleCarousel({
   );
 }
 function StandardsSection() {
+ const {international_standards:data,production_process}=useImPump();
+ const standardFilters=data.standardFilters.map(item=>({...item,category:item.id}));
+ const standards=data.cards.map(card=>({...card,category:card.filterId}));
+ const lifecycleSteps=useMemo(()=>production_process.cards.map(card=>({...card,image:production_process.images[card.id as keyof typeof production_process.images]})),[production_process]);
   const reduced = useReducedMotion() ?? false;
   const [activeCategory, setActiveCategory] = useState<StandardCategory>("all");
   const filteredStandards =
@@ -1642,13 +1477,13 @@ function StandardsSection() {
             standardFilters.find((filter) => filter.category === activeCategory)
               ?.label
           }
-          : {filteredStandards.length} standards shown.
+          : {filteredStandards.length} {data.resultsLabel}
         </p>
-        <StandardsGrid visibleStandards={filteredStandards} />
+        {filteredStandards.length?<StandardsGrid visibleStandards={filteredStandards} />:<p role="status" className="mt-8 text-center text-[#9eb7d0]">{data.emptyText}</p>}
         <motion.div {...imReveal("up", 0.04, reduced, 0.2)}>
           <EngineeringLifecycleHeading />
         </motion.div>
-        <EngineeringLifecycleCarousel />
+        <EngineeringLifecycleCarousel steps={lifecycleSteps} />
         <motion.div {...imReveal("up", 0, reduced, 0.1)}>
           <NewsletterSubscription />
         </motion.div>
@@ -1683,7 +1518,7 @@ export default function ImPumpPage() {
     };
   }, []);
   return (
-    <main
+    <main data-content-page="im-pump"
       ref={pageRef}
       className="im-pump-page min-h-svh w-full font-sans [&&_.philosophy-card--primary]:[background:linear-gradient(180deg,_#005eff_0%,_#001ea2_100%)] [&&_.philosophy-card--primary]:[color:#f7f7f7]! [&&_.philosophy-card--primary]:[border-color:#70a6ff80] [--im-pump-header-offset:97px] [--im-pump-x-unit:0.0694444444vw] [--im-pump-unit:min(var(--im-pump-x-unit),_0.1035196687svh)] [margin-top:calc(-1_*_var(--im-pump-header-offset))] [background:#010416] min-[768px]:max-[1440px]:[--im-pump-unit:clamp(0.8px,_0.0694444444vw,_1px)] min-[768px]:max-[1440px]:[--im-pump-x-unit:var(--im-pump-unit)] max-[768px]:[--im-pump-unit:1px] max-[768px]:[--im-pump-x-unit:1px]"
     >
@@ -1744,7 +1579,7 @@ const twImPumpPageRules: Record<string, string> = {
   "engineering-philosophy-inner":
     "[.im-pump-page_&]:[width:100%] [.im-pump-page_&]:[max-width:calc(1202_*_var(--philosophy-unit))] [.im-pump-page_&]:[margin-left:auto] [.im-pump-page_&]:[margin-right:auto]",
   "engineering-philosophy-heading":
-    "[.im-pump-page_&]:[display:grid]! [.im-pump-page_&]:[grid-template-columns:650fr_396fr] [.im-pump-page_&]:[gap:calc(146_*_var(--philosophy-unit))] [.im-pump-page_&]:[padding-right:calc(10_*_var(--philosophy-unit))] [.im-pump-page_&]:[align-items:start] [.im-pump-page_&_h2]:[font-size:calc(50_*_var(--philosophy-unit))]! [.im-pump-page_&_h2]:[line-height:1]! [.im-pump-page_&_h2]:[font-weight:410]! [.im-pump-page_&_>_p]:[margin-top:calc(92_*_var(--philosophy-unit))] [.im-pump-page_&_>_p]:[font-size:calc(15_*_var(--philosophy-unit))]! [.im-pump-page_&_>_p]:[line-height:1]! [.im-pump-page_&_>_p]:[color:#9eb7d0]! max-[1200px]:[.im-pump-page_&]:[grid-template-columns:1.5fr_1fr] max-[1200px]:[.im-pump-page_&]:[gap:32px] max-[1200px]:[.im-pump-page_&]:[padding-right:0] max-[1200px]:[.im-pump-page_&_h2]:[font-size:clamp(32px,_4.2vw,_50px)]! max-[1200px]:[.im-pump-page_&_>_p]:[margin-top:64px] max-[1200px]:[.im-pump-page_&_>_p]:[line-height:1.2]! max-[768px]:[.im-pump-page_&]:[grid-template-columns:1fr] max-[768px]:[.im-pump-page_&]:[gap:20px] max-[768px]:[.im-pump-page_&_h2]:[font-size:clamp(27px,_7.3vw,_42px)]! max-[768px]:[.im-pump-page_&_h2]:[line-height:1]! max-[768px]:[.im-pump-page_&_>_p]:[margin-top:0] max-[768px]:[.im-pump-page_&_>_p]:[max-width:396px] max-[768px]:[.im-pump-page_&]:[text-align:center] max-[768px]:[.im-pump-page_&_h2]:[max-width:340px] max-[768px]:[.im-pump-page_&_h2]:[margin-left:auto] max-[768px]:[.im-pump-page_&_h2]:[margin-right:auto] max-[768px]:[.im-pump-page_&_>_p]:[margin-left:auto] max-[768px]:[.im-pump-page_&_>_p]:[margin-right:auto] max-[768px]:[.im-pump-page_&_>_p]:[line-height:1]!",
+    "[.im-pump-page_&]:[display:grid]! [.im-pump-page_&]:[grid-template-columns:minmax(0,_760fr)_minmax(0,_396fr)] [.im-pump-page_&]:[gap:calc(36_*_var(--philosophy-unit))] [.im-pump-page_&]:[padding-right:calc(10_*_var(--philosophy-unit))] [.im-pump-page_&]:[align-items:start] [.im-pump-page_&_h2]:[font-size:calc(50_*_var(--philosophy-unit))]! [.im-pump-page_&_h2]:[line-height:1]! [.im-pump-page_&_h2]:[min-width:0] [.im-pump-page_&_h2]:[overflow-wrap:anywhere] [.im-pump-page_&_h2]:[font-weight:410]! [.im-pump-page_&_>_p]:[margin-top:calc(92_*_var(--philosophy-unit))] [.im-pump-page_&_>_p]:[font-size:calc(15_*_var(--philosophy-unit))]! [.im-pump-page_&_>_p]:[line-height:1]! [.im-pump-page_&_>_p]:[color:#9eb7d0]! max-[1200px]:[.im-pump-page_&]:[grid-template-columns:1.5fr_1fr] max-[1200px]:[.im-pump-page_&]:[gap:32px] max-[1200px]:[.im-pump-page_&]:[padding-right:0] max-[1200px]:[.im-pump-page_&_h2]:[font-size:clamp(32px,_4.2vw,_50px)]! max-[1200px]:[.im-pump-page_&_>_p]:[margin-top:64px] max-[1200px]:[.im-pump-page_&_>_p]:[line-height:1.2]! max-[768px]:[.im-pump-page_&]:[grid-template-columns:1fr] max-[768px]:[.im-pump-page_&]:[gap:20px] max-[768px]:[.im-pump-page_&_h2]:[font-size:clamp(27px,_7.3vw,_42px)]! max-[768px]:[.im-pump-page_&_h2]:[line-height:1]! max-[768px]:[.im-pump-page_&_>_p]:[margin-top:0] max-[768px]:[.im-pump-page_&_>_p]:[max-width:396px] max-[768px]:[.im-pump-page_&]:[text-align:center] max-[768px]:[.im-pump-page_&_h2]:[max-width:340px] max-[768px]:[.im-pump-page_&_h2]:[margin-left:auto] max-[768px]:[.im-pump-page_&_h2]:[margin-right:auto] max-[768px]:[.im-pump-page_&_>_p]:[margin-left:auto] max-[768px]:[.im-pump-page_&_>_p]:[margin-right:auto] max-[768px]:[.im-pump-page_&_>_p]:[line-height:1]!",
   "philosophy-heading-line":
     "[.im-pump-page_&]:[white-space:nowrap] max-[1200px]:[.im-pump-page_&]:[white-space:normal]",
   "philosophy-cards":
@@ -1754,9 +1589,9 @@ const twImPumpPageRules: Record<string, string> = {
   "im-pump-page":
     "[&&_.philosophy-card--primary]:[background:linear-gradient(180deg,_#005eff_0%,_#001ea2_100%)] [&&_.philosophy-card--primary]:[color:#f7f7f7]! [&&_.philosophy-card--primary]:[border-color:#70a6ff80] [--im-pump-header-offset:97px] [--im-pump-x-unit:0.0694444444vw] [--im-pump-unit:min(var(--im-pump-x-unit),_0.1035196687svh)] [margin-top:calc(-1_*_var(--im-pump-header-offset))] [background:#010416] min-[768px]:max-[1440px]:[--im-pump-unit:clamp(0.8px,_0.0694444444vw,_1px)] min-[768px]:max-[1440px]:[--im-pump-x-unit:var(--im-pump-unit)] max-[768px]:[--im-pump-unit:1px] max-[768px]:[--im-pump-x-unit:1px]",
   "philosophy-card-top":
-    "[.im-pump-page_&]:[display:flex]! [.im-pump-page_&]:[align-items:center] [.im-pump-page_&]:[justify-content:space-between] [.im-pump-page_&]:[gap:calc(12_*_var(--philosophy-unit))] [.im-pump-page_&]:[height:calc(38_*_var(--philosophy-unit))]",
+    "[.im-pump-page_&]:[display:flex]! [.im-pump-page_&]:[align-items:center] [.im-pump-page_&]:[justify-content:space-between] [.im-pump-page_&]:[gap:calc(12_*_var(--philosophy-unit))] [.im-pump-page_&]:[height:calc(50_*_var(--philosophy-unit))]",
   "philosophy-card-icon":
-    "[.im-pump-page_&]:[display:grid]! [.im-pump-page_&]:[place-items:center] [.im-pump-page_&]:[flex-shrink:0] [.im-pump-page_&]:[width:calc(38_*_var(--philosophy-unit))] [.im-pump-page_&]:[height:calc(38_*_var(--philosophy-unit))] [.im-pump-page_&]:[border-radius:calc(11_*_var(--philosophy-unit))] [.im-pump-page_&]:[color:#c7e6ff]! [.im-pump-page_&]:[background:linear-gradient(135deg,_#86c7ff_0%,_#0065f5_52%,_#153fae_100%)] [.im-pump-page_&]:[box-shadow:inset_0_1px_2px_#ffffff80,_0_3px_12px_#005eff26] [.im-pump-page_&_svg]:[width:72%] [.im-pump-page_&_svg]:[height:72%] [.im-pump-page_&_svg]:[stroke-width:1.5]",
+    "[.im-pump-page_&]:[display:grid]! [.im-pump-page_&]:[place-items:center] [.im-pump-page_&]:[flex-shrink:0] [.im-pump-page_&]:[width:calc(38_*_var(--philosophy-unit))] [.im-pump-page_&]:[height:calc(38_*_var(--philosophy-unit))] [.im-pump-page_&]:[color:#c7e6ff]! [.im-pump-page_&]:[background:transparent] [.im-pump-page_&]:[box-shadow:none] [.im-pump-page_&_svg]:[width:72%] [.im-pump-page_&_svg]:[height:72%] [.im-pump-page_&_svg]:[stroke-width:1.5]",
   "philosophy-card-word":
     "[.im-pump-page_&]:[font-size:calc(27_*_var(--philosophy-unit))]! [.im-pump-page_&]:[line-height:1]! max-[768px]:[.im-pump-page_&]:[font-size:15px]!",
   "philosophy-card-eyebrow":
@@ -1800,7 +1635,7 @@ const twImPumpPageRules: Record<string, string> = {
   "engineering-promise-eyebrow":
     "[.im-pump-page_&]:[font-size:calc(12_*_var(--promise-unit))]! [.im-pump-page_&]:[line-height:1.12]! [.im-pump-page_&]:[color:#4687b8]!",
   "engineering-promise-information":
-    "[.im-pump-page_&_h3]:[margin-top:calc(13_*_var(--promise-unit))] [.im-pump-page_&_h3]:[font-size:calc(20_*_var(--promise-unit))]! [.im-pump-page_&_h3]:[font-weight:410]! [.im-pump-page_&_h3]:[line-height:1.07]! [.im-pump-page_&_h3]:[white-space:nowrap] max-[768px]:[.im-pump-page_&_h3]:[white-space:normal]",
+    "[.im-pump-page_&_h3]:[margin-top:calc(13_*_var(--promise-unit))] [.im-pump-page_&_h3]:[font-size:calc(20_*_var(--promise-unit))]! [.im-pump-page_&_h3]:[font-weight:410]! [.im-pump-page_&_h3]:[line-height:1.07]! [.im-pump-page_&_h3]:[white-space:normal] [.im-pump-page_&_h3]:[overflow-wrap:anywhere]",
   "engineering-promise-description":
     "[.im-pump-page_&]:[margin-top:calc(13_*_var(--promise-unit))] [.im-pump-page_&]:[font-size:calc(12_*_var(--promise-unit))]! [.im-pump-page_&]:[line-height:1.12]! [.im-pump-page_&]:[color:#9eb7d0]!",
   "engineering-promise-checklist":
@@ -2518,3 +2353,4 @@ function twImPumpPage(value: string | undefined): string {
     }
   return [...names, ...selected.values()].join(" ");
 }
+

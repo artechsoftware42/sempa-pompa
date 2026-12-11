@@ -1,0 +1,714 @@
+{
+  "en": {
+    "hero": {
+      "heading": {
+        "title": "Returning Clean What Nature Gives: Zero Carbon, Endless Circularity",
+        "description": "With our 2 mW rooftop solar plant, ISO 14001 environmental management, IE4/IE5 ecodesign hydraulic engineering, and SEMPA Academy, we power an energy-efficient future and a living planet."
+      },
+      "breadcrumb": {
+        "home": "Home",
+        "corporate": "Corporate",
+        "current": "Sustainability"
+      }
+    },
+    "factory": {
+      "cards": [
+        {
+          "value": "1.296",
+          "unit": "kWp (1.3 MW)",
+          "title": "Rooftop Solar Plant Capacity",
+          "heading": "Unbroken Green Manufacturing by Solar Power",
+          "description": "With solar panels spanning 10,000 m² of factory roof, we generate our own electricity and feed surplus clean energy into the city grid.",
+          "id": "impact-1"
+        },
+        {
+          "value": "35%+",
+          "unit": "Energy Savings (IE4/IE5)",
+          "title": "Eco-Design (ErP) Pump Savings",
+          "heading": "High Hydraulic Yield in Every Drop, Zero Energy Waste",
+          "description": "Advanced hydraulic engineering and high-efficiency motors reduce energy consumption throughout the entire operational lifespan.",
+          "id": "impact-2"
+        },
+        {
+          "value": "1.774",
+          "unit": "Ton / Year",
+          "title": "Annual CO₂ Emissions Prevented",
+          "heading": "A Measurable Carbon Shield for Cleaner Skies",
+          "description": "Through our renewable solar energy investment, 1,774 tons of CO₂ emissions are prevented annually, creating a cleaner environment for our community.",
+          "id": "impact-3"
+        },
+        {
+          "value": "10.000",
+          "unit": "m² Solar Panel",
+          "title": "Photovoltaic Solar Roof Area",
+          "heading": "Factory Roof Transformed into a Clean Energy Farm",
+          "description": "Our solar panels turn the factory roof into a productive clean energy source, powering manufacturing and supporting the local electricity grid.",
+          "id": "impact-4"
+        },
+        {
+          "value": "%100",
+          "unit": "Circular Metallurgy & Direct Regeneration",
+          "title": "Zero Waste Foundry Metallurgy",
+          "heading": "Recovered Raw Metals, Uncompromising Metallurgical Purity",
+          "description": "Metal resources are recovered and returned to our production cycle, reducing waste while preserving the metallurgical quality of every casting.",
+          "id": "impact-5"
+        },
+        {
+          "value": "~80.500",
+          "unit": "Tree Equivalent / Year",
+          "title": "Equivalent Forest Conservation",
+          "heading": "A Forest-Sized Breath of Clean Air Every Year",
+          "description": "The annual carbon reduction of our solar plant delivers an environmental contribution equivalent to the carbon absorption of approximately 80,500 trees.",
+          "id": "impact-6"
+        }
+      ],
+      "hint": "360° · Drag to rotate",
+      "loadingText": "Loading factory…",
+      "errorText": "Factory media could not be loaded.",
+      "mediaLabel": "SEMPA factory. Drag the 3D model to rotate, or use the arrow keys.",
+      "models": {
+        "factory": "/sustainability/fabrika.glb"
+      },
+      "images": {
+        "poster": "/sustainability/ges.webp",
+        "icons": {
+          "impact-1": "/sustainability/sun.png",
+          "impact-2": "/sustainability/water-drop.png",
+          "impact-3": "/sustainability/leaf.png",
+          "impact-4": "/sustainability/database.png",
+          "impact-5": "/sustainability/medal.png",
+          "impact-6": "/sustainability/tree.png"
+        }
+      }
+    },
+    "esg": {
+      "heading": {
+        "title": "Environmental, Social & Governance: Our Three-Dimensional Commitment",
+        "description": "With our 2 mW rooftop solar plant, ISO 14001 environmental management, IE4/IE5 ecodesign hydraulic engineering, and SEMPA Academy, we power an energy-efficient future and a living planet."
+      },
+      "environment": {
+        "badge": "CLIMATE ACTION · ISO 14001",
+        "title": "Reverence for Nature, Net Zero Carbon, and Eco-Design Engineering",
+        "description": "SEMPA implements an end-to-end environmental doctrine minimizing carbon footprints from manufacturing lines to a 30-year operational field lifespan."
+      },
+      "certificates": [
+        {
+          "title": "ISO",
+          "number": "14001:2015",
+          "description": "Environmental Management System Certificate",
+          "id": "certificate-1"
+        },
+        {
+          "title": "ErP",
+          "number": "2009/125/EC",
+          "description": "Ecodesign Directive & MEI Minimum Efficiency Index",
+          "id": "certificate-2"
+        },
+        {
+          "title": "ISO",
+          "number": "50001:2018",
+          "description": "Energy Management System Certificate",
+          "id": "certificate-3"
+        },
+        {
+          "title": "ISO",
+          "number": "14064-1:2018",
+          "description": "Corporate GHG (Carbon Footprint) Verification Statement",
+          "id": "certificate-4"
+        }
+      ],
+      "commitments": [
+        {
+          "id": "commitment-1",
+          "title": "2 mW Rooftop Solar Power Plant",
+          "heading": "Factory Powered by the Sun, Clean Electricity for the Community",
+          "description": "Spanning 10,000 m² of plant roof, our 1.3 MW solar farm powers factory operations and feeds surplus renewable power to the Konya municipal grid, preventing 1,774 tons of CO₂ annually."
+        },
+        {
+          "id": "commitment-2",
+          "title": "Carbon Footprint Audits & Science-Based Targets",
+          "heading": "What Cannot Be Measured Cannot Be Reduced: Transparent GHG Accounting",
+          "description": "Scope 1, Scope 2, and Scope 3 greenhouse gas inventories are independently audited in compliance with ISO 14064 standards, backed by rigorous reduction targets."
+        },
+        {
+          "id": "commitment-3",
+          "title": "Green Pumps & EU ErP Eco-Design Directives",
+          "heading": "Exceeding European Benchmarks with MEI ≥ 0.70 Hydraulic Efficiency",
+          "description": "All centrifugal pump series conform to EU Ecodesign directives. CFD-optimized impellers transform every electrical watt into peak hydraulic performance with zero thermal waste."
+        },
+        {
+          "id": "commitment-4",
+          "title": "Pump Retrofit & Energy Auditing Field Services",
+          "heading": "Upgrade Legacy Pumps, Slash Operating Power by up to 35%",
+          "description": "Our field service teams combine on-site energy audits and industrial pump optimization, upgrading underperforming legacy pumps to modern high-efficiency SEMPA units."
+        },
+        {
+          "id": "commitment-5",
+          "title": "Eco-Conscious Water & Wastewater Engineering",
+          "heading": "Every Drop Counts: Hydraulic Power for Water Recycling & Treatment",
+          "description": "Pumps support water recycling systems and municipal wastewater treatment, helping industrial operations protect water resources through responsible hydraulic engineering."
+        }
+      ],
+      "images": {
+        "icons": {
+          "certificate-1": "/sustainability/ISO.png",
+          "certificate-2": "/sustainability/stars.png",
+          "certificate-3": "/sustainability/ISO.png",
+          "certificate-4": "/sustainability/ISO.png"
+        }
+      }
+    },
+    "growth": {
+      "heading": {
+        "title": "We are tirelessly working towards sustainable growth as Sempa!"
+      },
+      "statements": [
+        "To ensure 100% compliance with honesty and ethical rules, the necessary documentation and management infrastructure have been established and put into operation. Relevant clauses have been included in the contracts we have made with our employees, customers, subcontractors, and suppliers.",
+        "Full compliance with laws and regulations is ensured, and flawless results are achieved in inspections conducted by the relevant ministries.",
+        "We have aligned our documentation system with anti-corruption and anti-bribery measures, fair competition, and antitrust legislation. Relevant clauses have been included in the contracts we have made with our customers and suppliers.",
+        "All our records are kept transparently and are provided to the relevant authorities upon request.",
+        "To improve product and production quality, ISO 9001 Quality Management System certification has been obtained and successfully maintained.",
+        "To enhance customer satisfaction, ISO 10002 Customer Satisfaction Management System certification has been obtained and is being successfully maintained.",
+        "ISO 45001 Occupational Health and Safety Management System standard requirements are adhered to for ensuring workplace health and safety.",
+        "Supply chain management is conducted in accordance with the requirements of the standards mentioned above.",
+        "To protect the environment and reduce climate change, ISO 14001 Environmental Management System standard requirements are followed.",
+        "We have started producing 1.3 megawatts of electrical energy as installed capacity by installing solar panels on the roof of our production center, covering approximately 10,000 square meters. Our investment not only meets our own needs but also contributes to Konya's electricity consumption. Thanks to the 1296 kWp rooftop PV (solar photovoltaic) system, a total of 1,774 CO₂ emissions will be prevented annually.",
+        "Carbon footprint calculation and goal-setting efforts have also begun."
+      ]
+    }
+  },
+  "tr": {
+    "hero": {
+      "heading": {
+        "title": "Doğanın Verdiğini Temiz Geri Veriyoruz: Sıfır Karbon, Sonsuz Döngüsellik",
+        "description": "2 mW çatı güneş enerjisi santralimiz, ISO 14001 çevre yönetimi, IE4/IE5 eko tasarım hidrolik mühendisliği ve SEMPA Akademi ile enerji verimli bir geleceğe ve yaşayan bir gezegene güç veriyoruz."
+      },
+      "breadcrumb": {
+        "home": "Ana Sayfa",
+        "corporate": "Kurumsal",
+        "current": "Sürdürülebilirlik"
+      }
+    },
+    "factory": {
+      "cards": [
+        {
+          "value": "1.296",
+          "unit": "kWp (1.3 MW)",
+          "title": "Çatı Güneş Santrali Kapasitesi",
+          "heading": "Güneş Enerjisiyle Kesintisiz Yeşil Üretim",
+          "description": "Fabrika çatısının 10.000 m² alanına yayılan güneş panelleriyle kendi elektriğimizi üretiyor, fazla temiz enerjiyi şehir şebekesine aktarıyoruz.",
+          "id": "impact-1"
+        },
+        {
+          "value": "35%+",
+          "unit": "Enerji Tasarrufu (IE4/IE5)",
+          "title": "Eko Tasarım (ErP) Pompa Tasarrufu",
+          "heading": "Her Damlada Yüksek Hidrolik Verim, Sıfır Enerji İsrafı",
+          "description": "İleri hidrolik mühendisliği ve yüksek verimli motorlar, tüm çalışma ömrü boyunca enerji tüketimini azaltır.",
+          "id": "impact-2"
+        },
+        {
+          "value": "1.774",
+          "unit": "Ton / Yıl",
+          "title": "Önlenen Yıllık CO₂ Emisyonu",
+          "heading": "Daha Temiz Gökyüzü İçin Ölçülebilir Karbon Koruması",
+          "description": "Yenilenebilir güneş enerjisi yatırımımızla yılda 1.774 ton CO₂ emisyonu önlenerek toplumumuz için daha temiz bir çevre sağlanır.",
+          "id": "impact-3"
+        },
+        {
+          "value": "10.000",
+          "unit": "m² Güneş Paneli",
+          "title": "Fotovoltaik Güneş Çatısı Alanı",
+          "heading": "Temiz Enerji Çiftliğine Dönüşen Fabrika Çatısı",
+          "description": "Güneş panellerimiz fabrika çatısını, üretime güç veren ve yerel elektrik şebekesini destekleyen verimli bir temiz enerji kaynağına dönüştürür.",
+          "id": "impact-4"
+        },
+        {
+          "value": "%100",
+          "unit": "Döngüsel Metalurji ve Doğrudan Geri Kazanım",
+          "title": "Sıfır Atık Dökümhane Metalurjisi",
+          "heading": "Geri Kazanılan Metaller, Tavizsiz Metalurjik Saflık",
+          "description": "Metal kaynakları geri kazanılarak üretim döngümüze katılır; her dökümün metalurjik kalitesi korunurken atık azaltılır.",
+          "id": "impact-5"
+        },
+        {
+          "value": "~80.500",
+          "unit": "Ağaç Eşdeğeri / Yıl",
+          "title": "Eşdeğer Orman Koruması",
+          "heading": "Her Yıl Bir Orman Büyüklüğünde Temiz Nefes",
+          "description": "Güneş santralimizin yıllık karbon azaltımı, yaklaşık 80.500 ağacın karbon tutmasına eşdeğer bir çevresel katkı sağlar.",
+          "id": "impact-6"
+        }
+      ],
+      "hint": "360° · Döndürmek için sürükleyin",
+      "loadingText": "Fabrika yükleniyor…",
+      "errorText": "Fabrika medyası yüklenemedi.",
+      "mediaLabel": "SEMPA fabrikası. 3D modeli döndürmek için sürükleyin veya ok tuşlarını kullanın.",
+      "models": {
+        "factory": "/sustainability/fabrika.glb"
+      },
+      "images": {
+        "poster": "/sustainability/ges.webp",
+        "icons": {
+          "impact-1": "/sustainability/sun.png",
+          "impact-2": "/sustainability/water-drop.png",
+          "impact-3": "/sustainability/leaf.png",
+          "impact-4": "/sustainability/database.png",
+          "impact-5": "/sustainability/medal.png",
+          "impact-6": "/sustainability/tree.png"
+        }
+      }
+    },
+    "esg": {
+      "heading": {
+        "title": "Çevresel, Sosyal ve Kurumsal Yönetişim: Üç Boyutlu Taahhüdümüz",
+        "description": "2 mW çatı güneş enerjisi santralimiz, ISO 14001 çevre yönetimi, IE4/IE5 eko tasarım hidrolik mühendisliği ve SEMPA Akademi ile enerji verimli bir geleceğe ve yaşayan bir gezegene güç veriyoruz."
+      },
+      "environment": {
+        "badge": "İKLİM EYLEMİ · ISO 14001",
+        "title": "Doğaya Saygı, Net Sıfır Karbon ve Eko Tasarım Mühendisliği",
+        "description": "SEMPA, üretim hatlarından sahadaki 30 yıllık çalışma ömrüne kadar karbon ayak izini en aza indiren uçtan uca bir çevre yaklaşımı uygular."
+      },
+      "certificates": [
+        {
+          "title": "ISO",
+          "number": "14001:2015",
+          "description": "Çevre Yönetim Sistemi Sertifikası",
+          "id": "certificate-1"
+        },
+        {
+          "title": "ErP",
+          "number": "2009/125/EC",
+          "description": "Eko Tasarım Direktifi ve MEI Minimum Verimlilik Endeksi",
+          "id": "certificate-2"
+        },
+        {
+          "title": "ISO",
+          "number": "50001:2018",
+          "description": "Enerji Yönetim Sistemi Sertifikası",
+          "id": "certificate-3"
+        },
+        {
+          "title": "ISO",
+          "number": "14064-1:2018",
+          "description": "Kurumsal Sera Gazı (Karbon Ayak İzi) Doğrulama Beyanı",
+          "id": "certificate-4"
+        }
+      ],
+      "commitments": [
+        {
+          "id": "commitment-1",
+          "title": "2 mW Çatı Güneş Enerjisi Santrali",
+          "heading": "Güneşle Çalışan Fabrika, Toplum İçin Temiz Elektrik",
+          "description": "Tesis çatısının 10.000 m² alanına yayılan 1.3 MW güneş santralimiz fabrika operasyonlarına güç verir, fazla yenilenebilir elektriği Konya şehir şebekesine aktarır ve yılda 1.774 ton CO₂ emisyonunu önler."
+        },
+        {
+          "id": "commitment-2",
+          "title": "Karbon Ayak İzi Denetimleri ve Bilim Temelli Hedefler",
+          "heading": "Ölçülemeyen Azaltılamaz: Şeffaf Sera Gazı Muhasebesi",
+          "description": "Kapsam 1, Kapsam 2 ve Kapsam 3 sera gazı envanterleri, ISO 14064 standartlarına uygun olarak bağımsız denetlenir ve güçlü azaltım hedefleriyle desteklenir."
+        },
+        {
+          "id": "commitment-3",
+          "title": "Yeşil Pompalar ve AB ErP Eko Tasarım Direktifleri",
+          "heading": "MEI ≥ 0.70 Hidrolik Verimlilikle Avrupa Ölçütlerinin Ötesinde",
+          "description": "Tüm santrifüj pompa serileri AB Eko Tasarım direktiflerine uygundur. CFD ile optimize edilen çarklar her elektrik wattını en yüksek hidrolik performansa dönüştürür."
+        },
+        {
+          "id": "commitment-4",
+          "title": "Pompa Modernizasyonu ve Sahada Enerji Denetimi",
+          "heading": "Eski Pompaları Yenileyin, Çalışma Enerjisini %35’e Kadar Azaltın",
+          "description": "Saha servis ekiplerimiz yerinde enerji denetimini endüstriyel pompa optimizasyonuyla birleştirerek düşük performanslı eski pompaları modern, yüksek verimli SEMPA üniteleriyle yeniler."
+        },
+        {
+          "id": "commitment-5",
+          "title": "Çevreye Duyarlı Su ve Atıksu Mühendisliği",
+          "heading": "Her Damla Değerli: Su Geri Kazanımı ve Arıtma İçin Hidrolik Güç",
+          "description": "Pompalarımız su geri kazanım sistemlerini ve belediye atıksu arıtmasını destekleyerek endüstriyel işletmelerin su kaynaklarını sorumlu hidrolik mühendisliğiyle korumasına yardımcı olur."
+        }
+      ],
+      "images": {
+        "icons": {
+          "certificate-1": "/sustainability/ISO.png",
+          "certificate-2": "/sustainability/stars.png",
+          "certificate-3": "/sustainability/ISO.png",
+          "certificate-4": "/sustainability/ISO.png"
+        }
+      }
+    },
+    "growth": {
+      "heading": {
+        "title": "Sempa olarak sürdürülebilir büyüme için durmadan çalışıyoruz!"
+      },
+      "statements": [
+        "Dürüstlük ve etik kurallara %100 uyum için gerekli dokümantasyon ve yönetim altyapısı kurulup işletmeye alınmıştır. Çalışanlarımız, müşterilerimiz, alt yüklenicilerimiz ve tedarikçilerimizle yapılan sözleşmelere ilgili hükümler eklenmiştir.",
+        "Kanun ve yönetmeliklere tam uyum sağlanır ve ilgili bakanlıkların denetimlerinde kusursuz sonuçlar elde edilir.",
+        "Dokümantasyon sistemimiz yolsuzluk ve rüşvetle mücadele, adil rekabet ve antitröst mevzuatıyla uyumludur. Müşteri ve tedarikçi sözleşmelerimize ilgili hükümler eklenmiştir.",
+        "Tüm kayıtlarımız şeffaf tutulur ve talep üzerine ilgili makamlara sunulur.",
+        "Ürün ve üretim kalitesini geliştirmek için ISO 9001 Kalite Yönetim Sistemi belgesi alınmış ve başarıyla sürdürülmektedir.",
+        "Müşteri memnuniyetini artırmak için ISO 10002 Müşteri Memnuniyeti Yönetim Sistemi belgesi alınmış ve başarıyla sürdürülmektedir.",
+        "İşyerinde sağlık ve güvenlik için ISO 45001 İş Sağlığı ve Güvenliği Yönetim Sistemi gerekliliklerine uyulur.",
+        "Tedarik zinciri yönetimi, yukarıdaki standartların gereklerine uygun yürütülür.",
+        "Çevreyi korumak ve iklim değişikliğini azaltmak için ISO 14001 Çevre Yönetim Sistemi gereklilikleri izlenir.",
+        "Üretim merkezimizin yaklaşık 10.000 m² çatısına güneş panelleri kurarak 1.3 megawatt kurulu güçle elektrik üretmeye başladık. Yatırımımız kendi ihtiyacımızın yanında Konya’nın elektrik tüketimine de katkı sağlar. 1296 kWp çatı fotovoltaik sistemi sayesinde yılda toplam 1.774 CO₂ emisyonu önlenecektir.",
+        "Karbon ayak izi hesaplama ve hedef belirleme çalışmaları da başlamıştır."
+      ]
+    }
+  },
+  "es": {
+    "hero": {
+      "heading": {
+        "title": "Devolver Limpio lo que da la Naturaleza: Cero Carbono, Circularidad Infinita",
+        "description": "Con nuestra planta solar de tejado de 2 mW, la gestión ambiental ISO 14001, la ingeniería hidráulica de ecodiseño IE4/IE5 y SEMPA Academy, impulsamos un futuro energéticamente eficiente y un planeta vivo."
+      },
+      "breadcrumb": {
+        "home": "Inicio",
+        "corporate": "Corporativo",
+        "current": "Sostenibilidad"
+      }
+    },
+    "factory": {
+      "cards": [
+        {
+          "value": "1.296",
+          "unit": "kWp (1.3 MW)",
+          "title": "Capacidad de la Planta Solar del Tejado",
+          "heading": "Fabricación Verde Continua con Energía Solar",
+          "description": "Con paneles solares en 10.000 m² del tejado, generamos nuestra electricidad y suministramos el excedente de energía limpia a la red urbana.",
+          "id": "impact-1"
+        },
+        {
+          "value": "35%+",
+          "unit": "Ahorro Energético (IE4/IE5)",
+          "title": "Ahorro de Bombas con Ecodiseño (ErP)",
+          "heading": "Alto Rendimiento Hidráulico en Cada Gota, Sin Desperdicio Energético",
+          "description": "La ingeniería hidráulica avanzada y los motores de alta eficiencia reducen el consumo de energía durante toda la vida operativa.",
+          "id": "impact-2"
+        },
+        {
+          "value": "1.774",
+          "unit": "Toneladas / Año",
+          "title": "Emisiones Anuales de CO₂ Evitadas",
+          "heading": "Una Protección de Carbono Medible para Cielos Más Limpios",
+          "description": "Nuestra inversión en energía solar renovable evita 1.774 toneladas de CO₂ al año y crea un entorno más limpio para nuestra comunidad.",
+          "id": "impact-3"
+        },
+        {
+          "value": "10.000",
+          "unit": "m² de Paneles Solares",
+          "title": "Superficie Solar Fotovoltaica del Tejado",
+          "heading": "El Tejado de la Fábrica se Convierte en una Planta de Energía Limpia",
+          "description": "Nuestros paneles convierten el tejado en una fuente productiva de energía limpia que alimenta la fabricación y apoya la red eléctrica local.",
+          "id": "impact-4"
+        },
+        {
+          "value": "%100",
+          "unit": "Metalurgia Circular y Regeneración Directa",
+          "title": "Metalurgia de Fundición Sin Residuos",
+          "heading": "Metales Recuperados, Pureza Metalúrgica Sin Compromisos",
+          "description": "Los metales se recuperan y regresan al ciclo de producción, reduciendo residuos y manteniendo la calidad metalúrgica de cada pieza.",
+          "id": "impact-5"
+        },
+        {
+          "value": "~80.500",
+          "unit": "Árboles Equivalentes / Año",
+          "title": "Conservación Forestal Equivalente",
+          "heading": "Un Bosque de Aire Limpio Cada Año",
+          "description": "La reducción anual de carbono de nuestra planta solar equivale a la absorción de carbono de aproximadamente 80.500 árboles.",
+          "id": "impact-6"
+        }
+      ],
+      "hint": "360° · Arrastre para girar",
+      "loadingText": "Cargando fábrica…",
+      "errorText": "No se pudo cargar el contenido de la fábrica.",
+      "mediaLabel": "Fábrica SEMPA. Arrastre el modelo 3D para girar o utilice las flechas.",
+      "models": {
+        "factory": "/sustainability/fabrika.glb"
+      },
+      "images": {
+        "poster": "/sustainability/ges.webp",
+        "icons": {
+          "impact-1": "/sustainability/sun.png",
+          "impact-2": "/sustainability/water-drop.png",
+          "impact-3": "/sustainability/leaf.png",
+          "impact-4": "/sustainability/database.png",
+          "impact-5": "/sustainability/medal.png",
+          "impact-6": "/sustainability/tree.png"
+        }
+      }
+    },
+    "esg": {
+      "heading": {
+        "title": "Medioambiente, Sociedad y Gobernanza: Nuestro Compromiso Tridimensional",
+        "description": "Con nuestra planta solar de tejado de 2 mW, la gestión ambiental ISO 14001, la ingeniería hidráulica de ecodiseño IE4/IE5 y SEMPA Academy, impulsamos un futuro energéticamente eficiente y un planeta vivo."
+      },
+      "environment": {
+        "badge": "ACCIÓN CLIMÁTICA · ISO 14001",
+        "title": "Respeto por la Naturaleza, Cero Emisiones Netas e Ingeniería de Ecodiseño",
+        "description": "SEMPA aplica una doctrina ambiental integral que minimiza la huella de carbono desde la producción hasta una vida operativa de 30 años."
+      },
+      "certificates": [
+        {
+          "title": "ISO",
+          "number": "14001:2015",
+          "description": "Certificado del Sistema de Gestión Ambiental",
+          "id": "certificate-1"
+        },
+        {
+          "title": "ErP",
+          "number": "2009/125/EC",
+          "description": "Directiva de Ecodiseño e Índice de Eficiencia Mínima MEI",
+          "id": "certificate-2"
+        },
+        {
+          "title": "ISO",
+          "number": "50001:2018",
+          "description": "Certificado del Sistema de Gestión de la Energía",
+          "id": "certificate-3"
+        },
+        {
+          "title": "ISO",
+          "number": "14064-1:2018",
+          "description": "Declaración de Verificación de GEI Corporativos (Huella de Carbono)",
+          "id": "certificate-4"
+        }
+      ],
+      "commitments": [
+        {
+          "id": "commitment-1",
+          "title": "Planta Solar de Tejado de 2 mW",
+          "heading": "Fábrica Alimentada por el Sol, Electricidad Limpia para la Comunidad",
+          "description": "Nuestra planta solar de 1.3 MW ocupa 10.000 m² del tejado, abastece la fábrica y entrega energía renovable excedente a la red de Konya, evitando 1.774 toneladas de CO₂ al año."
+        },
+        {
+          "id": "commitment-2",
+          "title": "Auditorías de Huella de Carbono y Objetivos Científicos",
+          "heading": "Lo que No se Mide No se Reduce: Contabilidad Transparente de GEI",
+          "description": "Los inventarios de emisiones de alcance 1, 2 y 3 se auditan independientemente conforme a ISO 14064 y se respaldan con rigurosos objetivos de reducción."
+        },
+        {
+          "id": "commitment-3",
+          "title": "Bombas Verdes y Directivas de Ecodiseño ErP de la UE",
+          "heading": "Superando los Referentes Europeos con Eficiencia Hidráulica MEI ≥ 0.70",
+          "description": "Todas las series centrífugas cumplen las directivas de ecodiseño de la UE. Los impulsores optimizados mediante CFD convierten cada vatio en máximo rendimiento hidráulico."
+        },
+        {
+          "id": "commitment-4",
+          "title": "Modernización de Bombas y Auditoría Energética en Campo",
+          "heading": "Renueve Bombas Antiguas y Reduzca el Consumo Hasta un 35%",
+          "description": "Nuestros equipos combinan auditorías energéticas in situ con optimización industrial para sustituir bombas antiguas de bajo rendimiento por unidades SEMPA modernas y eficientes."
+        },
+        {
+          "id": "commitment-5",
+          "title": "Ingeniería Responsable del Agua y las Aguas Residuales",
+          "heading": "Cada Gota Cuenta: Potencia Hidráulica para Reciclaje y Tratamiento",
+          "description": "Las bombas apoyan el reciclaje de agua y el tratamiento municipal de aguas residuales, ayudando a proteger los recursos hídricos mediante ingeniería responsable."
+        }
+      ],
+      "images": {
+        "icons": {
+          "certificate-1": "/sustainability/ISO.png",
+          "certificate-2": "/sustainability/stars.png",
+          "certificate-3": "/sustainability/ISO.png",
+          "certificate-4": "/sustainability/ISO.png"
+        }
+      }
+    },
+    "growth": {
+      "heading": {
+        "title": "¡En Sempa trabajamos incansablemente por un crecimiento sostenible!"
+      },
+      "statements": [
+        "Para garantizar el cumplimiento íntegro de la honestidad y la ética, hemos establecido la documentación y la infraestructura de gestión necesarias. Los contratos con empleados, clientes, subcontratistas y proveedores incluyen las cláusulas correspondientes.",
+        "Garantizamos el cumplimiento de leyes y reglamentos y obtenemos resultados impecables en las inspecciones de los ministerios competentes.",
+        "Nuestro sistema documental cumple las medidas contra la corrupción y el soborno, la competencia leal y la legislación antimonopolio. Los contratos con clientes y proveedores incluyen las cláusulas pertinentes.",
+        "Todos los registros se conservan de forma transparente y se facilitan a las autoridades competentes cuando se solicitan.",
+        "Para mejorar la calidad del producto y de la producción, hemos obtenido y mantenemos con éxito la certificación ISO 9001.",
+        "Para aumentar la satisfacción del cliente, hemos obtenido y mantenemos con éxito la certificación ISO 10002.",
+        "Cumplimos los requisitos de ISO 45001 para garantizar la salud y la seguridad en el trabajo.",
+        "Gestionamos la cadena de suministro conforme a los requisitos de las normas anteriores.",
+        "Seguimos los requisitos de ISO 14001 para proteger el medioambiente y reducir el cambio climático.",
+        "Hemos comenzado a generar electricidad con 1.3 megavatios de capacidad instalada mediante paneles solares en unos 10.000 m² del tejado de producción. Además de cubrir nuestras necesidades, contribuimos al consumo eléctrico de Konya. El sistema fotovoltaico de 1296 kWp evitará un total de 1.774 emisiones de CO₂ al año.",
+        "También hemos iniciado el cálculo de la huella de carbono y la definición de objetivos."
+      ]
+    }
+  },
+  "ru": {
+    "hero": {
+      "heading": {
+        "title": "Возвращаем Природе Чистоту: Нулевой Углерод, Бесконечная Циркулярность",
+        "description": "Солнечная электростанция на крыше мощностью 2 мВт, экологический менеджмент ISO 14001, гидравлический экодизайн IE4/IE5 и SEMPA Academy обеспечивают энергоэффективное будущее и живую планету."
+      },
+      "breadcrumb": {
+        "home": "Главная",
+        "corporate": "Компания",
+        "current": "Устойчивое развитие"
+      }
+    },
+    "factory": {
+      "cards": [
+        {
+          "value": "1.296",
+          "unit": "кВтп (1.3 МВт)",
+          "title": "Мощность Солнечной Станции на Крыше",
+          "heading": "Непрерывное Зелёное Производство на Солнечной Энергии",
+          "description": "Солнечные панели на 10.000 м² крыши обеспечивают нас электричеством, а избыток чистой энергии поступает в городскую сеть.",
+          "id": "impact-1"
+        },
+        {
+          "value": "35%+",
+          "unit": "Экономия Энергии (IE4/IE5)",
+          "title": "Экономия Насосов с Экодизайном (ErP)",
+          "heading": "Высокая Гидравлическая Эффективность в Каждой Капле",
+          "description": "Передовая гидравлическая инженерия и высокоэффективные двигатели снижают энергопотребление в течение всего срока службы.",
+          "id": "impact-2"
+        },
+        {
+          "value": "1.774",
+          "unit": "Тонн / Год",
+          "title": "Предотвращённые Годовые Выбросы CO₂",
+          "heading": "Измеримая Защита от Углерода для Чистого Неба",
+          "description": "Инвестиции в возобновляемую солнечную энергию предотвращают 1.774 тонны выбросов CO₂ ежегодно и делают окружающую среду чище.",
+          "id": "impact-3"
+        },
+        {
+          "value": "10.000",
+          "unit": "м² Солнечных Панелей",
+          "title": "Площадь Фотоэлектрической Крыши",
+          "heading": "Крыша Фабрики Стала Источником Чистой Энергии",
+          "description": "Панели превращают крышу в производительный источник чистой энергии, поддерживая производство и местную электросеть.",
+          "id": "impact-4"
+        },
+        {
+          "value": "%100",
+          "unit": "Циркулярная Металлургия и Прямая Регенерация",
+          "title": "Безотходная Литейная Металлургия",
+          "heading": "Восстановленные Металлы, Бескомпромиссная Чистота",
+          "description": "Металлы восстанавливаются и возвращаются в производственный цикл: отходы сокращаются, а металлургическое качество каждой отливки сохраняется.",
+          "id": "impact-5"
+        },
+        {
+          "value": "~80.500",
+          "unit": "Эквивалент Деревьев / Год",
+          "title": "Эквивалент Сохранения Леса",
+          "heading": "Целый Лес Чистого Воздуха Каждый Год",
+          "description": "Ежегодное сокращение углерода солнечной станцией эквивалентно поглощению углерода приблизительно 80.500 деревьями.",
+          "id": "impact-6"
+        }
+      ],
+      "hint": "360° · Перетащите для вращения",
+      "loadingText": "Загрузка фабрики…",
+      "errorText": "Не удалось загрузить материалы фабрики.",
+      "mediaLabel": "Фабрика SEMPA. Перетащите 3D-модель для вращения или используйте стрелки.",
+      "models": {
+        "factory": "/sustainability/fabrika.glb"
+      },
+      "images": {
+        "poster": "/sustainability/ges.webp",
+        "icons": {
+          "impact-1": "/sustainability/sun.png",
+          "impact-2": "/sustainability/water-drop.png",
+          "impact-3": "/sustainability/leaf.png",
+          "impact-4": "/sustainability/database.png",
+          "impact-5": "/sustainability/medal.png",
+          "impact-6": "/sustainability/tree.png"
+        }
+      }
+    },
+    "esg": {
+      "heading": {
+        "title": "Экология, Общество и Управление: Наши Трёхмерные Обязательства",
+        "description": "Солнечная электростанция на крыше мощностью 2 мВт, экологический менеджмент ISO 14001, гидравлический экодизайн IE4/IE5 и SEMPA Academy обеспечивают энергоэффективное будущее и живую планету."
+      },
+      "environment": {
+        "badge": "КЛИМАТИЧЕСКИЕ ДЕЙСТВИЯ · ISO 14001",
+        "title": "Уважение к Природе, Нулевой Углерод и Экодизайн",
+        "description": "SEMPA применяет комплексный экологический подход, сокращающий углеродный след от производственных линий до 30-летнего срока эксплуатации."
+      },
+      "certificates": [
+        {
+          "title": "ISO",
+          "number": "14001:2015",
+          "description": "Сертификат Системы Экологического Менеджмента",
+          "id": "certificate-1"
+        },
+        {
+          "title": "ErP",
+          "number": "2009/125/EC",
+          "description": "Директива по Экодизайну и Минимальный Индекс Эффективности MEI",
+          "id": "certificate-2"
+        },
+        {
+          "title": "ISO",
+          "number": "50001:2018",
+          "description": "Сертификат Системы Энергетического Менеджмента",
+          "id": "certificate-3"
+        },
+        {
+          "title": "ISO",
+          "number": "14064-1:2018",
+          "description": "Подтверждение Корпоративных Выбросов Парниковых Газов (Углеродный След)",
+          "id": "certificate-4"
+        }
+      ],
+      "commitments": [
+        {
+          "id": "commitment-1",
+          "title": "Солнечная Станция на Крыше Мощностью 2 мВт",
+          "heading": "Фабрика на Солнечной Энергии, Чистое Электричество для Общества",
+          "description": "Станция мощностью 1.3 МВт на 10.000 м² крыши питает фабрику и передаёт избыток энергии в сеть Коньи, предотвращая 1.774 тонны CO₂ ежегодно."
+        },
+        {
+          "id": "commitment-2",
+          "title": "Аудит Углеродного Следа и Научно Обоснованные Цели",
+          "heading": "Что Нельзя Измерить, Нельзя Сократить: Прозрачный Учёт Выбросов",
+          "description": "Инвентаризация парниковых газов охватов 1, 2 и 3 проходит независимый аудит по ISO 14064 и подкрепляется строгими целями сокращения."
+        },
+        {
+          "id": "commitment-3",
+          "title": "Зелёные Насосы и Директивы ЕС ErP",
+          "heading": "Выше Европейских Ориентиров: Гидравлическая Эффективность MEI ≥ 0.70",
+          "description": "Все серии центробежных насосов соответствуют требованиям экодизайна ЕС. Рабочие колёса, оптимизированные CFD, превращают каждый ватт в высокую гидравлическую эффективность."
+        },
+        {
+          "id": "commitment-4",
+          "title": "Модернизация Насосов и Выездной Энергоаудит",
+          "heading": "Обновите Старые Насосы и Снизьте Энергопотребление до 35%",
+          "description": "Сервисные команды сочетают выездной энергоаудит с оптимизацией промышленных насосов, заменяя неэффективные старые установки современными агрегатами SEMPA."
+        },
+        {
+          "id": "commitment-5",
+          "title": "Ответственная Инженерия Воды и Сточных Вод",
+          "heading": "Важна Каждая Капля: Гидравлическая Мощность для Очистки и Рециклинга",
+          "description": "Насосы поддерживают оборотное водоснабжение и муниципальную очистку сточных вод, помогая промышленности защищать водные ресурсы."
+        }
+      ],
+      "images": {
+        "icons": {
+          "certificate-1": "/sustainability/ISO.png",
+          "certificate-2": "/sustainability/stars.png",
+          "certificate-3": "/sustainability/ISO.png",
+          "certificate-4": "/sustainability/ISO.png"
+        }
+      }
+    },
+    "growth": {
+      "heading": {
+        "title": "Мы в Sempa неустанно работаем ради устойчивого роста!"
+      },
+      "statements": [
+        "Для полного соблюдения честности и этических правил создана и действует необходимая документационная и управленческая инфраструктура. Соответствующие положения включены в договоры с сотрудниками, клиентами, подрядчиками и поставщиками.",
+        "Обеспечивается полное соблюдение законов и нормативов; проверки профильных министерств дают безупречные результаты.",
+        "Система документации соответствует требованиям противодействия коррупции и взяточничеству, добросовестной конкуренции и антимонопольного законодательства. Соответствующие положения включены в договоры с клиентами и поставщиками.",
+        "Все записи ведутся прозрачно и предоставляются компетентным органам по запросу.",
+        "Для повышения качества продукции и производства получена и успешно поддерживается сертификация ISO 9001.",
+        "Для повышения удовлетворённости клиентов получена и успешно поддерживается сертификация ISO 10002.",
+        "Для охраны здоровья и безопасности труда соблюдаются требования ISO 45001.",
+        "Управление цепочкой поставок осуществляется в соответствии с указанными стандартами.",
+        "Для защиты окружающей среды и снижения изменения климата выполняются требования ISO 14001.",
+        "На крыше производственного центра площадью около 10.000 м² установлены панели общей мощностью 1.3 мегаватта. Проект покрывает наши потребности и вносит вклад в электроснабжение Коньи. Фотоэлектрическая система 1296 кВтп позволит ежегодно предотвращать в общей сложности 1.774 выброса CO₂.",
+        "Также начаты расчёт углеродного следа и постановка целей."
+      ]
+    }
+  }
+}

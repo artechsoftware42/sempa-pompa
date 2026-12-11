@@ -1,4 +1,5 @@
 "use client";
+import {useHomeContent,homeLines} from "@/features/home/HomeData";
 
 import { useHomeCompact, MobileTrust } from "../HomeMobileSections";
 
@@ -21,17 +22,8 @@ const smoothstep = (value: number) => {
 const SHARED_BACKGROUND =
   "linear-gradient(90deg, #D5EAF7 0%, #D1E8F6 48%, #C6E0F7 68%, #AFCDF9 90%, #BBD7FC 100%)";
 
-const logos = [
-  { src: "/home/global-trust/iski.png", alt: "İSKİ" },
-
-  { src: "/home/global-trust/ilbank.png", alt: "İLBANK" },
-
-  { src: "/home/global-trust/isdemir.png", alt: "İSDEMİR" },
-
-  { src: "/home/global-trust/izsu.png", alt: "İZSU" },
-];
-
 function DesktopGlobalTrust() {
+ const copy=useHomeContent().home_trust;const logos=copy.images.logos.map(l=>({src:l.src,alt:l.id}));
   const sectionRef = useRef<HTMLElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLDivElement>(null);
@@ -48,31 +40,14 @@ function DesktopGlobalTrust() {
     const preference = matchMedia("(prefers-reduced-motion: reduce)");
     let reduced = preference.matches;
     let frame = 0;
-    let animationStarted = 0;
-    let animationFrom = 0;
     let current = 0;
-    let target = 0;
-    let top = 0;
     let width = innerWidth;
     let height = innerHeight;
     let baseWidth = 1;
+    let scrollDistance = 1;
     let visible = false;
     let partnersVisible = false;
     let disposed = false;
-    let visualHolding = false;
-    let previousScroll = scrollY;
-    let inputDirection = 0;
-    let touchY = 0;
-    let endpointShownAt = 0;
-    const viewportStyles = {
-      position: viewport.style.position, top: viewport.style.top,
-      left: viewport.style.left, right: viewport.style.right,
-      width: viewport.style.width, zIndex: viewport.style.zIndex,
-    };
-    const releaseScene = () => {
-      visualHolding = false;
-      Object.assign(viewport.style, viewportStyles);
-    };
     let lastImageTransform = "";
     let lastTextProgress = -1;
     let lastIndicatorOpacity = -1;
@@ -113,115 +88,50 @@ function DesktopGlobalTrust() {
       }
       setMarquee(textProgress);
     };
-    const beginScene = (next: number) => {
-      animationFrom = current;
-      animationStarted = performance.now() + (reduced ? 0 : 70);
-      endpointShownAt = 0;
-      target = next;
-      visualHolding = !reduced;
-      if (reduced) {
-        current = target;
-        paint();
-        return;
-      }
-      if (visualHolding) {
-        // Only the visual stage stays on screen. Native scrolling is untouched.
-        Object.assign(viewport.style, { position: "fixed", top: "0px", left: "0px", right: "0px", width: "100%", zIndex: "40" });
-      }
-      if (!frame) frame = requestAnimationFrame(animate);
-    };
-    const animate = (time: number) => {
-      frame = 0;
-      if (disposed || (!visible && !visualHolding) || document.hidden) return;
-      const progress = reduced ? 1 : clamp((time - animationStarted) / 1100);
-      current = progress >= 1 ? target : lerp(animationFrom, target, progress);
+    const syncProgress = () => {
+      // The sticky stage follows native scroll in both directions. Sampling the
+      // section position also handles layout shifts above it during page load.
+      const progress = clamp(-section.getBoundingClientRect().top / scrollDistance);
+      current = reduced ? Number(progress >= 0.5) : progress;
       paint();
-      if (current === target && visualHolding) {
-        if (!endpointShownAt) endpointShownAt = time;
-        if (time - endpointShownAt >= 100) {
-          const handoff = Math.round(target === 1
-            ? top + Math.max(section.offsetHeight - viewport.offsetHeight, 1)
-            : top);
-          // Movement made behind the visual stage is not queued for release.
-          window.dispatchEvent(new CustomEvent("sempa:scene-scroll-reset", { detail: { top: handoff } }));
-          previousScroll = scrollY;
-          inputDirection = 0;
-          releaseScene();
-        }
-      }
-      if (current !== target || visualHolding) frame = requestAnimationFrame(animate);
     };
     const schedule = () => {
-      const position = scrollY;
-      const delta = position - previousScroll;
-      // Fractional layout/scroll rounding is not a new user gesture.
-      const direction = Math.abs(delta) > 1 ? Math.sign(delta) : 0;
-      const pinEnd = top + Math.max(section.offsetHeight - viewport.offsetHeight, 1);
-      if (visualHolding) {
-        // Scene-time gestures are discarded, including direction changes.
-      } else if (inputDirection > 0 && direction > 0 && current < 1 && previousScroll <= top + 1 && position >= top) {
-        beginScene(1);
-      } else if (inputDirection < 0 && direction < 0 && current > 0 && previousScroll >= pinEnd - 1 && position <= pinEnd) {
-        beginScene(0);
-      } else if (visible && position >= top && position <= pinEnd) {
-        if (inputDirection > 0 && direction > 0 && current < 1) beginScene(1);
-        else if (inputDirection < 0 && direction < 0 && current > 0) beginScene(0);
-      }
-      previousScroll = position;
-      if (!frame && visible && !document.hidden && !disposed) frame = requestAnimationFrame(animate);
-    };
-    // Observe intent only. These passive handlers never prevent scrolling.
-    const onWheelIntent = (event: WheelEvent) => {
-      if (!event.ctrlKey && Math.abs(event.deltaY) > Math.abs(event.deltaX)) inputDirection = Math.sign(event.deltaY);
-    };
-    const onKeyIntent = (event: KeyboardEvent) => {
-      if (["ArrowDown", "PageDown", "End"].includes(event.key) || (event.key === " " && !event.shiftKey)) inputDirection = 1;
-      else if (["ArrowUp", "PageUp", "Home"].includes(event.key) || (event.key === " " && event.shiftKey)) inputDirection = -1;
-    };
-    const onTouchStart = (event: TouchEvent) => { touchY = event.touches[0]?.clientY ?? 0; };
-    const onTouchIntent = (event: TouchEvent) => {
-      const y = event.touches[0]?.clientY;
-      if (y === undefined) return;
-      if (Math.abs(touchY - y) > 2) inputDirection = Math.sign(touchY - y);
-      touchY = y;
+      if (frame || !visible || document.hidden || disposed) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        syncProgress();
+      });
     };
     const measure = () => {
       if (disposed) return;
-      top = section.getBoundingClientRect().top + scrollY;
       width = viewport.clientWidth;
       height = viewport.clientHeight;
-      // A contained, fixed-size layer scales on the compositor. Its full bounds
-      // fit the viewport at every point, including short and portrait screens.
+      scrollDistance = Math.max(section.offsetHeight - height, 1);
       baseWidth = Math.min(width * 0.94, height * 0.9 * 1128 / 680);
       image.style.width = `${baseWidth}px`;
-      schedule();
-      paint();
+      syncProgress();
     };
     const stop = () => {
       cancelAnimationFrame(frame);
       frame = 0;
-
       setMarquee(0);
     };
     const visibilityObserver = new IntersectionObserver(entries => {
       visible = entries.some(entry => entry.isIntersecting);
       if (visible) schedule();
-      else if (!visualHolding) stop();
+      else stop();
     });
     const pageVisibility = () => {
       if (document.hidden) stop();
-      else { schedule(); setMarquee(smoothstep((current - 0.48) / 0.32)); }
+      else schedule();
     };
     const onMotionChange = () => {
       reduced = preference.matches;
-      if (reduced) { current = target; paint(); releaseScene(); }
-      schedule();
+      syncProgress();
     };
+
     measure();
-    current = target = scrollY > top + height * 0.4 ? 1 : 0;
-    previousScroll = scrollY;
-    paint();
-    visibilityObserver.observe(viewport);
+    visibilityObserver.observe(section);
     const partnersObserver = new IntersectionObserver(entries => {
       partnersVisible = entries.some(entry => entry.isIntersecting);
       setMarquee(smoothstep((current - 0.48) / 0.32));
@@ -233,25 +143,16 @@ function DesktopGlobalTrust() {
     if (section.parentElement) resizeObserver.observe(section.parentElement);
     void document.fonts.ready.then(() => { if (!disposed) measure(); });
     window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("wheel", onWheelIntent, { passive: true, capture: true });
-    window.addEventListener("keydown", onKeyIntent);
-    window.addEventListener("touchstart", onTouchStart, { passive: true });
-    window.addEventListener("touchmove", onTouchIntent, { passive: true });
     window.addEventListener("resize", measure);
     document.addEventListener("visibilitychange", pageVisibility);
     preference.addEventListener("change", onMotionChange);
     return () => {
       disposed = true;
-      releaseScene();
       stop();
       visibilityObserver.disconnect();
       partnersObserver.disconnect();
       resizeObserver.disconnect();
       window.removeEventListener("scroll", schedule);
-      window.removeEventListener("wheel", onWheelIntent, true);
-      window.removeEventListener("keydown", onKeyIntent);
-      window.removeEventListener("touchstart", onTouchStart);
-      window.removeEventListener("touchmove", onTouchIntent);
       window.removeEventListener("resize", measure);
       document.removeEventListener("visibilitychange", pageVisibility);
       preference.removeEventListener("change", onMotionChange);
@@ -417,7 +318,7 @@ function DesktopGlobalTrust() {
               whiteSpace: "nowrap",
             }}
           >
-            Scroll Down to Learn more
+            {copy.scrollText}
           </p>
 
           {/* SCROLL DOWN MOUSE VIDEO */}
@@ -441,7 +342,7 @@ function DesktopGlobalTrust() {
             }}
           >
             <HomeMediaVideo
-              src="/home/solution/scroll-down.mp4"
+              src={copy.videos.scroll}
               autoPlay
               muted
               loop
@@ -483,7 +384,7 @@ function DesktopGlobalTrust() {
               fontFamily: "var(--font-sf-pro)",
             }}
           >
-            <h1
+            <h1 data-home-fit="2"
               className="m-0 font-normal"
               style={{
                 width: "100%",
@@ -512,18 +413,7 @@ function DesktopGlobalTrust() {
                 color: "transparent",
               }}
             >
-              <span className="block whitespace-nowrap">
-                Proven Performance.
-              </span>
-
-              <span
-                className="block whitespace-nowrap"
-                style={{
-                  paddingLeft: "34%",
-                }}
-              >
-                Global Trust.
-              </span>
+              {homeLines(copy.heading.title,['Proven Performance.','Global Trust.']).map((line,i)=><span key={i} className="block" style={{paddingLeft:i===1?'34%':undefined}}>{line}</span>)}
             </h1>
           </div>
 
@@ -546,7 +436,7 @@ function DesktopGlobalTrust() {
             }}
           >
             <img
-              src="/home/global-trust/ikon.png"
+              src={copy.images.symbol}
               alt="Global Trust"
               draggable={false}
               width={1128}
@@ -576,7 +466,7 @@ function DesktopGlobalTrust() {
               fontFamily: "var(--font-sf-pro)",
             }}
           >
-            <p
+            <p data-home-fit="4"
               className="m-0"
               style={{
                 width: "100%",
@@ -596,8 +486,7 @@ function DesktopGlobalTrust() {
                 color: "#9EB7D0",
               }}
             >
-              Our high-performance pumps power thousands of successful projects
-              across 100+ countries.
+              {copy.heading.description}
             </p>
           </div>
 
@@ -667,6 +556,7 @@ function DesktopGlobalTrust() {
 }
 
 export default function GlobalTrust() {
+ const copy=useHomeContent().home_trust;const logos=copy.images.logos.map(l=>({src:l.src,alt:l.id}));
   const compact = useHomeCompact();
   return compact ? <MobileTrust logos={logos} /> : <DesktopGlobalTrust />;
 }

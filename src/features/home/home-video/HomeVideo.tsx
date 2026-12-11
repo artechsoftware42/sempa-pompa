@@ -1,4 +1,5 @@
 "use client";
+import {useOptionalHomeContent} from "@/features/home/HomeData";
 
 import { useHomeCompact } from "../HomeMobileSections";
 
@@ -41,7 +42,23 @@ function formatVideoTime(seconds: number): string {
     .join(":");
 }
 
-export default function HomeVideo({ heading = "Promotional Video", showNewsletter = true, sectionId = "home-video", blendBackground = false }: { heading?: string; showNewsletter?: boolean; sectionId?: string; blendBackground?: boolean }) {
+export default function HomeVideo({
+  heading = "Promotional Video",
+  showNewsletter = true,
+  sectionId = "home-video",
+  blendBackground = false,
+  productionLayout = false,
+  productionCopy,
+}: {
+  heading?: string;
+  showNewsletter?: boolean;
+  sectionId?: string;
+  blendBackground?: boolean;
+  productionLayout?: boolean;
+  productionCopy?: { prefix: string; title: string; name: string; videos: { main: string } };
+}) {
+  const homeCopy = useOptionalHomeContent()?.home_video;
+  const copy = productionCopy ?? homeCopy;
   const compact = useHomeCompact();
   const [activeQuality, setActiveQuality] = useState<VideoQuality>("HD");
 
@@ -372,7 +389,7 @@ export default function HomeVideo({ heading = "Promotional Video", showNewslette
   return (
     <section
       id={sectionId}
-      className="relative isolate w-full overflow-hidden"
+      className={`relative isolate w-full overflow-hidden ${productionLayout ? "max-lg:[&_[data-home-video-container]]:w-[calc(100%-24px)]! max-lg:[&_[data-home-video-container]]:py-10! max-md:[&_[data-home-video-frame]:not(:fullscreen)]:aspect-[5/8]! max-md:[&_[data-home-video-frame]:not(:fullscreen)]:rounded-[26px]! md:max-lg:[&_[data-home-video-frame]:not(:fullscreen)]:aspect-[16/10]! max-lg:[&_[data-video-intro-icon]]:w-8! max-lg:[&_[data-video-intro-icon]]:left-[7%]! max-lg:[&_[data-video-intro-title]]:left-[7%]! max-lg:[&_[data-video-intro-title]]:w-[85%]! max-lg:[&_[data-video-intro-title]]:text-[clamp(34px,8vw,60px)]! md:max-lg:[&_[data-home-video-container]]:w-[calc(100%-64px)]!" : ""}`}
       style={{
         backgroundColor: blendBackground ? "transparent" : "#D1E8F6",
         backgroundImage:
@@ -434,6 +451,7 @@ export default function HomeVideo({ heading = "Promotional Video", showNewslette
       {/* MAIN CONTAINER */}
 
       <div
+        data-home-video-container
         className="
 
           relative
@@ -550,7 +568,7 @@ export default function HomeVideo({ heading = "Promotional Video", showNewslette
               setVolume(Math.round(video.volume * 100));
             }}
           >
-            <source src="/home/home-video/home-video.webm" type="video/webm" />
+            <source src={copy?.videos.main??"/home/home-video/home-video.webm"} type={productionCopy ? undefined : "video/webm"} />
           </HomeMediaVideo>
 
           {/* DARK OVERLAY - ONLY ON HOVER */}
@@ -579,6 +597,7 @@ export default function HomeVideo({ heading = "Promotional Video", showNewslette
           {/* TOP LEFT ICON */}
 
           <div
+            data-video-intro-icon
             className="
 
               pointer-events-none
@@ -610,7 +629,7 @@ export default function HomeVideo({ heading = "Promotional Video", showNewslette
 
           {/* VIDEO TITLE */}
 
-          <h2
+          <h2 data-home-fit={productionLayout && compact ? undefined : "3"} data-video-intro-title
             className="
 
               pointer-events-none
@@ -646,9 +665,14 @@ export default function HomeVideo({ heading = "Promotional Video", showNewslette
               ...topOverlayStyle,
             }}
           >
-            Watch the
+            {productionCopy?.prefix ?? "Watch the"}
             <br />
-            {heading}
+            {copy?.title ?? heading}
+            {productionLayout && compact && (
+              <span className="mt-4 block max-w-[27ch] text-[15px] leading-tight text-[#c0d6e7]">
+                {copy?.name ?? "Sempa Pump Manufacturing Plant Promotional Video"}
+              </span>
+            )}
           </h2>
 
           {!compact && <>
@@ -1102,9 +1126,7 @@ export default function HomeVideo({ heading = "Promotional Video", showNewslette
               ...bottomOverlayStyle,
             }}
           >
-            Sempa Pump Manufacturing
-            <br />
-            Plant Promotional Video
+            {copy?.name??"Sempa Pump Manufacturing Plant Promotional Video"}
           </p>
 
           {/* PREVIOUS BUTTON */}
@@ -1920,7 +1942,7 @@ export default function HomeVideo({ heading = "Promotional Video", showNewslette
           </>}
           {compact && (
             <div data-mobile-video-controls className="absolute inset-x-0 bottom-0 z-40 space-y-3 bg-linear-to-t from-black/85 via-black/55 to-transparent px-4 pb-5 pt-10 text-white">
-              <p className="max-w-[30ch] text-[12px] leading-tight text-[#c0d6e7]">Sempa Pump Manufacturing Plant Promotional Video</p>
+              {!productionLayout && <p className="max-w-[30ch] text-[12px] leading-tight text-[#c0d6e7]">{copy?.name??"Sempa Pump Manufacturing Plant Promotional Video"}</p>}
               <div className="space-y-1">
                 <input aria-label="Seek promotional video" type="range" min={0} max={duration || 1} step={0.1} value={currentTime} onChange={event => {
                   const video = videoRef.current;

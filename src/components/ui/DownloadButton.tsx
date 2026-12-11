@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/routing/SiteLink";
 import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState, type ComponentProps, type CSSProperties } from "react";
 

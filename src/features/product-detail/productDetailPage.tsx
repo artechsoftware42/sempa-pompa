@@ -1,12 +1,15 @@
 "use client";
+import {SiteAnchor} from "@/components/routing/SiteLink";
+
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/routing/SiteLink";
 import {
   useCallback,
   useEffect,
   useRef,
   useState,
+  type CSSProperties,
   type PointerEvent,
   type KeyboardEvent,
 } from "react";
@@ -19,10 +22,14 @@ import {
   FiX,
 } from "react-icons/fi";
 import RelatedProducts from "@/components/related-products/RelatedProducts";
+import ProductModelViewer from "./ProductModelViewer";
 import RobotHand from "@/components/robot-hand/RobotHand";
-import { PRODUCT_ASSETS, type Product } from "./products";
+import {productSpecRowBackground} from "@/lib/content/products";
+import {ProductViewCounter} from "@/features/products/ProductViewCounter";
+import {useProductData,useCatalogProducts} from "@/features/products/ProductData";
 import NewsletterSubscription from "@/components/newsletter/NewsletterSubscription";
 import useScrollReveal from "@/components/ui/useScrollReveal";
+import SlidingCircleButton from "@/components/ui/ViewAllButton";
 import DownloadButton from "@/components/ui/DownloadButton";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 
@@ -217,7 +224,7 @@ const productResponsive = [
   "max-md:[&_.pd-spec-table_td]:[padding-top:14px]!",
   "max-md:[&_.pd-spec-table_td]:[padding-bottom:14px]!",
   "max-md:[&_.pd-spec-table_td:last-child]:[padding-right:12px]!",
-  "max-md:[&_.pd-spec-table_td:last-child]:[white-space:nowrap]!",
+  "max-md:[&_.pd-spec-table_td:last-child]:[white-space:normal]!",
   "max-md:[&_[data-product-features]_>_.mt-14]:[margin-top:28px]!",
   "max-md:[&_[data-product-features]_>_.mt-14_a]:[font-size:14px]!",
   "max-md:[&_[data-pump-design]]:[padding-top:20px]!",
@@ -408,8 +415,7 @@ const productResponsive = [
 ].join(" ");
 
 const COUNT = 7;
-const INITIAL = 3;
-const heroImage = "/product-detail/pump2.png";
+const INITIAL = 0;
 const description =
   "Centrifugal pumps with a horizontal shaft, split body, diffuser, multistage, and closed impeller design";
 const pill =
@@ -488,52 +494,18 @@ function ProductVideo({
   );
 }
 
-const technicalRows = [
-  { label: "Discharge Flange", eu: "DN 32 – DN 250", us: '1 1/4" – 10"' },
-  { label: "Capacity", eu: "Up to 1200 m³/h", us: "Up to 5283 GPM" },
-  { label: "Head", eu: "Up to 600 m", us: "Up to 1970 ft" },
-  {
-    label: "Working Temperature",
-    eu: "−25 °C to +140 °C",
-    us: "−13 °F to +284 °F",
-  },
-  {
-    label: "Casing Pressure (Pmax)",
-    eu: "25 bar (63 bar)*",
-    us: "25 bar (63 bar)*",
-  },
-];
-const designFeatures = [
-  "Centrifugal pumps with a horizontal shaft, split body, diffuser, multistage, and closed impeller design.",
-  "Available in 11 models, with discharge flange diameters ranging from DN 25 to DN 250.",
-  "Suction flanges conform to EN 1092-2 / PN 16, and discharge flanges conform to EN 1092-2 / PN 40 (up to PN 63). For pumps made of stainless steel, flanges comply with EN 1092-1 standards for the specified pressure class.",
-  "In standard production, the suction flange is on the coupling side (right), and the discharge flange is located at the other end on top (R 4/2). If different flange positions are required, they must be specified at the time of order.",
-  "All impellers are dynamically or statically balanced according to ISO 1940 Class 6.3.",
-  "Axial force is balanced by an impeller balancing holes system.",
-  "The direction of rotation is clockwise when viewed from the motor end.",
-  "ARS-type pumps are equipped with grease-lubricated bearings as standard.",
-];
-const applications: { label: string; video: string; filterValue?: string }[] = [
-  { label: "Power Plants", video: DEFAULT_APPLICATION_VIDEO },
-  { label: "Agricultural Irrigation & Drainage", filterValue: "Agricultural Irrigation Drainage", video: "/product-detail/applications/agriculture.mp4" },
-  { label: "Petroleum Industry", video: "/product-detail/applications/petrolıum.mp4" },
-  { label: "Building Systems", video: "/product-detail/applications/building.mp4" },
-  { label: "Water Treatment and Pressurization", video: "/product-detail/applications/waste-water.mp4" },
-  { label: "Mining", video: "/product-detail/applications/mining.mp4" },
-  { label: "Chemical Industry", video: "/product-detail/applications/chemical.mp4" },
-  { label: "Heating, Ventilation and Air Conditioning", video: "/product-detail/applications/heating.mp4" },
-  { label: "Marine", video: "/product-detail/applications/marine.mp4" },
-  { label: "Fire Extinguishing", filterValue: "Fire extinguishing", video: "/product-detail/applications/fire.mp4" },
-  { label: "Food and Beverage Industry", video: "/product-detail/applications/Food and Beverage Industry.mp4" },
-  { label: "Iron and Steel Industry", video: "/product-detail/applications/Iron and Stell Industry.mp4" },
-];
 const sectionHeading =
   "relative z-1 mx-auto max-w-[1000px] text-center text-[clamp(28px,3.47vw,64px)]! leading-none! tracking-[-0.04em] text-[#0D5792]";
 
-function ProductInformation({ productTitle }: { productTitle?: string }) {
+function ProductInformation({ slug }: { slug:string }) {
+  const {value}=useProductData(),product=useCatalogProducts().find(item=>item.slug===slug)!;
+  const copy=value.product_features,contact=value.product_contact,productTitle=product.name;
+  const technicalRows=product.features.map(row=>({...row,label:row.label||copy.features.find(item=>item.id===row.id)?.label||''}));
+  const designFeatures=product.designFeatures;
+  const applications=value.product_applications.applications.map(item=>{const assets=(value.product_applications.images as Record<string,{icon:string;background:string}>)[item.id];return {...item,label:item.title,video:assets.background,icon:assets.icon};});
   const [standard, setStandard] = useState<"eu" | "us">("eu");
   const [application, setApplication] = useState(() =>
-    Math.max(0, applications.findIndex(({ label }) => label === "Power Plants")),
+    Math.max(0, applications.findIndex(({ id }) => id === "power-plants")),
   );
   return (
     <div className="relative">
@@ -547,9 +519,9 @@ function ProductInformation({ productTitle }: { productTitle?: string }) {
           className="pointer-events-none absolute -inset-y-8 right-[-10%] z-0 w-[85%] bg-[url('/product-detail/feature-stars.svg')] bg-size-[24px_24px] opacity-75 [mask-image:linear-gradient(120deg,transparent_8%,#000_68%)] md:bg-size-[28px_28px] xl:bg-size-[32px_32px] 2xl:bg-size-[36px_36px]"
         />
         <h2 id="product-features-title" className={sectionHeading}>
-          {productTitle ? `${productTitle} Features` : <>ARS / ARS-DD Series Multi<br className="hidden md:block" /> Stage Pumps Features</>}
+          {productTitle}
         </h2>
-        <div className="relative mt-20 md:mt-28">
+        <div className="relative mt-20 md:mt-28" hidden={technicalRows.length===0}>
           <div
             className="absolute -top-9 left-5 z-20 flex rounded-xl border border-white bg-[#f7f7f7] px-2 py-2 shadow-[0_3px_5px_#005eff30] md:left-12"
             role="group"
@@ -563,7 +535,7 @@ function ProductInformation({ productTitle }: { productTitle?: string }) {
                 onClick={() => setStandard(value)}
                 className={`min-h-9 min-w-12 px-3 text-[clamp(16px,1.4vw,30px)]! md:min-h-[clamp(36px,2.5vw,54px)] md:min-w-[clamp(48px,3.5vw,76px)] leading-none! focus-visible:outline-2 focus-visible:outline-[#005eff] ${index === 0 ? "border-r border-[#9eb7d080]" : ""} ${standard === value ? "text-[#005eff]" : "text-[#27272A]"}`}
               >
-                {value.toUpperCase()}
+                {value==="eu"?copy.euLabel:copy.usLabel}
               </button>
             ))}
           </div>
@@ -590,48 +562,36 @@ function ProductInformation({ productTitle }: { productTitle?: string }) {
               data-spec-content
               className="relative overflow-hidden rounded-[7px]"
             >
-              {standard === "eu" && (
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,#e2ecfd_17.5%,#d3e3fa_19.5%,#d3e3fa_36%,#cadcfb_38%,#cadcfb_54.5%,#c7dafb_56.5%,#c7dafb_73%,#d3e3fa_75%)]"
-                >
-                  <div className="absolute inset-0 bg-[linear-gradient(180deg,#cce1fb_17.5%,#c0d9fb_19.5%,#c0d9fb_36%,#b7d3fb_38%,#b7d3fb_54.5%,#b5d1fa_56.5%,#b5d1fa_73%,#c0d9fb_75%)] [mask-image:linear-gradient(90deg,transparent,#000)]" />
-                </div>
-              )}
               <table
                 className="pd-spec-table relative w-full border-collapse text-[clamp(13px,1.12vw,24px)]! leading-[1.2]!"
-                aria-label={`ARS / ARS-DD specifications in ${standard.toUpperCase()} units`}
+                aria-label={`${productTitle} ${standard.toUpperCase()}`}
               >
                 <tbody>
-                  {technicalRows.map((row, index) => (
+                  {technicalRows.map((row,index) => (
                     <tr
-                      key={row.label}
+                      key={row.id}
                       tabIndex={0}
-                      className="bg-transparent outline-none transition-colors duration-250 hover:bg-[#005eff] hover:text-white! focus-visible:bg-[#005eff] focus-visible:text-white! focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-[#005eff]/30 motion-reduce:transition-none"
+                      style={{
+                        "--spec-row-background":standard==="eu"?productSpecRowBackground(index):"none",
+                        "--spec-row-next":standard==="eu"&&index<technicalRows.length-1?productSpecRowBackground(index+1):"none",
+                      } as CSSProperties}
+                      className="relative bg-[image:var(--spec-row-background)] outline-none transition-colors duration-250 after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-1 after:bg-[image:var(--spec-row-next)] after:[mask-image:linear-gradient(transparent,#000)] after:content-[''] hover:bg-none! hover:bg-[#005eff] hover:text-white! hover:after:opacity-0 focus-visible:bg-none! focus-visible:bg-[#005eff] focus-visible:text-white! focus-visible:after:opacity-0 focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-[#005eff]/30 motion-reduce:transition-none"
                     >
                       <th
                         scope="row"
-                        className="w-[54%] py-4 md:py-[clamp(16px,1.2vw,26px)] pr-4 pl-[30%] text-left font-[540]!"
+                        className="w-[54%] [overflow-wrap:anywhere] py-3 md:py-[clamp(12px,.85vw,20px)] pr-4 pl-[30%] text-left font-[540]!"
                       >
                         <span>
-                          {index === 4 ? (
-                            <>
-                              Casing Pressure
-                              <br />
-                              (Pmax)
-                            </>
-                          ) : (
-                            row.label
-                          )}
+                          {row.label}
                         </span>
                       </th>
                       <td
                         aria-hidden="true"
-                        className="w-[3%] py-4 md:py-[clamp(16px,1.2vw,26px)] pr-3"
+                        className="w-[3%] py-3 md:py-[clamp(12px,.85vw,20px)] pr-3"
                       >
                         :
                       </td>
-                      <td className="py-4 md:py-[clamp(16px,1.2vw,26px)] pr-5">
+                      <td className="[overflow-wrap:anywhere] py-3 md:py-[clamp(12px,.85vw,20px)] pr-5">
                         {row[standard]}
                       </td>
                     </tr>
@@ -643,8 +603,8 @@ function ProductInformation({ productTitle }: { productTitle?: string }) {
         </div>
         <div className="mt-14 flex justify-center">
           <DownloadButton
-            href="/media/all-catalog"
-            label="View Downloadable Content"
+            href={copy.download.href}
+            label={copy.download.text}
             width={278}
             className="max-md:h-11! max-md:w-[284px]! max-md:text-[14px]!"
           />
@@ -656,55 +616,52 @@ function ProductInformation({ productTitle }: { productTitle?: string }) {
         className="relative mx-auto w-5/6 max-w-[1600px] py-12 md:pb-28"
       >
         <h2 id="pump-design-title" className={sectionHeading}>
-          Pump Design Features
+          {value.product_design.heading.title}
         </h2>
         <div className="mt-12 rounded-[30px] border border-white/60 bg-white/30 px-6 py-9 shadow-[0_65px_90px_#005eff1a] backdrop-blur-xl md:mt-16 md:px-[4.5%] md:py-[5%]">
           <ul className="list-disc space-y-3 pl-4 text-[clamp(13px,1.05vw,19px)]! leading-[1.25]! md:space-y-4">
             {designFeatures.map((feature) => (
-              <li key={feature}>{feature}</li>
+              <li key={feature.id}>{feature.text}</li>
             ))}
           </ul>
         </div>
       </section>
-      <section data-product-applications aria-label="Applications and contact" className="relative isolate mx-auto grid w-5/6 max-w-[1600px] gap-6 py-6 lg:grid-cols-[1.55fr_1fr]">
+      <section id="product-applications" data-product-applications aria-label="Applications and contact" className="relative isolate mx-auto grid w-5/6 max-w-[1600px] gap-6 py-6 lg:grid-cols-[1.55fr_1fr]">
       <div data-application-panel className="relative isolate flex min-h-[640px] flex-col overflow-hidden rounded-[30px] border border-white/60 p-5 md:h-[min(760px,calc(100svh_-_var(--site-header-height,97px)_-_80px))] md:min-h-0 md:p-5 xl:p-6">
-        <ApplicationBackground src={applications[application].video} />
+        <ApplicationBackground src={applications[application]?.video??DEFAULT_APPLICATION_VIDEO} />
         <div aria-hidden="true" className="absolute inset-0 -z-1 bg-[linear-gradient(90deg,#fff_0%,#ffffffb3_12%,#ffffff30_42%,transparent_70%),linear-gradient(180deg,#ffffff40,transparent_50%,#c6e0ff55)]" />
-        <Link href={`/all-products?application=${encodeURIComponent(applications[application].filterValue ?? applications[application].label)}`} aria-label={`View products for ${applications[application].label}`} className="flex w-fit items-center gap-3 rounded-lg p-3 text-[15px]! font-[650]! text-[#0D5792] focus-visible:outline-2 focus-visible:outline-[#005eff]">APPLICATIONS<span aria-hidden="true" className="grid size-7 place-items-center rounded-full bg-linear-to-br from-[#5d9bff] to-[#0042db] text-white shadow-[0_0_18px_#005eff80]"><FiArrowRight className="size-5 rotate-45" /></span></Link>
-        <div className="mt-auto grid grid-cols-2 gap-2 pt-24 sm:grid-cols-3 md:gap-2 lg:gap-3">
-          {applications.map(({ label }, index) => <button type="button" key={label} aria-pressed={application === index} onClick={() => setApplication(index)} className={`pd-application flex min-h-[56px] min-w-0 items-center gap-2 rounded-[15px] border border-white/70 px-3 py-2 text-left text-[clamp(10px,.85vw,14px)]! leading-[1.12]! shadow-[0_8px_25px_#005eff25] backdrop-blur-lg transition-[color,box-shadow] duration-300 hover:text-white focus-visible:outline-2 focus-visible:outline-[#005eff] ${application === index ? "bg-white/90 text-[#005eff] font-[650]!" : "bg-white/60 text-[#0D5792]"}`}>
-            <ProductVideo src={`/product-detail/icon${index + 1}.mp4`} className="size-9 shrink-0 rounded-md object-contain mix-blend-multiply md:size-10" /><span className="min-w-0 flex-1 [overflow-wrap:anywhere]">{label}</span>
+        <Link href={`/all-products?application=${encodeURIComponent(applications[application]?.id??"")}`} aria-label={`View products for ${applications[application]?.label??""}`} className="flex w-fit items-center gap-3 rounded-lg p-3 text-[15px]! font-[650]! text-[#0D5792] focus-visible:outline-2 focus-visible:outline-[#005eff]">{contact.applicationsTitle}<span aria-hidden="true" className="grid size-7 place-items-center rounded-full bg-linear-to-br from-[#5d9bff] to-[#0042db] text-white shadow-[0_0_18px_#005eff80]"><FiArrowRight className="size-5 rotate-45" /></span></Link>
+        <div className="mt-auto grid min-h-0 grid-cols-2 gap-2 overflow-y-auto overscroll-y-auto pt-24 sm:grid-cols-3 md:gap-2 lg:gap-3">
+          {applications.map(({ label,icon }, index) => <button type="button" key={label} aria-pressed={application === index} onClick={() => setApplication(index)} className={`pd-application cursor-pointer flex min-h-[56px] min-w-0 items-center gap-2 rounded-[15px] border border-white/70 px-3 py-2 text-left text-[clamp(10px,.85vw,14px)]! leading-[1.12]! shadow-[0_8px_25px_#005eff25] backdrop-blur-lg transition-[color,box-shadow] duration-300 hover:text-white focus-visible:outline-2 focus-visible:outline-[#005eff] ${application === index ? "bg-white/90 text-[#005eff] font-[650]!" : "bg-white/60 text-[#0D5792]"}`}>
+            <ProductVideo src={icon} className="pointer-events-none size-9 shrink-0 rounded-md object-contain mix-blend-multiply md:size-10" /><span className="min-w-0 flex-1 [overflow-wrap:anywhere]">{label}</span>
           </button>)}
         </div>
       </div>
       <div data-contact-panel className="relative isolate flex min-h-[700px] flex-col overflow-hidden rounded-[30px] bg-white/20 px-7 pt-3 pb-7 md:h-[min(760px,calc(100svh_-_var(--site-header-height,97px)_-_80px))] md:min-h-0 md:px-6 md:pb-5 xl:px-8">
-        <h2 className="text-[clamp(30px,3.47vw,60px)]! leading-[1.12]! tracking-[-0.04em]">Contact Us</h2>
-        <p className="mt-3 max-w-[220px] text-[12px]! leading-[1.12]! text-[#0D5792]">Contact the authorized representative in your region</p>
+        <h2 className="text-[clamp(30px,3.47vw,60px)]! leading-[1.12]! tracking-[-0.04em]">{contact.contactTitle}</h2>
         <div data-contact-art className="relative my-auto aspect-square w-full md:my-3 md:min-h-0 md:flex-1 md:aspect-auto">
-          <Image src="/product-detail/musteri-temsilcisi.webp" alt="Sempa customer service representative" fill unoptimized sizes="(min-width: 1024px) 40vw, 90vw" className="object-contain [mask-image:linear-gradient(#000_70%,transparent_100%)]" />
-          <div data-contact-blur aria-hidden="true" className="pointer-events-none absolute inset-0 backdrop-blur-[18px] [mask-image:linear-gradient(to_bottom,transparent_54%,#000_78%,#000_88%,transparent_100%)] md:backdrop-blur-[22px]" />
-          <span className="pd-chat pd-chat-blue absolute bottom-[20%] left-0 rounded-[12px] bg-[#269ffd]/55 px-3 py-2 text-[10px]! text-white shadow-[0_10px_16px_#0d579225]">Message goes here.</span>
-          <span className="pd-chat pd-chat-red absolute right-0 bottom-[10%] rounded-[12px] bg-[#e30a17]/55 px-3 py-2 text-[10px]! text-white shadow-[0_10px_16px_#0d579225]">Message goes here.</span>
+          <Image src={contact.images.representative} alt="Sempa customer service representative" fill unoptimized sizes="(min-width: 1024px) 40vw, 90vw" className="object-contain [mask-image:linear-gradient(to_bottom,#000_0%,#000_60%,rgba(0,0,0,.96)_68%,rgba(0,0,0,.55)_76%,rgba(0,0,0,.08)_83%,transparent_89%)]" />
+          {/* Feather a blurred copy of the representative, rather than clipping a rectangular backdrop blur. */}
+          <div data-contact-blur aria-hidden="true" className="pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,transparent_48%,rgba(0,0,0,.12)_59%,rgba(0,0,0,.65)_71%,#000_80%,rgba(0,0,0,.55)_89%,rgba(0,0,0,.12)_96%,transparent_100%)]">
+            <Image src={contact.images.representative} alt="" fill unoptimized sizes="(min-width: 1024px) 40vw, 90vw" className="object-contain blur-[16px] md:blur-[22px]" />
+          </div>
+          <span className="pd-chat pd-chat-blue absolute bottom-[20%] left-0 rounded-[12px] bg-[#269ffd]/55 px-3 py-2 text-[10px]! text-white shadow-[0_10px_16px_#0d579225]">{contact.blueMessage}</span>
+          <span className="pd-chat pd-chat-red absolute right-0 bottom-[10%] rounded-[12px] bg-[#e30a17]/55 px-3 py-2 text-[10px]! text-white shadow-[0_10px_16px_#0d579225]">{contact.redMessage}</span>
         </div>
-        <Link href="/contact" className={`${pill} w-[160px] shrink-0`}>Contact Us<span aria-hidden="true" className="size-6 rounded-full bg-linear-to-br from-[#005eff] to-[#001ea2] shadow-[0_0_12px_#005eff70]" /></Link>
+        <SlidingCircleButton href={contact.button.href} label={contact.button.text} width={196} height={42} fontSize={13} className="min-w-[160px] max-w-full translate-x-3 bg-white/40! backdrop-blur-xl" />
       </div>
     </section>
     </div>
   );
 }
 
-function ProductDocuments() {
+function ProductDocuments({slug}:{slug:string}) {
+  const {value}=useProductData(),product=useCatalogProducts().find(item=>item.slug===slug)!;
+  const drawing=value.product_drawing,copy=value.product_folders;
+  const [folderId,setFolderId]=useState(copy.folders[0]?.id??'');
+  const folders=copy.folders;
+  const folderImage=(copy.images as Record<string,string>)[folderId]??'';
   const preview = useRef<HTMLDialogElement>(null);
-  const [catalogLanguage, setCatalogLanguage] = useState("TR");
-  const folders = [
-    { label: "Product catalogs", href: "/media/all-catalog" },
-    { label: "Product manuals", href: "/media/user-manuals" },
-    { label: "Brochures and product descriptions", href: "/media/all-catalog" },
-    {
-      label: "Documents and certifications",
-      href: "/media/documents-certification",
-    },
-  ];
   return (
     <>
       <section
@@ -717,14 +674,10 @@ function ProductDocuments() {
             id="sectional-title"
             className="text-[clamp(32px,3.47vw,64px)]! leading-none! tracking-[-0.04em] text-[#005eff]"
           >
-            Sectional
-            <br />
-            Drawings
+            {drawing.heading.title}
           </h2>
           <p className="max-w-[465px] pt-2 text-[15px]! leading-[1.12]! text-[#0d5792]">
-            Built for high pressure, the multistage ARS Series offers a
-            split-casing design and balanced closed impellers for reliable,
-            vibration-free operation.
+            {product.sectionalDescription}
           </p>
         </div>
         <div className="mt-12 flex flex-wrap items-center justify-between gap-4 md:mt-16">
@@ -733,7 +686,7 @@ function ProductDocuments() {
             onClick={() => preview.current?.showModal()}
             className="flex min-h-12 max-w-full items-center gap-5 rounded-[18px] bg-[#f7f7f7] px-5 py-3 text-left text-[clamp(11px,1.05vw,17px)]! font-[540]! leading-[1.12]! focus-visible:outline-2 focus-visible:outline-[#005eff]"
           >
-            General assembly drawing, motor version UE, XE, YE
+            {drawing.caption}
             <span
               aria-hidden="true"
               className="grid size-6 shrink-0 place-items-center rounded-full bg-[#27272A] text-white"
@@ -741,14 +694,14 @@ function ProductDocuments() {
               <FiArrowUpRight />
             </span>
           </button>
-          <a
-            href="/product-detail/sectional-drawing.png"
+          <SiteAnchor
+            href={product.drawing}
             download
             className={`${pill} text-[#0d5792]`}
           >
             <FiDownload className="size-5 text-[#00a6ff]" />
-            Download
-          </a>
+            {drawing.downloadText}
+          </SiteAnchor>
         </div>
         <button
           type="button"
@@ -757,8 +710,8 @@ function ProductDocuments() {
           className="relative mt-8 block h-[clamp(400px,48.125vw,924px)] w-full overflow-hidden rounded-[30px] border border-white/80 bg-white/40 shadow-[0_20px_70px_#005eff0a] backdrop-blur-lg focus-visible:outline-2 focus-visible:outline-[#005eff]"
         >
           <span className="pd-drawing-crop">
-            <Image
-              src="/product-detail/sectional-drawing.png"
+            <Image unoptimized
+              src={product.drawing}
               alt="Sectional assembly drawing of the pump with numbered components"
               width={488}
               height={595}
@@ -784,8 +737,8 @@ function ProductDocuments() {
             <FiX className="size-6" />
           </button>
           <div className="relative h-full w-full">
-            <Image
-              src="/product-detail/sectional-drawing.png"
+            <Image unoptimized
+              src={product.drawing}
               alt="Enlarged pump sectional drawing"
               fill
               sizes="95vw"
@@ -804,66 +757,35 @@ function ProductDocuments() {
             id="folders-title"
             className="text-[clamp(32px,3.47vw,64px)]! leading-none! tracking-[-0.04em] text-[#005eff]"
           >
-            Folders
+            {copy.heading.title}
           </h2>
           <p className="mt-5 max-w-[405px] text-[15px]! leading-[1.12]! text-[#0d5792]">
-            Download technical catalogs, product manuals, and brochures here.
+            {copy.heading.description}
           </p>
-          <label
-            data-catalog-language
-            className="pd-catalog-language"
-            aria-label="Catalog language"
-          >
-            <select
-              aria-label="Catalog language"
-              value={catalogLanguage}
-              onChange={(event) => setCatalogLanguage(event.target.value)}
-            >
-              <option value="TR">TR</option>
-              <option value="EN">EN</option>
-              <option value="ES">ES</option>
-              <option value="RU">RU</option>
-            </select>
-            <Image
-              src={`/header/flag-${catalogLanguage.toLowerCase()}.png`}
-              alt=""
-              width={28}
-              height={28}
-            />
-          </label>
           <div className="mt-12 flex flex-col gap-3 md:mt-20">
             {folders.map((folder) => (
-              <Link
-                key={folder.label}
-                href={{
-                  pathname: folder.href,
-                  query: { language: catalogLanguage.toLowerCase() },
-                }}
-                className="flex min-h-[50px] items-center justify-between gap-5 rounded-[13px] bg-[#f7f7f7] px-5 py-3 text-[15px]! leading-[1.12]! text-[#0d5792] transition-shadow hover:shadow-[0_5px_20px_#005eff20] focus-visible:outline-2 focus-visible:outline-[#005eff]"
+              <div
+                key={folder.id}
+                className={`flex min-h-[50px] items-center justify-between gap-5 rounded-[13px] px-5 py-3 text-left text-[15px]! leading-[1.12]! text-[#0d5792] transition-[background,box-shadow] duration-500 hover:shadow-[0_5px_20px_#005eff20] focus-visible:outline-2 focus-visible:outline-[#005eff] ${folderId===folder.id?'bg-linear-to-r from-[#b5d4ff] via-[#dcecff] to-[#f7f7f7]':'bg-[#f7f7f7]'}`}
               >
-                <span className="pd-folder-desktop-label">{folder.label}</span>
-                <span className="pd-folder-mobile-label">
-                  2-page product description (1 file)
-                </span>
-                <span
-                  aria-hidden="true"
-                  className="grid size-6 shrink-0 place-items-center rounded-full bg-[#27272A] text-white"
-                >
-                  <FiArrowUpRight />
-                </span>
-              </Link>
+                <button type="button" aria-pressed={folderId===folder.id} onClick={()=>setFolderId(folder.id)} className="min-w-0 flex-1 cursor-pointer text-left [overflow-wrap:anywhere] focus-visible:outline-2 focus-visible:outline-[#005eff]">{folder.label}</button>
+                {copy.files[folder.id as keyof typeof copy.files]?<a href={copy.files[folder.id as keyof typeof copy.files]} download aria-label={folder.label} className="grid size-6 shrink-0 place-items-center rounded-full bg-[#27272A] text-white focus-visible:outline-2 focus-visible:outline-[#005eff]"><FiDownload aria-hidden="true"/></a>:<button type="button" aria-label={folder.label} onClick={()=>setFolderId(folder.id)} className="grid size-6 shrink-0 cursor-pointer place-items-center rounded-full bg-[#27272A] text-white"><FiArrowUpRight aria-hidden="true"/></button>}
+
+              </div>
             ))}
           </div>
         </div>
         <div className="pd-catalog-art relative mx-auto aspect-[474/575] w-full max-w-[560px] overflow-hidden">
-          <Image
-            src="/product-detail/catalog01.png"
+          {folderImage&&<Image
+            key={folderImage}
+            data-folder-preview={folderId}
+            src={folderImage}
             alt="Sempa SVDP series product catalog"
             fill
             unoptimized
             sizes="(min-width: 1024px) 45vw, 90vw"
-            className="object-contain object-center"
-          />
+            className="object-contain object-center [filter:sepia(1)_saturate(4)_hue-rotate(175deg)]"
+          />}
         </div>
       </section>
     </>
@@ -874,12 +796,12 @@ function ProductDocuments() {
 function ElasticGallery({
   selected,
   onSelect,
-  image,
+  images,
   productName,
 }: {
   selected: number;
   onSelect: (index: number) => void;
-  image: string;
+  images: string[];
   productName: string;
 }) {
   const track = useRef<HTMLDivElement>(null);
@@ -1028,8 +950,8 @@ function ElasticGallery({
               boxShadow: selected === index ? "0 5px 23px #005eff55" : "none",
             }}
           >
-            <Image
-              src={image}
+            <Image unoptimized
+              src={images[index]}
               alt={`${productName} thumbnail ${index + 1}`}
               fill
               sizes="80px"
@@ -1151,125 +1073,16 @@ function ElasticGallery({
   );
 }
 
-function ModelViewer() {
-  const host = useRef<HTMLDivElement>(null);
-  const [status, setStatus] = useState("Loading 3D model…");
-  useEffect(() => {
-    const element = host.current;
-    if (!element) return;
-    let disposed = false;
-    let cleanup = () => {};
-    void (async () => {
-      const THREE = await import("three");
-      const { GLTFLoader } =
-        await import("three/examples/jsm/loaders/GLTFLoader.js");
-      const { OrbitControls } =
-        await import("three/examples/jsm/controls/OrbitControls.js");
-      if (disposed) return;
-      const renderer = new THREE.WebGLRenderer({
-        antialias: true,
-        alpha: true,
-      });
-      renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
-      element.appendChild(renderer.domElement);
-      const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 1000);
-      const controls = new OrbitControls(camera, renderer.domElement);
-      controls.enableDamping = true;
-      controls.enablePan = false;
-      scene.add(new THREE.HemisphereLight(0xffffff, 0x5175a1, 3));
-      const light = new THREE.DirectionalLight(0xffffff, 4);
-      light.position.set(4, 6, 8);
-      scene.add(light);
-      const resize = () => {
-        renderer.setSize(element.clientWidth, element.clientHeight);
-        camera.aspect = element.clientWidth / element.clientHeight;
-        camera.updateProjectionMatrix();
-      };
-      resize();
-      const observer = new ResizeObserver(resize);
-      observer.observe(element);
-      renderer.setAnimationLoop(() => {
-        controls.update();
-        renderer.render(scene, camera);
-      });
-      const disposeScene = () =>
-        scene.traverse((object) => {
-          if (object instanceof THREE.Mesh) {
-            object.geometry.dispose();
-            for (const material of Array.isArray(object.material)
-              ? object.material
-              : [object.material]) {
-              for (const value of Object.values(material))
-                if (value instanceof THREE.Texture) value.dispose();
-              material.dispose();
-            }
-          }
-        });
-      cleanup = () => {
-        observer.disconnect();
-        renderer.setAnimationLoop(null);
-        controls.dispose();
-        disposeScene();
-        renderer.dispose();
-        renderer.domElement.remove();
-      };
-      new GLTFLoader().load(
-        "/product-detail/ARS-UF.glb",
-        (gltf) => {
-          scene.add(gltf.scene);
-          if (disposed) {
-            disposeScene();
-            return;
-          }
-          const box = new THREE.Box3().setFromObject(gltf.scene),
-            size = box.getSize(new THREE.Vector3()),
-            center = box.getCenter(new THREE.Vector3());
-          gltf.scene.position.sub(center);
-          const distance = Math.max(size.x, size.y, size.z) * 2;
-          camera.position.set(distance * 0.7, distance * 0.4, distance);
-          controls.update();
-          setStatus("");
-        },
-        undefined,
-        () => {
-          if (!disposed)
-            setStatus("The model could not be loaded. Please try again.");
-        },
-      );
-    })().catch(() => {
-      if (!disposed) setStatus("3D viewing is unavailable in this browser.");
-    });
-    return () => {
-      disposed = true;
-      cleanup();
-    };
-  }, []);
-  return (
-    <div
-      className="relative h-[min(60svh,540px)] min-h-[260px]"
-      aria-label="Interactive ARS pump 3D model"
-    >
-      <div ref={host} className="absolute inset-0 touch-none" />
-      {status && (
-        <p
-          role="status"
-          className="absolute inset-x-5 top-1/2 text-center text-[#0d5792]"
-        >
-          {status}
-        </p>
-      )}
-    </div>
-  );
-}
-
-export default function ProductDetailPage({ product }: { product?: Product } = {}) {
-  const productImage = product ? `${PRODUCT_ASSETS}/${product.image}` : heroImage;
-  const productTitle = product ? `${product.name} ${product.description}` : undefined;
+export default function ProductDetailPage({slug,views=0}:{slug:string;views?:number}) {
+  const {value,locale}=useProductData(),product=useCatalogProducts().find(item=>item.slug===slug)!;
+  const hero=value.product_hero;
+  const dialogCopy={en:{close:"Close product dialog",model:"3D View",catalog:"Product Catalog"},tr:{close:"Ürün penceresini kapat",model:"3D Görünüm",catalog:"Ürün Kataloğu"},es:{close:"Cerrar ventana del producto",model:"Vista 3D",catalog:"Catálogo del producto"},ru:{close:"Закрыть окно продукта",model:"3D-просмотр",catalog:"Каталог продукта"}}[locale];
+  const productTitle=product.name;
   const pageRef = useScrollReveal(
-    "[data-product-features] > h2, [data-spec-content], [data-pump-design] > h2, [data-pump-design] > div, [data-application-panel], [data-contact-panel], [data-sectional-drawings] > div, [data-sectional-drawings] > button, [data-product-folders] > div > h2, [data-product-folders] > div > p, [data-product-folders] a, .pd-catalog-art, [data-selection-copy], [data-assistant-long-card], [data-product-newsletter]",
+    "[data-product-features] > h2, [data-spec-content], [data-pump-design] > h2, [data-pump-design] > div, [data-application-panel], [data-contact-panel], [data-sectional-drawings] > div, [data-sectional-drawings] > button, [data-product-folders] > div > h2, [data-product-folders] > div > p, [data-product-folders] a, .pd-catalog-art, [data-product-newsletter]",
   );
   const [selected, setSelected] = useState(INITIAL);
+  const productImage=product.photos[selected];
   const [actions, setActions] = useState(false);
   const [message, setMessage] = useState("");
   const [panel, setPanel] = useState<"model" | "catalog" | null>(null);
@@ -1314,7 +1127,7 @@ export default function ProductDetailPage({ product }: { product?: Product } = {
     setActions(false);
   }
   return (
-    <main
+    <main data-content-page="product-detail"
       ref={pageRef}
       data-product-detail
       data-product-slug={product?.id}
@@ -1336,7 +1149,7 @@ export default function ProductDetailPage({ product }: { product?: Product } = {
               id="product-heading"
               className="max-w-[430px] text-[clamp(26px,2.08vw,40px)]! leading-[1.12]! font-[650]! [font-variation-settings:'wght'_650,'wdth'_125]"
             >
-              {product ? <>{product.name}<br />{product.description}</> : <>ARS / ARS-DD Series<br />Multi Stage Pumps</>}
+              {productTitle}
             </h1>
 
             <div className="mt-5 flex items-center gap-2 text-[12px]!">
@@ -1348,7 +1161,7 @@ export default function ProductDetailPage({ product }: { product?: Product } = {
                 unoptimized
                 className="size-6 shrink-0 object-contain"
               />
-              <span>Viewed 331,816 times</span>
+              <span><ProductViewCounter productId={product.id} initialViews={views} template={hero.viewedTemplate}/></span>
             </div>
             <p className="mt-5 max-w-[283px] text-[12px]! leading-[1.12]! text-[#4687B8]">
               {product?.description ?? description}
@@ -1373,7 +1186,7 @@ export default function ProductDetailPage({ product }: { product?: Product } = {
                   className="absolute top-12 right-0 z-30 flex w-[234px] max-w-[calc(100vw-32px)] flex-col gap-2"
                 >
                   <Link
-                    href="/contact"
+                    href={hero.information.href}
                     className={`${quickAction} shadow-[0_8px_24px_#ee526b20]`}
                   >
                     <Image
@@ -1384,7 +1197,7 @@ export default function ProductDetailPage({ product }: { product?: Product } = {
                       unoptimized
                       className="size-9 shrink-0 object-contain"
                     />
-                    Bilgi Al
+                    {hero.information.text}
                   </Link>
                   <button
                     type="button"
@@ -1407,7 +1220,7 @@ export default function ProductDetailPage({ product }: { product?: Product } = {
                       unoptimized
                       className="size-9 shrink-0 object-contain"
                     />
-                    Linki Kopyala
+                    {hero.copyText}
                   </button>
                   <button
                     type="button"
@@ -1422,13 +1235,13 @@ export default function ProductDetailPage({ product }: { product?: Product } = {
                       unoptimized
                       className="size-9 shrink-0 object-contain"
                     />
-                    Paylaş
+                    {hero.shareText}
                   </button>
                 </div>
               )}
             </div>
             <span className="rounded-[20px] border border-white bg-[#aaffbeaa] px-3 py-3 whitespace-nowrap text-[10px]! md:px-5 md:text-[12px]! text-[#008528] shadow-[0_0_22px_#78ff9899]">
-              Sipariş İçin Hazır
+              {hero.orderText}
             </span>
             <button
               type="button"
@@ -1436,7 +1249,7 @@ export default function ProductDetailPage({ product }: { product?: Product } = {
               className={`${pill} gap-2! px-3! whitespace-nowrap text-[11px]! md:text-[13px]! border-white bg-[#bad9ff70] text-[#0d5792] shadow-[0_0_20px_#005eff40]`}
             >
               <Image src="/product-detail/3d_display_icon.png" alt="" width={24} height={24} unoptimized className="size-5 shrink-0 object-contain md:size-6" />
-              3D View
+              {hero.modelText}
             </button>
             <button
               type="button"
@@ -1464,8 +1277,9 @@ export default function ProductDetailPage({ product }: { product?: Product } = {
             data-hero-pump-layer
             className="absolute inset-y-0 left-1/2 flex w-full -translate-x-1/2 items-center justify-center md:left-[51%] md:w-[88%]"
           >
+            <button type="button" onClick={() => setPanel("model")} aria-label={`${product.name} — ${dialogCopy.model}`} aria-haspopup="dialog" className="flex h-full w-full cursor-grab items-center justify-center rounded-2xl border-0 bg-transparent p-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#005eff]">
             {/* Keep the mobile framing while enlarging the desktop/tablet product to the reference ratio. */}
-            <Image
+            <Image unoptimized
               key={selected}
               data-hero-pump
               src={productImage}
@@ -1477,14 +1291,15 @@ export default function ProductDetailPage({ product }: { product?: Product } = {
               style={{ scale: "calc(var(--hero-pump-scale,1) * 0.84)" }}
               className="h-full! w-auto! max-w-full object-contain mix-blend-multiply lg:h-auto! lg:w-[74%]! motion-safe:animate-[product-image-in_.55s_ease-out]"
             />
+            </button>
           </div>
           <DownloadButton
-            label="Product Catalog"
+            label={hero.catalogText}
             onClick={() => setPanel("catalog")}
             className="absolute! bottom-8 left-0 z-10 max-md:w-[212px] max-md:text-[14px]! md:bottom-[24%] md:left-[12.5%]"
           />
         </div>
-        <ElasticGallery selected={selected} onSelect={setSelected} image={productImage} productName={product?.name ?? "ARS pump"} />
+        <ElasticGallery selected={selected} onSelect={setSelected} images={product.photos} productName={product?.name ?? "ARS pump"} />
         <p
           role="status"
           className="mt-3 min-h-4 text-center text-[12px]! text-[#0d5792]"
@@ -1492,8 +1307,8 @@ export default function ProductDetailPage({ product }: { product?: Product } = {
           {message}
         </p>
       </section>
-      <ProductInformation productTitle={productTitle} />
-      <ProductDocuments />
+      <ProductInformation slug={slug} />
+      <ProductDocuments slug={slug} />
       <RobotHand headingId="product-assistant-title" />
       <RelatedProducts title={<>Related Other<br />Products</>} />
       <div
@@ -1504,21 +1319,21 @@ export default function ProductDetailPage({ product }: { product?: Product } = {
       </div>
       <dialog
         ref={dialog}
+        aria-labelledby="product-dialog-title"
+        onClose={() => setPanel(null)}
         onCancel={() => setPanel(null)}
         onClick={(event) => {
           if (event.target === event.currentTarget) setPanel(null);
         }}
-        className="fixed inset-0 m-auto w-[calc(100%-32px)] max-w-[960px] rounded-3xl border border-white bg-[#edf7ff] p-6 text-[#27272A] shadow-2xl backdrop:bg-[#10243b99] backdrop:backdrop-blur-sm"
+        className="fixed inset-0 m-auto max-h-[calc(100dvh-24px)] w-[calc(100%-24px)] max-w-[960px] overflow-y-auto overscroll-contain rounded-3xl border border-white bg-[#edf7ff] p-4 text-[#27272A] shadow-2xl backdrop:bg-[#10243b99] backdrop:backdrop-blur-sm sm:w-[calc(100%-32px)] sm:p-6"
       >
         <div className="flex items-center justify-between gap-4">
-          <h2 className="text-[20px]! text-[#0d5792]">
-            {panel === "model"
-              ? "ARS / ARS-DD — 3D View"
-              : "ARS / ARS-DD — Product Catalog"}
+          <h2 id="product-dialog-title" className="min-w-0 break-words [overflow-wrap:anywhere] text-[18px]! sm:text-[20px]! text-[#0d5792]">
+            {`${product.name} — ${panel === "model" ? dialogCopy.model : dialogCopy.catalog}`}
           </h2>
           <button
             type="button"
-            aria-label="Close product dialog"
+            aria-label={dialogCopy.close}
             onClick={() => setPanel(null)}
             className="grid size-11 shrink-0 place-items-center rounded-full hover:bg-white"
           >
@@ -1526,14 +1341,14 @@ export default function ProductDetailPage({ product }: { product?: Product } = {
           </button>
         </div>
         {panel === "model" ? (
-          <ModelViewer />
+          <ProductModelViewer key={product.model} src={product.model} productName={product.name} locale={locale} />
         ) : (
           <div className="py-10">
             <p className="mb-6 max-w-xl text-[16px]! leading-[1.4]!">
-              {description}
+              {product.description}
             </p>
-            <Link href="/media/all-catalog" className={pill}>
-              View product catalogs
+            <Link href={value.product_features.download.href} className={pill}>
+              {hero.catalogText}
               <FiArrowRight />
             </Link>
           </div>

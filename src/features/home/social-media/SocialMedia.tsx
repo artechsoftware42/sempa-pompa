@@ -1,8 +1,9 @@
 "use client";
+import {useHomeContent,homeLines} from "@/features/home/HomeData";
 
 import Image from "next/image";
 import GlassViewAllButton from "@/components/ui/GlassViewAllButton";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useCallback, useMemo } from "react";
 import type * as THREE from "three";
 import { gsap } from "@/lib/gsap";
 
@@ -34,7 +35,7 @@ const styles = {
   "secondDivider": "tw-social-secondDivider hidden [@media(max-width:1023px)]:block [@media(max-width:1023px)]:[top:calc(439px_+_324px_*_var(--grid-scale,1))]",
   "artwork": "tw-social-artwork w-full h-full object-cover",
   "description": "tw-social-description absolute [left:37px] [top:calc(740px_+_var(--intro-offset))] [z-index:3] m-0 [font-size:17px]! [line-height:20px]! [letter-spacing:-0.65px] [font-weight:400] [@media(max-width:1023px)]:[left:100px] [@media(max-width:1023px)]:[top:calc(439px_-_var(--viewport-height)_/_2_+_36px_/_var(--reference-scale))] [@media(max-width:1023px)]:[font-size:calc(11px_/_var(--reference-scale))]! [@media(max-width:1023px)]:[line-height:1.2]! [@media(max-width:1023px)]:[letter-spacing:0]",
-  "viewAll": "absolute [right:37px] [top:calc(770px_+_var(--intro-offset))] [z-index:3] [@media(max-width:1023px)]:[left:100px] [@media(max-width:1023px)]:[right:auto] [@media(max-width:1023px)]:[top:calc(439px_+_var(--viewport-height)_/_2_-_65px_/_var(--reference-scale))] [@media(max-width:1023px)]:[transform:scale(calc(0.75_/_var(--reference-scale)))] [transform-origin:top_left]",
+  "viewAll": "absolute right-[37px] bottom-[22px] z-[3] max-w-[calc(100%-74px)] max-lg:left-[100px] max-lg:right-auto max-lg:bottom-[calc(439px-var(--viewport-height)/2+20px/var(--reference-scale))] max-lg:max-w-[calc((100vw-80px)/0.75)] max-lg:scale-[calc(0.75/var(--reference-scale))] origin-bottom-left",
 } as const;
 
 
@@ -87,6 +88,9 @@ type Panel = {
   settledAt?: number;
   geometryProgress?: number;
   geometryFrameHeight?: number;
+  geometryKey?: string;
+  geometryResidual?: number;
+  boundsDirty?: boolean;
   kind?: "grid";
   mesh: THREE.Mesh<THREE.PlaneGeometry, THREE.MeshBasicMaterial>;
 };
@@ -348,28 +352,42 @@ function updatePanel(panel: Panel, progress: number, mobile: boolean, frameHeigh
 
   const geometry = mesh.geometry;
 
+  // Start the whole card outside the camera, including on tall tablets/phones.
+  // A fixed 600-unit offset could leave a card inside the viewport while hidden,
+  // making it pop into view as soon as its arrival progress became positive.
+  const columns = mobile ? 2 : 3;
+  const width = mobile ? 880 : 406;
+  const height = mobile ? 616 : 283;
+  const gridLeft = (mobile ? 54 : 335) + (index % columns) * (mobile ? 916 : 422);
+  const gridTop = (mobile ? -517 : 107) + Math.floor(index / columns) * (mobile ? 648 : 308);
+  const entryX = mobile ? (index % columns === 0 ? -1000 : 1000) : (index % columns - 1) * 800;
+  const entryY = Math.floor(index / columns) === 0
+    ? -Math.max(600, frameHeight / 2 + 80 - (BASE_HEIGHT / 2 - gridTop - height) * gridScale)
+    : Math.max(600, frameHeight / 2 + 80 + (BASE_HEIGHT / 2 - gridTop) * gridScale);
+
   const positions = geometry.attributes.position as THREE.BufferAttribute;
 
   let vertexIndex = 0;
 
   // Hover and the grid's settling tail need new frames, but a stationary ribbon
   // still uses exactly the same vertices. Keep its buffer until scroll changes.
-  const updateVertices = enteringGrid || panel.geometryProgress !== progress || panel.geometryFrameHeight !== frameHeight;
+  const geometryKey = `${mobile}:${mobileRibbon}:${gridScale}:${finalTravel}`;
+  const updateVertices = panel.geometryProgress !== progress ||
+    panel.geometryFrameHeight !== frameHeight || panel.geometryKey !== geometryKey ||
+    (enteringGrid && (settle < 1 || residual > 0 || panel.geometryResidual !== residual));
   if (updateVertices) {
-  for (let row = 0; row <= SEGMENTS_Y; row++) {
-    const v = row / SEGMENTS_Y;
+  // Ribbon coordinates are affine in v; only the two edge rows require path math.
+  const ribbonRows = enteringGrid ? SEGMENTS_Y : 1;
+  for (let row = 0; row <= ribbonRows; row++) {
+    const v = row / ribbonRows;
+    if (!enteringGrid && row === 1) vertexIndex = SEGMENTS_Y * (SEGMENTS_X + 1);
 
     for (let column = 0; column <= SEGMENTS_X; column++) {
       const u = column / SEGMENTS_X;
 
       if (enteringGrid) {
-        const columns = mobile ? 2 : 3;
-        const width = mobile ? 880 : 406;
-        const height = mobile ? 616 : 283;
-        const gridX = (mobile ? 54 : 335) + (index % columns) * (mobile ? 916 : 422) + u * width;
-        const gridY = (mobile ? -517 : 107) + Math.floor(index / columns) * (mobile ? 648 : 308) + v * height;
-        const entryX = mobile ? (index % columns === 0 ? -1000 : 1000) : (index % columns - 1) * 800;
-        const entryY = Math.floor(index / columns) === 0 ? -600 : 600;
+        const gridX = gridLeft + u * width;
+        const gridY = gridTop + v * height;
         const wobble = Math.sin(Math.PI * settle) * (1 - settle) + residual;
         const wave = seconds * 1.15 + index * 0.8;
         positions.setXYZ(vertexIndex++,
@@ -439,14 +457,32 @@ function updatePanel(panel: Panel, progress: number, mobile: boolean, frameHeigh
     }
   }
 
+  if (!enteringGrid) {
+    const stride = SEGMENTS_X + 1;
+    const last = SEGMENTS_Y * stride;
+    for (let row = 1; row < SEGMENTS_Y; row++) {
+      const v = row / SEGMENTS_Y;
+      for (let column = 0; column < stride; column++) {
+        positions.setXYZ(row * stride + column,
+          mix(positions.getX(column), positions.getX(last + column), v),
+          mix(positions.getY(column), positions.getY(last + column), v),
+          mix(positions.getZ(column), positions.getZ(last + column), v));
+      }
+    }
+  }
   positions.needsUpdate = true;
   panel.geometryProgress = progress;
   panel.geometryFrameHeight = frameHeight;
+  panel.geometryKey = geometryKey;
+  panel.geometryResidual = residual;
+  panel.boundsDirty = true;
+  geometry.boundingBox = null;
+  geometry.boundingSphere = null;
   }
   const scale = 1 + (panel.hover ?? 0) * 0.04;
   mesh.scale.setScalar(scale);
   if (scale !== 1) {
-    geometry.computeBoundingBox();
+    if (!geometry.boundingBox) geometry.computeBoundingBox();
     const center = geometry.boundingBox!;
     mesh.position.set(
       (center.min.x + center.max.x) * 0.5 * (1 - scale),
@@ -462,6 +498,23 @@ function updatePanel(panel: Panel, progress: number, mobile: boolean, frameHeigh
 }
 
 export default function SocialMedia() {
+  const copy = useHomeContent().home_social;
+  // Match CMS images by ID, preserving the animation's fixed artwork order.
+  // A stable URL signature prevents unrelated CMS updates from restarting WebGL.
+  const artworkSourceKey = JSON.stringify(ARTWORKS.map(({ id }) => [
+    id,
+    copy.images.gallery.find(image => image.id === id)?.src ||
+      `/home/social-media/reference/${id}.webp`,
+  ]));
+  const artworkSources = useMemo(
+    () => new Map<string, string>(JSON.parse(artworkSourceKey)),
+    [artworkSourceKey],
+  );
+  const artworkSrc = useCallback(
+    (id: string) => artworkSources.get(id) ?? `/home/social-media/reference/${id}.webp`,
+    [artworkSources],
+  );
+  const titleParts = homeLines(copy.title, ["I'M PUMP", "TECHNOLOGY"]);
   const sectionRef = useRef<HTMLElement>(null);
 
   const viewportRef = useRef<HTMLDivElement>(null);
@@ -491,6 +544,7 @@ export default function SocialMedia() {
     let reducedMotion = mediaQuery.matches;
     let disposed = false;
     let initializing = false;
+    let ribbonReady = false;
 
     let current = 0;
     let arrivalProgress = 0;
@@ -522,6 +576,15 @@ export default function SocialMedia() {
     let viewportHeight = 1;
     let sectionHeight = 1;
     let finalRibbonTravel = ribbonExitTravel(BASE_HEIGHT);
+    let lastHitTest = -Infinity;
+    let lastPaintedProgress = NaN;
+    let lastPaintedArrival = NaN;
+    let lastRendererWidth = 0;
+    let lastRendererHeight = 0;
+    let lastPixelRatio = 0;
+    let lastInteractionProgress = NaN;
+    let lastInteractionArrival = NaN;
+    let lastMotionAt = -Infinity;
 
     const measure = () => {
       mobile = viewport.clientWidth < 1024;
@@ -556,13 +619,20 @@ export default function SocialMedia() {
       motionTitleWidth = motionRef.current?.offsetWidth || motionTitleWidth;
 
       if (renderer) {
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-
-        renderer.setSize(
-          Math.max(1, viewport.clientWidth),
-          Math.max(1, viewport.clientHeight),
-          false,
-        );
+        const width = Math.max(1, viewport.clientWidth);
+        const height = Math.max(1, viewport.clientHeight);
+        // Cap framebuffer work on high-DPI screens without changing CSS layout.
+        const ratio = Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 2,
+          Math.sqrt(4_000_000 / (width * height)));
+        if (ratio !== lastPixelRatio) {
+          renderer.setPixelRatio(ratio);
+          lastPixelRatio = ratio;
+        }
+        if (width !== lastRendererWidth || height !== lastRendererHeight) {
+          renderer.setSize(width, height, false);
+          lastRendererWidth = width;
+          lastRendererHeight = height;
+        }
       }
     };
 
@@ -648,7 +718,7 @@ export default function SocialMedia() {
 
       paintGuides(time);
 
-      if (renderer && scene && camera && !reducedMotion) {
+      if (renderer && scene && camera && ribbonReady && !reducedMotion) {
         for (const panel of panels) {
           if (panel.kind) {
             const size = panel.mesh.material.userData.cardSize as THREE.Vector2;
@@ -658,7 +728,9 @@ export default function SocialMedia() {
         }
 
         renderer.render(scene, camera);
-        if (pointerInside) pointerDirty = true;
+        if (pointerInside && (current !== lastPaintedProgress || arrivalProgress !== lastPaintedArrival || panels.some(panel => panel.boundsDirty))) pointerDirty = true;
+        lastPaintedProgress = current;
+        lastPaintedArrival = arrivalProgress;
       }
     };
 
@@ -676,11 +748,21 @@ export default function SocialMedia() {
     const onPointerLeave = () => { pointerInside = false; hovered = undefined; };
     const animateInteractions = (_time: number, delta: number) => {
       if (disposed || reducedMotion || !viewportVisible) return;
-      if (!renderer || !scene || !camera) {
+      if (!renderer || !scene || !camera || !ribbonReady) {
         if (needsPaint) { needsPaint = false; paint(); }
         return;
       }
-      if (pointerInside && pointer && raycaster && (pointerDirty || needsPaint)) {
+      // Deformed mesh raycasts rebuild bounds and test thousands of triangles.
+      // Keep this work out of scrolling frames, especially the first grid entry.
+      if (current !== lastInteractionProgress || arrivalProgress !== lastInteractionArrival) {
+        lastMotionAt = _time;
+        lastInteractionProgress = current;
+        lastInteractionArrival = arrivalProgress;
+        hovered = undefined;
+        pointerDirty = pointerInside;
+      }
+      if (pointerInside && pointer && raycaster && _time - lastMotionAt > 0.1 && (pointerDirty || needsPaint) && _time - lastHitTest >= 1 / 30) {
+        lastHitTest = _time;
         pointerDirty = false;
         scene.updateMatrixWorld(true);
         raycaster.setFromCamera(pointer, camera);
@@ -688,9 +770,13 @@ export default function SocialMedia() {
         // Hover caches a bounding box; refresh it as well as the sphere after
         // deformation so an old box cannot reject hits on the current card.
         const interactivePanels = panels.filter(panel => panel.mesh.visible);
-        interactivePanels.forEach(({ mesh }) => {
-          mesh.geometry.computeBoundingBox();
-          mesh.geometry.computeBoundingSphere();
+        interactivePanels.forEach(panel => {
+          const { geometry } = panel.mesh;
+          if (panel.boundsDirty || !geometry.boundingBox || !geometry.boundingSphere) {
+            if (!geometry.boundingBox) geometry.computeBoundingBox();
+            if (!geometry.boundingSphere) geometry.computeBoundingSphere();
+            panel.boundsDirty = false;
+          }
         });
         const hit = raycaster.intersectObjects(interactivePanels.map(panel => panel.mesh))[0];
         hovered = interactivePanels.find(panel => panel.mesh === hit?.object);
@@ -704,7 +790,8 @@ export default function SocialMedia() {
         changing ||= panel.hover !== value;
       }
       const jellyTail = panels.some(panel => panel.kind && panel.settledAt !== undefined && _time - panel.settledAt < 1.25);
-      if (needsPaint || changing || jellyTail || (arrivalProgress > gridArrivalStart(finalRibbonTravel) && arrivalProgress < 1)) {
+      const arriving = arrivalProgress > gridArrivalStart(finalRibbonTravel) && arrivalProgress < 0.995;
+      if (needsPaint || changing || jellyTail || arriving) {
         needsPaint = false;
         paint();
       }
@@ -719,11 +806,13 @@ export default function SocialMedia() {
       const rawProgress = (travelled + viewportHeight * 0.8) / animationDistance;
       const arrivalStart = gridArrivalStart(finalRibbonTravel);
       const arrivalSpan = 1 - arrivalStart;
+      const previousCurrent = current;
+      const previousArrival = arrivalProgress;
       current = reducedMotion ? 1 : clamp(rawProgress);
       arrivalProgress = reducedMotion ? 1 : clamp(rawProgress <= arrivalStart
         ? rawProgress
         : arrivalStart + (rawProgress - arrivalStart) * arrivalSpan / (arrivalSpan + viewportHeight * 0.5 / animationDistance));
-      schedule();
+      if (current !== previousCurrent || arrivalProgress !== previousArrival) schedule();
     };
 
     const createScrollAnimation = () => {
@@ -784,9 +873,12 @@ export default function SocialMedia() {
         const loadedTextures = await Promise.all(
           ARTWORKS.map(async (artwork) => {
             try {
-              return await loader.loadAsync(
-                `/home/social-media/reference/${artwork.id}.webp`,
-              );
+              const texture = await loader.loadAsync(artworkSrc(artwork.id));
+              // Network completion does not guarantee decoded pixels. Decode now,
+              // rather than on the first frame that samples the descending cards.
+              const image = texture.image as HTMLImageElement;
+              if (typeof image.decode === "function") await image.decode();
+              return texture;
             } catch {
               return null;
             }
@@ -881,6 +973,34 @@ export default function SocialMedia() {
         if (disposed) return;
 
         measure();
+        // Upload textures in separate frames so startup can keep painting.
+        for (const texture of textures) {
+          if (disposed) return;
+          renderer.initTexture(texture);
+          await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
+        }
+        if (disposed) return;
+        await renderer.compileAsync(scene, camera);
+        if (disposed) return;
+
+        // Draw both sets on the real canvas before the handoff. A render target
+        // uses a different color space and framebuffer, so drawing there does
+        // not exercise the same screen shader and GPU state.
+        for (const panel of panels) {
+          if (panel.kind) {
+            const size = panel.mesh.material.userData.cardSize as THREE.Vector2;
+            size.set((mobile ? 880 : 406) * gridScale, (mobile ? 616 : 283) * gridScale);
+          }
+          updatePanel(panel, panel.kind ? 1 : 0.6, mobile, frameHeight,
+            gsap.ticker.time, finalRibbonTravel, mobileRibbon, gridScale);
+        }
+        renderer.render(scene, camera);
+
+        // Keep the warmup pose out of the composited frame, even when this
+        // section mounts in view. Restore the scroll pose in the same task.
+        renderer.clear();
+        for (const panel of panels) panel.settledAt = undefined;
+        ribbonReady = true;
         paint();
       } catch (error) {
         console.error("SocialMedia WebGL initialization failed:", error);
@@ -889,19 +1009,9 @@ export default function SocialMedia() {
       }
     };
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          void initializeRibbon();
-          readScroll();
-        }
-      },
-      {
-        rootMargin: "100% 0px",
-      },
-    );
-
-    observer.observe(viewport);
+    // This section mounts during startup. Start its one-time preparation now;
+    // visibility only controls drawing, never resource loading.
+    void initializeRibbon();
     const visibilityObserver = new IntersectionObserver(entries => {
       const visible = entries.some(entry => entry.isIntersecting);
       if (visible === viewportVisible) return;
@@ -919,6 +1029,7 @@ export default function SocialMedia() {
       measure();
       scrollTween?.scrollTrigger?.refresh();
       readScroll();
+      schedule();
     });
 
     resizeObserver.observe(viewport);
@@ -975,7 +1086,6 @@ export default function SocialMedia() {
       scrollTween?.scrollTrigger?.kill();
       scrollTween?.kill();
 
-      observer.disconnect();
       visibilityObserver.disconnect();
       resizeObserver.disconnect();
 
@@ -996,7 +1106,7 @@ export default function SocialMedia() {
 
       renderer?.dispose();
     };
-  }, []);
+  }, [artworkSrc]);
 
   return (
     <section
@@ -1010,18 +1120,16 @@ export default function SocialMedia() {
         <div ref={stageRef} className={styles.stage}>
           <h2 id="social-media-heading" className={`${styles.heading} [@media(max-width:1023px)]:[font-size:240px]!`}>
             <span className={`${styles.design} [@media(max-width:1023px)]:[top:calc(190px_+_var(--intro-offset))]`}>
-              <span ref={designRef}>I&apos;M PUMP</span>
+              <span ref={designRef}>{titleParts[0]}</span>
             </span>
 
             <span className={`${styles.motion} [@media(max-width:1023px)]:[top:calc(460px_+_var(--intro-offset))]`}>
-              <span ref={motionRef}>TECHNOLOGY</span>
+              <span ref={motionRef}>{titleParts.slice(1).join(" ")}</span>
             </span>
           </h2>
 
-          <p className={`${styles.caption} [@media(max-width:1023px)]:hidden`}>
-            EXPLORING IDEAS THROUGH
-            <br />
-            DAILY DESIGN PRACTICE.
+          <p data-home-fit="3" className={`${styles.caption} [@media(max-width:1023px)]:hidden`}>
+            {copy.subtitle}
           </p>
 
           <svg
@@ -1052,29 +1160,28 @@ export default function SocialMedia() {
             {ARTWORKS.slice(0, 6).map((artwork) => (
               <figure className={styles.card} key={artwork.id}>
                 <Image
-                  src={`/home/social-media/reference/${artwork.id}.webp`}
+                  src={artworkSrc(artwork.id)}
                   alt={artwork.alt}
                   width={406}
                   height={283}
                   unoptimized
+                  loading="eager"
+                  decoding="async"
                   className={styles.artwork}
                 />
               </figure>
             ))}
           </div>
 
-          <p className={`${styles.description} max-lg:top-[calc(439px-var(--viewport-height)/2+var(--social-caption-offset,124px)/var(--reference-scale))]!`}>
-            Concepts, explorations, and interface
-            <br />
-            experiments shared openly as part of
-            <br />
-            our creative process.
+          <p data-home-fit="4" className={`${styles.description} max-lg:top-[calc(439px-var(--viewport-height)/2+var(--social-caption-offset,124px)/var(--reference-scale))]!`}>
+            {copy.description}
           </p>
 
           <div className={styles.viewAll}>
             <GlassViewAllButton
-              href="https://dribbble.com/"
-              aria-label="View all on Dribbble"
+              href={copy.button.href}
+              label={copy.button.text}
+              aria-label={copy.button.text}
               scale={4 / 3}
               target="_blank"
               rel="noopener noreferrer"

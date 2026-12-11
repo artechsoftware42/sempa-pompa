@@ -1,4 +1,5 @@
 "use client";
+import {useHomeContent} from "@/features/home/HomeData";
 
 import {
   useEffect,
@@ -26,10 +27,11 @@ const CAMERA_ZOOM_DESKTOP = 1.06;
 const CAMERA_ZOOM_MOBILE = 1.03;
 
 export type SolutionMapPoint = {
-  id: number;
+  id: number | string;
   x: number;
   y: number;
   label: string;
+  products?: {id:string;src:string;label:string;alt:string}[];
 };
 
 export const SOLUTION_MAP_POINTS = [
@@ -56,8 +58,8 @@ type SolutionsProps = {
 
 type SolutionButtonsProps = {
   points: readonly SolutionMapPoint[];
-  selectedId: number | null;
-  onSelect: (id: number) => void;
+  selectedId: number | string | null;
+  onSelect: (id: number | string) => void;
   alwaysVisible?: boolean;
 };
 
@@ -114,8 +116,9 @@ function SolutionsScene({
   const panelRef = useRef<HTMLDivElement>(null);
   const catalogPanRef = useRef<HTMLDivElement>(null);
   const cameraTweenRef = useRef<gsap.core.Tween | null>(null);
-  const previousSelectedRef = useRef<number | null>(null);
-  const [selectedHotspot, setSelectedHotspot] = useState<number | null>(null);
+  const homeCopy=useHomeContent().home_solutions;
+  const previousSelectedRef = useRef<number | string | null>(null);
+  const [selectedHotspot, setSelectedHotspot] = useState<number | string | null>(null);
 
   useEffect(() => {
     if (selectedHotspot === null) return;
@@ -299,7 +302,15 @@ function SolutionsScene({
 
     updateCamera(true);
 
-    const onResize = () => updateCamera(false);
+    // ResizeObserver reports once immediately after observe(). Ignore unchanged
+    // dimensions so that notification cannot kill the active 1.12s camera tween.
+    let width=section.clientWidth,height=section.clientHeight;
+    const onResize = () => {
+      const nextWidth=section.clientWidth,nextHeight=section.clientHeight;
+      if(nextWidth===width&&nextHeight===height)return;
+      width=nextWidth;height=nextHeight;
+      updateCamera(false);
+    };
 
     window.addEventListener("resize", onResize);
     const observer = new ResizeObserver(onResize);
@@ -464,11 +475,11 @@ function SolutionsScene({
           ref={panelRef}
           role="dialog"
           aria-modal="false"
-          aria-label="Wastewater Management"
-          className="solution-detail-panel pointer-events-auto absolute left-[52%] top-[10%] flex w-[min(490px,calc(100vw-32px))] flex-col overflow-hidden rounded-[30px] bg-white shadow-[0_30px_90px_rgba(13,40,77,0.19)] max-md:rounded-[22px]"
+          aria-label={mapPoints.find(point=>point.id===selectedHotspot)?.products?mapPoints.find(point=>point.id===selectedHotspot)?.label:"Wastewater Management"}
+          className="solution-detail-panel isolate pointer-events-auto absolute left-[52%] top-[10%] flex w-[min(490px,calc(100vw-32px))] flex-col overflow-hidden rounded-[30px] bg-transparent shadow-[0_30px_90px_rgba(13,40,77,0.19)] max-md:rounded-[22px]"
         >
           <div
-            className="relative flex h-[143px] shrink-0 items-center gap-[28px] overflow-hidden px-[37px] max-md:h-[115px] max-md:gap-5 max-md:px-6"
+            className="relative flex h-[143px] shrink-0 rounded-t-[inherit] items-center gap-[28px] overflow-hidden px-[37px] max-md:h-[115px] max-md:gap-5 max-md:px-6"
             style={{
               background:
                 "radial-gradient(ellipse at 24% -30%,rgba(255,255,255,0.84),transparent 63%),linear-gradient(115deg,rgba(184,204,227,0.84) 0%,rgba(204,221,239,0.66) 47%,rgba(162,197,231,0.73) 100%)",
@@ -490,7 +501,7 @@ function SolutionsScene({
             </div>
 
             <h2
-              className="relative m-0 max-w-[290px] text-[34px] leading-[1.03] tracking-[-0.025em] text-white max-md:text-[27px]"
+              className="relative m-0 max-w-[290px] break-words [overflow-wrap:anywhere] text-[34px] leading-[1.03] tracking-[-0.025em] text-white max-md:text-[27px]"
               style={{
                 fontFamily:
                   "var(--font-sf-pro), -apple-system, BlinkMacSystemFont, sans-serif",
@@ -499,9 +510,7 @@ function SolutionsScene({
                 fontSynthesis: "none",
               }}
             >
-              Wastewater
-              <br />
-              Management
+              {mapPoints.find(point=>point.id===selectedHotspot)?.products ? mapPoints.find(point=>point.id===selectedHotspot)?.label : <>Wastewater<br />Management</>}
             </h2>
 
             <button
@@ -527,8 +536,8 @@ function SolutionsScene({
             </button>
           </div>
 
-          <div className="grid h-[334px] grid-cols-2 max-md:h-[280px]">
-            {[
+          <div className="grid h-[334px] auto-cols-[minmax(0,1fr)] grid-flow-col overflow-x-auto overflow-y-hidden max-md:h-[280px]">
+            {(mapPoints.find(point=>point.id===selectedHotspot)?.products??[
               {
                 src: `${assetBase}/02.webp`,
                 label: "DPT",
@@ -539,9 +548,9 @@ function SolutionsScene({
                 label: "DPT-DI",
                 alt: "Blue centrifugal pump",
               },
-            ].map((product) => (
+            ]).map((product,index) => (
               <div
-                key={product.label}
+                key={index}
                 className="group relative min-w-0 overflow-hidden border-r border-[#e8eff5] bg-white last:border-r-0"
               >
                 <Image
@@ -712,7 +721,7 @@ function SolutionsScene({
           ref={contentRef}
           className="relative z-30 flex h-full w-full flex-col items-center justify-center px-6"
         >
-          <h1
+          <h1 data-home-fit="3"
             className="m-0 text-center text-[#F7F7F7]"
             style={{
               width: "1056px",
@@ -726,12 +735,10 @@ function SolutionsScene({
               fontSynthesis: "none",
             }}
           >
-            High-Performance Pumping
-            <br />
-            Solutions for Global Industries
+            {homeCopy.heading.title}
           </h1>
 
-          <p
+          <p data-home-fit="4"
             className="m-0 mt-[20px] text-center text-[#F7F7F7]"
             style={{
               width: "969.33px",
@@ -745,9 +752,7 @@ function SolutionsScene({
               fontSynthesis: "none",
             }}
           >
-            Sempa Pompa delivers advanced engineering and innovative fluid
-            transfer technologies tailored to the unique demands of diverse
-            sectors.
+            {homeCopy.heading.description}
           </p>
 
           <div
@@ -778,11 +783,11 @@ function SolutionsScene({
                 fontSynthesis: "none",
               }}
             >
-              EXPLORE OUR SOLUTION AREAS
+              {homeCopy.scrollText}
             </span>
 
             <HomeMediaVideo
-              src="/home/solution/scroll-down.mp4"
+              src={homeCopy.videos.scroll}
               autoPlay
               muted
               loop
@@ -834,6 +839,7 @@ function SolutionsScene({
 }
 
 export default function SolutionsSection(props: SolutionsProps = {}) {
+ const homeCopy=useHomeContent().home_solutions;
   const compact = useHomeCompact();
 
   if (compact && (!props.variant || props.variant === "home")) {
@@ -850,13 +856,11 @@ export default function SolutionsSection(props: SolutionsProps = {}) {
               fontVariationSettings: '"wght" 350,"wdth" 125',
             }}
           >
-            High-Performance Pumping Solutions for Global Industries
+            {homeCopy.heading.title}
           </h2>
 
           <p className="mx-auto mb-8 mt-5 max-w-xl text-center text-base leading-[1.2] text-[#e0eff9]">
-            Sempa Pompa delivers advanced engineering and innovative fluid
-            transfer technologies tailored to the unique demands of diverse
-            sectors.
+            {homeCopy.heading.description}
           </p>
 
           <div className="[&_[data-solutions-catalog]]:h-[520px]! [&_[data-solutions-catalog]]:min-h-0 [&_[data-solutions-catalog]]:shadow-[0_18px_50px_#0d579225] md:[&_[data-solutions-catalog]]:h-[620px]!">

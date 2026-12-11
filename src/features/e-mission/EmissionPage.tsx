@@ -1,7 +1,10 @@
 "use client";
+import {usePageContentLayout} from "@/hooks/usePageContentLayout";
 
 import Image from "next/image";
-import Link from "next/link";
+import {useEmission} from "@/features/digital-pages/DigitalData";
+import {headingLines} from "@/lib/content/digital-pages";
+import Link from "@/components/routing/SiteLink";
 
 import NewsletterSubscription from "@/components/newsletter/NewsletterSubscription";
 
@@ -64,11 +67,8 @@ function entrance(
   };
 }
 
-const EMISSION_HERO_IMAGE = "/e-mission/e-mission%20hero.webp";
-
-const emissionQuestion = "What is e-mission?";
-
 function EmissionHero() {
+ const {hero}=useEmission();const EMISSION_HERO_IMAGE=hero.images.background,emissionQuestion=hero.heading.title;
   const reduced = useReducedMotion() ?? false;
   return (
     <section
@@ -105,7 +105,7 @@ function EmissionHero() {
         id="emission-title"
         className="emission-title [.emission-page_&]:[position:absolute] [.emission-page_&]:[top:calc(182_*_var(--emission-unit))] [.emission-page_&]:[left:calc(102_*_var(--emission-x-unit))] [.emission-page_&]:[margin-top:0] [.emission-page_&]:[margin-right:0] [.emission-page_&]:[margin-bottom:0] [.emission-page_&]:[margin-left:0] [.emission-page_&]:[color:#9eb7d0]! [.emission-page_&]:[font-size:calc(36_*_var(--emission-unit))]! [.emission-page_&]:[font-weight:410]! [.emission-page_&]:[line-height:1]! [.emission-page_&]:[letter-spacing:0] min-[768px]:max-[1200px]:[.emission-page_&]:[top:150px] min-[768px]:max-[1200px]:[.emission-page_&]:[font-size:clamp(28px,_2.5vw,_36px)]! max-[768px]:[.emission-page_&]:[top:154px] max-[768px]:[.emission-page_&]:[left:24px] max-[768px]:[.emission-page_&]:[font-size:28px]!"
       >
-        E-Mission
+        {hero.heading.label}
       </motion.h1>
 
       <motion.nav
@@ -117,7 +117,7 @@ function EmissionHero() {
           href="/"
           className="relative inline-block cursor-pointer pb-1 transition-colors duration-300 hover:text-[#f7f7f7] focus-visible:text-[#f7f7f7] after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 after:ease-out hover:after:scale-x-100 focus-visible:after:scale-x-100"
         >
-          Home
+          {hero.heading.homeText}
         </Link>
         <span aria-hidden="true">&gt;</span>
         <Link
@@ -125,7 +125,7 @@ function EmissionHero() {
           aria-current="page"
           className="relative inline-block cursor-pointer pb-1 transition-colors duration-300 hover:text-[#f7f7f7] focus-visible:text-[#f7f7f7] after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 after:ease-out hover:after:scale-x-100 focus-visible:after:scale-x-100"
         >
-          E-Mission
+          {hero.heading.label}
         </Link>
       </motion.nav>
 
@@ -137,7 +137,7 @@ function EmissionHero() {
           >
             {emissionQuestion.split(" ").map((word, index) => (
               <span
-                key={word}
+                key={index}
                 className="-mb-[0.12em] inline-block overflow-hidden pb-[0.12em]"
               >
                 <motion.span
@@ -182,71 +182,14 @@ function EmissionHero() {
         </h2>
 
         <motion.p {...entrance("up", 0.14, reduced, 0.3, 28)}>
-          Discover our commitment to a sustainable future by reducing carbon
-          footprints through innovative electric solutions.
+          {hero.heading.description}
         </motion.p>
       </div>
     </section>
   );
 }
 
-const performanceDescription = `Our products with the E-mission identity have a provable high performance feature while simultaneously providing savings. The E-mission series we have developed for you and tomorrow can combat in any climate and conditions. E-mission eliminates user concerns about energy, time, and performance, and it can be preferred in all types of pumps we offer. Regardless of your country's climate conditions, work, life, or comfort area requirements, you can put an end to your worries with a pump featuring the E-mission feature. High energy bills, unbalanced consumption, uncontrolled operation, disruptions that waste your time, fears of unknown maintenance costs, and the irresponsibility towards nature caused by all of these are eradicated with E-mission. Now, owning a pump with the E-mission feature not only advances you in production but also preserves your living space comfort and contributes to your economy. Sempa's "Uncompromising" mission in efficiency will make your choice your gain. We want to introduce you to E-mission, our developers are ready to answer you. Contact us now.`;
-
-type EmissionContentCardData = {
-  id: string;
-
-  title: [string, string];
-
-  subtitle: string;
-
-  paragraphs: string[];
-
-  variant: "dark" | "light";
-};
-
-const emissionContentCards: EmissionContentCardData[] = [
-  {
-    id: "emission-performance",
-
-    title: ["Performance &", "Savings Together!"],
-
-    subtitle: "Uncompromising",
-
-    paragraphs: [performanceDescription],
-
-    variant: "dark",
-  },
-
-  {
-    id: "emission-environment",
-
-    title: ["While We Produce,", "You Use!"],
-
-    subtitle: "Environment & Human",
-
-    paragraphs: [
-      `Now is the time to use the E-mission series pump. Pumps with the E-mission feature operate without harming the environment and while preserving the common right of all living beings, providing savings without compromising on high performance. Thanks to the E-mission feature, the pump's high energy consumption, uncontrolled fluid movement, noise, and negative environmental impacts have been minimized. Sempa's data center is a 50-year global resource. This data center closely examines events that continuously affect climate, life, and transformation occurring in different parts of the world. This determines the adaptation of production to humans, nature, and future generations. We are aware of the significance of nature for the future and, along with our production responsibilities, we use our 50-year data resources to fight to preserve this awareness. Our preferences determine the rating for the supply of production. So, are we making the right choices? The most crucial aspect of pump selection is questioning its eco-friendly structure. Guiding choices with the awareness that it is a tool that touches nature and the future of all living beings, increasing awareness of consumer responsibilities, and contributing is our responsibility that comes before production.`,
-    ],
-
-    variant: "light",
-  },
-
-  {
-    id: "emission-technology",
-
-    title: ["Next Generation", "Pump Technology!"],
-
-    subtitle: "What is e-mission?",
-
-    paragraphs: [
-      `Sustainability is crucial for generations, the environment, and ourselves. E-mission's mission revolves around precisely this. Developed by our SempaX Technology Development Center, E-mission makes future pump technologies sustainable. The 'e' form represents the entirety of our production policy and product development approach, symbolizing the "eco-friendly" attribute. This form, embracing conservation and environmental responsibility, has transformed into a mission. The 'mission' form is integrated with environmentalism, evolving, enhancing, examining all assumptions and approaches, acting meticulously to adopt an ever-changing perspective as a responsibility, and transforming data into products by observing the world. The mission form, to fulfill its responsibility for our future, determines the direction of production and the quality of supply in all regions. Now, E-mission guides the choices of pump users.`,
-
-      performanceDescription,
-    ],
-
-    variant: "light",
-  },
-];
+type EmissionContentCardData={id:string;title:[string,string];subtitle:string;paragraphs:string[];variant:"dark"|"light"};
 
 function EmissionContentCard({ card }: { card: EmissionContentCardData }) {
   const reduced = useReducedMotion() ?? false;
@@ -305,6 +248,7 @@ function EmissionContentCard({ card }: { card: EmissionContentCardData }) {
           <motion.p
             {...entrance("up", 0.17 + index * 0.09, reduced, 0.1, 22)}
             key={`${card.id}-${index}`}
+            className="whitespace-pre-wrap"
           >
             {paragraph}
           </motion.p>
@@ -315,6 +259,8 @@ function EmissionContentCard({ card }: { card: EmissionContentCardData }) {
 }
 
 function EmissionContentSections() {
+ const {cards}=useEmission();
+ const emissionContentCards:EmissionContentCardData[]=cards.cards.map((card,index)=>({...card,title:headingLines(card.title,["Performance &","While We Produce,","Next Generation"][index]),paragraphs:card.description.split(/\n\s*\n/),variant:index===0?"dark":"light"}));
   return (
     <div className="emission-content-sections [.emission-page_&]:[--content-unit:clamp(0.833333px,_0.0694444444vw,_1.777778px)] [.emission-page_&]:[display:grid]! [.emission-page_&]:[gap:calc(22_*_var(--content-unit))] [.emission-page_&]:[width:100%] [.emission-page_&]:[max-width:calc(1201_*_var(--content-unit))] [.emission-page_&]:[margin-left:auto] [.emission-page_&]:[margin-right:auto] max-[1200px]:[.emission-page_&]:[--content-unit:1px] max-[768px]:[.emission-page_&]:[gap:24px] [font-weight:410]! [font-stretch:125%]! [font-variation-settings:'wght'_410,_'wdth'_125]! [font-optical-sizing:auto]">
       {emissionContentCards.map((card) => (
@@ -327,6 +273,7 @@ function EmissionContentSections() {
 // E-Service timing/easing, with safe replay when this section enters again.
 // The headline stays visible between visits; no hidden inline state is retained.
 function EmissionPerformanceReveal() {
+ const {performance}=useEmission();
   const root = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion() ?? false;
 
@@ -407,12 +354,14 @@ function EmissionPerformanceReveal() {
 
   return (
     <div ref={root}>
-      <UncompromisingPerformance />
+      <UncompromisingPerformance titleLines={headingLines(performance.heading.title,"uncompromising")} description={performance.heading.description}/>
     </div>
   );
 }
 
 export default function EmissionPage() {
+ usePageContentLayout("e-mission");
+
   const pageRef = useRef<HTMLElement>(null);
   const reduced = useReducedMotion() ?? false;
 
@@ -448,7 +397,7 @@ export default function EmissionPage() {
   }, []);
 
   return (
-    <main
+    <main data-content-page="e-mission"
       ref={pageRef}
       className="emission-page font-sans [&&_.emission-content-card--dark]:[min-height:calc(365_*_var(--content-unit))] [&&_.emission-content-card--dark]:[background:linear-gradient(180deg,_#56779280_0%,_#90afcd70_50%,_#d5eaff80_100%)] [&&_.emission-content-card--dark]:[color:#f7f7f7]! max-[768px]:[&&_.emission-content-card--dark]:[background:linear-gradient(125deg,_#dcecff,_#bfddfc)] max-[768px]:[&&_.emission-content-card--dark]:[color:#27272a]! max-[768px]:[&&_.emission-content-card--dark]:[border-color:#ffffff40] [--emission-header-offset:97px] [--emission-x-unit:0.0694444444vw] [--emission-unit:min(var(--emission-x-unit),_0.1035196687svh)] [width:100%] [margin-top:calc(-1_*_var(--emission-header-offset))] [background:#061d38] [&_.newsletter-section]:[--mail-unit:clamp(0.833333px,_0.0694444444vw,_1.777778px)] [&_.newsletter-section]:[max-width:calc(1200_*_var(--mail-unit))] [&_.newsletter-section]:[margin-top:0] [&_.newsletter-form]:[grid-template-columns:calc(212_*_var(--mail-unit))_calc(308_*_var(--mail-unit))_calc(135_*_var(--mail-unit))_minmax(0,_1fr)] [&_.newsletter-form]:[gap:calc(29_*_var(--mail-unit))] [&_.newsletter-form]:[min-height:calc(76_*_var(--mail-unit))] [&_.newsletter-form]:[padding-top:calc(8_*_var(--mail-unit))] [&_.newsletter-form]:[padding-right:calc(26_*_var(--mail-unit))] [&_.newsletter-form]:[padding-bottom:calc(8_*_var(--mail-unit))] [&_.newsletter-form]:[padding-left:calc(26_*_var(--mail-unit))] [&_.newsletter-form]:[border-radius:calc(8_*_var(--mail-unit))] [&_.newsletter-form_h2]:[font-size:calc(30_*_var(--mail-unit))]! [&_.newsletter-email]:[height:calc(45_*_var(--mail-unit))] [&_.newsletter-email]:[padding-top:calc(3_*_var(--mail-unit))] [&_.newsletter-email]:[padding-right:calc(25_*_var(--mail-unit))] [&_.newsletter-email]:[padding-bottom:calc(3_*_var(--mail-unit))] [&_.newsletter-email]:[padding-left:calc(25_*_var(--mail-unit))] [&_.newsletter-email]:[border-radius:calc(8_*_var(--mail-unit))] [&_.newsletter-email]:[font-size:calc(15_*_var(--mail-unit))]! [&_.newsletter-submit]:[height:calc(45_*_var(--mail-unit))] [&_.newsletter-submit]:[padding-top:calc(3_*_var(--mail-unit))] [&_.newsletter-submit]:[padding-right:calc(25_*_var(--mail-unit))] [&_.newsletter-submit]:[padding-bottom:calc(3_*_var(--mail-unit))] [&_.newsletter-submit]:[padding-left:calc(25_*_var(--mail-unit))] [&_.newsletter-submit]:[border-radius:calc(8_*_var(--mail-unit))] [&_.newsletter-submit]:[font-size:calc(15_*_var(--mail-unit))]! [&_.newsletter-submit:disabled]:[opacity:1] [&_.newsletter-consent]:[align-items:center] [&_.newsletter-consent]:[gap:calc(10_*_var(--mail-unit))] [&_.newsletter-consent]:[font-size:calc(13_*_var(--mail-unit))]! [&_.newsletter-consent]:[line-height:1]! [&_.newsletter-checkbox]:[flex-basis:calc(18_*_var(--mail-unit))] [&_.newsletter-checkbox]:[width:calc(18_*_var(--mail-unit))] [&_.newsletter-checkbox]:[height:calc(18_*_var(--mail-unit))] [&_.newsletter-checkbox_input]:[width:100%] [&_.newsletter-checkbox_input]:[height:100%] [&_.newsletter-checkbox_input]:[border-radius:calc(4_*_var(--mail-unit))] [&_.newsletter-checkbox_svg]:[top:12%] [&_.newsletter-checkbox_svg]:[right:12%] [&_.newsletter-checkbox_svg]:[bottom:12%] [&_.newsletter-checkbox_svg]:[left:12%] [&_.newsletter-checkbox_svg]:[width:76%] [&_.newsletter-checkbox_svg]:[height:76%] max-[1200px]:[&_.newsletter-section]:[--mail-unit:1px] max-[1200px]:[&_.newsletter-form]:[grid-template-columns:212px_minmax(180px,_308px)_135px] max-[1200px]:[&_.newsletter-form]:[gap:20px] max-[768px]:[&_.newsletter-form]:[grid-template-columns:1fr] max-[768px]:[&_.newsletter-form]:[padding-top:24px] max-[768px]:[&_.newsletter-form]:[padding-right:24px] max-[768px]:[&_.newsletter-form]:[padding-bottom:24px] max-[768px]:[&_.newsletter-form]:[padding-left:24px] max-[768px]:[&_.newsletter-form_h2]:[font-size:28px]! max-[768px]:[&_.newsletter-consent]:[align-items:flex-start] max-[768px]:[&_.newsletter-consent]:[font-size:13px]! max-[768px]:[&_.newsletter-consent]:[line-height:1.3]! max-[768px]:[&_.uncompromising-performance]:[--glass-top:clamp(44px,_13vw,_92px)] max-[768px]:[&_.uncompromising-performance]:[padding-top:64px] max-[768px]:[&_.uncompromising-performance]:[padding-right:0] max-[768px]:[&_.uncompromising-performance]:[padding-bottom:64px] max-[768px]:[&_.uncompromising-performance]:[padding-left:0] max-[768px]:[&_.uncompromising-stage]:[height:230px] max-[768px]:[&_.uncompromising-stage_h2]:[font-size:clamp(23px,_7vw,_54px)]! max-[768px]:[&_.uncompromising-glass]:[width:60%] max-[768px]:[&_.uncompromising-glass]:[max-width:300px] max-[768px]:[&_.uncompromising-glass]:[padding-top:22px] max-[768px]:[&_.uncompromising-glass]:[padding-right:16px] max-[768px]:[&_.uncompromising-glass]:[padding-bottom:22px] max-[768px]:[&_.uncompromising-glass]:[padding-left:16px] max-[768px]:[&_.uncompromising-glass_p]:[font-size:16px]! max-[768px]:[&_.uncompromising-glass_p]:[line-height:1]! max-[768px]:[&_.uncompromising-glow]:[top:var(--glass-top)] max-[768px]:[&_.uncompromising-glow]:[width:90%] max-[768px]:[&_.uncompromising-glow]:[height:220px]"
     >

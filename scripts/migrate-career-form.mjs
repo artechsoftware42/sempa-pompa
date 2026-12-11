@@ -1,0 +1,13 @@
+import env from "@next/env";
+import {readFile,mkdir,writeFile} from "node:fs/promises";
+env.loadEnvConfig(process.cwd());
+const endpoint=`https://api.cloudflare.com/client/v4/accounts/${process.env.CLOUDFLARE_ACCOUNT_ID}/d1/database/${process.env.CLOUDFLARE_D1_DATABASE_ID}/query`;
+async function query(batch){const response=await fetch(endpoint,{method:"POST",headers:{Authorization:"Bearer "+process.env.CLOUDFLARE_API_TOKEN,"Content-Type":"application/json"},body:JSON.stringify({batch})});const result=await response.json();if(!response.ok||!result.success)throw new Error("D1 migration failed");return result.result;}
+const result=await query([{sql:"SELECT section,locale,content FROM career_content WHERE section='application'"},{sql:"SELECT section,content FROM career_media WHERE section='application'"}]);
+if(result[0].results.length!==4||result[1].results.length!==1)throw new Error("Application records missing");
+await mkdir("data/d1/career/backups",{recursive:true});await writeFile("data/d1/career/backups/application-"+new Date().toISOString().replaceAll(":","-")+".json",JSON.stringify(result,null,2));
+const defaults=JSON.parse(await readFile("src/lib/content/career-defaults.json","utf8")),batch=[];
+const originals=result[0].results;
+batch.push({sql:`SELECT CASE WHEN (SELECT COUNT(*) FROM career_content a JOIN json_each(?) snapshot ON a.section=json_extract(snapshot.value,'$.section') AND a.locale=json_extract(snapshot.value,'$.locale') AND a.content=json_extract(snapshot.value,'$.content'))=4 AND EXISTS(SELECT 1 FROM career_media WHERE section='application' AND content=?) THEN 1 ELSE json('conflict') END`,params:[JSON.stringify(originals),result[1].results[0].content]});
+for(const row of originals){const a=JSON.parse(row.content),sample=defaults[row.locale].application;a.target.options??=[{id:"general-talent",label:a.target.generalLabel}];a.competencies.maxSelections??=3;a.competencies.selectionText??=sample.competencies.selectionText;a.competencies.counterText??=sample.competencies.counterText;a.competencies.title=a.competencies.title.replace(/\s*\([^()]*(?:3)[^()]*\)\s*$/,"");a.competencies.limitError=a.competencies.limitError.replace(/(?<!\d)3(?!\d)/g,"{limit}");batch.push({sql:"UPDATE career_content SET content=? WHERE section='application' AND locale=?",params:[JSON.stringify(a),row.locale]});}
+const media=JSON.parse(result[1].results[0].content);media.images??={};for(const [key,value] of Object.entries(defaults.en.application.images))media.images[key]??=value;batch.push({sql:"UPDATE career_media SET content=? WHERE section='application'",params:[JSON.stringify(media)]});await query(batch);console.log("Career form migration completed; existing text/media preserved and backed up.");

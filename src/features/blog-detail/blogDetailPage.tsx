@@ -1,6 +1,10 @@
 "use client";
+import {SiteAnchor} from "@/components/routing/SiteLink";
+
 
 import Image from "next/image";
+import {useBlog,blogCard,BlogViewCounter,type BlogCardData} from "@/features/blog/BlogData";
+import {relatedBlogs,blogHashtag,type BlogAssets} from "@/lib/content/blog";
 import ViewAllButton from "@/components/ui/ViewAllButton";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
 import { useId, useRef, useState, type ReactNode } from "react";
@@ -285,14 +289,7 @@ const cardChildVariants: Variants = {
 // TYPES
 // ============================================================
 
-type BlogPost = {
-  id: string;
-  slug: string;
-  title: string;
-  description: string;
-  date: string;
-  image: string;
-};
+type BlogPost=BlogCardData;
 
 // ============================================================
 // VIEW ALL BUTTON - EXISTING APPROVED DESIGN
@@ -365,7 +362,7 @@ function RelatedArticlesCarousel({ children }: { children: ReactNode[] }) {
           focus-visible:outline-[#005eff]
           md:mr-0 md:grid md:grid-cols-2
           md:gap-5 md:overflow-visible md:p-0
-          min-[75rem]:grid-cols-3
+          xl:grid-cols-3
         "
       >
         {children.map((child, index) => (
@@ -420,175 +417,8 @@ function RelatedArticlesCarousel({ children }: { children: ReactNode[] }) {
 // BLOG CONTENT
 // ============================================================
 
-const title =
-  "Corrosion-Resistant Pump Materials and Applications: A Comprehensive Guide";
-
-const titleLines = [
-  [["Corrosion-", "Resistant"], ["Pump"], ["Materials"]],
-  [["and"], ["Applications:"], ["A"], ["Comprehensive"]],
-  [["Guide"]],
-];
-
-const titleRevealOrder = [
-  "Corrosion-",
-  "Resistant",
-  "Pump",
-  "Materials",
-  "and",
-  "Applications:",
-  "A",
-  "Comprehensive",
-  "Guide",
-];
-
-const description =
-  "Corrosion is a common issue in industrial processes that can significantly reduce the lifespan of equipment. Pumps, particularly those used in liquid transport processes, are among the most susceptible equipment to corrosion. For this reason, pumps made from corrosion-resistant";
-
-const sections = [
-  {
-    id: "comprehensive-guide",
-    title: "Corrosion-Resistant Pump Materials and Applications:",
-    content: (
-      <p>
-        A Comprehensive Guide In this blog post, we will thoroughly examine
-        corrosion-resistant pump materials and the different applications where
-        these materials are used.
-      </p>
-    ),
-  },
-  {
-    id: "understanding-corrosion",
-    title: "What is Corrosion and Why is it Important?",
-    content: (
-      <>
-        <p>
-          Corrosion is a common issue in industrial processes that can
-          significantly reduce the lifespan of equipment. Pumps, particularly
-          those used in liquid transport processes, are among the most
-          susceptible equipment to corrosion. For this reason, pumps made from
-          corrosion-resistant materials are preferred.
-        </p>
-
-        <p>
-          Corrosion is the deterioration of a material by interacting with its
-          environment. On metal surfaces, it usually manifests as rusting or
-          wear by reacting with oxygen and water. Corrosion not only shortens
-          the lifespan of equipment but can also lead to inefficiency in
-          production processes and even safety risks.
-        </p>
-      </>
-    ),
-  },
-  {
-    id: "pump-materials",
-    title: "Corrosion-Resistant Pump Materials",
-    content: (
-      <>
-        <p>
-          Various materials with different properties are used in the
-          manufacturing of corrosion-resistant pumps. The most commonly used
-          materials are:
-        </p>
-
-        <ul>
-          <li>
-            Stainless Steel: It is one of the most frequently used materials due
-            to its high resistance to corrosion. Its different alloys make it
-            suitable for various corrosive environments.
-          </li>
-
-          <li>
-            Cast Iron: An economical material that performs well in acidic
-            environments.
-          </li>
-
-          <li>
-            Bronze: Ideal for use in environments such as seawater and
-            saltwater.
-          </li>
-
-          <li>
-            Plastics: Plastics such as PTFE and PVC show high resistance against
-            abrasive chemicals.
-          </li>
-
-          <li>
-            Ceramics: A special material used in high-temperature and abrasive
-            environments.
-          </li>
-        </ul>
-      </>
-    ),
-  },
-  {
-    id: "industrial-applications",
-    title: "Corrosion-Resistant Pump Applications in Different Sectors",
-    content: (
-      <ul>
-        <li>
-          Energy Sector: Stainless steel and special alloy pumps are used in
-          harsh conditions such as seawater cooling systems and acid rain.
-        </li>
-
-        <li>
-          Paper and Cellulose Industry: Stainless steel and special alloy pumps
-          are used for transporting acidic and hot liquids.
-        </li>
-      </ul>
-    ),
-  },
-  {
-    id: "corrosion-resistance-methods",
-    title: "Methods to Increase Corrosion Resistance",
-    content: (
-      <>
-        <ul>
-          <li>
-            Protection Anodes: Corrosion can be prevented by electrically
-            connecting the pump to an anode.
-          </li>
-
-          <li>
-            Material Selection: Choosing the appropriate material based on the
-            characteristics of the operating environment is of great importance.
-          </li>
-
-          <li>
-            Regular Maintenance: Regular cleaning and lubrication of the pumps
-            extend their lifespan.
-          </li>
-        </ul>
-
-        <p>
-          Proper material selection and regular maintenance extend the lifespan
-          of pumps and reduce operating costs. In this blog post, we have tried
-          to provide general information about corrosion and corrosion-resistant
-          pump materials. It is recommended to consult an expert for more
-          detailed information.
-        </p>
-      </>
-    ),
-  },
-];
-
-// ============================================================
-// RELATED ARTICLES DATA
-// ============================================================
-
-const relatedArticles: BlogPost[] = Array.from({ length: 3 }, (_, index) => ({
-  id: `related-corrosion-${index + 1}`,
-  slug: `corrosion-preview-${index + 1}`,
-  title,
-  description,
-  date: "2025-06-10",
-  image: "/blog-detail/news1.jpg",
-}));
-
-// ============================================================
-// RELATED ARTICLE CARD
-// ============================================================
-
 function RelatedArticle({ post, index }: { post: BlogPost; index: number }) {
+  const {content}=useBlog();
   const reduced = useReducedMotion() ?? false;
 
   const [year, month, day] = post.date.split("-");
@@ -600,6 +430,7 @@ function RelatedArticle({ post, index }: { post: BlogPost; index: number }) {
       initial="hidden"
       whileInView="visible"
       viewport={{ ...inView, amount: 0.13 }}
+      data-related-blog={post.id}
       aria-labelledby={post.id}
       className="
         group flex min-w-0 flex-col
@@ -607,7 +438,7 @@ function RelatedArticle({ post, index }: { post: BlogPost; index: number }) {
         transition-colors duration-300
         hover:bg-[#f1f7ff]
         focus-within:bg-[#f1f7ff]
-        md:p-5 min-[75rem]:min-h-[558px]
+        md:p-5 xl:min-h-[558px]
         motion-reduce:transition-none
       "
     >
@@ -627,6 +458,7 @@ function RelatedArticle({ post, index }: { post: BlogPost; index: number }) {
         >
           <Image
             src={post.image}
+            unoptimized
             alt="Sempa pumps at an industrial exhibition"
             fill
             sizes="
@@ -672,7 +504,7 @@ function RelatedArticle({ post, index }: { post: BlogPost; index: number }) {
       <motion.p
         variants={cardChildVariants}
         custom={reduced}
-        className="mt-6 text-[12px] leading-[1.12]"
+        className="mt-6 line-clamp-3 text-[12px] leading-[1.12]"
       >
         {post.description}
       </motion.p>
@@ -692,7 +524,7 @@ function RelatedArticle({ post, index }: { post: BlogPost; index: number }) {
           {day}/{month}/{year}
         </time>
 
-        <ViewAllButton label="View All" href={`/blog-detail?slug=${encodeURIComponent(post.slug)}`} />
+        <ViewAllButton label={content.blog_common.viewAll.text} href={`/blog-detail?slug=${encodeURIComponent(post.slug)}`} />
       </motion.div>
     </motion.article>
   );
@@ -702,11 +534,14 @@ function RelatedArticle({ post, index }: { post: BlogPost; index: number }) {
 // MAIN PAGE
 // ============================================================
 
-export default function BlogDetailPage({ slug }: { slug: string }) {
+export default function BlogDetailPage({ slug,views }: { slug: string;views:number }) {
+  const {content}=useBlog(),article=content.blog_articles.articles.find(article=>article.slug===slug)!,title=article.title,sections=article.sections;
+  const relatedArticles=relatedBlogs(content.blog_articles.articles,article).map(post=>blogCard(post,content)),assets=(content.blog_articles.images as Record<string,BlogAssets>)[article.id];
+
   const reduced = useReducedMotion() ?? false;
 
   return (
-    <main
+    <main data-content-page="blog-detail"
       data-blog-slug={slug}
       data-header-underlay
       className="
@@ -757,37 +592,7 @@ export default function BlogDetailPage({ slug }: { slug: string }) {
               md:text-[clamp(28px,3.5vw,50px)]
             "
           >
-            {titleLines.map((line, lineIndex) => (
-              <span key={lineIndex} aria-hidden="true" className="md:block">
-                {lineIndex > 0 && " "}
-
-                {line.map((word, wordIndex) => (
-                  <span key={word[0]}>
-                    {wordIndex > 0 && " "}
-
-                    <span className="whitespace-nowrap">
-                      {word.map((part) => (
-                        <motion.span
-                          key={part}
-                          variants={titleWordVariants}
-                          custom={{
-                            reduced,
-                            index: titleRevealOrder.indexOf(part),
-                          }}
-                          className="inline-block"
-                          style={{
-                            transformOrigin: "50% 100%",
-                            transformPerspective: 900,
-                          }}
-                        >
-                          {part}
-                        </motion.span>
-                      ))}
-                    </span>
-                  </span>
-                ))}
-              </span>
-            ))}
+            {Array.from(title.matchAll(/\S+/g)).map(({0:word,index},wordIndex)=><span key={String(index)+word}><motion.span aria-hidden="true" variants={titleWordVariants} custom={{reduced,index:wordIndex}} className="inline-block max-w-full break-words" style={{transformOrigin:"50% 100%",transformPerspective:900}}>{word}</motion.span>{" "}</span>)}
           </h1>
         </motion.header>
 
@@ -815,26 +620,16 @@ export default function BlogDetailPage({ slug }: { slug: string }) {
             <motion.time
               variants={metaItemVariants}
               custom={reduced}
-              dateTime="2024-11-19"
+              dateTime={article.date}
               className="
                 rounded-md bg-[#f7f7f7]
                 px-3 py-1 md:px-4
               "
             >
-              19/11/2024
+              {article.date.split("-").reverse().join("/")}
             </motion.time>
 
-            <motion.span
-              variants={metaItemVariants}
-              custom={reduced}
-              className="
-                rounded-md bg-[#f7f7f7]
-                px-3 py-1 text-[#0d5792]
-                md:px-4
-              "
-            >
-              #PumpTechnologies
-            </motion.span>
+            {content.blog_categories.categories.filter(category=>article.categoryIds.includes(category.id)).map(category=><motion.span key={category.id} variants={metaItemVariants} custom={reduced} className="rounded-md bg-[#f7f7f7] px-3 py-1 text-[#0d5792] md:px-4">{blogHashtag(category.title)}</motion.span>)}
           </motion.div>
 
           <motion.span
@@ -842,7 +637,7 @@ export default function BlogDetailPage({ slug }: { slug: string }) {
             custom={reduced}
             className="text-[#0d5792] md:ml-auto"
           >
-            215 Görüntüleme
+            <BlogViewCounter articleId={article.id} initialViews={views} label={content.blog_general.viewsLabel}/>
           </motion.span>
         </motion.div>
 
@@ -854,14 +649,14 @@ export default function BlogDetailPage({ slug }: { slug: string }) {
           className="
             grid min-w-0 items-start gap-8
             lg:grid-cols-[minmax(0,790fr)_minmax(0,330fr)]
-            lg:gap-12 min-[90rem]:gap-20
+            lg:gap-12 2xl:gap-20
           "
         >
           {/* ARTICLE */}
           <article
             aria-label={title}
             className="
-              min-w-0 rounded-[30px]
+              min-w-0 rounded-[30px] [overflow-wrap:anywhere]
               bg-[#f7f7f7] px-8 py-8
               text-[14px] leading-[1.05]
               md:text-[15px] md:leading-none
@@ -905,19 +700,12 @@ export default function BlogDetailPage({ slug }: { slug: string }) {
                     md:leading-[1.12]
                   "
                 >
-                  {section.id === "comprehensive-guide" ? (
-                    <>
-                      Corrosion-Resistant Pump Materials and
-                      <br />
-                      Applications:
-                    </>
-                  ) : (
-                    section.title
-                  )}
+                  {section.title}
                 </motion.h2>
 
                 <motion.div variants={articleChildVariants} custom={reduced}>
-                  {section.content}
+                  {section.blocks.map(block=>block.blockType==="list"?<ul key={block.id}>{block.items.map(item=><li key={item.id}>{item.text}</li>)}</ul>:<p key={block.id} className="whitespace-pre-line">{block.text}</p>)}
+                  {assets.sections[section.id]?.map(photo=><figure key={photo.id} className="my-6"><Image src={photo.src} alt="" width={1000} height={700} unoptimized className="h-auto w-full rounded-2xl object-contain"/></figure>)}
                 </motion.div>
               </motion.section>
             ))}
@@ -927,7 +715,7 @@ export default function BlogDetailPage({ slug }: { slug: string }) {
           <nav
             aria-labelledby="table-of-contents"
             className="
-              hidden min-w-0 md:block
+              min-w-0
               lg:sticky lg:top-32
             "
           >
@@ -950,7 +738,7 @@ export default function BlogDetailPage({ slug }: { slug: string }) {
                   text-[15px] leading-none
                 "
               >
-                Table of Contents
+                {content.blog_general.contentsTitle}
               </motion.h2>
 
               <motion.ol variants={tocListVariants} custom={reduced}>
@@ -963,7 +751,7 @@ export default function BlogDetailPage({ slug }: { slug: string }) {
                       border-b border-[#9eb7d0]/45
                     "
                   >
-                    <a
+                    <SiteAnchor
                       href={`#${section.id}`}
                       className="
                         flex min-h-20 items-center
@@ -994,7 +782,7 @@ export default function BlogDetailPage({ slug }: { slug: string }) {
                       >
                         {section.title.replace(/:$/, "")}
                       </span>
-                    </a>
+                    </SiteAnchor>
                   </motion.li>
                 ))}
               </motion.ol>
@@ -1003,7 +791,7 @@ export default function BlogDetailPage({ slug }: { slug: string }) {
         </div>
 
         {/* ===================================================
-            RELATED ARTICLES
+            {content.blog_general.relatedTitle}
         =================================================== */}
 
         <section aria-labelledby="related-articles" className="mt-20 md:mt-24">
@@ -1017,7 +805,7 @@ export default function BlogDetailPage({ slug }: { slug: string }) {
               md:mb-11 md:pl-0
             "
           >
-            RELATED ARTICLES
+            {content.blog_general.relatedTitle}
           </motion.h2>
 
           <RelatedArticlesCarousel>

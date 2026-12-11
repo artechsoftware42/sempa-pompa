@@ -7,7 +7,8 @@ import {
   useState,
   type CSSProperties,
 } from "react";
-import Link from "next/link";
+import Link from "@/components/routing/SiteLink";
+import {useHistory,useHistoryTimeline,useHistoryHref,type HistoryPoint} from "./HistoryData";
 import { FiArrowLeft } from "react-icons/fi";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -15,218 +16,10 @@ import NewsletterSubscription from "@/components/newsletter/NewsletterSubscripti
 import useRepeatingTitle from "@/components/ui/useRepeatingTitle";
 import WaveButton from "@/components/ui/WaveButton";
 
-// ============================================================
-// HISTORY TIMELINE DATA
-// ============================================================
-
-const HISTORY_POINTS = [
-  {
-    id: "80s",
-    year: "80’S",
-    label: "EXPANSION",
-    description: "Expansion into Industrial & Agricultural Pumps",
-    x: "11.23%",
-    y: "93.59%",
-    phase: "-0.35s",
-  },
-  {
-    id: "90s",
-    year: "90’S",
-    label: "EXPANSION",
-    description: "Expansion into Industrial & Agricultural Pumps",
-    x: "33.95%",
-    y: "83.46%",
-    phase: "-1.4s",
-  },
-  {
-    id: "20s",
-    year: "20’S",
-    label: "EXPANSION",
-    description: "Expansion into Industrial & Agricultural Pumps",
-    x: "55.99%",
-    y: "76.30%",
-    phase: "-2.25s",
-  },
-  {
-    id: "now",
-    year: "NOW",
-    label: "EXPANSION",
-    description: "Expansion into Industrial & Agricultural Pumps",
-    x: "76.85%",
-    y: "68.26%",
-    phase: "-0.9s",
-  },
-] as const;
-
-type HistoryPoint = (typeof HISTORY_POINTS)[number];
-
-// Detail records come from the supplied reference. Sort by year independently
-// of their order in the artwork; same-year records retain their input order.
-const HISTORY_EVENTS = [
-  {
-    id: "inception",
-    year: 1972,
-    category: "INCEPTION",
-    title: "Sempa (under the name MSM) was established in Konya.",
-    description:
-      "SEMPA was founded in 1972 under the name MSM in Konya, Turkey, initially established to meet the surface water pump requirements of the Konya region.",
-  },
-  {
-    id: "turbine",
-    year: 1989,
-    category: "DEVELOPMENT",
-    title: "Deep Well Turbine Pump Manufacturing",
-    description:
-      "In response to receding vertical shaft surface water levels, commenced the manufacturing of deep well turbine pumps.",
-  },
-  {
-    id: "submersible",
-    year: 1991,
-    category: "INNOVATION",
-    title: "Submersible Pump Production Launch",
-    description:
-      "Initiated the production of high-efficiency submersible pumps and motors tailored for deep borehole agricultural irrigation.",
-  },
-  {
-    id: "foundry",
-    year: 1994,
-    category: "FOUNDRY",
-    title: '"0 to 1" Production Philosophy & First In-House Foundry',
-    description:
-      'Adopted the "0 to 1" manufacturing philosophy and established Turkey’s first specialized in-house foundry in the pump manufacturing sector.',
-  },
-  {
-    id: "rebranding",
-    year: 1996,
-    category: "REBRANDING",
-    title: "SEMPA Brand Renewal & ISO 9000 Quality Management",
-    description:
-      "Rebranded from MSM to SEMPA as part of corporate restructuring and expansion strategies. Established the ISO 9000 Quality Management System.",
-  },
-  {
-    id: "export",
-    year: 1991,
-    category: "EXPORT",
-    title: "First International Export to the United States (USA)",
-    description:
-      "Achieved landmark first international export to the United States of America (USA), introducing SEMPA engineering to global markets.",
-  },
-  // Preview records requested for layout review; replace with verified milestones later.
-  {
-    id: "preview-2020",
-    year: 2020,
-    category: "PREVIEW",
-    title: "Digital Pump Monitoring Pilot",
-    description:
-      "A sample project exploring remote diagnostics, operating data, and connected pump monitoring.",
-  },
-  {
-    id: "preview-2021",
-    year: 2021,
-    category: "PREVIEW",
-    title: "High-Efficiency Hydraulic Design",
-    description:
-      "A concept milestone for hydraulic simulation and more efficient industrial pumping systems.",
-  },
-  {
-    id: "preview-2022",
-    year: 2022,
-    category: "PREVIEW",
-    title: "Advanced Manufacturing Workshop",
-    description:
-      "An illustrative manufacturing initiative focused on precision machining and repeatable production quality.",
-  },
-  {
-    id: "preview-2023",
-    year: 2023,
-    category: "PREVIEW",
-    title: "International Engineering Partnerships",
-    description:
-      "An example collaboration milestone connecting engineering teams and regional service partners.",
-  },
-  {
-    id: "preview-2024",
-    year: 2024,
-    category: "PREVIEW",
-    title: "Circular Production Programme",
-    description:
-      "A sample programme exploring material recovery and resource efficiency across production.",
-  },
-  {
-    id: "preview-2025",
-    year: 2025,
-    category: "PREVIEW",
-    title: "Smart Service Demonstration",
-    description:
-      "A demonstration of digital service planning, maintenance insights, and connected technical support.",
-  },
-  {
-    id: "preview-2026-lab",
-    year: 2026,
-    category: "PREVIEW",
-    title: "Next-Generation Pump Test Lab",
-    description:
-      "A concept test environment for performance measurement and future pump technology development.",
-  },
-  {
-    id: "preview-2026-network",
-    year: 2026,
-    category: "PREVIEW",
-    title: "Global Service Network Concept",
-    description:
-      "An illustrative service network linking technical expertise, training, and customer support.",
-  },
-].sort((a, b) => a.year - b.year);
-
 gsap.registerPlugin(ScrollTrigger);
-
-const timelineWindowSize = 4;
-const maximumPairRise = 64;
-const maximumGroupRise = 185;
-
-function timelineRiseForGap(yearGap: number, betweenPairs = false) {
-  const gap = Math.max(0, yearGap);
-  // Each pair forms a gentle slope; the next pair sits on a higher terrace.
-  // Keep date-sensitive variation within both ranges without allowing cliffs.
-  return betweenPairs
-    ? Math.min(maximumGroupRise, 160 + gap * 8)
-    : Math.min(maximumPairRise, 44 + gap * 6);
-}
-
-const historyRises = [0];
-for (let index = 1; index < HISTORY_EVENTS.length; index++) {
-  historyRises.push(
-    historyRises[index - 1] +
-      timelineRiseForGap(
-        HISTORY_EVENTS[index].year - HISTORY_EVENTS[index - 1].year,
-        index % 2 === 0,
-      ),
-  );
-}
-const largestWindowRise = historyRises.reduce(
-  (largest, rise, index) =>
-    Math.max(
-      largest,
-      historyRises[
-        Math.min(historyRises.length - 1, index + timelineWindowSize - 1)
-      ] - rise,
-    ),
-  1,
-);
-
-function overviewTargetYear(spot: HistoryPoint) {
-  return spot.id === "80s"
-    ? 1980
-    : spot.id === "90s"
-      ? 1990
-      : spot.id === "20s"
-        ? 2020
-        : new Date().getFullYear();
-}
-
-function historyStartIndex(year: number) {
-  return HISTORY_EVENTS.findIndex((event) => event.year >= year);
-}
+const timelineWindowSize=4;
+function overviewTargetYear(spot:HistoryPoint){return spot.targetYear;}
+function historyStartIndex(events:{year:number}[],year:number){return events.findIndex(event=>event.year>=year);}
 
 function timelineStops(total: number, first: number, windowSize: number) {
   const step = windowSize > 1 ? 2 : 1;
@@ -240,10 +33,11 @@ function timelineStops(total: number, first: number, windowSize: number) {
 }
 
 function HistoryAllMilestonesLink({ compact = false }: { compact?: boolean }) {
+ const {milestones}=useHistory();const historyHref=useHistoryHref();
   return (
     <Link
-      href="/history"
-      className={`group relative inline-flex w-fit items-center gap-2.5 text-[#9eb7d0] transition-colors duration-300 hover:text-white focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9eb7d0] ${compact ? "mt-5 text-xs md:text-sm" : "text-xs md:text-base lg:text-[clamp(18px,1.4vw,28px)]"}`}
+      href={historyHref()}
+      className={`group relative inline-flex w-fit min-w-0 max-w-full items-center gap-2.5 text-[#9eb7d0] transition-colors duration-300 hover:text-white focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9eb7d0] ${compact ? "mt-5 text-xs md:text-sm" : "text-xs md:text-base lg:text-[clamp(18px,1.4vw,28px)]"}`}
       style={{
         fontFamily: "var(--font-sf-pro), sans-serif",
         fontWeight: 410,
@@ -256,8 +50,8 @@ function HistoryAllMilestonesLink({ compact = false }: { compact?: boolean }) {
         className="size-[1.05em] shrink-0 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-x-1 motion-reduce:transition-none"
         strokeWidth={1.9}
       />
-      <span className="relative inline-block pb-1">
-        All Milestones
+      <span className="relative inline-block min-w-0 whitespace-normal pb-1 [overflow-wrap:anywhere]">
+        {milestones.allMilestones}
         <span
           aria-hidden="true"
           className="absolute right-0 bottom-0 h-px w-0 bg-current transition-[width] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:w-full motion-reduce:transition-none"
@@ -268,13 +62,14 @@ function HistoryAllMilestonesLink({ compact = false }: { compact?: boolean }) {
 }
 
 function HistoryTimeline({ targetYear }: { targetYear: number }) {
-  if (historyStartIndex(targetYear) < 0) {
+ const {HISTORY_EVENTS}=useHistoryTimeline();const {milestones}=useHistory();
+  if (historyStartIndex(HISTORY_EVENTS,targetYear) < 0) {
     return (
       <section
         className="relative z-30 mx-auto min-h-svh w-11/12 pt-[440px] pb-20 text-center text-white md:pt-[520px] lg:pt-[calc(var(--history-header-offset,97px)+300px)]"
         aria-label="Historical milestones timeline"
       >
-        <p>No milestones are available from {targetYear} onward.</p>
+        <p>{milestones.emptyText}</p>
         <HistoryAllMilestonesLink compact />
       </section>
     );
@@ -283,11 +78,12 @@ function HistoryTimeline({ targetYear }: { targetYear: number }) {
 }
 
 function HistoryTimelineScene({ targetYear }: { targetYear: number }) {
-  const targetIndex = historyStartIndex(targetYear);
+ const {HISTORY_EVENTS,HISTORY_POINTS,historyRises,largestWindowRise}=useHistoryTimeline();const {milestones}=useHistory();
+  const targetIndex = historyStartIndex(HISTORY_EVENTS,targetYear);
   const [windowSize, setWindowSize] = useState(timelineWindowSize);
   const stops = useMemo(
     () => timelineStops(HISTORY_EVENTS.length, targetIndex, windowSize),
-    [targetIndex, windowSize],
+    [targetIndex, windowSize, HISTORY_EVENTS.length],
   );
   const maximumStart = stops[stops.length - 1];
   // The selected period starts at its first record, never at a preceding year.
@@ -335,9 +131,11 @@ function HistoryTimelineScene({ targetYear }: { targetYear: number }) {
     }
   };
 
-  // Query navigation can retain the overview scroll position. Reset only on entry,
-  // so moving between pairs never moves the document.
+  // Reset both native position and smooth-scroll momentum before creating the
+  // detail trigger. A native-only reset lets the overview's pending inertia
+  // advance the newly mounted card scene on the next animation frame.
   useLayoutEffect(() => {
+    window.dispatchEvent(new CustomEvent("sempa:scene-scroll-reset", {detail:{top:0}}));
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }, [targetYear]);
 
@@ -359,7 +157,7 @@ function HistoryTimelineScene({ targetYear }: { targetYear: number }) {
     resize();
     window.addEventListener("resize", resize);
     return () => window.removeEventListener("resize", resize);
-  }, [targetIndex]);
+  }, [targetIndex,HISTORY_EVENTS.length]);
 
   // Keep the shared title size, then fit the taller card scene below the detail heading.
   useLayoutEffect(() => {
@@ -415,7 +213,7 @@ function HistoryTimelineScene({ targetYear }: { targetYear: number }) {
       observer.disconnect();
       window.removeEventListener("resize", fit);
     };
-  }, []);
+  }, [largestWindowRise]);
 
   useLayoutEffect(() => {
     const page = cardsRef.current?.closest<HTMLElement>("#history-page");
@@ -679,7 +477,7 @@ function HistoryTimelineScene({ targetYear }: { targetYear: number }) {
       };
     });
     return () => media.revert();
-  }, [maximumStart, stops, windowSize]);
+  }, [maximumStart, stops, windowSize,largestWindowRise]);
 
   return (
     <section
@@ -700,7 +498,7 @@ function HistoryTimelineScene({ targetYear }: { targetYear: number }) {
         move(event.key === "ArrowRight" ? 1 : -1);
       }}
     >
-      <div className="relative flex min-h-10 items-center justify-between gap-4 text-[#9EB7D0] max-xl:grid! max-xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] max-xl:gap-2 max-xl:[&>a]:inline-flex! max-xl:[&>a]:whitespace-nowrap max-md:[&>a]:text-[11px]! max-md:[&>a]:gap-1.5 max-xl:[&>span]:justify-self-end max-xl:[&>span]:whitespace-nowrap lg:min-h-12 lg:pr-[8vw]">
+      <div className="relative flex min-h-10 items-center justify-between gap-4 text-[#9EB7D0] max-xl:grid! max-xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] max-xl:gap-2 max-xl:[&>a]:inline-flex! max-xl:[&>a]:min-w-0 max-xl:[&>a]:max-w-full max-xl:[&>a]:whitespace-normal max-md:[&>a]:text-[11px]! max-md:[&>a]:gap-1.5 max-xl:[&>span]:justify-self-end max-xl:[&>span]:whitespace-nowrap lg:min-h-12 lg:pr-[8vw]">
         <HistoryAllMilestonesLink />
         <div className="absolute left-1/2 flex -translate-x-1/2 gap-4 max-xl:static max-xl:translate-x-0 lg:left-[42%] lg:gap-4">
           {[-1, 1].map((direction) => (
@@ -708,7 +506,7 @@ function HistoryTimelineScene({ targetYear }: { targetYear: number }) {
               key={direction}
               type="button"
               aria-label={
-                direction < 0 ? "Previous milestones" : "Next milestones"
+                direction < 0 ? milestones.previousLabel : milestones.nextLabel
               }
               disabled={
                 direction < 0
@@ -827,7 +625,7 @@ function HistoryTimelineScene({ targetYear }: { targetYear: number }) {
                   aria-hidden="true"
                   className="absolute left-6 top-[30px] size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white lg:left-[calc(50*var(--history-card-unit))] lg:top-[calc(45*var(--history-card-unit))] lg:size-[calc(7*var(--history-card-unit))]"
                 />
-                <div className="pl-11 pr-5 pt-5 lg:pl-[calc(75*var(--history-card-unit))] lg:pr-[calc(25*var(--history-card-unit))] lg:pt-[calc(29*var(--history-card-unit))]">
+                <div className="absolute inset-x-0 top-0 bottom-[95px] overflow-y-auto overscroll-y-auto [overflow-wrap:anywhere] pl-11 pr-5 pt-5 lg:bottom-[calc(95*var(--history-card-unit))] lg:pl-[calc(75*var(--history-card-unit))] lg:pr-[calc(25*var(--history-card-unit))] lg:pt-[calc(29*var(--history-card-unit))]">
                   <div className="flex flex-wrap items-center gap-2 lg:gap-[calc(7*var(--history-card-unit))]">
                     <p className="m-0 text-[15px] leading-none tracking-[-.04em] lg:text-[calc(21*var(--history-card-unit))]">
                       {event.year}
@@ -987,6 +785,7 @@ function MilestoneContent({ spot }: { spot: HistoryPoint }) {
 // ============================================================
 
 function DesktopMilestone({ spot }: { spot: HistoryPoint }) {
+ const historyHref=useHistoryHref();
   return (
     <div
       data-history-milestone={spot.id}
@@ -1036,7 +835,7 @@ function DesktopMilestone({ spot }: { spot: HistoryPoint }) {
         }}
       >
         <Link
-          href={`/history?year=${overviewTargetYear(spot)}`}
+          href={historyHref(overviewTargetYear(spot))}
           className="pointer-events-auto block rounded-lg focus-visible:outline-2 focus-visible:outline-white"
           aria-label={`Explore ${spot.year} milestones`}
         >
@@ -1046,7 +845,7 @@ function DesktopMilestone({ spot }: { spot: HistoryPoint }) {
 
       {/* ANIMATED BLUE POINT */}
       <Link
-        href={`/history?year=${overviewTargetYear(spot)}`}
+        href={historyHref(overviewTargetYear(spot))}
         aria-label={`Open ${spot.year} timeline`}
         className="pointer-events-auto absolute left-0 top-0 size-[calc(60*var(--history-unit))] -translate-x-1/2 -translate-y-1/2 rounded-full focus-visible:outline-2 focus-visible:outline-white"
       >
@@ -1064,19 +863,8 @@ function DesktopMilestone({ spot }: { spot: HistoryPoint }) {
 
 // The artwork's decade markers omit the founding milestone. Include the
 // earliest chronological record first in the mobile/tablet overview.
-const mobileOverviewPoints = [
-  {
-    id: HISTORY_EVENTS[0].id,
-    year: String(HISTORY_EVENTS[0].year),
-    label: HISTORY_EVENTS[0].category,
-    description: HISTORY_EVENTS[0].title,
-    phase: HISTORY_POINTS[0].phase,
-    targetYear: HISTORY_EVENTS[0].year,
-  },
-  ...HISTORY_POINTS.map((spot) => ({ ...spot, targetYear: overviewTargetYear(spot) })),
-];
-
 function MobileTimeline() {
+ const {mobileOverviewPoints}=useHistoryTimeline();const historyHref=useHistoryHref();
   const overviewRef = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
@@ -1100,7 +888,7 @@ function MobileTimeline() {
         let navigationTween: gsap.core.Tween | null = null;
         window.scrollTo({ top: 0, behavior: "instant" });
         const steps = () =>
-          mobileOverviewPoints.length - (window.innerWidth >= 768 ? 2 : 1);
+          Math.max(1,mobileOverviewPoints.length - (window.innerWidth >= 768 ? 2 : 1));
         const distance = () =>
           Math.max(0, track.scrollWidth - viewport.clientWidth);
         // Native vertical scroll drives the existing horizontal strip. No wheel
@@ -1200,7 +988,7 @@ function MobileTimeline() {
       },
     );
     return () => media.revert();
-  }, []);
+  }, [mobileOverviewPoints.length]);
 
   return (
     <div
@@ -1217,7 +1005,7 @@ function MobileTimeline() {
             data-history-overview-slide
           >
             <Link
-              href={`/history?year=${spot.targetYear}`}
+              href={historyHref(spot.targetYear)}
               aria-label={`Explore ${spot.year} milestones`}
               className="relative block text-[#F7F7F7]"
             >
@@ -1258,6 +1046,9 @@ export default function HistoryPage({
 }: {
   initialYear?: number | null;
 }) {
+  const {hero}=useHistory();
+  const {HISTORY_POINTS}=useHistoryTimeline();
+  const heritageWords=hero.heritageText.trim().split(/\s+/);
   const snowTitle = useRepeatingTitle(3100, 4000);
   const pageRef = useRef<HTMLElement>(null);
 
@@ -1377,7 +1168,7 @@ export default function HistoryPage({
 
   return (
     <>
-      <main
+      <main data-content-page="history"
         ref={pageRef}
         id="history-page"
         data-history-view={initialYear === null ? "overview" : "detail"}
@@ -1401,7 +1192,7 @@ export default function HistoryPage({
           }
         >
           <img
-            src="/history/history-hero01.webp"
+            src={hero.images.background}
             width={2880}
             height={2048}
             alt=""
@@ -1458,7 +1249,7 @@ export default function HistoryPage({
           <h1
             ref={snowTitle}
             id="history-snow-title"
-            aria-label="Our Historical Milestones"
+            aria-label={hero.title}
             className="relative m-0 w-full max-w-full font-sans whitespace-normal text-balance lg:w-auto lg:whitespace-nowrap"
             style={{
               fontSize: titleFontSize,
@@ -1471,7 +1262,7 @@ export default function HistoryPage({
             }}
           >
             <span aria-hidden="true">
-              {["Our", "Historical", "Milestones"].map((word, wordIndex) => (
+              {hero.title.trim().split(/\s+/).map((word, wordIndex) => (
                 <span key={word} className="max-lg:block">
                   {Array.from(word, (letter, index) => (
                     <span
@@ -1486,7 +1277,7 @@ export default function HistoryPage({
                       {letter}
                     </span>
                   ))}
-                  {wordIndex < 2 ? (
+                  {wordIndex < hero.title.trim().split(/\s+/).length-1 ? (
                     <span className="max-lg:hidden"> </span>
                   ) : null}
                 </span>
@@ -1569,8 +1360,7 @@ export default function HistoryPage({
               textAlign: "center",
             }}
           >
-            Chronicle of growth from our initial 1972 foundry in Konya to an
-            international pump manufacturing leader.
+            {hero.description}
           </p>
 
           {/* ==================================
@@ -1603,7 +1393,7 @@ export default function HistoryPage({
           >
             {/* SEMPA ICON */}
             <img
-              src="/history/sempa-icon.png"
+              src={hero.images.heritageIcon}
               alt=""
               draggable={false}
               className="relative z-10 block shrink-0 select-none object-contain"
@@ -1628,7 +1418,7 @@ export default function HistoryPage({
                 textAlign: "left",
               }}
             >
-              SINCE 1972 •{" "}
+              {hero.heritagePrefix}{" "}
               <strong
                 style={{
                   fontWeight: badgeBoldFontWeight,
@@ -1636,9 +1426,9 @@ export default function HistoryPage({
                   letterSpacing: "0em",
                 }}
               >
-                50+ YEARS OF ENGINEERING
+                {heritageWords.slice(0,-1).join(" ")}
               </strong>{" "}
-              HERITAGE
+              {heritageWords.at(-1)}
             </p>
           </div>
         </div>

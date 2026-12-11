@@ -1,0 +1,1278 @@
+{
+  "en": {
+    "hero": {
+      "heading": {
+        "titleLine1": "A MORE EFFICIENT PUMP,",
+        "titleLine2": "A MORE SUSTAINABLE FUTURE"
+      },
+      "cards": [
+        {
+          "id": "card-1",
+          "label": "Human-Centric Green Approach"
+        },
+        {
+          "id": "card-2",
+          "label": "Environment-Centric Green Approach"
+        },
+        {
+          "id": "card-3",
+          "label": "Production-Centric Green Approach"
+        }
+      ],
+      "images": {
+        "logo": "/green-pump/green-pump-icon.svg",
+        "poster": "/green-pump/green-pump-hero-poster.webp",
+        "icons": {
+          "card-1": "/green-pump/user.webp",
+          "card-2": "/green-pump/tree.webp",
+          "card-3": "/green-pump/leaf.webp"
+        }
+      },
+      "videos": {
+        "background": "/green-pump/green-pump-hero-pingpong.webm"
+      }
+    },
+    "energy_efficiency": {
+      "left": {
+        "title": "Energy-Efficient Pump Technologies for a Sustainable Future",
+        "tags": [
+          "Energy Efficiency",
+          "Sustainable Design",
+          "Eco-Friendly",
+          "High Performance",
+          "Low Carbon",
+          "GreenFlow Initiative"
+        ],
+        "description": "The environmental impact lies in the energy consumed over the product’s lifespan.",
+        "button": {
+          "text": "Request Efficiency Analysis",
+          "href": "/contact#contact-write-title"
+        }
+      },
+      "right": {
+        "title": "2MW Solar Plant Provides 40% of Energy",
+        "description": "At Sempa Pump, we view sustainability not merely as an environmental responsibility, but as an integral part of our product development, production, and business practices.",
+        "button": {
+          "text": "Discover Sustainability",
+          "href": "/e-mission"
+        }
+      },
+      "images": {
+        "hero": "/green-pump/01.jpg"
+      }
+    },
+    "efficiency_advantages": {
+      "cards": [
+        {
+          "id": "card-1",
+          "title": "Optimal Performance",
+          "description": "Ideal operating conditions supported by precise pump selection."
+        },
+        {
+          "id": "card-2",
+          "title": "Low Energy Consumption",
+          "description": "Maximum hydraulic efficiency with minimal power usage."
+        },
+        {
+          "id": "card-3",
+          "title": "Lower Operating Costs",
+          "description": "Increased operational profitability driven by energy savings."
+        },
+        {
+          "id": "card-4",
+          "title": "Reduced Carbon Emissions",
+          "description": "An eco-friendly infrastructure that mitigates fossil fuel impact."
+        }
+      ],
+      "images": {
+        "background": "/green-pump/02.png"
+      }
+    },
+    "carbon_footprint": {
+      "overview": {
+        "badge": "ISO 14064-1:2018 Certified",
+        "title": "Measuring Our Carbon Footprint, Planning Our Future.",
+        "description": "A crucial step in our sustainability journey is the measurement and monitoring of greenhouse gas emissions. By systematically tracking our direct and indirect carbon output across all operational scopes, we transform environmental metrics into decisive strategic insights.",
+        "note": "For us, calculating our carbon footprint is not merely a reporting exercise; it is a critical management tool.",
+        "verifiedText": "Verified Governance Standard",
+        "mantraTitle": "OPERATIONAL MANTRA",
+        "mantras": [
+          {
+            "id": "measure",
+            "text": "WE MEASURE"
+          },
+          {
+            "id": "monitor",
+            "text": "WE MONITOR"
+          },
+          {
+            "id": "improve",
+            "text": "WE IMPROVE"
+          }
+        ],
+        "auditedText": "Audited GHG Protocol standard",
+        "buttonText": "Protocol Details",
+        "protocolTitle": "GHG Protocol reporting scopes",
+        "protocolDescription": "The GHG Protocol distinguishes direct emissions (Scope 1), purchased energy (Scope 2), and other value-chain emissions (Scope 3). Consistent reporting boundaries, activity data, and emission factors support measurement, monitoring, and improvement over time."
+      },
+      "cards": [
+        {
+          "id": "emissions",
+          "title": "Emission Identification",
+          "tag": "Scope 1 & 2 Direct Audit",
+          "description": "Pinpointing the exact sources of Scope 1, 2, and 3 emissions across every department, facility, and supply-chain tier.",
+          "metric": "GRANULARITY",
+          "value": "100% Audited",
+          "details": "Scope 1 covers direct emissions from owned or controlled sources. Scope 2 covers purchased energy. Scope 3 covers indirect emissions throughout the value chain, including suppliers and transport.",
+          "buttonText": "Inspect"
+        },
+        {
+          "id": "resources",
+          "title": "Resource Evaluation",
+          "tag": "ISO 50001 Synergies",
+          "description": "Analyzing and optimizing energy, fuel, and raw material efficiency to eliminate baseline operational waste.",
+          "metric": "ENERGY EFFICIENCY",
+          "value": "+18.4% Efficiency",
+          "details": "Resource evaluation connects energy, fuel, and raw-material consumption to an operational baseline. This provides a consistent basis for identifying waste and prioritizing efficiency opportunities.",
+          "buttonText": "Inspect"
+        },
+        {
+          "id": "improvement",
+          "title": "Continuous Improvement",
+          "tag": "Dynamic Tracking",
+          "description": "Revealing precise areas for ongoing efficiency improvements and tracking verified year-over-year decarbonization.",
+          "metric": "GRANULARITY",
+          "value": "100% Audited",
+          "details": "Year-over-year tracking compares emissions and efficiency using consistent boundaries and reporting periods. Reviewing these indicators helps identify where further operational improvements can be made.",
+          "buttonText": "Inspect"
+        },
+        {
+          "id": "future",
+          "title": "Future Goal Setting",
+          "tag": "SBTi Aligned",
+          "description": "Establishing data-driven, science-based targets (SBTi) to achieve verified net-zero milestones with transparent roadmaps.",
+          "metric": "NET ZERO TARGET",
+          "value": "2030 Horizon",
+          "details": "Science-based target setting links a defined emissions baseline to measurable milestones. Transparent roadmaps identify actions, review progress, and guide the next steps toward the stated 2030 horizon.",
+          "buttonText": "Inspect"
+        }
+      ],
+      "images": {
+        "badgeIcon": "/green-pump/green-ball.png",
+        "infoIcon": "/green-pump/info.webp",
+        "verifiedIcon": "/green-pump/verify-green.png",
+        "auditedIcon": "/green-pump/green-secure.png",
+        "icons": {
+          "emissions": "/green-pump/co2.webp",
+          "resources": "/green-pump/battery.webp",
+          "improvement": "/green-pump/dynamic.webp",
+          "future": "/green-pump/goal.webp"
+        }
+      }
+    },
+    "sustainable_manufacturing": {
+      "heading": {
+        "title": "Sustainable Manufacturing",
+        "description": "At SEMPA Pump, sustainability is not limited merely to energy consumption. We aim to reduce our environmental impacts through the efficient utilization of resources in production and the continuous development of processes."
+      },
+      "metrics": [
+        {
+          "id": "card-1",
+          "label": "Efficiency Standard",
+          "value": "IE4 / IE5"
+        },
+        {
+          "id": "card-2",
+          "label": "Recyclability",
+          "value": "%97"
+        },
+        {
+          "id": "card-3",
+          "label": "Service Life",
+          "value": "25 Year"
+        }
+      ],
+      "benefits": [
+        {
+          "id": "waste",
+          "title": "Waste Reduction",
+          "description": "Metal shavings, casting slag, and packaging materials from manufacturing processes are segregated at source and transferred to certified recyclers, minimizing disposed waste volume.",
+          "label": "Material Recovery",
+          "value": "Certified Recyclers"
+        },
+        {
+          "id": "energy",
+          "title": "Energy Efficiency",
+          "description": "High-efficiency motors, hydraulic flow optimization, and energy-saving production lines.",
+          "label": "Motor & Flow Efficiency",
+          "value": "IE4 / IE5 Standart"
+        },
+        {
+          "id": "lifespan",
+          "title": "Extended Product Lifespan",
+          "description": "SEMPA pumps are engineered with mechanical robustness to operate reliably for decades. Wear-resistant specialized alloys, anti-corrosive epoxy coatings, and dynamically balanced bearings multiply operational lifespan.",
+          "label": "Built for Longevity",
+          "value": "Wear-Resistant Design"
+        },
+        {
+          "id": "maintenance",
+          "title": "Streamlined Maintenance & Service",
+          "description": "The Back Pull-Out modular design allows maintenance without dismantling piping, reducing downtime and service requirements.",
+          "label": "Modular Service Design",
+          "value": "Back Pull-Out"
+        },
+        {
+          "id": "resources",
+          "title": "Effective Resource Utilization",
+          "description": "Every gram of material, each kilowatt of energy, and every production resource is managed through optimized and responsible manufacturing processes.",
+          "label": "Responsible Manufacturing",
+          "value": "Optimized Resources"
+        }
+      ],
+      "images": {
+        "icons": {
+          "card-1": "/green-pump/standard.webp",
+          "card-2": "/green-pump/recycle.webp",
+          "card-3": "/green-pump/heart.webp"
+        }
+      },
+      "videos": {
+        "main": "/green-pump/97percent-pingpong.webm"
+      }
+    },
+    "long_lasting": {
+      "heading": {
+        "title": "Long-Lasting Products, Less Resource Consumption",
+        "description": "A product operating reliably for an extended lifespan contributes directly to reducing the need for new equipment and replacement parts."
+      },
+      "cards": [
+        {
+          "id": "card-1",
+          "title": "Quality",
+          "description": "Tight machining tolerances, high-grade metallurgical casting, and zero-defect quality inspection protocols at every step."
+        },
+        {
+          "id": "card-2",
+          "title": "Durability",
+          "description": "Special alloy ductile iron casings, corrosion-proof stainless/bronze impellers, and heavy-duty bearing arrangements endure for decades without wear."
+        },
+        {
+          "id": "card-3",
+          "title": "Reliability",
+          "description": "Optimized hydraulic geometries and thermal stability ensure consistent flow rates and pressure heads even under extreme duty cycles."
+        },
+        {
+          "id": "card-4",
+          "title": "Maintainability",
+          "description": "Thanks to the Back Pull-Out design philosophy, seal, bearing, and motor replacements are executed in minutes without pipe dismantling."
+        }
+      ],
+      "videos": {
+        "background": "/green-pump/green-flow-slider-pingpong.mp4"
+      }
+    },
+    "green_approach": {
+      "heading": {
+        "title": "Our Green Pump Approach",
+        "description": "SEMPA Pump’s “Green Pump” approach represents a philosophy that considers not merely the manufacturing phase, but the complete product lifecycle extending from initial design through to end-of-life."
+      },
+      "cards": [
+        {
+          "id": "card-1",
+          "title": "More Efficient",
+          "description": "We focus on maximizing energy efficiency across pump systems."
+        },
+        {
+          "id": "card-2",
+          "title": "Less Energy",
+          "description": "We support the reduction of energy consumption through optimum pump selection and high-efficiency solutions."
+        },
+        {
+          "id": "card-3",
+          "title": "Longer Lifespan",
+          "description": "We aim to increase operational lifespan through durable, reliable, and easily maintainable products."
+        },
+        {
+          "id": "card-4",
+          "title": "Cleaner Energy",
+          "description": "We reduce the environmental impact of our manufacturing processes by scaling up renewable energy investments."
+        }
+      ],
+      "reporting": {
+        "title": "We Are Reporting Our Carbon Footprint",
+        "description": "Under ISO 14064 GHG verification and ISO 50001 Energy Management frameworks, we rigorously audit Scope 1, Scope 2, and Scope 3 emissions to ensure data-driven decarbonization."
+      },
+      "outro": "Green Pump: It's the step we're taking toward a future with less energy consumption, lower carbon emissions, and greater efficiency.",
+      "images": {
+        "reportingIcon": "/green-pump/document.webp",
+        "icons": {
+          "card-1": "/green-pump/efficient.webp",
+          "card-2": "/green-pump/less-energy.webp",
+          "card-3": "/green-pump/lifespan.webp",
+          "card-4": "/green-pump/cleaner-energy.webp"
+        }
+      },
+      "videos": {
+        "pump": "/green-pump/pump-video-pingpong.webm",
+        "ring": "/green-pump/circle-animation.mp4"
+      }
+    }
+  },
+  "tr": {
+    "hero": {
+      "heading": {
+        "titleLine1": "DAHA VERİMLİ BİR POMPA,",
+        "titleLine2": "DAHA SÜRDÜRÜLEBİLİR BİR GELECEK"
+      },
+      "cards": [
+        {
+          "id": "card-1",
+          "label": "İnsan Odaklı Yeşil Yaklaşım"
+        },
+        {
+          "id": "card-2",
+          "label": "Çevre Odaklı Yeşil Yaklaşım"
+        },
+        {
+          "id": "card-3",
+          "label": "Üretim Odaklı Yeşil Yaklaşım"
+        }
+      ],
+      "images": {
+        "logo": "/green-pump/green-pump-icon.svg",
+        "poster": "/green-pump/green-pump-hero-poster.webp",
+        "icons": {
+          "card-1": "/green-pump/user.webp",
+          "card-2": "/green-pump/tree.webp",
+          "card-3": "/green-pump/leaf.webp"
+        }
+      },
+      "videos": {
+        "background": "/green-pump/green-pump-hero-pingpong.webm"
+      }
+    },
+    "energy_efficiency": {
+      "left": {
+        "title": "Sürdürülebilir Bir Gelecek İçin Enerji Verimli Pompa Teknolojileri",
+        "tags": [
+          "Enerji Verimliliği",
+          "Sürdürülebilir Tasarım",
+          "Çevre Dostu",
+          "Yüksek Performans",
+          "Düşük Karbon",
+          "GreenFlow Girişimi"
+        ],
+        "description": "Çevresel etki, ürünün kullanım ömrü boyunca tükettiği enerjide gizlidir.",
+        "button": {
+          "text": "Verimlilik Analizi İste",
+          "href": "/contact#contact-write-title"
+        }
+      },
+      "right": {
+        "title": "2 MW Güneş Santrali Enerjinin %40’ını Sağlıyor",
+        "description": "Sempa Pompa olarak sürdürülebilirliği yalnızca çevresel bir sorumluluk değil, ürün geliştirme, üretim ve iş süreçlerimizin ayrılmaz bir parçası olarak görüyoruz.",
+        "button": {
+          "text": "Sürdürülebilirliği Keşfet",
+          "href": "/e-mission"
+        }
+      },
+      "images": {
+        "hero": "/green-pump/01.jpg"
+      }
+    },
+    "efficiency_advantages": {
+      "cards": [
+        {
+          "id": "card-1",
+          "title": "Optimum Performans",
+          "description": "Doğru pompa seçimiyle desteklenen ideal çalışma koşulları."
+        },
+        {
+          "id": "card-2",
+          "title": "Düşük Enerji Tüketimi",
+          "description": "Minimum güç tüketimiyle maksimum hidrolik verimlilik."
+        },
+        {
+          "id": "card-3",
+          "title": "Düşük İşletme Maliyetleri",
+          "description": "Enerji tasarrufuyla artan işletme kârlılığı."
+        },
+        {
+          "id": "card-4",
+          "title": "Azaltılmış Karbon Emisyonları",
+          "description": "Fosil yakıt etkisini azaltan çevre dostu bir altyapı."
+        }
+      ],
+      "images": {
+        "background": "/green-pump/02.png"
+      }
+    },
+    "carbon_footprint": {
+      "overview": {
+        "badge": "ISO 14064-1:2018 Sertifikalı",
+        "title": "Karbon Ayak İzimizi Ölçüyor, Geleceğimizi Planlıyoruz.",
+        "description": "Sürdürülebilirlik yolculuğumuzun önemli bir adımı, sera gazı emisyonlarının ölçülmesi ve izlenmesidir. Tüm faaliyetlerimizdeki doğrudan ve dolaylı karbon salımını sistematik olarak takip ederek çevresel verileri stratejik içgörülere dönüştürüyoruz.",
+        "note": "Karbon ayak izimizi hesaplamak bizim için yalnızca raporlama değil, kritik bir yönetim aracıdır.",
+        "verifiedText": "Doğrulanmış Yönetişim Standardı",
+        "mantraTitle": "ÇALIŞMA İLKEMİZ",
+        "mantras": [
+          {
+            "id": "measure",
+            "text": "ÖLÇÜYORUZ"
+          },
+          {
+            "id": "monitor",
+            "text": "İZLİYORUZ"
+          },
+          {
+            "id": "improve",
+            "text": "İYİLEŞTİRİYORUZ"
+          }
+        ],
+        "auditedText": "Denetlenmiş GHG Protokolü standardı",
+        "buttonText": "Protokol Detayları",
+        "protocolTitle": "GHG Protokolü raporlama kapsamları",
+        "protocolDescription": "GHG Protokolü; doğrudan emisyonları (Kapsam 1), satın alınan enerjiyi (Kapsam 2) ve değer zincirindeki diğer emisyonları (Kapsam 3) ayırır. Tutarlı raporlama sınırları, faaliyet verileri ve emisyon faktörleri sürekli ölçüm, izleme ve iyileştirmeyi destekler."
+      },
+      "cards": [
+        {
+          "id": "emissions",
+          "title": "Emisyon Kaynaklarının Belirlenmesi",
+          "tag": "Kapsam 1 ve 2 Doğrudan Denetim",
+          "description": "Her departman, tesis ve tedarik zinciri katmanında Kapsam 1, 2 ve 3 emisyonlarının kaynaklarını belirliyoruz.",
+          "metric": "AYRINTI DÜZEYİ",
+          "value": "%100 Denetlenmiş",
+          "details": "Kapsam 1, sahip olunan veya kontrol edilen kaynakların doğrudan emisyonlarını kapsar. Kapsam 2 satın alınan enerjiyi, Kapsam 3 ise tedarik ve taşıma dahil değer zincirindeki dolaylı emisyonları kapsar.",
+          "buttonText": "İncele"
+        },
+        {
+          "id": "resources",
+          "title": "Kaynakların Değerlendirilmesi",
+          "tag": "ISO 50001 Sinerjileri",
+          "description": "Temel işletme israfını ortadan kaldırmak için enerji, yakıt ve ham madde verimliliğini analiz ediyor ve iyileştiriyoruz.",
+          "metric": "ENERJİ VERİMLİLİĞİ",
+          "value": "+%18,4 Verimlilik",
+          "details": "Kaynak değerlendirmesi enerji, yakıt ve ham madde tüketimini bir işletme referansıyla ilişkilendirir. Böylece israf alanları belirlenir ve verimlilik fırsatları tutarlı bir temelde önceliklendirilir.",
+          "buttonText": "İncele"
+        },
+        {
+          "id": "improvement",
+          "title": "Sürekli İyileştirme",
+          "tag": "Dinamik Takip",
+          "description": "Sürekli verimlilik geliştirmeleri için alanları belirliyor ve yıllık doğrulanmış karbonsuzlaşma ilerlemesini izliyoruz.",
+          "metric": "AYRINTI DÜZEYİ",
+          "value": "%100 Denetlenmiş",
+          "details": "Yıllık takip, emisyon ve verimliliği aynı sınırlar ve raporlama dönemleriyle karşılaştırır. Göstergeler, işletmenin sonraki iyileştirme alanlarını belirlemeye yardımcı olur.",
+          "buttonText": "İncele"
+        },
+        {
+          "id": "future",
+          "title": "Gelecek Hedeflerinin Belirlenmesi",
+          "tag": "SBTi ile Uyumlu",
+          "description": "Şeffaf yol haritalarıyla doğrulanmış net sıfır hedeflerine ulaşmak için veriye ve bilime dayalı hedefler belirliyoruz.",
+          "metric": "NET SIFIR HEDEFİ",
+          "value": "2030 Ufku",
+          "details": "Bilime dayalı hedefler, tanımlı emisyon referansını ölçülebilir aşamalarla ilişkilendirir. Şeffaf yol haritaları eylemleri belirler, ilerlemeyi izler ve 2030 ufkuna doğru sonraki adımlara yön verir.",
+          "buttonText": "İncele"
+        }
+      ],
+      "images": {
+        "badgeIcon": "/green-pump/green-ball.png",
+        "infoIcon": "/green-pump/info.webp",
+        "verifiedIcon": "/green-pump/verify-green.png",
+        "auditedIcon": "/green-pump/green-secure.png",
+        "icons": {
+          "emissions": "/green-pump/co2.webp",
+          "resources": "/green-pump/battery.webp",
+          "improvement": "/green-pump/dynamic.webp",
+          "future": "/green-pump/goal.webp"
+        }
+      }
+    },
+    "sustainable_manufacturing": {
+      "heading": {
+        "title": "Sürdürülebilir Üretim",
+        "description": "SEMPA Pompa’da sürdürülebilirlik yalnızca enerji tüketimiyle sınırlı değildir. Üretimde kaynakları verimli kullanarak ve süreçleri sürekli geliştirerek çevresel etkimizi azaltmayı hedefliyoruz."
+      },
+      "metrics": [
+        {
+          "id": "card-1",
+          "label": "Verimlilik Standardı",
+          "value": "IE4 / IE5"
+        },
+        {
+          "id": "card-2",
+          "label": "Geri Dönüştürülebilirlik",
+          "value": "%97"
+        },
+        {
+          "id": "card-3",
+          "label": "Kullanım Ömrü",
+          "value": "25 Yıl"
+        }
+      ],
+      "benefits": [
+        {
+          "id": "waste",
+          "title": "Atıkların Azaltılması",
+          "description": "Üretimde ortaya çıkan metal talaşları, döküm cürufu ve ambalajlar kaynağında ayrılarak sertifikalı geri dönüşüm tesislerine gönderilir; bertaraf edilen atık miktarı azaltılır.",
+          "label": "Malzeme Geri Kazanımı",
+          "value": "Sertifikalı Geri Dönüşüm"
+        },
+        {
+          "id": "energy",
+          "title": "Enerji Verimliliği",
+          "description": "Yüksek verimli motorlar, optimize edilmiş hidrolik akış ve enerji tasarruflu üretim hatları.",
+          "label": "Motor ve Akış Verimliliği",
+          "value": "IE4 / IE5 Standardı"
+        },
+        {
+          "id": "lifespan",
+          "title": "Uzatılmış Ürün Ömrü",
+          "description": "SEMPA pompaları onlarca yıl güvenilir çalışma için tasarlanır. Aşınmaya dayanıklı özel alaşımlar, korozyon önleyici epoksi kaplamalar ve dinamik dengelenmiş yataklar kullanım ömrünü artırır.",
+          "label": "Uzun Ömür İçin Tasarım",
+          "value": "Aşınmaya Dayanıklı Tasarım"
+        },
+        {
+          "id": "maintenance",
+          "title": "Kolay Bakım ve Servis",
+          "description": "Back Pull-Out modüler tasarımı, boruları sökmeden bakıma olanak tanır; duruş süresini ve servis gereksinimini azaltır.",
+          "label": "Modüler Servis Tasarımı",
+          "value": "Back Pull-Out"
+        },
+        {
+          "id": "resources",
+          "title": "Etkin Kaynak Kullanımı",
+          "description": "Her gram malzeme, her kilovat enerji ve her üretim kaynağı, optimize edilmiş ve sorumlu üretim süreçleriyle yönetilir.",
+          "label": "Sorumlu Üretim",
+          "value": "Optimize Edilmiş Kaynaklar"
+        }
+      ],
+      "images": {
+        "icons": {
+          "card-1": "/green-pump/standard.webp",
+          "card-2": "/green-pump/recycle.webp",
+          "card-3": "/green-pump/heart.webp"
+        }
+      },
+      "videos": {
+        "main": "/green-pump/97percent-pingpong.webm"
+      }
+    },
+    "long_lasting": {
+      "heading": {
+        "title": "Uzun Ömürlü Ürünler, Daha Az Kaynak Tüketimi",
+        "description": "Uzun süre güvenilir çalışan bir ürün, yeni ekipman ve yedek parça ihtiyacını doğrudan azaltır."
+      },
+      "cards": [
+        {
+          "id": "card-1",
+          "title": "Kalite",
+          "description": "Her aşamada hassas işleme toleransları, yüksek kaliteli metalürjik döküm ve sıfır hata odaklı kalite kontrolü."
+        },
+        {
+          "id": "card-2",
+          "title": "Dayanıklılık",
+          "description": "Özel alaşımlı sfero gövdeler, korozyona dayanıklı paslanmaz veya bronz çarklar ve ağır hizmet yatakları uzun yıllar dayanır."
+        },
+        {
+          "id": "card-3",
+          "title": "Güvenilirlik",
+          "description": "Optimize hidrolik geometriler ve termal kararlılık, zorlu çalışma koşullarında bile sabit debi ve basınç sağlar."
+        },
+        {
+          "id": "card-4",
+          "title": "Bakım Kolaylığı",
+          "description": "Back Pull-Out tasarımıyla salmastra, yatak ve motor değişimi borular sökülmeden dakikalar içinde yapılabilir."
+        }
+      ],
+      "videos": {
+        "background": "/green-pump/green-flow-slider-pingpong.mp4"
+      }
+    },
+    "green_approach": {
+      "heading": {
+        "title": "Yeşil Pompa Yaklaşımımız",
+        "description": "SEMPA Pompa’nın Green Pump yaklaşımı yalnızca üretimi değil, ilk tasarımdan kullanım ömrünün sonuna kadar tüm ürün yaşam döngüsünü kapsayan bir felsefedir."
+      },
+      "cards": [
+        {
+          "id": "card-1",
+          "title": "Daha Verimli",
+          "description": "Pompa sistemlerinde enerji verimliliğini en üst düzeye çıkarmaya odaklanıyoruz."
+        },
+        {
+          "id": "card-2",
+          "title": "Daha Az Enerji",
+          "description": "Doğru pompa seçimi ve yüksek verimli çözümlerle enerji tüketiminin azaltılmasını destekliyoruz."
+        },
+        {
+          "id": "card-3",
+          "title": "Daha Uzun Ömür",
+          "description": "Dayanıklı, güvenilir ve bakımı kolay ürünlerle çalışma ömrünü artırmayı hedefliyoruz."
+        },
+        {
+          "id": "card-4",
+          "title": "Daha Temiz Enerji",
+          "description": "Yenilenebilir enerji yatırımlarını artırarak üretim süreçlerimizin çevresel etkisini azaltıyoruz."
+        }
+      ],
+      "reporting": {
+        "title": "Karbon Ayak İzimizi Raporluyoruz",
+        "description": "ISO 14064 sera gazı doğrulaması ve ISO 50001 Enerji Yönetimi çerçevelerinde Kapsam 1, 2 ve 3 emisyonlarını titizlikle denetleyerek veriye dayalı karbonsuzlaşmayı destekliyoruz."
+      },
+      "outro": "Green Pump: Daha az enerji tüketilen, daha düşük karbon salımı ve daha yüksek verimlilik sunan bir geleceğe attığımız adımdır.",
+      "images": {
+        "reportingIcon": "/green-pump/document.webp",
+        "icons": {
+          "card-1": "/green-pump/efficient.webp",
+          "card-2": "/green-pump/less-energy.webp",
+          "card-3": "/green-pump/lifespan.webp",
+          "card-4": "/green-pump/cleaner-energy.webp"
+        }
+      },
+      "videos": {
+        "pump": "/green-pump/pump-video-pingpong.webm",
+        "ring": "/green-pump/circle-animation.mp4"
+      }
+    }
+  },
+  "es": {
+    "hero": {
+      "heading": {
+        "titleLine1": "UNA BOMBA MÁS EFICIENTE,",
+        "titleLine2": "UN FUTURO MÁS SOSTENIBLE"
+      },
+      "cards": [
+        {
+          "id": "card-1",
+          "label": "Enfoque Verde Centrado en las Personas"
+        },
+        {
+          "id": "card-2",
+          "label": "Enfoque Verde Centrado en el Medioambiente"
+        },
+        {
+          "id": "card-3",
+          "label": "Enfoque Verde Centrado en la Producción"
+        }
+      ],
+      "images": {
+        "logo": "/green-pump/green-pump-icon.svg",
+        "poster": "/green-pump/green-pump-hero-poster.webp",
+        "icons": {
+          "card-1": "/green-pump/user.webp",
+          "card-2": "/green-pump/tree.webp",
+          "card-3": "/green-pump/leaf.webp"
+        }
+      },
+      "videos": {
+        "background": "/green-pump/green-pump-hero-pingpong.webm"
+      }
+    },
+    "energy_efficiency": {
+      "left": {
+        "title": "Tecnologías de Bombeo Eficientes para un Futuro Sostenible",
+        "tags": [
+          "Eficiencia Energética",
+          "Diseño Sostenible",
+          "Respetuoso con el Medioambiente",
+          "Alto Rendimiento",
+          "Bajas Emisiones de Carbono",
+          "Iniciativa GreenFlow"
+        ],
+        "description": "El impacto ambiental reside en la energía consumida durante la vida útil del producto.",
+        "button": {
+          "text": "Solicitar Análisis de Eficiencia",
+          "href": "/contact#contact-write-title"
+        }
+      },
+      "right": {
+        "title": "Una Planta Solar de 2 MW Aporta el 40 % de la Energía",
+        "description": "En Sempa Pump, la sostenibilidad es una parte integral del desarrollo de productos, la producción y las prácticas empresariales, además de una responsabilidad ambiental.",
+        "button": {
+          "text": "Descubrir la Sostenibilidad",
+          "href": "/e-mission"
+        }
+      },
+      "images": {
+        "hero": "/green-pump/01.jpg"
+      }
+    },
+    "efficiency_advantages": {
+      "cards": [
+        {
+          "id": "card-1",
+          "title": "Rendimiento Óptimo",
+          "description": "Condiciones ideales respaldadas por una selección precisa de la bomba."
+        },
+        {
+          "id": "card-2",
+          "title": "Bajo Consumo Energético",
+          "description": "Máxima eficiencia hidráulica con un consumo mínimo de energía."
+        },
+        {
+          "id": "card-3",
+          "title": "Menores Costes Operativos",
+          "description": "Mayor rentabilidad operativa gracias al ahorro energético."
+        },
+        {
+          "id": "card-4",
+          "title": "Menores Emisiones de Carbono",
+          "description": "Infraestructura respetuosa con el entorno que reduce el impacto de los combustibles fósiles."
+        }
+      ],
+      "images": {
+        "background": "/green-pump/02.png"
+      }
+    },
+    "carbon_footprint": {
+      "overview": {
+        "badge": "Certificación ISO 14064-1:2018",
+        "title": "Medimos Nuestra Huella de Carbono y Planificamos Nuestro Futuro.",
+        "description": "Medir y controlar las emisiones de gases de efecto invernadero es un paso esencial de nuestra sostenibilidad. Al registrar sistemáticamente las emisiones directas e indirectas de todas las operaciones, transformamos los datos ambientales en decisiones estratégicas.",
+        "note": "Calcular nuestra huella de carbono no es solo un ejercicio de información, sino una herramienta esencial de gestión.",
+        "verifiedText": "Estándar de Gestión Verificado",
+        "mantraTitle": "NUESTRO PRINCIPIO OPERATIVO",
+        "mantras": [
+          {
+            "id": "measure",
+            "text": "MEDIMOS"
+          },
+          {
+            "id": "monitor",
+            "text": "CONTROLAMOS"
+          },
+          {
+            "id": "improve",
+            "text": "MEJORAMOS"
+          }
+        ],
+        "auditedText": "Estándar del Protocolo GHG Auditado",
+        "buttonText": "Detalles del Protocolo",
+        "protocolTitle": "Alcances de Información del Protocolo GHG",
+        "protocolDescription": "El Protocolo GHG distingue emisiones directas (alcance 1), energía adquirida (alcance 2) y otras emisiones de la cadena de valor (alcance 3). Unos límites, datos de actividad y factores de emisión coherentes permiten medir, controlar y mejorar con el tiempo."
+      },
+      "cards": [
+        {
+          "id": "emissions",
+          "title": "Identificación de Emisiones",
+          "tag": "Auditoría Directa de Alcances 1 y 2",
+          "description": "Identificamos las fuentes exactas de emisiones de alcances 1, 2 y 3 en cada departamento, instalación y nivel de suministro.",
+          "metric": "NIVEL DE DETALLE",
+          "value": "100 % Auditado",
+          "details": "El alcance 1 cubre emisiones directas de fuentes propias o controladas. El alcance 2 corresponde a energía adquirida y el alcance 3 a emisiones indirectas de proveedores, transporte y toda la cadena de valor.",
+          "buttonText": "Inspeccionar"
+        },
+        {
+          "id": "resources",
+          "title": "Evaluación de Recursos",
+          "tag": "Sinergias ISO 50001",
+          "description": "Analizamos y optimizamos la eficiencia de energía, combustible y materias primas para eliminar desperdicios operativos.",
+          "metric": "EFICIENCIA ENERGÉTICA",
+          "value": "+18,4 % de Eficiencia",
+          "details": "La evaluación relaciona el consumo de energía, combustible y materias primas con una referencia operativa para detectar pérdidas y priorizar oportunidades de eficiencia.",
+          "buttonText": "Inspeccionar"
+        },
+        {
+          "id": "improvement",
+          "title": "Mejora Continua",
+          "tag": "Seguimiento Dinámico",
+          "description": "Detectamos áreas concretas de mejora continua y registramos la descarbonización verificada de un año a otro.",
+          "metric": "NIVEL DE DETALLE",
+          "value": "100 % Auditado",
+          "details": "El seguimiento anual compara emisiones y eficiencia con límites y periodos coherentes. Revisar estos indicadores ayuda a identificar nuevas mejoras operativas.",
+          "buttonText": "Inspeccionar"
+        },
+        {
+          "id": "future",
+          "title": "Definición de Objetivos Futuros",
+          "tag": "En Línea con SBTi",
+          "description": "Definimos objetivos basados en datos y en la ciencia para alcanzar hitos verificados de cero emisiones netas con hojas de ruta transparentes.",
+          "metric": "OBJETIVO CERO NETO",
+          "value": "Horizonte 2030",
+          "details": "Los objetivos científicos vinculan una referencia de emisiones con hitos medibles. Las hojas de ruta definen acciones, revisan avances y orientan los pasos hacia el horizonte 2030.",
+          "buttonText": "Inspeccionar"
+        }
+      ],
+      "images": {
+        "badgeIcon": "/green-pump/green-ball.png",
+        "infoIcon": "/green-pump/info.webp",
+        "verifiedIcon": "/green-pump/verify-green.png",
+        "auditedIcon": "/green-pump/green-secure.png",
+        "icons": {
+          "emissions": "/green-pump/co2.webp",
+          "resources": "/green-pump/battery.webp",
+          "improvement": "/green-pump/dynamic.webp",
+          "future": "/green-pump/goal.webp"
+        }
+      }
+    },
+    "sustainable_manufacturing": {
+      "heading": {
+        "title": "Producción Sostenible",
+        "description": "En SEMPA Pump, la sostenibilidad va más allá del consumo energético. Reducimos el impacto ambiental utilizando los recursos de producción con eficiencia y mejorando continuamente los procesos."
+      },
+      "metrics": [
+        {
+          "id": "card-1",
+          "label": "Estándar de Eficiencia",
+          "value": "IE4 / IE5"
+        },
+        {
+          "id": "card-2",
+          "label": "Reciclabilidad",
+          "value": "%97"
+        },
+        {
+          "id": "card-3",
+          "label": "Vida Útil",
+          "value": "25 Años"
+        }
+      ],
+      "benefits": [
+        {
+          "id": "waste",
+          "title": "Reducción de Residuos",
+          "description": "Las virutas metálicas, escorias y embalajes se separan en origen y se entregan a recicladores certificados para reducir los residuos eliminados.",
+          "label": "Recuperación de Materiales",
+          "value": "Recicladores Certificados"
+        },
+        {
+          "id": "energy",
+          "title": "Eficiencia Energética",
+          "description": "Motores de alta eficiencia, flujo hidráulico optimizado y líneas de producción con ahorro energético.",
+          "label": "Eficiencia de Motor y Flujo",
+          "value": "Estándar IE4 / IE5"
+        },
+        {
+          "id": "lifespan",
+          "title": "Mayor Vida Útil del Producto",
+          "description": "Las bombas SEMPA ofrecen décadas de servicio fiable gracias a aleaciones resistentes al desgaste, revestimientos epoxi anticorrosivos y rodamientos equilibrados dinámicamente.",
+          "label": "Diseñadas para Durar",
+          "value": "Diseño Resistente al Desgaste"
+        },
+        {
+          "id": "maintenance",
+          "title": "Mantenimiento y Servicio Simplificados",
+          "description": "El diseño modular Back Pull-Out permite realizar mantenimiento sin desmontar las tuberías, reduciendo paradas y necesidades de servicio.",
+          "label": "Diseño de Servicio Modular",
+          "value": "Back Pull-Out"
+        },
+        {
+          "id": "resources",
+          "title": "Uso Eficaz de Recursos",
+          "description": "Cada gramo de material, kilovatio de energía y recurso se gestiona mediante procesos optimizados y responsables.",
+          "label": "Producción Responsable",
+          "value": "Recursos Optimizados"
+        }
+      ],
+      "images": {
+        "icons": {
+          "card-1": "/green-pump/standard.webp",
+          "card-2": "/green-pump/recycle.webp",
+          "card-3": "/green-pump/heart.webp"
+        }
+      },
+      "videos": {
+        "main": "/green-pump/97percent-pingpong.webm"
+      }
+    },
+    "long_lasting": {
+      "heading": {
+        "title": "Productos Duraderos, Menor Consumo de Recursos",
+        "description": "Un producto que funciona de forma fiable durante más tiempo reduce directamente la necesidad de equipos nuevos y repuestos."
+      },
+      "cards": [
+        {
+          "id": "card-1",
+          "title": "Calidad",
+          "description": "Tolerancias precisas, fundición metalúrgica de alta calidad y controles orientados a cero defectos en cada etapa."
+        },
+        {
+          "id": "card-2",
+          "title": "Durabilidad",
+          "description": "Los cuerpos de fundición nodular, impulsores inoxidables o de bronce y rodamientos de servicio pesado resisten durante décadas."
+        },
+        {
+          "id": "card-3",
+          "title": "Fiabilidad",
+          "description": "La geometría hidráulica optimizada y la estabilidad térmica mantienen el caudal y la presión incluso en condiciones extremas."
+        },
+        {
+          "id": "card-4",
+          "title": "Facilidad de Mantenimiento",
+          "description": "El diseño Back Pull-Out permite sustituir sellos, rodamientos y motores en minutos sin desmontar tuberías."
+        }
+      ],
+      "videos": {
+        "background": "/green-pump/green-flow-slider-pingpong.mp4"
+      }
+    },
+    "green_approach": {
+      "heading": {
+        "title": "Nuestro Enfoque Green Pump",
+        "description": "El enfoque Green Pump de SEMPA considera todo el ciclo de vida del producto, desde el diseño inicial hasta el final de su uso, además de la fabricación."
+      },
+      "cards": [
+        {
+          "id": "card-1",
+          "title": "Más Eficiencia",
+          "description": "Nos centramos en maximizar la eficiencia energética de los sistemas de bombeo."
+        },
+        {
+          "id": "card-2",
+          "title": "Menos Energía",
+          "description": "Reducimos el consumo con una selección óptima de bombas y soluciones de alta eficiencia."
+        },
+        {
+          "id": "card-3",
+          "title": "Mayor Vida Útil",
+          "description": "Prolongamos la vida operativa con productos duraderos, fiables y fáciles de mantener."
+        },
+        {
+          "id": "card-4",
+          "title": "Energía Más Limpia",
+          "description": "Reducimos el impacto de la fabricación ampliando las inversiones en energía renovable."
+        }
+      ],
+      "reporting": {
+        "title": "Informamos sobre Nuestra Huella de Carbono",
+        "description": "Con la verificación de GEI ISO 14064 y la gestión energética ISO 50001, auditamos rigurosamente los alcances 1, 2 y 3 para una descarbonización basada en datos."
+      },
+      "outro": "Green Pump: Nuestro paso hacia un futuro con menos consumo de energía, menores emisiones de carbono y mayor eficiencia.",
+      "images": {
+        "reportingIcon": "/green-pump/document.webp",
+        "icons": {
+          "card-1": "/green-pump/efficient.webp",
+          "card-2": "/green-pump/less-energy.webp",
+          "card-3": "/green-pump/lifespan.webp",
+          "card-4": "/green-pump/cleaner-energy.webp"
+        }
+      },
+      "videos": {
+        "pump": "/green-pump/pump-video-pingpong.webm",
+        "ring": "/green-pump/circle-animation.mp4"
+      }
+    }
+  },
+  "ru": {
+    "hero": {
+      "heading": {
+        "titleLine1": "БОЛЕЕ ЭФФЕКТИВНЫЙ НАСОС,",
+        "titleLine2": "БОЛЕЕ УСТОЙЧИВОЕ БУДУЩЕЕ"
+      },
+      "cards": [
+        {
+          "id": "card-1",
+          "label": "Зелёный подход с заботой о людях"
+        },
+        {
+          "id": "card-2",
+          "label": "Зелёный подход с заботой о природе"
+        },
+        {
+          "id": "card-3",
+          "label": "Зелёный подход к производству"
+        }
+      ],
+      "images": {
+        "logo": "/green-pump/green-pump-icon.svg",
+        "poster": "/green-pump/green-pump-hero-poster.webp",
+        "icons": {
+          "card-1": "/green-pump/user.webp",
+          "card-2": "/green-pump/tree.webp",
+          "card-3": "/green-pump/leaf.webp"
+        }
+      },
+      "videos": {
+        "background": "/green-pump/green-pump-hero-pingpong.webm"
+      }
+    },
+    "energy_efficiency": {
+      "left": {
+        "title": "Энергоэффективные Насосные Технологии для Устойчивого Будущего",
+        "tags": [
+          "Энергоэффективность",
+          "Устойчивое проектирование",
+          "Экологичность",
+          "Высокая производительность",
+          "Низкий углеродный след",
+          "Инициатива GreenFlow"
+        ],
+        "description": "Экологическое воздействие определяется энергией, потребляемой за весь срок службы изделия.",
+        "button": {
+          "text": "Запросить анализ эффективности",
+          "href": "/contact#contact-write-title"
+        }
+      },
+      "right": {
+        "title": "Солнечная Станция 2 МВт Обеспечивает 40 % Энергии",
+        "description": "Для Sempa Pump устойчивое развитие — это не только экологическая ответственность, но и неотъемлемая часть разработки продукции, производства и ведения бизнеса.",
+        "button": {
+          "text": "Узнать об устойчивом развитии",
+          "href": "/e-mission"
+        }
+      },
+      "images": {
+        "hero": "/green-pump/01.jpg"
+      }
+    },
+    "efficiency_advantages": {
+      "cards": [
+        {
+          "id": "card-1",
+          "title": "Оптимальная производительность",
+          "description": "Идеальные условия работы благодаря точному подбору насоса."
+        },
+        {
+          "id": "card-2",
+          "title": "Низкое энергопотребление",
+          "description": "Максимальный гидравлический КПД при минимальном энергопотреблении."
+        },
+        {
+          "id": "card-3",
+          "title": "Низкие эксплуатационные расходы",
+          "description": "Рост рентабельности эксплуатации за счёт экономии энергии."
+        },
+        {
+          "id": "card-4",
+          "title": "Снижение выбросов углерода",
+          "description": "Экологичная инфраструктура, снижающая воздействие ископаемого топлива."
+        }
+      ],
+      "images": {
+        "background": "/green-pump/02.png"
+      }
+    },
+    "carbon_footprint": {
+      "overview": {
+        "badge": "Сертификация ISO 14064-1:2018",
+        "title": "Измеряем Углеродный След, Планируем Будущее.",
+        "description": "Важный этап устойчивого развития — измерение и мониторинг выбросов парниковых газов. Систематически отслеживая прямые и косвенные выбросы во всех операциях, мы превращаем экологические показатели в основу стратегических решений.",
+        "note": "Расчёт углеродного следа для нас — не просто отчётность, а важнейший инструмент управления.",
+        "verifiedText": "Подтверждённый стандарт управления",
+        "mantraTitle": "НАШ ПРИНЦИП РАБОТЫ",
+        "mantras": [
+          {
+            "id": "measure",
+            "text": "ИЗМЕРЯЕМ"
+          },
+          {
+            "id": "monitor",
+            "text": "ОТСЛЕЖИВАЕМ"
+          },
+          {
+            "id": "improve",
+            "text": "УЛУЧШАЕМ"
+          }
+        ],
+        "auditedText": "Проверенный стандарт Протокола GHG",
+        "buttonText": "Подробности протокола",
+        "protocolTitle": "Охваты отчётности Протокола GHG",
+        "protocolDescription": "Протокол GHG разделяет прямые выбросы (охват 1), покупную энергию (охват 2) и прочие выбросы цепочки создания стоимости (охват 3). Единые границы отчётности, данные деятельности и коэффициенты выбросов обеспечивают измерение, мониторинг и улучшение."
+      },
+      "cards": [
+        {
+          "id": "emissions",
+          "title": "Определение источников выбросов",
+          "tag": "Прямой аудит охватов 1 и 2",
+          "description": "Определяем точные источники выбросов охватов 1, 2 и 3 в каждом подразделении, на каждой площадке и на всех уровнях поставок.",
+          "metric": "ДЕТАЛИЗАЦИЯ",
+          "value": "Проверено на 100 %",
+          "details": "Охват 1 включает прямые выбросы собственных или контролируемых источников. Охват 2 относится к покупной энергии, а охват 3 — к косвенным выбросам поставщиков, транспорта и всей цепочки стоимости.",
+          "buttonText": "Подробнее"
+        },
+        {
+          "id": "resources",
+          "title": "Оценка ресурсов",
+          "tag": "Синергия ISO 50001",
+          "description": "Анализируем и повышаем эффективность использования энергии, топлива и сырья, устраняя потери в операциях.",
+          "metric": "ЭНЕРГОЭФФЕКТИВНОСТЬ",
+          "value": "+18,4 % эффективности",
+          "details": "Оценка связывает расход энергии, топлива и сырья с базовым уровнем работы. Это позволяет последовательно выявлять потери и определять приоритеты повышения эффективности.",
+          "buttonText": "Подробнее"
+        },
+        {
+          "id": "improvement",
+          "title": "Непрерывное улучшение",
+          "tag": "Динамический мониторинг",
+          "description": "Выявляем направления постоянного повышения эффективности и отслеживаем подтверждённое ежегодное сокращение выбросов.",
+          "metric": "ДЕТАЛИЗАЦИЯ",
+          "value": "Проверено на 100 %",
+          "details": "Ежегодный мониторинг сравнивает выбросы и эффективность в единых границах и периодах. Анализ показателей помогает выявлять дальнейшие улучшения работы.",
+          "buttonText": "Подробнее"
+        },
+        {
+          "id": "future",
+          "title": "Постановка будущих целей",
+          "tag": "В соответствии с SBTi",
+          "description": "Ставим научно обоснованные цели на основе данных для достижения подтверждённых этапов чистого нуля по прозрачным планам.",
+          "metric": "ЦЕЛЬ ЧИСТОГО НУЛЯ",
+          "value": "Горизонт 2030",
+          "details": "Научные цели связывают базовый уровень выбросов с измеримыми этапами. Прозрачные планы определяют действия, отслеживают прогресс и направляют следующие шаги к горизонту 2030.",
+          "buttonText": "Подробнее"
+        }
+      ],
+      "images": {
+        "badgeIcon": "/green-pump/green-ball.png",
+        "infoIcon": "/green-pump/info.webp",
+        "verifiedIcon": "/green-pump/verify-green.png",
+        "auditedIcon": "/green-pump/green-secure.png",
+        "icons": {
+          "emissions": "/green-pump/co2.webp",
+          "resources": "/green-pump/battery.webp",
+          "improvement": "/green-pump/dynamic.webp",
+          "future": "/green-pump/goal.webp"
+        }
+      }
+    },
+    "sustainable_manufacturing": {
+      "heading": {
+        "title": "Устойчивое Производство",
+        "description": "В SEMPA Pump устойчивость не ограничивается энергопотреблением. Мы снижаем воздействие на среду, эффективно используя производственные ресурсы и непрерывно совершенствуя процессы."
+      },
+      "metrics": [
+        {
+          "id": "card-1",
+          "label": "Стандарт эффективности",
+          "value": "IE4 / IE5"
+        },
+        {
+          "id": "card-2",
+          "label": "Перерабатываемость",
+          "value": "%97"
+        },
+        {
+          "id": "card-3",
+          "label": "Срок службы",
+          "value": "25 лет"
+        }
+      ],
+      "benefits": [
+        {
+          "id": "waste",
+          "title": "Сокращение отходов",
+          "description": "Металлическую стружку, литейный шлак и упаковку разделяют у источника и передают сертифицированным переработчикам, сокращая объём утилизируемых отходов.",
+          "label": "Восстановление материалов",
+          "value": "Сертифицированная переработка"
+        },
+        {
+          "id": "energy",
+          "title": "Энергоэффективность",
+          "description": "Высокоэффективные двигатели, оптимизированные гидравлические потоки и энергосберегающие производственные линии.",
+          "label": "Эффективность двигателя и потока",
+          "value": "Стандарт IE4 / IE5"
+        },
+        {
+          "id": "lifespan",
+          "title": "Увеличенный срок службы",
+          "description": "Насосы SEMPA рассчитаны на десятилетия надёжной работы. Износостойкие сплавы, антикоррозионные эпоксидные покрытия и динамически сбалансированные подшипники увеличивают срок службы.",
+          "label": "Созданы для долговечности",
+          "value": "Износостойкая конструкция"
+        },
+        {
+          "id": "maintenance",
+          "title": "Удобное обслуживание и сервис",
+          "description": "Модульная конструкция Back Pull-Out позволяет обслуживать насос без демонтажа трубопроводов, сокращая простои и объём сервисных работ.",
+          "label": "Модульная сервисная конструкция",
+          "value": "Back Pull-Out"
+        },
+        {
+          "id": "resources",
+          "title": "Эффективное использование ресурсов",
+          "description": "Каждый грамм материала, киловатт энергии и производственный ресурс управляются с помощью оптимизированных и ответственных процессов.",
+          "label": "Ответственное производство",
+          "value": "Оптимизированные ресурсы"
+        }
+      ],
+      "images": {
+        "icons": {
+          "card-1": "/green-pump/standard.webp",
+          "card-2": "/green-pump/recycle.webp",
+          "card-3": "/green-pump/heart.webp"
+        }
+      },
+      "videos": {
+        "main": "/green-pump/97percent-pingpong.webm"
+      }
+    },
+    "long_lasting": {
+      "heading": {
+        "title": "Долговечные Изделия, Меньшее Потребление Ресурсов",
+        "description": "Изделие, надёжно работающее длительное время, напрямую сокращает потребность в новом оборудовании и запчастях."
+      },
+      "cards": [
+        {
+          "id": "card-1",
+          "title": "Качество",
+          "description": "Точные допуски обработки, качественное металлургическое литьё и контроль бездефектности на каждом этапе."
+        },
+        {
+          "id": "card-2",
+          "title": "Долговечность",
+          "description": "Корпуса из специальных сплавов чугуна, стойкие к коррозии рабочие колёса и усиленные подшипники служат десятилетиями."
+        },
+        {
+          "id": "card-3",
+          "title": "Надёжность",
+          "description": "Оптимальная гидравлика и термостабильность обеспечивают стабильные расход и напор даже в экстремальных режимах."
+        },
+        {
+          "id": "card-4",
+          "title": "Удобство обслуживания",
+          "description": "Конструкция Back Pull-Out позволяет за считанные минуты менять уплотнения, подшипники и двигатели без демонтажа труб."
+        }
+      ],
+      "videos": {
+        "background": "/green-pump/green-flow-slider-pingpong.mp4"
+      }
+    },
+    "green_approach": {
+      "heading": {
+        "title": "Наш Подход Green Pump",
+        "description": "Подход Green Pump компании SEMPA охватывает не только производство, но и весь жизненный цикл изделия — от первоначального проектирования до завершения эксплуатации."
+      },
+      "cards": [
+        {
+          "id": "card-1",
+          "title": "Выше эффективность",
+          "description": "Стремимся к максимальной энергоэффективности насосных систем."
+        },
+        {
+          "id": "card-2",
+          "title": "Меньше энергии",
+          "description": "Снижаем энергопотребление за счёт правильного подбора насосов и высокоэффективных решений."
+        },
+        {
+          "id": "card-3",
+          "title": "Дольше срок службы",
+          "description": "Продлеваем срок эксплуатации благодаря прочным, надёжным и удобным в обслуживании изделиям."
+        },
+        {
+          "id": "card-4",
+          "title": "Более чистая энергия",
+          "description": "Снижаем воздействие производства на окружающую среду, расширяя инвестиции в возобновляемую энергетику."
+        }
+      ],
+      "reporting": {
+        "title": "Мы Отчитываемся о Нашем Углеродном Следе",
+        "description": "В рамках проверки парниковых газов ISO 14064 и энергоменеджмента ISO 50001 тщательно проверяем выбросы охватов 1, 2 и 3 для декарбонизации на основе данных."
+      },
+      "outro": "Green Pump: Наш шаг к будущему с меньшим потреблением энергии, более низкими выбросами углерода и большей эффективностью.",
+      "images": {
+        "reportingIcon": "/green-pump/document.webp",
+        "icons": {
+          "card-1": "/green-pump/efficient.webp",
+          "card-2": "/green-pump/less-energy.webp",
+          "card-3": "/green-pump/lifespan.webp",
+          "card-4": "/green-pump/cleaner-energy.webp"
+        }
+      },
+      "videos": {
+        "pump": "/green-pump/pump-video-pingpong.webm",
+        "ring": "/green-pump/circle-animation.mp4"
+      }
+    }
+  }
+}

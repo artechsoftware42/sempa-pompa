@@ -1,0 +1,1274 @@
+{
+  "en": {
+    "hero": {
+      "heading": {
+        "label": "Sempa Career",
+        "title": "Our Strength is People, Our Horizon the World: Shape Your Career at Sempa",
+        "description": "Browse current opportunities at our Konya 4th OIZ complex, certified R&D Center, and regional export offices."
+      },
+      "images": {
+        "hero": "/career/01.webp"
+      }
+    },
+    "vacancies": {
+      "heading": {
+        "title": "Our Relevant Departments"
+      },
+      "filters": {
+        "searchPlaceholder": "Search job title, keyword or location...",
+        "departmentLabel": "Department",
+        "allDepartments": "All Departments",
+        "employmentLabel": "Employment Type",
+        "allEmploymentTypes": "All Employment Types"
+      },
+      "counter": {
+        "before": "Listing",
+        "after": "Open Positions",
+        "empty": "No positions match your search. Try another keyword or filter, or select the General Talent Database below."
+      },
+      "button": {
+        "text": "Apply",
+        "href": "/career#career-application"
+      },
+      "positions": [
+        {
+          "id": "hydraulic-design",
+          "title": "Senior Hydraulic Design & CFD Simulation Engineer",
+          "department": "Engineering & R&D",
+          "employmentType": "Full-time",
+          "location": "Konya",
+          "keywords": [
+            "CFD",
+            "fluid dynamics",
+            "design",
+            "research"
+          ],
+          "description": "Seeking a senior engineer to drive hydraulic design and numerical flow simulations (CFD) for next-generation high-efficiency centrifugal and split-case pumps in our certified R&D Center."
+        },
+        {
+          "id": "mechanical-design",
+          "title": "Mechanical Design Engineer",
+          "department": "Engineering & R&D",
+          "employmentType": "Full-time",
+          "location": "Konya",
+          "keywords": [
+            "CAD",
+            "product development",
+            "pumps"
+          ],
+          "description": "Contribute to mechanical design and product development, from CAD modeling and technical drawings to engineering improvements across pump systems."
+        },
+        {
+          "id": "production-engineer",
+          "title": "Production Planning Engineer",
+          "department": "Production",
+          "employmentType": "Full-time",
+          "location": "Konya",
+          "keywords": [
+            "manufacturing",
+            "operations",
+            "planning"
+          ],
+          "description": "Support production planning, manufacturing coordination and efficient workshop operations for precision-engineered pump products."
+        },
+        {
+          "id": "export-sales",
+          "title": "Regional Export Sales Specialist",
+          "department": "Sales & Export",
+          "employmentType": "Full-time",
+          "location": "Istanbul",
+          "keywords": [
+            "international",
+            "business development",
+            "sales"
+          ],
+          "description": "Work with international customers and partners, supporting regional export relationships, sales processes and business development."
+        },
+        {
+          "id": "quality-specialist",
+          "title": "Quality Assurance Specialist",
+          "department": "Quality",
+          "employmentType": "Full-time",
+          "location": "Konya",
+          "keywords": [
+            "testing",
+            "inspection",
+            "quality control"
+          ],
+          "description": "Support product quality through inspection, testing, documentation and continuous improvement in manufacturing processes."
+        },
+        {
+          "id": "hr-specialist",
+          "title": "Human Resources Specialist",
+          "department": "Human Resources",
+          "employmentType": "Part-time",
+          "location": "Konya",
+          "keywords": [
+            "recruitment",
+            "people",
+            "HR"
+          ],
+          "description": "Support recruitment, people operations and employee experience across teams and departments."
+        },
+        {
+          "id": "engineering-intern",
+          "title": "Engineering & Research Intern",
+          "department": "Engineering & R&D",
+          "employmentType": "Internship",
+          "location": "Konya",
+          "keywords": [
+            "student",
+            "graduate",
+            "research",
+            "R&D"
+          ],
+          "description": "Gain practical experience by supporting engineering research, technical analysis and development projects alongside the team."
+        }
+      ]
+    },
+    "application": {
+      "heading": {
+        "title": "Submit Your Resume & Profile to the Sempa Family",
+        "description": "Select an open vacancy or register in our General Talent Database. Submit your resume and profile to join the Sempa family."
+      },
+      "target": {
+        "title": "TARGET POSITION",
+        "label": "Target Position",
+        "placeholder": "Select an open position",
+        "generalLabel": "General Talent Database",
+        "help": "Tekil Açık Rol",
+        "selectedLabel": "Selected position:",
+        "error": "Please select a position or the General Talent Database.",
+        "options": [
+          {
+            "id": "general-talent",
+            "label": "General Talent Database"
+          }
+        ]
+      },
+      "personal": {
+        "title": "PERSONAL & CONTACT DETAILS",
+        "fullName": {
+          "label": "Full Name",
+          "placeholder": "e.g. John Doe",
+          "error": "Please enter your full name."
+        },
+        "email": {
+          "label": "Email Address",
+          "placeholder": "ad.soyad@example.com",
+          "error": "Please enter a valid email address."
+        },
+        "phone": {
+          "label": "Phone Number",
+          "placeholder": "+90 (5XX) XXX XX XX",
+          "error": "Please enter a valid phone number with 10–15 digits."
+        },
+        "city": {
+          "label": "Current City",
+          "placeholder": "City of residence"
+        }
+      },
+      "education": {
+        "title": "EDUCATION & EXPERIENCE",
+        "level": {
+          "label": "Education Level",
+          "placeholder": "Select education level",
+          "options": [
+            {
+              "id": "High School",
+              "label": "High School"
+            },
+            {
+              "id": "Associate Degree",
+              "label": "Associate Degree"
+            },
+            {
+              "id": "Bachelor",
+              "label": "Bachelor"
+            },
+            {
+              "id": "Master",
+              "label": "Master"
+            },
+            {
+              "id": "PhD",
+              "label": "PhD"
+            }
+          ]
+        },
+        "school": {
+          "label": "University / School",
+          "placeholder": "University or school name"
+        },
+        "experience": {
+          "label": "Experience Years",
+          "placeholder": "Select experience",
+          "options": [
+            {
+              "id": "0–1 Year",
+              "label": "0–1 Year"
+            },
+            {
+              "id": "1–3 Years",
+              "label": "1–3 Years"
+            },
+            {
+              "id": "3–5 Years",
+              "label": "3–5 Years"
+            },
+            {
+              "id": "5–10 Years",
+              "label": "5–10 Years"
+            },
+            {
+              "id": "10+ Years",
+              "label": "10+ Years"
+            }
+          ]
+        },
+        "portfolio": {
+          "label": "LinkedIn / Portfolio URL",
+          "placeholder": "https://linkedin.com/in/your-profile",
+          "protocolError": "Please enter an http:// or https:// URL.",
+          "urlError": "Please enter a complete URL, including https://."
+        }
+      },
+      "competencies": {
+        "title": "YOUR TOP SEMPA COMPETENCIES",
+        "options": [
+          {
+            "id": "Strategy & Direction Setting",
+            "label": "Strategy & Direction Setting"
+          },
+          {
+            "id": "Embracing Team Power",
+            "label": "Embracing Team Power"
+          },
+          {
+            "id": "Effective Communication",
+            "label": "Effective Communication"
+          },
+          {
+            "id": "Business Development",
+            "label": "Business Development"
+          },
+          {
+            "id": "Result Orientation",
+            "label": "Result Orientation"
+          },
+          {
+            "id": "Creativity & Entrepreneurship",
+            "label": "Creativity & Entrepreneurship"
+          },
+          {
+            "id": "Self & Team Development",
+            "label": "Self & Team Development"
+          },
+          {
+            "id": "Adaptability & Change Agility",
+            "label": "Adaptability & Change Agility"
+          },
+          {
+            "id": "Customer Sensitivity",
+            "label": "Customer Sensitivity"
+          }
+        ],
+        "limitError": "You can select up to {limit} competencies. Remove a selection to choose another.",
+        "maxSelections": 3,
+        "selectionText": "Select up to {limit}",
+        "counterText": "{count}/{limit}"
+      },
+      "resume": {
+        "title": "UPLOAD RESUME / CV",
+        "prompt": "Click to upload your CV or drag and drop here",
+        "help": "PDF preferred · DOC / DOCX accepted · Maximum 10 MB",
+        "removeLabel": "Remove resume",
+        "missingError": "Please upload your resume.",
+        "oneFileError": "Please select one resume file.",
+        "typeError": "Please upload a PDF, DOC, or DOCX file.",
+        "emptyError": "This file is empty. Please choose your resume again.",
+        "sizeError": "Your resume must be 10 MB or smaller."
+      },
+      "letter": {
+        "title": "BRIEF COVER LETTER / YOUR AMBITIONS",
+        "label": "Brief Cover Letter",
+        "placeholder": "Share your motivations, technical interests, and why you wish to contribute to Sempa..."
+      },
+      "submission": {
+        "privacyText": "I have read the {link} and consent to the processing of my application data for Sempa recruitment evaluations.",
+        "linkText": "Personal Data Notice",
+        "href": "/personal-data",
+        "privacyError": "Please agree to the Privacy Policy before continuing.",
+        "email": "insankaynaklari@sempapompa.com",
+        "button": {
+          "text": "Submit Application"
+        },
+        "validationError": "Please check the highlighted fields. Your application has not been sent.",
+        "readyMessage": "Your application and resume have been received. Thank you for your interest in Sempa.",
+        "sendingMessage": "Sending application…",
+        "errorMessage": "The application could not be sent. Your details have been kept; please try again."
+      },
+      "images": {
+        "team": "/career/02.webp",
+        "resumeIcon": "/career/icons/resume.svg",
+        "contactIcon": "/career/icons/contact.svg",
+        "submitIcon": "/career/icons/submit.svg",
+        "privacyIcon": "/career/icons/privacy.svg"
+      }
+    }
+  },
+  "tr": {
+    "hero": {
+      "heading": {
+        "label": "Sempa Kariyer",
+        "title": "Gücümüz İnsan, Ufkumuz Dünya: Kariyerinizi Sempa’da Şekillendirin",
+        "description": "Konya 4. OSB tesisimizde, onaylı Ar-Ge Merkezimizde ve bölgesel ihracat ofislerimizdeki güncel fırsatları keşfedin."
+      },
+      "images": {
+        "hero": "/career/01.webp"
+      }
+    },
+    "vacancies": {
+      "heading": {
+        "title": "İlgili Departmanlarımız"
+      },
+      "filters": {
+        "searchPlaceholder": "Pozisyon, anahtar kelime veya konum arayın...",
+        "departmentLabel": "Departman",
+        "allDepartments": "Tüm Departmanlar",
+        "employmentLabel": "Çalışma Türü",
+        "allEmploymentTypes": "Tüm Çalışma Türleri"
+      },
+      "counter": {
+        "before": "Listelenen",
+        "after": "Açık Pozisyon",
+        "empty": "Aramanıza uygun pozisyon bulunamadı. Farklı bir kelime veya filtre deneyin ya da aşağıdaki Genel Yetenek Havuzu’nu seçin."
+      },
+      "button": {
+        "text": "Başvur",
+        "href": "/career#career-application"
+      },
+      "positions": [
+        {
+          "id": "hydraulic-design",
+          "title": "Kıdemli Hidrolik Tasarım ve CFD Simülasyon Mühendisi",
+          "department": "Mühendislik ve Ar-Ge",
+          "employmentType": "Tam Zamanlı",
+          "location": "Konya",
+          "keywords": [
+            "CFD",
+            "fluid dynamics",
+            "design",
+            "research"
+          ],
+          "description": "Sertifikalı Ar-Ge Merkezimizde yeni nesil yüksek verimli santrifüj ve ayrılabilir gövdeli pompalar için hidrolik tasarım ve CFD çalışmalarını yönetecek kıdemli mühendis arıyoruz."
+        },
+        {
+          "id": "mechanical-design",
+          "title": "Mekanik Tasarım Mühendisi",
+          "department": "Mühendislik ve Ar-Ge",
+          "employmentType": "Tam Zamanlı",
+          "location": "Konya",
+          "keywords": [
+            "CAD",
+            "product development",
+            "pumps"
+          ],
+          "description": "CAD modelleme ve teknik çizimlerden pompa sistemlerindeki mühendislik iyileştirmelerine kadar mekanik tasarım ve ürün geliştirmeye katkıda bulunun."
+        },
+        {
+          "id": "production-engineer",
+          "title": "Üretim Planlama Mühendisi",
+          "department": "Üretim",
+          "employmentType": "Tam Zamanlı",
+          "location": "Konya",
+          "keywords": [
+            "manufacturing",
+            "operations",
+            "planning"
+          ],
+          "description": "Hassas pompa üretiminde üretim planlamasına, imalat koordinasyonuna ve atölye verimliliğine destek verin."
+        },
+        {
+          "id": "export-sales",
+          "title": "Bölgesel İhracat Satış Uzmanı",
+          "department": "Satış ve İhracat",
+          "employmentType": "Tam Zamanlı",
+          "location": "İstanbul",
+          "keywords": [
+            "international",
+            "business development",
+            "sales"
+          ],
+          "description": "Uluslararası müşteriler ve iş ortaklarıyla çalışarak bölgesel ihracat ilişkilerini, satış süreçlerini ve iş geliştirmeyi destekleyin."
+        },
+        {
+          "id": "quality-specialist",
+          "title": "Kalite Güvence Uzmanı",
+          "department": "Kalite",
+          "employmentType": "Tam Zamanlı",
+          "location": "Konya",
+          "keywords": [
+            "testing",
+            "inspection",
+            "quality control"
+          ],
+          "description": "Muayene, test, dokümantasyon ve sürekli iyileştirme çalışmalarıyla ürün kalitesine katkıda bulunun."
+        },
+        {
+          "id": "hr-specialist",
+          "title": "İnsan Kaynakları Uzmanı",
+          "department": "İnsan Kaynakları",
+          "employmentType": "Yarı Zamanlı",
+          "location": "Konya",
+          "keywords": [
+            "recruitment",
+            "people",
+            "HR"
+          ],
+          "description": "İşe alım, insan kaynakları operasyonları ve çalışan deneyimine ekipler arasında destek verin."
+        },
+        {
+          "id": "engineering-intern",
+          "title": "Mühendislik ve Araştırma Stajyeri",
+          "department": "Mühendislik ve Ar-Ge",
+          "employmentType": "Staj",
+          "location": "Konya",
+          "keywords": [
+            "student",
+            "graduate",
+            "research",
+            "R&D"
+          ],
+          "description": "Mühendislik araştırmaları, teknik analiz ve geliştirme projelerinde ekibimizle pratik deneyim kazanın."
+        }
+      ]
+    },
+    "application": {
+      "heading": {
+        "title": "Özgeçmişinizi ve Profilinizi Sempa Ailesine İletin",
+        "description": "Açık bir pozisyon seçin veya Genel Yetenek Havuzu’na başvurun. Sempa ailesine katılmak için özgeçmişinizi ve profilinizi iletin."
+      },
+      "target": {
+        "title": "BAŞVURU POZİSYONU",
+        "label": "Hedef Pozisyon",
+        "placeholder": "Açık bir pozisyon seçin",
+        "generalLabel": "Genel Yetenek Havuzu",
+        "help": "Tekil Açık Rol",
+        "selectedLabel": "Seçilen pozisyon:",
+        "error": "Bir pozisyon veya Genel Yetenek Havuzu’nu seçin.",
+        "options": [
+          {
+            "id": "general-talent",
+            "label": "Genel Yetenek Havuzu"
+          }
+        ]
+      },
+      "personal": {
+        "title": "KİŞİSEL BİLGİLER VE İLETİŞİM",
+        "fullName": {
+          "label": "Ad Soyad",
+          "placeholder": "Örn. Ahmet Yılmaz",
+          "error": "Adınızı ve soyadınızı girin."
+        },
+        "email": {
+          "label": "E-posta Adresi",
+          "placeholder": "ad.soyad@example.com",
+          "error": "Geçerli bir e-posta adresi girin."
+        },
+        "phone": {
+          "label": "Telefon Numarası",
+          "placeholder": "+90 (5XX) XXX XX XX",
+          "error": "10–15 haneli geçerli bir telefon numarası girin."
+        },
+        "city": {
+          "label": "Yaşadığınız Şehir",
+          "placeholder": "İkamet ettiğiniz şehir"
+        }
+      },
+      "education": {
+        "title": "EĞİTİM VE DENEYİM",
+        "level": {
+          "label": "Eğitim Seviyesi",
+          "placeholder": "Eğitim seviyenizi seçin",
+          "options": [
+            {
+              "id": "High School",
+              "label": "Lise"
+            },
+            {
+              "id": "Associate Degree",
+              "label": "Ön Lisans"
+            },
+            {
+              "id": "Bachelor",
+              "label": "Lisans"
+            },
+            {
+              "id": "Master",
+              "label": "Yüksek Lisans"
+            },
+            {
+              "id": "PhD",
+              "label": "Doktora"
+            }
+          ]
+        },
+        "school": {
+          "label": "Üniversite / Okul",
+          "placeholder": "Üniversite veya okul adı"
+        },
+        "experience": {
+          "label": "Deneyim Süresi",
+          "placeholder": "Deneyim sürenizi seçin",
+          "options": [
+            {
+              "id": "0–1 Year",
+              "label": "0–1 Yıl"
+            },
+            {
+              "id": "1–3 Years",
+              "label": "1–3 Yıl"
+            },
+            {
+              "id": "3–5 Years",
+              "label": "3–5 Yıl"
+            },
+            {
+              "id": "5–10 Years",
+              "label": "5–10 Yıl"
+            },
+            {
+              "id": "10+ Years",
+              "label": "10+ Yıl"
+            }
+          ]
+        },
+        "portfolio": {
+          "label": "LinkedIn / Portfolyo Bağlantısı",
+          "placeholder": "https://linkedin.com/in/your-profile",
+          "protocolError": "http:// veya https:// ile başlayan bir bağlantı girin.",
+          "urlError": "https:// dahil tam bağlantıyı girin."
+        }
+      },
+      "competencies": {
+        "title": "ÖNE ÇIKAN SEMPA YETKİNLİKLERİNİZ",
+        "options": [
+          {
+            "id": "Strategy & Direction Setting",
+            "label": "Strateji ve Yön Belirleme"
+          },
+          {
+            "id": "Embracing Team Power",
+            "label": "Takım Gücünü Benimseme"
+          },
+          {
+            "id": "Effective Communication",
+            "label": "Etkili İletişim"
+          },
+          {
+            "id": "Business Development",
+            "label": "İş Geliştirme"
+          },
+          {
+            "id": "Result Orientation",
+            "label": "Sonuç Odaklılık"
+          },
+          {
+            "id": "Creativity & Entrepreneurship",
+            "label": "Yaratıcılık ve Girişimcilik"
+          },
+          {
+            "id": "Self & Team Development",
+            "label": "Kendini ve Takımı Geliştirme"
+          },
+          {
+            "id": "Adaptability & Change Agility",
+            "label": "Uyum ve Değişim Çevikliği"
+          },
+          {
+            "id": "Customer Sensitivity",
+            "label": "Müşteri Duyarlılığı"
+          }
+        ],
+        "limitError": "En fazla {limit} yetkinlik seçebilirsiniz. Yeni bir seçim için mevcut seçimlerden birini kaldırın.",
+        "maxSelections": 3,
+        "selectionText": "En fazla {limit} seçim",
+        "counterText": "{count}/{limit}"
+      },
+      "resume": {
+        "title": "ÖZGEÇMİŞ / CV YÜKLEME",
+        "prompt": "CV’nizi yüklemek için tıklayın veya buraya sürükleyin",
+        "help": "PDF önerilir · DOC / DOCX kabul edilir · En fazla 10 MB",
+        "removeLabel": "Özgeçmişi kaldır",
+        "missingError": "Özgeçmişinizi yükleyin.",
+        "oneFileError": "Yalnızca bir özgeçmiş dosyası seçin.",
+        "typeError": "PDF, DOC veya DOCX dosyası yükleyin.",
+        "emptyError": "Bu dosya boş. Özgeçmişinizi yeniden seçin.",
+        "sizeError": "Özgeçmişiniz en fazla 10 MB olmalıdır."
+      },
+      "letter": {
+        "title": "KISA ÖN YAZI / HEDEFLERİNİZ",
+        "label": "Kısa Ön Yazı",
+        "placeholder": "Motivasyonunuzu, teknik ilgi alanlarınızı ve Sempa’ya neden katkıda bulunmak istediğinizi paylaşın..."
+      },
+      "submission": {
+        "privacyText": "{link} metnini okudum ve başvuru verilerimin Sempa işe alım değerlendirmelerinde işlenmesine onay veriyorum.",
+        "linkText": "Kişisel Veri Aydınlatma Metni",
+        "href": "/personal-data",
+        "privacyError": "Devam etmeden önce kişisel veri onayını işaretleyin.",
+        "email": "insankaynaklari@sempapompa.com",
+        "button": {
+          "text": "Başvuruyu Gönder"
+        },
+        "validationError": "İşaretli alanları kontrol edin. Başvurunuz gönderilmedi.",
+        "readyMessage": "Başvurunuz ve özgeçmişiniz alındı. Sempa’ya gösterdiğiniz ilgi için teşekkür ederiz.",
+        "sendingMessage": "Başvuru gönderiliyor…",
+        "errorMessage": "Başvuru gönderilemedi. Bilgileriniz korundu; lütfen tekrar deneyin."
+      },
+      "images": {
+        "team": "/career/02.webp",
+        "resumeIcon": "/career/icons/resume.svg",
+        "contactIcon": "/career/icons/contact.svg",
+        "submitIcon": "/career/icons/submit.svg",
+        "privacyIcon": "/career/icons/privacy.svg"
+      }
+    }
+  },
+  "es": {
+    "hero": {
+      "heading": {
+        "label": "Carrera en Sempa",
+        "title": "Nuestra fuerza son las personas, nuestro horizonte el mundo: construya su carrera en Sempa",
+        "description": "Descubra oportunidades en nuestro complejo de Konya, nuestro centro certificado de I+D y nuestras oficinas regionales de exportación."
+      },
+      "images": {
+        "hero": "/career/01.webp"
+      }
+    },
+    "vacancies": {
+      "heading": {
+        "title": "Nuestros departamentos"
+      },
+      "filters": {
+        "searchPlaceholder": "Buscar puesto, palabra clave o ubicación...",
+        "departmentLabel": "Departamento",
+        "allDepartments": "Todos los departamentos",
+        "employmentLabel": "Tipo de empleo",
+        "allEmploymentTypes": "Todos los tipos de empleo"
+      },
+      "counter": {
+        "before": "Mostrando",
+        "after": "vacantes",
+        "empty": "No hay vacantes que coincidan. Pruebe otra búsqueda o seleccione la Bolsa General de Talento."
+      },
+      "button": {
+        "text": "Solicitar",
+        "href": "/career#career-application"
+      },
+      "positions": [
+        {
+          "id": "hydraulic-design",
+          "title": "Ingeniero sénior de diseño hidráulico y simulación CFD",
+          "department": "Ingeniería e I+D",
+          "employmentType": "Tiempo completo",
+          "location": "Konya",
+          "keywords": [
+            "CFD",
+            "fluid dynamics",
+            "design",
+            "research"
+          ],
+          "description": "Buscamos un ingeniero sénior para liderar el diseño hidráulico y la simulación CFD de bombas de alta eficiencia en nuestro centro certificado de I+D."
+        },
+        {
+          "id": "mechanical-design",
+          "title": "Ingeniero de diseño mecánico",
+          "department": "Ingeniería e I+D",
+          "employmentType": "Tiempo completo",
+          "location": "Konya",
+          "keywords": [
+            "CAD",
+            "product development",
+            "pumps"
+          ],
+          "description": "Contribuya al diseño mecánico y al desarrollo de productos, desde modelos CAD hasta mejoras de ingeniería en sistemas de bombeo."
+        },
+        {
+          "id": "production-engineer",
+          "title": "Ingeniero de planificación de producción",
+          "department": "Producción",
+          "employmentType": "Tiempo completo",
+          "location": "Konya",
+          "keywords": [
+            "manufacturing",
+            "operations",
+            "planning"
+          ],
+          "description": "Apoye la planificación de producción, la coordinación de fabricación y la eficiencia de los talleres."
+        },
+        {
+          "id": "export-sales",
+          "title": "Especialista regional de ventas de exportación",
+          "department": "Ventas y exportación",
+          "employmentType": "Tiempo completo",
+          "location": "Istanbul",
+          "keywords": [
+            "international",
+            "business development",
+            "sales"
+          ],
+          "description": "Trabaje con clientes y socios internacionales para desarrollar las relaciones de exportación y las ventas regionales."
+        },
+        {
+          "id": "quality-specialist",
+          "title": "Especialista de calidad",
+          "department": "Calidad",
+          "employmentType": "Tiempo completo",
+          "location": "Konya",
+          "keywords": [
+            "testing",
+            "inspection",
+            "quality control"
+          ],
+          "description": "Contribuya a la calidad mediante inspecciones, pruebas, documentación y mejora continua."
+        },
+        {
+          "id": "hr-specialist",
+          "title": "Especialista de Recursos Humanos",
+          "department": "Recursos Humanos",
+          "employmentType": "Tiempo parcial",
+          "location": "Konya",
+          "keywords": [
+            "recruitment",
+            "people",
+            "HR"
+          ],
+          "description": "Apoye la selección de personal, las operaciones de RR. HH. y la experiencia de los empleados."
+        },
+        {
+          "id": "engineering-intern",
+          "title": "Becario de ingeniería e investigación",
+          "department": "Ingeniería e I+D",
+          "employmentType": "Prácticas",
+          "location": "Konya",
+          "keywords": [
+            "student",
+            "graduate",
+            "research",
+            "R&D"
+          ],
+          "description": "Adquiera experiencia práctica en investigación, análisis técnico y proyectos de desarrollo con nuestro equipo."
+        }
+      ]
+    },
+    "application": {
+      "heading": {
+        "title": "Envíe su currículum y perfil a la familia Sempa",
+        "description": "Seleccione una vacante o la Bolsa General de Talento. Envíe su currículum y perfil para unirse a la familia Sempa."
+      },
+      "target": {
+        "title": "PUESTO SOLICITADO",
+        "label": "Puesto deseado",
+        "placeholder": "Seleccione una vacante",
+        "generalLabel": "Bolsa General de Talento",
+        "help": "Una vacante",
+        "selectedLabel": "Puesto seleccionado:",
+        "error": "Seleccione una vacante o la Bolsa General de Talento.",
+        "options": [
+          {
+            "id": "general-talent",
+            "label": "Bolsa General de Talento"
+          }
+        ]
+      },
+      "personal": {
+        "title": "DATOS PERSONALES Y CONTACTO",
+        "fullName": {
+          "label": "Nombre completo",
+          "placeholder": "Ej. Juan García",
+          "error": "Introduzca su nombre completo."
+        },
+        "email": {
+          "label": "Correo electrónico",
+          "placeholder": "ad.soyad@example.com",
+          "error": "Introduzca un correo electrónico válido."
+        },
+        "phone": {
+          "label": "Teléfono",
+          "placeholder": "+90 (5XX) XXX XX XX",
+          "error": "Introduzca un teléfono válido de 10 a 15 dígitos."
+        },
+        "city": {
+          "label": "Ciudad actual",
+          "placeholder": "Ciudad de residencia"
+        }
+      },
+      "education": {
+        "title": "FORMACIÓN Y EXPERIENCIA",
+        "level": {
+          "label": "Nivel educativo",
+          "placeholder": "Seleccione su nivel educativo",
+          "options": [
+            {
+              "id": "High School",
+              "label": "Secundaria"
+            },
+            {
+              "id": "Associate Degree",
+              "label": "Técnico superior"
+            },
+            {
+              "id": "Bachelor",
+              "label": "Grado"
+            },
+            {
+              "id": "Master",
+              "label": "Máster"
+            },
+            {
+              "id": "PhD",
+              "label": "Doctorado"
+            }
+          ]
+        },
+        "school": {
+          "label": "Universidad / Centro",
+          "placeholder": "Nombre de la universidad o centro"
+        },
+        "experience": {
+          "label": "Años de experiencia",
+          "placeholder": "Seleccione su experiencia",
+          "options": [
+            {
+              "id": "0–1 Year",
+              "label": "0–1 año"
+            },
+            {
+              "id": "1–3 Years",
+              "label": "1–3 años"
+            },
+            {
+              "id": "3–5 Years",
+              "label": "3–5 años"
+            },
+            {
+              "id": "5–10 Years",
+              "label": "5–10 años"
+            },
+            {
+              "id": "10+ Years",
+              "label": "Más de 10 años"
+            }
+          ]
+        },
+        "portfolio": {
+          "label": "LinkedIn / Enlace al portafolio",
+          "placeholder": "https://linkedin.com/in/your-profile",
+          "protocolError": "Introduzca un enlace http:// o https://.",
+          "urlError": "Introduzca el enlace completo, incluido https://."
+        }
+      },
+      "competencies": {
+        "title": "SUS COMPETENCIAS SEMPA",
+        "options": [
+          {
+            "id": "Strategy & Direction Setting",
+            "label": "Estrategia y dirección"
+          },
+          {
+            "id": "Embracing Team Power",
+            "label": "Potenciar el equipo"
+          },
+          {
+            "id": "Effective Communication",
+            "label": "Comunicación eficaz"
+          },
+          {
+            "id": "Business Development",
+            "label": "Desarrollo de negocio"
+          },
+          {
+            "id": "Result Orientation",
+            "label": "Orientación a resultados"
+          },
+          {
+            "id": "Creativity & Entrepreneurship",
+            "label": "Creatividad y emprendimiento"
+          },
+          {
+            "id": "Self & Team Development",
+            "label": "Desarrollo personal y del equipo"
+          },
+          {
+            "id": "Adaptability & Change Agility",
+            "label": "Adaptabilidad y agilidad"
+          },
+          {
+            "id": "Customer Sensitivity",
+            "label": "Orientación al cliente"
+          }
+        ],
+        "limitError": "Puede elegir hasta {limit} competencias. Quite una selección para elegir otra.",
+        "maxSelections": 3,
+        "selectionText": "Seleccione hasta {limit}",
+        "counterText": "{count}/{limit}"
+      },
+      "resume": {
+        "title": "SUBIR CURRÍCULUM / CV",
+        "prompt": "Haga clic o arrastre su CV aquí",
+        "help": "PDF recomendado · DOC / DOCX admitidos · Máximo 10 MB",
+        "removeLabel": "Eliminar currículum",
+        "missingError": "Suba su currículum.",
+        "oneFileError": "Seleccione un solo archivo de currículum.",
+        "typeError": "Suba un archivo PDF, DOC o DOCX.",
+        "emptyError": "El archivo está vacío. Seleccione su currículum de nuevo.",
+        "sizeError": "Su currículum no debe superar los 10 MB."
+      },
+      "letter": {
+        "title": "BREVE CARTA / SUS OBJETIVOS",
+        "label": "Breve carta de presentación",
+        "placeholder": "Comparta sus motivaciones, intereses técnicos y por qué desea contribuir a Sempa..."
+      },
+      "submission": {
+        "privacyText": "He leído el {link} y acepto el tratamiento de mis datos para la evaluación de mi solicitud en Sempa.",
+        "linkText": "Aviso de datos personales",
+        "href": "/personal-data",
+        "privacyError": "Acepte el aviso de privacidad para continuar.",
+        "email": "insankaynaklari@sempapompa.com",
+        "button": {
+          "text": "Enviar solicitud"
+        },
+        "validationError": "Revise los campos marcados. Su solicitud no se ha enviado.",
+        "readyMessage": "Hemos recibido su solicitud y currículum. Gracias por su interés en Sempa.",
+        "sendingMessage": "Enviando solicitud…",
+        "errorMessage": "No se pudo enviar la solicitud. Sus datos se han conservado; inténtelo de nuevo."
+      },
+      "images": {
+        "team": "/career/02.webp",
+        "resumeIcon": "/career/icons/resume.svg",
+        "contactIcon": "/career/icons/contact.svg",
+        "submitIcon": "/career/icons/submit.svg",
+        "privacyIcon": "/career/icons/privacy.svg"
+      }
+    }
+  },
+  "ru": {
+    "hero": {
+      "heading": {
+        "label": "Карьера в Sempa",
+        "title": "Наша сила — люди, наш горизонт — весь мир: стройте карьеру в Sempa",
+        "description": "Ознакомьтесь с вакансиями на нашем предприятии в Конье, в сертифицированном центре НИОКР и региональных экспортных офисах."
+      },
+      "images": {
+        "hero": "/career/01.webp"
+      }
+    },
+    "vacancies": {
+      "heading": {
+        "title": "Наши подразделения"
+      },
+      "filters": {
+        "searchPlaceholder": "Поиск по должности, ключевому слову или месту...",
+        "departmentLabel": "Подразделение",
+        "allDepartments": "Все подразделения",
+        "employmentLabel": "Тип занятости",
+        "allEmploymentTypes": "Все типы занятости"
+      },
+      "counter": {
+        "before": "Найдено",
+        "after": "вакансий",
+        "empty": "Подходящие вакансии не найдены. Измените запрос или фильтр либо выберите общий кадровый резерв ниже."
+      },
+      "button": {
+        "text": "Откликнуться",
+        "href": "/career#career-application"
+      },
+      "positions": [
+        {
+          "id": "hydraulic-design",
+          "title": "Старший инженер по гидравлическому проектированию и CFD",
+          "department": "Инженерия и НИОКР",
+          "employmentType": "Полная занятость",
+          "location": "Konya",
+          "keywords": [
+            "CFD",
+            "fluid dynamics",
+            "design",
+            "research"
+          ],
+          "description": "Ищем старшего инженера для гидравлического проектирования и CFD-моделирования высокоэффективных насосов в сертифицированном центре НИОКР."
+        },
+        {
+          "id": "mechanical-design",
+          "title": "Инженер-конструктор",
+          "department": "Инженерия и НИОКР",
+          "employmentType": "Полная занятость",
+          "location": "Konya",
+          "keywords": [
+            "CAD",
+            "product development",
+            "pumps"
+          ],
+          "description": "Участвуйте в механическом проектировании и разработке продукции: от CAD-моделей до улучшения насосных систем."
+        },
+        {
+          "id": "production-engineer",
+          "title": "Инженер по планированию производства",
+          "department": "Производство",
+          "employmentType": "Полная занятость",
+          "location": "Konya",
+          "keywords": [
+            "manufacturing",
+            "operations",
+            "planning"
+          ],
+          "description": "Поддерживайте планирование производства, координацию изготовления и эффективную работу цехов."
+        },
+        {
+          "id": "export-sales",
+          "title": "Региональный специалист по экспортным продажам",
+          "department": "Продажи и экспорт",
+          "employmentType": "Полная занятость",
+          "location": "Istanbul",
+          "keywords": [
+            "international",
+            "business development",
+            "sales"
+          ],
+          "description": "Работайте с международными клиентами и партнёрами, развивая региональные экспортные отношения и продажи."
+        },
+        {
+          "id": "quality-specialist",
+          "title": "Специалист по обеспечению качества",
+          "department": "Качество",
+          "employmentType": "Полная занятость",
+          "location": "Konya",
+          "keywords": [
+            "testing",
+            "inspection",
+            "quality control"
+          ],
+          "description": "Обеспечивайте качество продукции через контроль, испытания, документацию и непрерывное совершенствование."
+        },
+        {
+          "id": "hr-specialist",
+          "title": "Специалист по персоналу",
+          "department": "Персонал",
+          "employmentType": "Частичная занятость",
+          "location": "Konya",
+          "keywords": [
+            "recruitment",
+            "people",
+            "HR"
+          ],
+          "description": "Поддерживайте подбор персонала, кадровые процессы и развитие опыта сотрудников."
+        },
+        {
+          "id": "engineering-intern",
+          "title": "Стажёр по инженерии и исследованиям",
+          "department": "Инженерия и НИОКР",
+          "employmentType": "Стажировка",
+          "location": "Konya",
+          "keywords": [
+            "student",
+            "graduate",
+            "research",
+            "R&D"
+          ],
+          "description": "Получайте практический опыт в инженерных исследованиях, техническом анализе и проектах разработки."
+        }
+      ]
+    },
+    "application": {
+      "heading": {
+        "title": "Отправьте резюме и профиль в семью Sempa",
+        "description": "Выберите вакансию или общий кадровый резерв. Отправьте резюме и профиль, чтобы присоединиться к семье Sempa."
+      },
+      "target": {
+        "title": "ВЫБОР ВАКАНСИИ",
+        "label": "Желаемая должность",
+        "placeholder": "Выберите вакансию",
+        "generalLabel": "Общий кадровый резерв",
+        "help": "Одна вакансия",
+        "selectedLabel": "Выбранная должность:",
+        "error": "Выберите вакансию или общий кадровый резерв.",
+        "options": [
+          {
+            "id": "general-talent",
+            "label": "Общий кадровый резерв"
+          }
+        ]
+      },
+      "personal": {
+        "title": "ЛИЧНЫЕ И КОНТАКТНЫЕ ДАННЫЕ",
+        "fullName": {
+          "label": "Имя и фамилия",
+          "placeholder": "Например, Иван Иванов",
+          "error": "Введите имя и фамилию."
+        },
+        "email": {
+          "label": "Электронная почта",
+          "placeholder": "ad.soyad@example.com",
+          "error": "Введите корректный адрес электронной почты."
+        },
+        "phone": {
+          "label": "Номер телефона",
+          "placeholder": "+90 (5XX) XXX XX XX",
+          "error": "Введите корректный номер телефона из 10–15 цифр."
+        },
+        "city": {
+          "label": "Город проживания",
+          "placeholder": "Ваш город"
+        }
+      },
+      "education": {
+        "title": "ОБРАЗОВАНИЕ И ОПЫТ",
+        "level": {
+          "label": "Уровень образования",
+          "placeholder": "Выберите уровень образования",
+          "options": [
+            {
+              "id": "High School",
+              "label": "Среднее"
+            },
+            {
+              "id": "Associate Degree",
+              "label": "Среднее профессиональное"
+            },
+            {
+              "id": "Bachelor",
+              "label": "Бакалавриат"
+            },
+            {
+              "id": "Master",
+              "label": "Магистратура"
+            },
+            {
+              "id": "PhD",
+              "label": "Аспирантура"
+            }
+          ]
+        },
+        "school": {
+          "label": "Университет / Учебное заведение",
+          "placeholder": "Название учебного заведения"
+        },
+        "experience": {
+          "label": "Опыт работы",
+          "placeholder": "Выберите опыт работы",
+          "options": [
+            {
+              "id": "0–1 Year",
+              "label": "0–1 год"
+            },
+            {
+              "id": "1–3 Years",
+              "label": "1–3 года"
+            },
+            {
+              "id": "3–5 Years",
+              "label": "3–5 лет"
+            },
+            {
+              "id": "5–10 Years",
+              "label": "5–10 лет"
+            },
+            {
+              "id": "10+ Years",
+              "label": "Более 10 лет"
+            }
+          ]
+        },
+        "portfolio": {
+          "label": "LinkedIn / Ссылка на портфолио",
+          "placeholder": "https://linkedin.com/in/your-profile",
+          "protocolError": "Введите ссылку с http:// или https://.",
+          "urlError": "Введите полный адрес, включая https://."
+        }
+      },
+      "competencies": {
+        "title": "ВАШИ КЛЮЧЕВЫЕ КОМПЕТЕНЦИИ SEMPA",
+        "options": [
+          {
+            "id": "Strategy & Direction Setting",
+            "label": "Стратегическое мышление"
+          },
+          {
+            "id": "Embracing Team Power",
+            "label": "Командная работа"
+          },
+          {
+            "id": "Effective Communication",
+            "label": "Эффективная коммуникация"
+          },
+          {
+            "id": "Business Development",
+            "label": "Развитие бизнеса"
+          },
+          {
+            "id": "Result Orientation",
+            "label": "Ориентация на результат"
+          },
+          {
+            "id": "Creativity & Entrepreneurship",
+            "label": "Творчество и инициативность"
+          },
+          {
+            "id": "Self & Team Development",
+            "label": "Развитие себя и команды"
+          },
+          {
+            "id": "Adaptability & Change Agility",
+            "label": "Адаптивность и гибкость"
+          },
+          {
+            "id": "Customer Sensitivity",
+            "label": "Внимание к клиенту"
+          }
+        ],
+        "limitError": "Можно выбрать до {limit} компетенций. Снимите одну отметку, чтобы выбрать другую.",
+        "maxSelections": 3,
+        "selectionText": "Выберите до {limit}",
+        "counterText": "{count}/{limit}"
+      },
+      "resume": {
+        "title": "ЗАГРУЗКА РЕЗЮМЕ / CV",
+        "prompt": "Нажмите или перетащите резюме сюда",
+        "help": "Рекомендуется PDF · Допускаются DOC / DOCX · До 10 МБ",
+        "removeLabel": "Удалить резюме",
+        "missingError": "Загрузите резюме.",
+        "oneFileError": "Выберите только один файл резюме.",
+        "typeError": "Загрузите файл PDF, DOC или DOCX.",
+        "emptyError": "Файл пуст. Выберите резюме заново.",
+        "sizeError": "Размер резюме не должен превышать 10 МБ."
+      },
+      "letter": {
+        "title": "СОПРОВОДИТЕЛЬНОЕ ПИСЬМО / ВАШИ ЦЕЛИ",
+        "label": "Краткое сопроводительное письмо",
+        "placeholder": "Расскажите о своей мотивации, профессиональных интересах и желании работать в Sempa..."
+      },
+      "submission": {
+        "privacyText": "Я прочитал(а) {link} и согласен(на) на обработку данных моей заявки для подбора персонала Sempa.",
+        "linkText": "Уведомление об обработке персональных данных",
+        "href": "/personal-data",
+        "privacyError": "Для продолжения подтвердите согласие на обработку данных.",
+        "email": "insankaynaklari@sempapompa.com",
+        "button": {
+          "text": "Отправить заявку"
+        },
+        "validationError": "Проверьте отмеченные поля. Заявка не отправлена.",
+        "readyMessage": "Ваша заявка и резюме получены. Благодарим за интерес к Sempa.",
+        "sendingMessage": "Отправка заявки…",
+        "errorMessage": "Не удалось отправить заявку. Ваши данные сохранены в форме; попробуйте ещё раз."
+      },
+      "images": {
+        "team": "/career/02.webp",
+        "resumeIcon": "/career/icons/resume.svg",
+        "contactIcon": "/career/icons/contact.svg",
+        "submitIcon": "/career/icons/submit.svg",
+        "privacyIcon": "/career/icons/privacy.svg"
+      }
+    }
+  }
+}

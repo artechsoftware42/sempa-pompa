@@ -1,0 +1,862 @@
+{
+  "en": {
+    "hero": {
+      "heading": {
+        "title": "Global Export & Distribution Network",
+        "description": "Leveraging our comprehensive in-house foundry and hydraulic engineering heritage since 1972—from our milestone first export to the USA in 1997—SEMPA delivers heavy-duty pump solutions for municipal water, heavy industries, agricultural irrigation, and NFPA 20 fire protection across 100+ countries worldwide."
+      },
+      "badge": "100+ COUNTRIES ACROSS 5 CONTINENTS",
+      "statistics": [
+        {
+          "id": "destinations",
+          "title": "Export Destinations",
+          "description": "Active footprint across 5 continents",
+          "value": "100+"
+        },
+        {
+          "id": "leader",
+          "value": "1.",
+          "title": "2023 Export Leader",
+          "description": "Ranked #1 in Pumps & Components by ISIB"
+        },
+        {
+          "id": "continents",
+          "value": "5",
+          "title": "Continents Covered",
+          "description": "Europe, Asia, Africa, Americas, Oceania"
+        }
+      ],
+      "images": {
+        "background": "/global/global-hero.webp",
+        "badgeIcon": "/global/hero-icon.png",
+        "statisticIcons": {
+          "destinations": "/global/europe.png",
+          "leader": "/global/isib.png",
+          "continents": "/global/europe.png"
+        }
+      }
+    },
+    "case_studies": {
+      "heading": {
+        "title": "International Case Studies"
+      },
+      "searchPlaceholder": "Search countries, sectors, certs...",
+      "filterTitle": "Filter by Sector",
+      "allSectors": "All Sector",
+      "sectors": [
+        {
+          "id": "irrigation",
+          "label": "Irrigation"
+        },
+        {
+          "id": "fire-protection",
+          "label": "Fire Protection"
+        },
+        {
+          "id": "chemical-industry",
+          "label": "Chemical Industry"
+        },
+        {
+          "id": "district-hvac",
+          "label": "District HVAC"
+        },
+        {
+          "id": "infrastructure",
+          "label": "Infrastructure"
+        }
+      ],
+      "projects": [
+        {
+          "id": "project-1",
+          "country": "Türkmenistan",
+          "year": "2022",
+          "category": "Aviation & Military Defense",
+          "description": "Ashgabat Military Airport Aircraft Hangars Fire Pumping Station",
+          "sectorId": "fire-protection",
+          "hover": {
+            "title": "Pump Model & Specification",
+            "model": "SCM & SPS Series NFPA 20 Compliant Diesel + Electric Fire Sets",
+            "summary": "Engineered and supplied redundant diesel and electric driven SEMPA NFPA 20 compliant fire pump skids protecting critical aircraft hangar infrastructure at Ashgabat Military Airport.",
+            "specification": "2,500 GPM @ 14 Bar · Dual-Battery Fully Automated PLC Fire Control System"
+          },
+          "href": "/news"
+        },
+        {
+          "id": "project-2",
+          "country": "Russia",
+          "year": "2021 - 2023",
+          "category": "District Heating & Municipal Utilities",
+          "description": "Russian Federation District Heating (HVAC) & Industrial Dewatering",
+          "sectorId": "district-hvac",
+          "hover": {
+            "title": "Pump Model & Specification",
+            "model": "SCM & SPS Series NFPA 20 Compliant Diesel + Electric Fire Sets",
+            "summary": "Engineered and supplied redundant diesel and electric driven SEMPA NFPA 20 compliant fire pump skids protecting critical aircraft hangar infrastructure at Ashgabat Military Airport.",
+            "specification": "2,500 GPM @ 14 Bar · Dual-Battery Fully Automated PLC Fire Control System"
+          },
+          "href": "/news"
+        },
+        {
+          "id": "project-3",
+          "country": "Azerbaijan",
+          "year": "2022",
+          "category": "Municipal Infrastructure & Potable Water",
+          "description": "Azerbaijan Shusha & Karabakh Regional Water Transmission Network",
+          "sectorId": "infrastructure",
+          "hover": {
+            "title": "Pump Model & Specification",
+            "model": "SCM & SPS Series NFPA 20 Compliant Diesel + Electric Fire Sets",
+            "summary": "Engineered and supplied redundant diesel and electric driven SEMPA NFPA 20 compliant fire pump skids protecting critical aircraft hangar infrastructure at Ashgabat Military Airport.",
+            "specification": "2,500 GPM @ 14 Bar · Dual-Battery Fully Automated PLC Fire Control System"
+          },
+          "href": "/news"
+        }
+      ],
+      "button": {
+        "text": "View All"
+      },
+      "images": {
+        "projectImages": {
+          "project-1": "/global/sector-img.jpg",
+          "project-2": "/global/sector-img.jpg",
+          "project-3": "/global/sector-img.jpg"
+        },
+        "searchIcon": "/global/search.png",
+        "filterIcon": "/global/filter.png"
+      }
+    },
+    "partnership_logistics": {
+      "heading": {
+        "title": "Global & Partnership Logistics"
+      },
+      "blocks": [
+        {
+          "id": "distribution",
+          "title": "Sempa Global Partnership & Authorized Distribution Network",
+          "description": "Under the Sempa Global Partnership System (SGPS) established since 1972, we collaborate with technically trained regional distributors and service partners across all continents."
+        },
+        {
+          "id": "logistics",
+          "title": "International Logistics Corridors & Expedited Shipping",
+          "description": "Our 132,000 m² mega complex in Konya 4th Industrial Zone connects directly with Turkish maritime ports, rail corridors, and air cargo terminals. All shipments comply with international seaworthy ISPM-15 crating."
+        },
+        {
+          "id": "metallurgy",
+          "title": "Tailored Metallurgy & Regional Standard Compliance",
+          "description": "To meet differing regional fluid chemistry, temperatures, and statutory regulations, we cast ductile iron, tin bronze, duplex (1.4462), and super duplex stainless alloys directly in our proprietary foundry."
+        }
+      ],
+      "certificateText": "View ISPM Certificate",
+      "images": {
+        "hero": "/global/global-partnership.webp",
+        "certificatePreview": "/global/document.png"
+      },
+      "files": {
+        "certificate": ""
+      }
+    },
+    "export_corridors": {
+      "heading": {
+        "label": "STRATEGIC EXPORT CORRIDORS",
+        "title": "Direct Intermodal Connectivity from Konya HQ to Global Ports"
+      },
+      "cards": [
+        {
+          "id": "sea",
+          "title": "Mersin & İzmir Deniz Limanları",
+          "description": "Weekly scheduled container and bulk cargo ship services from the Mediterranean and Aegean routes via the Suez Canal and the Strait of Gibraltar to ports in the Americas, the Gulf, Asia, and Africa."
+        },
+        {
+          "id": "road",
+          "title": "Europe & the Balkans Road",
+          "description": "Direct door-to-door delivery to Germany, Italy, Austria, and all Central European countries in 3-7 days via the Kapıkule, Hamzabeyli, and Pendik/Çeşme Ro-Ro routes."
+        },
+        {
+          "id": "air",
+          "title": "48-Hour Express Air Cargo Service",
+          "description": "A protocol for shipping original spare parts and emergency hydraulic equipment from the Istanbul and Konya airports to locations worldwide within 48 hours for critical industrial facilities."
+        }
+      ],
+      "images": {
+        "background": "/global/global-cta.webp",
+        "icons": {
+          "sea": "/global/pin.png",
+          "road": "/global/truck.png",
+          "air": "/global/plane.png"
+        }
+      }
+    },
+    "global_presence": {},
+    "export_inquiry": {
+      "heading": {
+        "label": "GLOBAL PARTNERSHIP DESK",
+        "title": "International Distribution & Export Inquiries",
+        "description": "Submit your inquiry to become an authorized SEMPA distributor in your country, request tailored technical tender assistance, or receive formal export quotations. Our export division responds within 24 hours."
+      },
+      "contactTitle": "Contact Information",
+      "fields": {
+        "companyName": "Company Name",
+        "countryCity": "Country / City",
+        "contactPerson": "Contact Person Full Name",
+        "businessEmail": "Business Email",
+        "phone": "Phone / WhatsApp",
+        "inquiryType": "Inquiry Type",
+        "projectSpecifications": "Project & Pump Specifications (Flow, Head, Fluid, Qty)"
+      },
+      "submission": {
+        "privacyText": "I have read and agree to the Privacy Policy.",
+        "buttonText": "Send",
+        "inactiveText": "Form submission is not connected yet; your inquiry has not been sent.",
+        "sendingMessage": "Sending…",
+        "successMessage": "Your inquiry has been received. Our global team will contact you.",
+        "errorMessage": "Your inquiry could not be submitted. Please try again.",
+        "requiredMessage": "Please complete the required fields and accept the privacy notice."
+      }
+    }
+  },
+  "tr": {
+    "hero": {
+      "heading": {
+        "title": "Küresel İhracat ve Dağıtım Ağı",
+        "description": "1972’den bu yana kendi dökümhanemiz ve hidrolik mühendisliği birikimimizden güç alan SEMPA, 1997’de ABD’ye gerçekleştirdiği ilk ihracattan bugün dünya genelinde 100+ ülkeye uzanan yolculuğunda; belediye su sistemleri, ağır sanayi, tarımsal sulama ve NFPA 20 yangın koruması için ağır hizmet tipi pompa çözümleri sunuyor."
+      },
+      "badge": "5 KITADA 100+ ÜLKE",
+      "statistics": [
+        {
+          "id": "destinations",
+          "title": "İhracat Ülkeleri",
+          "description": "5 kıtada etkin varlık",
+          "value": "100+"
+        },
+        {
+          "id": "leader",
+          "value": "1.",
+          "title": "2023 İhracat Lideri",
+          "description": "ISIB sıralamasında Pompa ve Aksamları kategorisinde 1."
+        },
+        {
+          "id": "continents",
+          "value": "5",
+          "title": "Faaliyet Gösterilen Kıtalar",
+          "description": "Avrupa, Asya, Afrika, Amerika, Okyanusya"
+        }
+      ],
+      "images": {
+        "background": "/global/global-hero.webp",
+        "badgeIcon": "/global/hero-icon.png",
+        "statisticIcons": {
+          "destinations": "/global/europe.png",
+          "leader": "/global/isib.png",
+          "continents": "/global/europe.png"
+        }
+      }
+    },
+    "case_studies": {
+      "heading": {
+        "title": "Uluslararası Projeler"
+      },
+      "searchPlaceholder": "Ülke, sektör, sertifika ara...",
+      "filterTitle": "Sektöre Göre Filtrele",
+      "allSectors": "Tüm Sektörler",
+      "sectors": [
+        {
+          "id": "irrigation",
+          "label": "Sulama"
+        },
+        {
+          "id": "fire-protection",
+          "label": "Yangın Koruma"
+        },
+        {
+          "id": "chemical-industry",
+          "label": "Kimya Endüstrisi"
+        },
+        {
+          "id": "district-hvac",
+          "label": "Bölgesel Isıtma ve HVAC"
+        },
+        {
+          "id": "infrastructure",
+          "label": "Altyapı"
+        }
+      ],
+      "projects": [
+        {
+          "id": "project-1",
+          "country": "Türkmenistan",
+          "year": "2022",
+          "category": "Havacılık ve Askerî Savunma",
+          "description": "Aşkabat Askerî Havalimanı Uçak Hangarları Yangın Pompa İstasyonu",
+          "sectorId": "fire-protection",
+          "hover": {
+            "title": "Pompa Modeli ve Teknik Özellikler",
+            "model": "SCM ve SPS Serisi NFPA 20 Uyumlu Dizel ve Elektrikli Yangın Setleri",
+            "summary": "Aşkabat Askerî Havalimanı’ndaki kritik uçak hangarı altyapısını korumak için NFPA 20 uyumlu, yedekli dizel ve elektrik tahrikli SEMPA yangın pompası setleri tasarlandı ve tedarik edildi.",
+            "specification": "2,500 GPM @ 14 Bar · Çift Akülü Tam Otomatik PLC Yangın Kontrol Sistemi"
+          },
+          "href": "/news"
+        },
+        {
+          "id": "project-2",
+          "country": "Rusya",
+          "year": "2021 - 2023",
+          "category": "Bölgesel Isıtma ve Belediye Hizmetleri",
+          "description": "Rusya Federasyonu Bölgesel Isıtma (HVAC) ve Endüstriyel Drenaj",
+          "sectorId": "district-hvac",
+          "hover": {
+            "title": "Pompa Modeli ve Teknik Özellikler",
+            "model": "SCM ve SPS Serisi NFPA 20 Uyumlu Dizel ve Elektrikli Yangın Setleri",
+            "summary": "Aşkabat Askerî Havalimanı’ndaki kritik uçak hangarı altyapısını korumak için NFPA 20 uyumlu, yedekli dizel ve elektrik tahrikli SEMPA yangın pompası setleri tasarlandı ve tedarik edildi.",
+            "specification": "2,500 GPM @ 14 Bar · Çift Akülü Tam Otomatik PLC Yangın Kontrol Sistemi"
+          },
+          "href": "/news"
+        },
+        {
+          "id": "project-3",
+          "country": "Azerbaycan",
+          "year": "2022",
+          "category": "Belediye Altyapısı ve İçme Suyu",
+          "description": "Azerbaycan Şuşa ve Karabağ Bölgesel Su İletim Şebekesi",
+          "sectorId": "infrastructure",
+          "hover": {
+            "title": "Pompa Modeli ve Teknik Özellikler",
+            "model": "SCM ve SPS Serisi NFPA 20 Uyumlu Dizel ve Elektrikli Yangın Setleri",
+            "summary": "Aşkabat Askerî Havalimanı’ndaki kritik uçak hangarı altyapısını korumak için NFPA 20 uyumlu, yedekli dizel ve elektrik tahrikli SEMPA yangın pompası setleri tasarlandı ve tedarik edildi.",
+            "specification": "2,500 GPM @ 14 Bar · Çift Akülü Tam Otomatik PLC Yangın Kontrol Sistemi"
+          },
+          "href": "/news"
+        }
+      ],
+      "button": {
+        "text": "Tümünü Görüntüle"
+      },
+      "images": {
+        "projectImages": {
+          "project-1": "/global/sector-img.jpg",
+          "project-2": "/global/sector-img.jpg",
+          "project-3": "/global/sector-img.jpg"
+        },
+        "searchIcon": "/global/search.png",
+        "filterIcon": "/global/filter.png"
+      }
+    },
+    "partnership_logistics": {
+      "heading": {
+        "title": "Küresel İş Ortaklığı ve Lojistik"
+      },
+      "blocks": [
+        {
+          "id": "distribution",
+          "title": "Sempa Küresel İş Ortaklığı ve Yetkili Dağıtım Ağı",
+          "description": "1972’den bu yana geliştirilen Sempa Küresel İş Ortaklığı Sistemi (SGPS) kapsamında, tüm kıtalarda teknik eğitimli bölgesel distribütörler ve servis ortaklarıyla çalışıyoruz."
+        },
+        {
+          "id": "logistics",
+          "title": "Uluslararası Lojistik Koridorları ve Hızlı Sevkiyat",
+          "description": "Konya 4. Organize Sanayi Bölgesi’ndeki 132,000 m² büyüklüğündeki tesisimiz, Türkiye’nin deniz limanlarına, demir yolu koridorlarına ve hava kargo terminallerine doğrudan bağlanır. Tüm sevkiyatlar, deniz taşımacılığına uygun ISPM-15 sandıklama kurallarına göre hazırlanır."
+        },
+        {
+          "id": "metallurgy",
+          "title": "İhtiyaca Özel Metalürji ve Bölgesel Standartlara Uyum",
+          "description": "Bölgelere göre değişen akışkan kimyası, sıcaklıklar ve yasal gereklilikleri karşılamak için sfero dökme demir, kalay bronzu, dubleks (1.4462) ve süper dubleks paslanmaz alaşımları kendi dökümhanemizde döküyoruz."
+        }
+      ],
+      "certificateText": "ISPM Sertifikasını Gör",
+      "images": {
+        "hero": "/global/global-partnership.webp",
+        "certificatePreview": "/global/document.png"
+      },
+      "files": {
+        "certificate": ""
+      }
+    },
+    "export_corridors": {
+      "heading": {
+        "label": "STRATEJİK İHRACAT GÜZERGÂHLARI",
+        "title": "Konya Merkezinden Küresel Limanlara Doğrudan İntermodal Bağlantı"
+      },
+      "cards": [
+        {
+          "id": "sea",
+          "title": "Mersin ve İzmir Deniz Limanları",
+          "description": "Akdeniz ve Ege güzergâhlarından Süveyş Kanalı ve Cebelitarık Boğazı üzerinden Amerika, Körfez, Asya ve Afrika limanlarına haftalık tarifeli konteyner ve dökme yük gemisi seferleri."
+        },
+        {
+          "id": "road",
+          "title": "Avrupa ve Balkanlar Kara Yolu",
+          "description": "Kapıkule, Hamzabeyli ve Pendik/Çeşme Ro-Ro güzergâhlarıyla Almanya, İtalya, Avusturya ve tüm Orta Avrupa ülkelerine 3-7 günde doğrudan kapıdan kapıya teslimat."
+        },
+        {
+          "id": "air",
+          "title": "48 Saatte Ekspres Hava Kargo",
+          "description": "Kritik endüstriyel tesisler için orijinal yedek parça ve acil hidrolik ekipmanların İstanbul ve Konya havalimanlarından dünyanın farklı noktalarına 48 saat içinde gönderilmesine yönelik sevkiyat protokolü."
+        }
+      ],
+      "images": {
+        "background": "/global/global-cta.webp",
+        "icons": {
+          "sea": "/global/pin.png",
+          "road": "/global/truck.png",
+          "air": "/global/plane.png"
+        }
+      }
+    },
+    "global_presence": {},
+    "export_inquiry": {
+      "heading": {
+        "label": "KÜRESEL İŞ ORTAKLIĞI MASASI",
+        "title": "Uluslararası Distribütörlük ve İhracat Talepleri",
+        "description": "Ülkenizde yetkili SEMPA distribütörü olmak, ihaleler için özel teknik destek almak veya resmî ihracat teklifi istemek için talebinizi iletin. İhracat birimimiz 24 saat içinde yanıt verir."
+      },
+      "contactTitle": "İletişim Bilgileri",
+      "fields": {
+        "companyName": "Şirket Adı",
+        "countryCity": "Ülke / Şehir",
+        "contactPerson": "Yetkili Kişinin Adı Soyadı",
+        "businessEmail": "Kurumsal E-posta",
+        "phone": "Telefon / WhatsApp",
+        "inquiryType": "Talep Türü",
+        "projectSpecifications": "Proje ve Pompa Özellikleri (Debi, Basma Yüksekliği, Akışkan, Adet)"
+      },
+      "submission": {
+        "privacyText": "Gizlilik Politikası’nı okudum ve kabul ediyorum.",
+        "buttonText": "Gönder",
+        "inactiveText": "Form gönderimi henüz bağlanmadı; talebiniz gönderilmedi.",
+        "sendingMessage": "Gönderiliyor…",
+        "successMessage": "Talebiniz alındı. Küresel iş ortaklığı ekibimiz sizinle iletişime geçecek.",
+        "errorMessage": "Talebiniz gönderilemedi. Lütfen tekrar deneyin.",
+        "requiredMessage": "Lütfen zorunlu alanları doldurun ve gizlilik onayını verin."
+      }
+    }
+  },
+  "es": {
+    "hero": {
+      "heading": {
+        "title": "Red global de exportación y distribución",
+        "description": "Con la experiencia de nuestra propia fundición e ingeniería hidráulica desde 1972, y tras nuestra primera exportación a Estados Unidos en 1997, SEMPA suministra soluciones de bombeo de servicio pesado para agua municipal, industria pesada, riego agrícola y protección contra incendios NFPA 20 en 100+ países de todo el mundo."
+      },
+      "badge": "100+ PAÍSES EN 5 CONTINENTES",
+      "statistics": [
+        {
+          "id": "destinations",
+          "title": "Destinos de exportación",
+          "description": "Presencia activa en 5 continentes",
+          "value": "100+"
+        },
+        {
+          "id": "leader",
+          "value": "1.",
+          "title": "Líder de exportación 2023",
+          "description": "Primer puesto de ISIB en Bombas y Componentes"
+        },
+        {
+          "id": "continents",
+          "value": "5",
+          "title": "Continentes atendidos",
+          "description": "Europa, Asia, África, América y Oceanía"
+        }
+      ],
+      "images": {
+        "background": "/global/global-hero.webp",
+        "badgeIcon": "/global/hero-icon.png",
+        "statisticIcons": {
+          "destinations": "/global/europe.png",
+          "leader": "/global/isib.png",
+          "continents": "/global/europe.png"
+        }
+      }
+    },
+    "case_studies": {
+      "heading": {
+        "title": "Proyectos internacionales"
+      },
+      "searchPlaceholder": "Buscar países, sectores, certificados...",
+      "filterTitle": "Filtrar por sector",
+      "allSectors": "Todos los sectores",
+      "sectors": [
+        {
+          "id": "irrigation",
+          "label": "Riego"
+        },
+        {
+          "id": "fire-protection",
+          "label": "Protección contra incendios"
+        },
+        {
+          "id": "chemical-industry",
+          "label": "Industria química"
+        },
+        {
+          "id": "district-hvac",
+          "label": "Climatización y calefacción urbana"
+        },
+        {
+          "id": "infrastructure",
+          "label": "Infraestructura"
+        }
+      ],
+      "projects": [
+        {
+          "id": "project-1",
+          "country": "Turkmenistán",
+          "year": "2022",
+          "category": "Aviación y defensa militar",
+          "description": "Estación de bombeo contra incendios para hangares del Aeropuerto Militar de Asjabad",
+          "sectorId": "fire-protection",
+          "hover": {
+            "title": "Modelo de bomba y especificaciones",
+            "model": "Equipos contra incendios diésel y eléctricos de las series SCM y SPS conformes con NFPA 20",
+            "summary": "Diseño y suministro de grupos redundantes de bombas contra incendios SEMPA, diésel y eléctricos, conformes con NFPA 20 para proteger la infraestructura crítica de los hangares del Aeropuerto Militar de Asjabad.",
+            "specification": "2,500 GPM @ 14 Bar · Sistema de control contra incendios por PLC totalmente automático con doble batería"
+          },
+          "href": "/news"
+        },
+        {
+          "id": "project-2",
+          "country": "Rusia",
+          "year": "2021 - 2023",
+          "category": "Calefacción urbana y servicios municipales",
+          "description": "Calefacción urbana (HVAC) y achique industrial en la Federación de Rusia",
+          "sectorId": "district-hvac",
+          "hover": {
+            "title": "Modelo de bomba y especificaciones",
+            "model": "Equipos contra incendios diésel y eléctricos de las series SCM y SPS conformes con NFPA 20",
+            "summary": "Diseño y suministro de grupos redundantes de bombas contra incendios SEMPA, diésel y eléctricos, conformes con NFPA 20 para proteger la infraestructura crítica de los hangares del Aeropuerto Militar de Asjabad.",
+            "specification": "2,500 GPM @ 14 Bar · Sistema de control contra incendios por PLC totalmente automático con doble batería"
+          },
+          "href": "/news"
+        },
+        {
+          "id": "project-3",
+          "country": "Azerbaiyán",
+          "year": "2022",
+          "category": "Infraestructura municipal y agua potable",
+          "description": "Red regional de conducción de agua de Shusha y Karabaj, Azerbaiyán",
+          "sectorId": "infrastructure",
+          "hover": {
+            "title": "Modelo de bomba y especificaciones",
+            "model": "Equipos contra incendios diésel y eléctricos de las series SCM y SPS conformes con NFPA 20",
+            "summary": "Diseño y suministro de grupos redundantes de bombas contra incendios SEMPA, diésel y eléctricos, conformes con NFPA 20 para proteger la infraestructura crítica de los hangares del Aeropuerto Militar de Asjabad.",
+            "specification": "2,500 GPM @ 14 Bar · Sistema de control contra incendios por PLC totalmente automático con doble batería"
+          },
+          "href": "/news"
+        }
+      ],
+      "button": {
+        "text": "Ver todo"
+      },
+      "images": {
+        "projectImages": {
+          "project-1": "/global/sector-img.jpg",
+          "project-2": "/global/sector-img.jpg",
+          "project-3": "/global/sector-img.jpg"
+        },
+        "searchIcon": "/global/search.png",
+        "filterIcon": "/global/filter.png"
+      }
+    },
+    "partnership_logistics": {
+      "heading": {
+        "title": "Alianzas globales y logística"
+      },
+      "blocks": [
+        {
+          "id": "distribution",
+          "title": "Alianzas globales y red de distribución autorizada de Sempa",
+          "description": "En el marco del Sistema Global de Alianzas de Sempa (SGPS), establecido desde 1972, colaboramos con distribuidores regionales y socios de servicio con formación técnica en todos los continentes."
+        },
+        {
+          "id": "logistics",
+          "title": "Corredores logísticos internacionales y envíos urgentes",
+          "description": "Nuestro complejo de 132,000 m² en la 4.ª Zona Industrial de Konya conecta directamente con puertos marítimos, corredores ferroviarios y terminales de carga aérea de Turquía. Todos los envíos utilizan embalajes marítimos conformes con ISPM-15."
+        },
+        {
+          "id": "metallurgy",
+          "title": "Metalurgia a medida y cumplimiento de normas regionales",
+          "description": "Para responder a las distintas composiciones químicas de los fluidos, temperaturas y normativas regionales, fundimos hierro dúctil, bronce al estaño, dúplex (1.4462) y aleaciones inoxidables superdúplex en nuestra propia fundición."
+        }
+      ],
+      "certificateText": "Ver certificado ISPM",
+      "images": {
+        "hero": "/global/global-partnership.webp",
+        "certificatePreview": "/global/document.png"
+      },
+      "files": {
+        "certificate": ""
+      }
+    },
+    "export_corridors": {
+      "heading": {
+        "label": "CORREDORES ESTRATÉGICOS DE EXPORTACIÓN",
+        "title": "Conexión intermodal directa desde Konya a puertos de todo el mundo"
+      },
+      "cards": [
+        {
+          "id": "sea",
+          "title": "Puertos marítimos de Mersin e İzmir",
+          "description": "Servicios semanales de portacontenedores y buques de carga a granel desde el Mediterráneo y el Egeo, a través del canal de Suez y el estrecho de Gibraltar, hacia puertos de América, el Golfo, Asia y África."
+        },
+        {
+          "id": "road",
+          "title": "Transporte por carretera a Europa y los Balcanes",
+          "description": "Entrega directa puerta a puerta en Alemania, Italia, Austria y toda Europa Central en 3-7 días mediante las rutas de Kapıkule, Hamzabeyli y los servicios Ro-Ro de Pendik/Çeşme."
+        },
+        {
+          "id": "air",
+          "title": "Carga aérea exprés en 48 horas",
+          "description": "Protocolo de envío de repuestos originales y equipos hidráulicos de emergencia desde los aeropuertos de Estambul y Konya a destinos de todo el mundo en 48 horas para instalaciones industriales críticas."
+        }
+      ],
+      "images": {
+        "background": "/global/global-cta.webp",
+        "icons": {
+          "sea": "/global/pin.png",
+          "road": "/global/truck.png",
+          "air": "/global/plane.png"
+        }
+      }
+    },
+    "global_presence": {},
+    "export_inquiry": {
+      "heading": {
+        "label": "OFICINA DE ALIANZAS GLOBALES",
+        "title": "Consultas sobre distribución internacional y exportación",
+        "description": "Envíe su consulta para convertirse en distribuidor autorizado de SEMPA en su país, solicitar asistencia técnica para licitaciones o recibir cotizaciones formales de exportación. Nuestro departamento de exportación responde en un plazo de 24 horas."
+      },
+      "contactTitle": "Información de contacto",
+      "fields": {
+        "companyName": "Nombre de la empresa",
+        "countryCity": "País / Ciudad",
+        "contactPerson": "Nombre completo de la persona de contacto",
+        "businessEmail": "Correo electrónico empresarial",
+        "phone": "Teléfono / WhatsApp",
+        "inquiryType": "Tipo de consulta",
+        "projectSpecifications": "Especificaciones del proyecto y la bomba (caudal, altura, fluido, cantidad)"
+      },
+      "submission": {
+        "privacyText": "He leído y acepto la Política de privacidad.",
+        "buttonText": "Enviar",
+        "inactiveText": "El envío del formulario aún no está conectado; su consulta no se ha enviado.",
+        "sendingMessage": "Enviando…",
+        "successMessage": "Hemos recibido su consulta. Nuestro equipo global se pondrá en contacto con usted.",
+        "errorMessage": "No se pudo enviar su consulta. Inténtelo de nuevo.",
+        "requiredMessage": "Complete los campos obligatorios y acepte el aviso de privacidad."
+      }
+    }
+  },
+  "ru": {
+    "hero": {
+      "heading": {
+        "title": "Глобальная сеть экспорта и дистрибуции",
+        "description": "Опираясь на собственное литейное производство и опыт гидравлического проектирования с 1972 года, SEMPA прошла путь от первой экспортной поставки в США в 1997 году до поставок в 100+ стран мира. Мы предлагаем насосы для тяжёлых условий эксплуатации в коммунальном водоснабжении, тяжёлой промышленности, сельскохозяйственном орошении и системах пожаротушения по NFPA 20."
+      },
+      "badge": "100+ СТРАН НА 5 КОНТИНЕНТАХ",
+      "statistics": [
+        {
+          "id": "destinations",
+          "title": "Экспортные направления",
+          "description": "Активное присутствие на 5 континентах",
+          "value": "100+"
+        },
+        {
+          "id": "leader",
+          "value": "1.",
+          "title": "Лидер экспорта 2023",
+          "description": "Первое место в категории «Насосы и компоненты» по версии ISIB"
+        },
+        {
+          "id": "continents",
+          "value": "5",
+          "title": "Охват континентов",
+          "description": "Европа, Азия, Африка, Америка, Океания"
+        }
+      ],
+      "images": {
+        "background": "/global/global-hero.webp",
+        "badgeIcon": "/global/hero-icon.png",
+        "statisticIcons": {
+          "destinations": "/global/europe.png",
+          "leader": "/global/isib.png",
+          "continents": "/global/europe.png"
+        }
+      }
+    },
+    "case_studies": {
+      "heading": {
+        "title": "Международные проекты"
+      },
+      "searchPlaceholder": "Поиск стран, отраслей, сертификатов...",
+      "filterTitle": "Фильтр по отрасли",
+      "allSectors": "Все отрасли",
+      "sectors": [
+        {
+          "id": "irrigation",
+          "label": "Орошение"
+        },
+        {
+          "id": "fire-protection",
+          "label": "Противопожарная защита"
+        },
+        {
+          "id": "chemical-industry",
+          "label": "Химическая промышленность"
+        },
+        {
+          "id": "district-hvac",
+          "label": "Централизованное теплоснабжение и ОВК"
+        },
+        {
+          "id": "infrastructure",
+          "label": "Инфраструктура"
+        }
+      ],
+      "projects": [
+        {
+          "id": "project-1",
+          "country": "Туркменистан",
+          "year": "2022",
+          "category": "Авиация и военная оборона",
+          "description": "Насосная станция пожаротушения авиационных ангаров военного аэропорта Ашхабада",
+          "sectorId": "fire-protection",
+          "hover": {
+            "title": "Модель насоса и технические характеристики",
+            "model": "Дизельные и электрические пожарные установки серий SCM и SPS по NFPA 20",
+            "summary": "Разработаны и поставлены резервированные дизельные и электрические пожарные насосные установки SEMPA по NFPA 20 для защиты критически важной инфраструктуры авиационных ангаров военного аэропорта Ашхабада.",
+            "specification": "2,500 GPM @ 14 Bar · Полностью автоматическая система управления пожаротушением на ПЛК с двумя аккумуляторами"
+          },
+          "href": "/news"
+        },
+        {
+          "id": "project-2",
+          "country": "Россия",
+          "year": "2021 - 2023",
+          "category": "Централизованное теплоснабжение и коммунальные службы",
+          "description": "Централизованное теплоснабжение (ОВК) и промышленный водоотлив в Российской Федерации",
+          "sectorId": "district-hvac",
+          "hover": {
+            "title": "Модель насоса и технические характеристики",
+            "model": "Дизельные и электрические пожарные установки серий SCM и SPS по NFPA 20",
+            "summary": "Разработаны и поставлены резервированные дизельные и электрические пожарные насосные установки SEMPA по NFPA 20 для защиты критически важной инфраструктуры авиационных ангаров военного аэропорта Ашхабада.",
+            "specification": "2,500 GPM @ 14 Bar · Полностью автоматическая система управления пожаротушением на ПЛК с двумя аккумуляторами"
+          },
+          "href": "/news"
+        },
+        {
+          "id": "project-3",
+          "country": "Азербайджан",
+          "year": "2022",
+          "category": "Муниципальная инфраструктура и питьевое водоснабжение",
+          "description": "Региональная водопроводная сеть Шуши и Карабаха, Азербайджан",
+          "sectorId": "infrastructure",
+          "hover": {
+            "title": "Модель насоса и технические характеристики",
+            "model": "Дизельные и электрические пожарные установки серий SCM и SPS по NFPA 20",
+            "summary": "Разработаны и поставлены резервированные дизельные и электрические пожарные насосные установки SEMPA по NFPA 20 для защиты критически важной инфраструктуры авиационных ангаров военного аэропорта Ашхабада.",
+            "specification": "2,500 GPM @ 14 Bar · Полностью автоматическая система управления пожаротушением на ПЛК с двумя аккумуляторами"
+          },
+          "href": "/news"
+        }
+      ],
+      "button": {
+        "text": "Смотреть все"
+      },
+      "images": {
+        "projectImages": {
+          "project-1": "/global/sector-img.jpg",
+          "project-2": "/global/sector-img.jpg",
+          "project-3": "/global/sector-img.jpg"
+        },
+        "searchIcon": "/global/search.png",
+        "filterIcon": "/global/filter.png"
+      }
+    },
+    "partnership_logistics": {
+      "heading": {
+        "title": "Глобальное партнёрство и логистика"
+      },
+      "blocks": [
+        {
+          "id": "distribution",
+          "title": "Глобальное партнёрство и сеть авторизованных дистрибьюторов Sempa",
+          "description": "В рамках системы глобального партнёрства Sempa (SGPS), развиваемой с 1972 года, мы сотрудничаем с региональными дистрибьюторами и сервисными партнёрами с технической подготовкой на всех континентах."
+        },
+        {
+          "id": "logistics",
+          "title": "Международные логистические коридоры и ускоренная доставка",
+          "description": "Наш производственный комплекс площадью 132,000 м² в 4-й промышленной зоне Коньи напрямую связан с морскими портами, железнодорожными коридорами и грузовыми авиатерминалами Турции. Все поставки упаковываются в ящики для морской перевозки по стандарту ISPM-15."
+        },
+        {
+          "id": "metallurgy",
+          "title": "Металлургия под требования заказчика и соответствие региональным стандартам",
+          "description": "Для соответствия региональным особенностям химического состава жидкостей, температур и нормативных требований мы отливаем высокопрочный чугун, оловянную бронзу, дуплексные (1.4462) и супердуплексные нержавеющие сплавы на собственном литейном производстве."
+        }
+      ],
+      "certificateText": "Посмотреть сертификат ISPM",
+      "images": {
+        "hero": "/global/global-partnership.webp",
+        "certificatePreview": "/global/document.png"
+      },
+      "files": {
+        "certificate": ""
+      }
+    },
+    "export_corridors": {
+      "heading": {
+        "label": "СТРАТЕГИЧЕСКИЕ ЭКСПОРТНЫЕ МАРШРУТЫ",
+        "title": "Прямое интермодальное сообщение из Коньи с мировыми портами"
+      },
+      "cards": [
+        {
+          "id": "sea",
+          "title": "Морские порты Мерсина и Измира",
+          "description": "Еженедельные контейнерные и навалочные морские перевозки по средиземноморским и эгейским маршрутам через Суэцкий канал и Гибралтарский пролив в порты Америки, стран Залива, Азии и Африки."
+        },
+        {
+          "id": "road",
+          "title": "Автомобильные маршруты в Европу и на Балканы",
+          "description": "Прямая доставка от двери до двери в Германию, Италию, Австрию и все страны Центральной Европы за 3-7 дней через Капыкуле, Хамзабейли и паромные маршруты Ro-Ro Пендик/Чешме."
+        },
+        {
+          "id": "air",
+          "title": "Экспресс-авиадоставка за 48 часов",
+          "description": "Порядок отправки оригинальных запасных частей и аварийного гидравлического оборудования из аэропортов Стамбула и Коньи по всему миру в течение 48 часов для критически важных промышленных объектов."
+        }
+      ],
+      "images": {
+        "background": "/global/global-cta.webp",
+        "icons": {
+          "sea": "/global/pin.png",
+          "road": "/global/truck.png",
+          "air": "/global/plane.png"
+        }
+      }
+    },
+    "global_presence": {},
+    "export_inquiry": {
+      "heading": {
+        "label": "ОТДЕЛ ГЛОБАЛЬНОГО ПАРТНЁРСТВА",
+        "title": "Запросы по международной дистрибуции и экспорту",
+        "description": "Отправьте запрос, чтобы стать авторизованным дистрибьютором SEMPA в вашей стране, получить техническую поддержку по тендерам или официальное экспортное предложение. Наш экспортный отдел ответит в течение 24 часов."
+      },
+      "contactTitle": "Контактная информация",
+      "fields": {
+        "companyName": "Название компании",
+        "countryCity": "Страна / Город",
+        "contactPerson": "ФИО контактного лица",
+        "businessEmail": "Рабочая электронная почта",
+        "phone": "Телефон / WhatsApp",
+        "inquiryType": "Тип запроса",
+        "projectSpecifications": "Параметры проекта и насоса (расход, напор, жидкость, количество)"
+      },
+      "submission": {
+        "privacyText": "Я ознакомился с Политикой конфиденциальности и согласен с ней.",
+        "buttonText": "Отправить",
+        "inactiveText": "Отправка формы пока не подключена; ваш запрос не отправлен.",
+        "sendingMessage": "Отправка…",
+        "successMessage": "Ваш запрос получен. Наша международная команда свяжется с вами.",
+        "errorMessage": "Не удалось отправить запрос. Повторите попытку.",
+        "requiredMessage": "Заполните обязательные поля и подтвердите согласие с уведомлением о конфиденциальности."
+      }
+    }
+  }
+}

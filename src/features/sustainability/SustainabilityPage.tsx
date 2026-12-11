@@ -1,5 +1,8 @@
 "use client";
+import {usePageContentLayout} from "@/hooks/usePageContentLayout";
 
+import {useSustainability} from "./SustainabilityData";
+import {imCopyLines} from "@/lib/content/im-pump";
 import FactoryViewer from "@/components/sustainability/FactoryViewer";
 import {
   useEffect as useSustainabilityImpactCardstsx_Effect,
@@ -10,7 +13,7 @@ import {
   type PointerEvent as SustainabilityImpactCardstsx_PointerEvent,
 } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/routing/SiteLink";
 import NewsletterSubscription from "@/components/newsletter/NewsletterSubscription";
 import useRepeatingTitle from "@/components/ui/useRepeatingTitle";
 import useScrollReveal from "@/components/ui/useScrollReveal";
@@ -31,7 +34,8 @@ const impactIconArtwork: Record<
 };
 
 function ImpactIcon({ src }: { src: string }) {
-  const artwork = impactIconArtwork[src.split("/").pop()!]!;
+  const artwork = impactIconArtwork[src.split("/").pop()!];
+  if(!artwork)return <span data-impact-icon aria-hidden="true" className="relative block size-[calc(36*var(--sustain-unit))] shrink-0"><Image src={src} alt="" fill unoptimized sizes="96px" draggable={false} className="object-contain"/></span>;
   const [left, top, right, bottom] = artwork.bounds;
   const scale = 28 / Math.max(right - left, bottom - top);
   return (
@@ -59,77 +63,11 @@ function ImpactIcon({ src }: { src: string }) {
   );
 }
 
-const SustainabilityImpactCardstsx_impactCards = [
-  {
-    value: "1.296",
-    unit: "kWp (1.3 MW)",
-    title: "Rooftop Solar Plant Capacity",
-    heading: "Unbroken Green Manufacturing by Solar Power",
-    description:
-      "With solar panels spanning 10,000 m² of factory roof, we generate our own electricity and feed surplus clean energy into the city grid.",
-    icon: "/sustainability/sun.png",
-    position: "xl:left-0 xl:top-[14%]",
-  },
-  {
-    value: "35%+",
-    unit: "Energy Savings (IE4/IE5)",
-    title: "Eco-Design (ErP) Pump Savings",
-    heading: "High Hydraulic Yield in Every Drop, Zero Energy Waste",
-    description:
-      "Advanced hydraulic engineering and high-efficiency motors reduce energy consumption throughout the entire operational lifespan.",
-    icon: "/sustainability/water-drop.png",
-    position: "xl:left-1/2 xl:top-[4%] xl:-translate-x-1/2",
-  },
-  {
-    value: "1.774",
-    unit: "Ton / Year",
-    title: "Annual CO₂ Emissions Prevented",
-    heading: "A Measurable Carbon Shield for Cleaner Skies",
-    description:
-      "Through our renewable solar energy investment, 1,774 tons of CO₂ emissions are prevented annually, creating a cleaner environment for our community.",
-    icon: "/sustainability/leaf.png",
-    position: "xl:right-0 xl:top-[14%]",
-  },
-  {
-    value: "10.000",
-    unit: "m² Solar Panel",
-    title: "Photovoltaic Solar Roof Area",
-    heading: "Factory Roof Transformed into a Clean Energy Farm",
-    description:
-      "Our solar panels turn the factory roof into a productive clean energy source, powering manufacturing and supporting the local electricity grid.",
-    icon: "/sustainability/database.png",
-    position: "xl:left-0 xl:top-[60%]",
-  },
-  {
-    value: "%100",
-    unit: "Circular Metallurgy & Direct Regeneration",
-    title: "Zero Waste Foundry Metallurgy",
-    heading: "Recovered Raw Metals, Uncompromising Metallurgical Purity",
-    description:
-      "Metal resources are recovered and returned to our production cycle, reducing waste while preserving the metallurgical quality of every casting.",
-    icon: "/sustainability/medal.png",
-    position: "xl:bottom-0 xl:left-1/2 xl:-translate-x-1/2",
-  },
-  {
-    value: "~80.500",
-    unit: "Tree Equivalent / Year",
-    title: "Equivalent Forest Conservation",
-    heading: "A Forest-Sized Breath of Clean Air Every Year",
-    description:
-      "The annual carbon reduction of our solar plant delivers an environmental contribution equivalent to the carbon absorption of approximately 80,500 trees.",
-    icon: "/sustainability/tree.png",
-    position: "xl:right-0 xl:top-[60%]",
-  },
-];
-
-// Begin with the efficiency card on small screens, matching the supplied reference.
-// Desktop positions remain attached to each card rather than to its array index.
-const SustainabilityImpactCardstsx_slides = [
-  ...SustainabilityImpactCardstsx_impactCards.slice(1),
-  SustainabilityImpactCardstsx_impactCards[0],
-];
-
+const impactPositions=["xl:left-0 xl:top-[14%]","xl:left-1/2 xl:top-[4%] xl:-translate-x-1/2","xl:right-0 xl:top-[14%]","xl:left-0 xl:top-[60%]","xl:bottom-0 xl:left-1/2 xl:-translate-x-1/2","xl:right-0 xl:top-[60%]"];
 function SustainabilityImpactCardstsx_SustainabilityImpactCards() {
+  const {factory}=useSustainability();
+  const cards=factory.cards.map((card,index)=>({...card,position:impactPositions[index],icon:factory.images.icons[card.id as keyof typeof factory.images.icons]}));
+  const SustainabilityImpactCardstsx_slides=[...cards.slice(1),cards[0]];
   const trackId = useSustainabilityImpactCardstsx_Id();
   const trackRef = useSustainabilityImpactCardstsx_Ref<HTMLDivElement>(null);
   const [active, setActive] = useSustainabilityImpactCardstsx_State(0);
@@ -257,11 +195,12 @@ function SustainabilityImpactCardstsx_SustainabilityImpactCards() {
   }
   return (
     <div
+      id="sustainable-factory"
       data-impact-stage
       className="group/impact-stage relative -mx-5 mt-16 h-[480px] [--impact-card-width:min(86vw,480px)] sm:-mx-6 sm:h-[640px] xl:mx-0 xl:mt-6 xl:h-[calc(800*var(--sustain-unit))]"
     >
       <figure className="absolute top-[110px] left-1/2 aspect-square w-[min(100vw,620px)] -translate-x-1/2 xl:top-0 xl:w-[66.666667%] xl:max-w-none">
-        <FactoryViewer showInteractionHint={!compact} />
+        <FactoryViewer src={factory.models.factory} poster={factory.images.poster} hint={factory.hint} loadingText={factory.loadingText} errorText={factory.errorText} label={factory.mediaLabel} showInteractionHint={!compact} />
       </figure>
 
       <div
@@ -281,8 +220,9 @@ function SustainabilityImpactCardstsx_SustainabilityImpactCards() {
       >
         {SustainabilityImpactCardstsx_slides.map((card, index) => (
           <article
-            key={card.title}
+            key={card.id}
             data-impact-card
+            data-impact-layout={impactPositions.indexOf(card.position)}
             role={compact ? "group" : undefined}
             aria-roledescription={compact ? "slide" : undefined}
             aria-label={
@@ -322,7 +262,7 @@ function SustainabilityImpactCardstsx_SustainabilityImpactCards() {
       >
         {SustainabilityImpactCardstsx_slides.map((card, index) => (
           <button
-            key={card.title}
+            key={card.id}
             type="button"
             aria-label={`Show ${card.title}`}
             aria-pressed={active === index}
@@ -340,91 +280,11 @@ function SustainabilityImpactCardstsx_SustainabilityImpactCards() {
           {SustainabilityImpactCardstsx_slides[active].title}
         </span>
       </div>
-      <span data-impact-rotate-hint aria-hidden="true" className="pointer-events-none invisible whitespace-nowrap rounded-full border border-white/70 bg-white/50 px-3 py-1.5 text-[10px] text-[#0d5792] backdrop-blur-md group-has-[[data-model-ready=true]]/impact-stage:visible md:text-xs">360° · Drag to rotate</span>
+      <span data-impact-rotate-hint aria-hidden="true" className="pointer-events-none invisible whitespace-nowrap rounded-full border border-white/70 bg-white/50 px-3 py-1.5 text-[10px] text-[#0d5792] backdrop-blur-md group-has-[[data-model-ready=true]]/impact-stage:visible md:text-xs">{factory.hint}</span>
       </div>
     </div>
   );
 }
-
-const introduction =
-  "With our 2 mW rooftop solar plant, ISO 14001 environmental management, IE4/IE5 ecodesign hydraulic engineering, and SEMPA Academy, we power an energy-efficient future and a living planet.";
-
-const certifications = [
-  {
-    title: "ISO",
-    number: "14001:2015",
-    description: "Environmental Management System Certificate",
-    image: "/sustainability/ISO.png",
-  },
-  {
-    title: "ErP",
-    number: "2009/125/EC",
-    description: "Ecodesign Directive & MEI Minimum Efficiency Index",
-    image: "/sustainability/stars.png",
-  },
-  {
-    title: "ISO",
-    number: "50001:2018",
-    description: "Energy Management System Certificate",
-    image: "/sustainability/ISO.png",
-  },
-  {
-    title: "ISO",
-    number: "14064-1:2018",
-    description: "Corporate GHG (Carbon Footprint) Verification Statement",
-    image: "/sustainability/ISO.png",
-  },
-];
-
-const commitments = [
-  {
-    title: "2 mW Rooftop Solar Power Plant",
-    heading: "Factory Powered by the Sun, Clean Electricity for the Community",
-    description:
-      "Spanning 10,000 m² of plant roof, our 1.3 MW solar farm powers factory operations and feeds surplus renewable power to the Konya municipal grid, preventing 1,774 tons of CO₂ annually.",
-  },
-  {
-    title: "Carbon Footprint Audits & Science-Based Targets",
-    heading:
-      "What Cannot Be Measured Cannot Be Reduced: Transparent GHG Accounting",
-    description:
-      "Scope 1, Scope 2, and Scope 3 greenhouse gas inventories are independently audited in compliance with ISO 14064 standards, backed by rigorous reduction targets.",
-  },
-  {
-    title: "Green Pumps & EU ErP Eco-Design Directives",
-    heading:
-      "Exceeding European Benchmarks with MEI ≥ 0.70 Hydraulic Efficiency",
-    description:
-      "All centrifugal pump series conform to EU Ecodesign directives. CFD-optimized impellers transform every electrical watt into peak hydraulic performance with zero thermal waste.",
-  },
-  {
-    title: "Pump Retrofit & Energy Auditing Field Services",
-    heading: "Upgrade Legacy Pumps, Slash Operating Power by up to 35%",
-    description:
-      "Our field service teams combine on-site energy audits and industrial pump optimization, upgrading underperforming legacy pumps to modern high-efficiency SEMPA units.",
-  },
-  {
-    title: "Eco-Conscious Water & Wastewater Engineering",
-    heading:
-      "Every Drop Counts: Hydraulic Power for Water Recycling & Treatment",
-    description:
-      "Pumps support water recycling systems and municipal wastewater treatment, helping industrial operations protect water resources through responsible hydraulic engineering.",
-  },
-];
-
-const governanceStatements = [
-  "To ensure 100% compliance with honesty and ethical rules, the necessary documentation and management infrastructure have been established and put into operation. Relevant clauses have been included in the contracts we have made with our employees, customers, subcontractors, and suppliers.",
-  "Full compliance with laws and regulations is ensured, and flawless results are achieved in inspections conducted by the relevant ministries.",
-  "We have aligned our documentation system with anti-corruption and anti-bribery measures, fair competition, and antitrust legislation. Relevant clauses have been included in the contracts we have made with our customers and suppliers.",
-  "All our records are kept transparently and are provided to the relevant authorities upon request.",
-  "To improve product and production quality, ISO 9001 Quality Management System certification has been obtained and successfully maintained.",
-  "To enhance customer satisfaction, ISO 10002 Customer Satisfaction Management System certification has been obtained and is being successfully maintained.",
-  "ISO 45001 Occupational Health and Safety Management System standard requirements are adhered to for ensuring workplace health and safety.",
-  "Supply chain management is conducted in accordance with the requirements of the standards mentioned above.",
-  "To protect the environment and reduce climate change, ISO 14001 Environmental Management System standard requirements are followed.",
-  "We have started producing 1.3 megawatts of electrical energy as installed capacity by installing solar panels on the roof of our production center, covering approximately 10,000 square meters. Our investment not only meets our own needs but also contributes to Konya's electricity consumption. Thanks to the 1296 kWp rooftop PV (solar photovoltaic) system, a total of 1,774 CO₂ emissions will be prevented annually.",
-  "Carbon footprint calculation and goal-setting efforts have also begun.",
-];
 
 function SectionHeading({ children }: { children: React.ReactNode }) {
   return (
@@ -465,12 +325,18 @@ function CircularTitleWords({
 }
 
 export default function SustainabilityPage() {
+ usePageContentLayout("sustainability");
+
+  const {hero,esg,growth}=useSustainability();
+  const titleLines=imCopyLines(hero.heading.title,["Returning Clean What Nature","Gives: Zero Carbon, Endless Circularity"]);
+  const certifications=esg.certificates.map(certificate=>({...certificate,image:esg.images.icons[certificate.id as keyof typeof esg.images.icons]}));
+  const commitments=esg.commitments,governanceStatements=growth.statements;
   const circularTitle = useRepeatingTitle(3100);
   const pageRef = useScrollReveal(
     "[data-sustain-introduction], [data-impact-card], section[aria-labelledby='esg-title'] > h2, section[aria-labelledby='esg-title'] > p, section[aria-labelledby='esg-title'] article, section[aria-labelledby='governance-title'], [data-sustain-newsletter]",
   );
   return (
-    <main
+    <main data-content-page="sustainability"
       ref={pageRef}
       data-header-underlay
       className="-mt-[var(--site-header-height,97px)] relative isolate w-full overflow-x-clip bg-[linear-gradient(115deg,#e6f4ff_0%,#cce6ff_55%,#e9f5ff_100%)] font-[410] tracking-[-0.04em] text-[#27272a] [font-family:var(--font-sf-pro),Arial,sans-serif] [font-variation-settings:'wght'_410,'wdth'_125] [--sustain-unit:clamp(1px,0.0694444444vw,1.333333px)]"
@@ -491,13 +357,13 @@ export default function SustainabilityPage() {
                 href="/"
                 className="transition-colors hover:text-[#0d5792] focus-visible:outline-2 focus-visible:outline-[#005eff]"
               >
-                Home
+                {hero.breadcrumb.home}
               </Link>
             </li>
             <li aria-hidden="true">›</li>
-            <li>Corporate</li>
+            <li>{hero.breadcrumb.corporate}</li>
             <li aria-hidden="true">›</li>
-            <li aria-current="page">Sustainability</li>
+            <li aria-current="page">{hero.breadcrumb.current}</li>
           </ol>
         </nav>
 
@@ -505,16 +371,16 @@ export default function SustainabilityPage() {
           <header className="text-center">
             <h1
               ref={circularTitle}
-              aria-label="Returning Clean What Nature Gives: Zero Carbon, Endless Circularity"
+              aria-label={hero.heading.title}
               id="sustainability-title"
               className="relative mx-auto max-w-[290px] text-[clamp(30px,3.4722vw,66.6667px)] leading-none font-[410] tracking-[-0.04em] text-[#0d5792] sm:max-w-[640px] xl:max-w-[calc(1050*var(--sustain-unit))]"
             >
               <span aria-hidden="true">
-                <CircularTitleWords text="Returning Clean What Nature" />
+                <CircularTitleWords text={titleLines[0]} />
                 <br className="hidden sm:block" />{" "}
                 <CircularTitleWords
-                  text="Gives: Zero Carbon, Endless Circularity"
-                  offset={4}
+                  text={titleLines[1]??""}
+                  offset={titleLines[0].split(/\s+/).length}
                 />
               </span>
               <svg
@@ -595,7 +461,7 @@ export default function SustainabilityPage() {
               data-sustain-introduction
               className="mx-auto mt-14 max-w-[340px] text-[15px] leading-[1.12] sm:max-w-[640px] xl:mt-4 xl:max-w-[calc(870*var(--sustain-unit))] xl:leading-[1.2] 2xl:text-[calc(15*var(--sustain-unit))]"
             >
-              {introduction}
+              {hero.heading.description}
             </p>
           </header>
 
@@ -608,35 +474,30 @@ export default function SustainabilityPage() {
         >
           <SectionHeading>
             <span id="esg-title">
-              Environmental, Social &amp; Governance:
-              <br className="hidden sm:block" /> Our Three-Dimensional
-              Commitment
+              {imCopyLines(esg.heading.title,["Environmental, Social & Governance:","Our Three-Dimensional Commitment"]).map((line,index)=><span key={index} className="block">{line}</span>)}
             </span>
           </SectionHeading>
           <p className="mx-auto mt-4 max-w-[340px] text-center text-[15px] leading-[1.12] sm:max-w-[640px] xl:max-w-[calc(870*var(--sustain-unit))] xl:leading-[1.2] 2xl:text-[calc(15*var(--sustain-unit))]">
-            {introduction}
+            {esg.heading.description}
           </p>
 
           <div className="mt-20 xl:mt-[calc(40*var(--sustain-unit))] xl:rounded-[calc(30*var(--sustain-unit))] xl:bg-white xl:px-[calc(45*var(--sustain-unit))] xl:py-[calc(30*var(--sustain-unit))]">
             <div className="grid items-start gap-7 xl:grid-cols-[minmax(0,403fr)_minmax(0,674fr)] xl:gap-[calc(28*var(--sustain-unit))]">
               <div className="px-3 xl:px-0">
                 <p className="text-[calc(9*var(--sustain-unit))] leading-[1.12] text-[#0d5792]">
-                  CLIMATE ACTION · ISO 14001
+                  {esg.environment.badge}
                 </p>
                 <h3 className="mt-4 text-[calc(20*var(--sustain-unit))] leading-[1.07] font-[410]">
-                  Reverence for Nature, Net Zero Carbon, and Eco-Design
-                  Engineering
+                  {esg.environment.title}
                 </h3>
                 <p className="mt-5 text-[calc(12*var(--sustain-unit))] leading-[1.12]">
-                  SEMPA implements an end-to-end environmental doctrine
-                  minimizing carbon footprints from manufacturing lines to a
-                  30-year operational field lifespan.
+                  {esg.environment.description}
                 </p>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 xl:grid-cols-4 xl:gap-[calc(10*var(--sustain-unit))]">
                 {certifications.map((certificate) => (
                   <article
-                    key={certificate.number}
+                    key={certificate.id}
                     className="min-h-[120px] min-w-0 rounded-[calc(11*var(--sustain-unit))] border border-[#9eb7d0]/65 bg-white/30 p-[calc(16*var(--sustain-unit))] [overflow-wrap:anywhere] xl:min-h-[calc(145*var(--sustain-unit))]"
                   >
                     <div className="flex items-start justify-between gap-2">
@@ -666,7 +527,7 @@ export default function SustainabilityPage() {
             <div className="mt-[calc(62*var(--sustain-unit))] hidden gap-[calc(20*var(--sustain-unit))] xl:grid xl:grid-cols-3">
               {commitments.map((commitment) => (
                 <article
-                  key={commitment.title}
+                  key={commitment.id}
                   className="flex min-w-0 flex-col gap-[calc(22*var(--sustain-unit))] rounded-[calc(15*var(--sustain-unit))] bg-[#f7f7f7] px-[calc(22*var(--sustain-unit))] py-[calc(20*var(--sustain-unit))] transition-[background-color,box-shadow] duration-300 hover:bg-[#f1f7fc] hover:shadow-[0_8px_20px_#0d57920a] motion-reduce:transition-none xl:min-h-[calc(174*var(--sustain-unit))]"
                 >
                   <h3 className="text-[calc(15*var(--sustain-unit))] leading-[1.12] font-[540] [font-variation-settings:'wght'_540,'wdth'_125]">
@@ -692,11 +553,11 @@ export default function SustainabilityPage() {
             id="governance-title"
             className="text-[20px] leading-[1.15] font-[410] text-[#0d5792] 2xl:text-[calc(20*var(--sustain-unit))]"
           >
-            We are tirelessly working towards sustainable growth as Sempa!
+            {growth.heading.title}
           </h2>
           <ul className="mt-4 list-disc space-y-1 pl-5 text-[15px] leading-[1.12] 2xl:text-[calc(15*var(--sustain-unit))]">
-            {governanceStatements.map((statement) => (
-              <li key={statement}>{statement}</li>
+            {governanceStatements.map((statement,index) => (
+              <li key={index}>{statement}</li>
             ))}
           </ul>
         </section>

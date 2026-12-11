@@ -45,3 +45,30 @@ next-env.d.ts
 /0
 __pycache__/
 *.py[cod]
+
+# Runtime admin media uploads
+/.data/
+
+# Publish only active Home Hero 3D assets from public
+/public/**
+!/public/3d/
+!/public/3d/pumps/
+!/public/home/
+!/public/home/products/
+!/public/home/products/models/
+!/public/3d/pumps/ARS-UF.glb
+!/public/3d/pumps/ASL-600H.glb
+!/public/3d/pumps/DPT.glb
+!/public/3d/pumps/SCE.glb
+!/public/3d/pumps/SVDP-2.glb
+!/public/3d/pumps/TKF-2.glb
+!/public/3d/pumps/TKF-KE.glb
+!/public/home/products/models/sempa-sce.glb
+!/public/home/products/models/studyo.exr
+
+# Local workspace artifacts and production data snapshots
+/.task-backups/
+/output/
+/*.zip
+/data/**/backups/
+/data/**/before-verification.json

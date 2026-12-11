@@ -1,24 +1,7 @@
-import type { Metadata } from "next";
-import { readdir } from "node:fs/promises";
-import path from "node:path";
+import {cookies} from "next/headers";
+import {LANGUAGE_COOKIE,resolveSiteLocale} from "@/lib/site-language";
+import {readProductContent} from "@/lib/server/product-store";
+import {ProductDataProvider} from "@/features/products/ProductData";
 import PumpSeriesPage from "@/features/pump-series/pumpSeriesPage";
-
-export const metadata: Metadata = {
-  title: "Product Series | SEMPA",
-  description: "Explore SEMPA pump families and pumping solutions.",
-};
-
-export default async function Page() {
-  const files = await readdir(
-    path.join(process.cwd(), "public/pump-series"),
-  ).catch(() => [] as string[]);
-  const artwork = Object.fromEntries(
-    files
-      .filter((file) => /\.(webp|png|jpe?g|avif)$/i.test(file))
-      .map((file) => [
-        file.replace(/\.[^.]+$/, "").toLowerCase(),
-        `/pump-series/${file}`,
-      ]),
-  );
-  return <PumpSeriesPage artwork={artwork} />;
-}
+export const dynamic="force-dynamic";
+export default async function Page(){const locale=resolveSiteLocale(undefined,(await cookies()).get(LANGUAGE_COOKIE)?.value),value=await readProductContent(locale);return <ProductDataProvider value={value} locale={locale}><PumpSeriesPage/></ProductDataProvider>;}

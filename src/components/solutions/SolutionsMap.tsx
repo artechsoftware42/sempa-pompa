@@ -1,7 +1,11 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import Image from "next/image";
+import { useEffect, useId, useRef, useState, useMemo, useCallback, type KeyboardEvent } from "react";
+import {useVisualComponents} from "@/components/VisualComponentsData";
+import {useOptionalProductData} from "@/features/products/ProductData";
 import SolutionsSection, { SOLUTION_MAP_POINTS, type SolutionMapPoint } from "@/features/home/solutions/SolutionsSection";
+import {AnimatePresence,motion,useIsPresent,useReducedMotion} from "framer-motion";
 import useViewportVideo from "@/components/media/useViewportVideo";
 
 export type SolutionMapDefinition = {
@@ -79,32 +83,62 @@ function TabVideo({ src }: { src: string }) {
   </span>;
 }
 
-export default function SolutionsMap({ assetBase = "/pump-series", maps = DEFAULT_SOLUTION_MAPS, fullscreen = false }: {
+/** Fade only: camera/popup transforms remain owned by the existing scene. */
+function MapLayer({children,fullscreen}:{children:React.ReactNode;fullscreen:boolean}){
+ const present=useIsPresent(),reduced=useReducedMotion();
+ return <motion.div className={`col-start-1 row-start-1 min-w-0 ${fullscreen?'h-full':''}`} aria-hidden={!present} inert={!present}
+  initial={reduced?false:{opacity:0}} animate={{opacity:1}} exit={{opacity:0}}
+  transition={{duration:reduced?0:.65,ease:[.22,1,.36,1]}}>{children}</motion.div>;
+}
+
+export default function SolutionsMap({ assetBase = "/pump-series", maps: providedMaps, fullscreen = false }: {
   assetBase?: string;
   maps?: readonly SolutionMapDefinition[];
   fullscreen?: boolean;
 }) {
+  const content=useVisualComponents().solutions_map,products=useOptionalProductData();
+  const applications=products?.value.product_applications.applications;
+  const maps:readonly SolutionMapDefinition[]=useMemo(()=>providedMaps??content.entries.map(entry=>{const assets=content.images[entry.id];return {id:entry.id,label:applications?.find(app=>app.id===entry.applicationId)?.title??entry.label,image:assets.map,iconVideo:assets.tabIcon,points:entry.points.map(point=>({id:point.id,label:point.label,x:Number(point.x),y:Number(point.y),products:point.products.map(product=>({id:product.id,label:product.label,src:assets.points[point.id]?.[product.id]??'',alt:product.label}))}))};}),[providedMaps,content,applications]);
   const id = useId();
   const [selected, setSelected] = useState(maps[0]?.id);
   const active = maps.find(map => map.id === selected) ?? maps[0];
   const tabs = useRef<HTMLDivElement>(null);
-  const resolve = (file: string) => file.startsWith("/") ? file : `${assetBase}/${file}`;
+  const [pendingMap,setPendingMap]=useState<string|null>(null);
+  const request=useRef(0),prepared=useRef(new Map<string,Promise<void>>());
+  const resolve=useCallback((file:string)=>/^(https?:)?\//.test(file)?file:`${assetBase}/${file}`,[assetBase]);
+  const prepare=useCallback((file:string)=>{
+    const src=resolve(file),cached=prepared.current.get(src);if(cached)return cached;
+    const ready=new Promise<void>(done=>{
+      const image=new window.Image();let finished=false;
+      const finish=()=>{if(finished)return;finished=true;clearTimeout(timeout);image.onload=image.onerror=null;done();};
+      const timeout=window.setTimeout(finish,4000);
+      image.onload=()=>{void image.decode().catch(()=>{}).then(finish);};image.onerror=finish;image.src=src;
+      if(image.complete)void image.decode().catch(()=>{}).then(finish);
+    });prepared.current.set(src,ready);return ready;
+  },[resolve]);
+  useEffect(()=>()=>{request.current++;},[]);
+  const chooseMap=(nextId:string)=>{
+    const version=++request.current,next=maps.find(map=>map.id===nextId);if(!next)return;
+    if(next.id===active?.id){setPendingMap(null);return;}
+    setPendingMap(next.id);
+    void prepare(next.image).then(()=>{if(request.current!==version)return;setSelected(next.id);setPendingMap(null);});
+  };
   function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
-    const current = maps.findIndex(map => map.id === active?.id);
+    const current = maps.findIndex(map => map.id === (pendingMap??active?.id));
     const next = event.key === "ArrowRight" ? (current + 1) % maps.length : event.key === "ArrowLeft" ? (current - 1 + maps.length) % maps.length : event.key === "Home" ? 0 : event.key === "End" ? maps.length - 1 : null;
     if (next === null) return;
     event.preventDefault();
-    setSelected(maps[next].id);
+    chooseMap(maps[next].id);
     tabs.current?.querySelectorAll<HTMLButtonElement>("button")[next]?.focus();
   }
   if (!active) return null;
   return <div data-solutions-map data-map-id={active.id} className={`relative ${fullscreen ? "h-full" : ""}`}>
-    <div className={fullscreen ? "h-full" : undefined} id={`${id}-panel`} role="tabpanel" aria-labelledby={`${id}-${active.id}`}>
-      <SolutionsSection key={`${active.id}-${active.image}`} variant="catalog" assetBase={assetBase} mapImage={resolve(active.image)} mapPoints={active.points} waveMarkers fullscreen={fullscreen} mobileHome={fullscreen}/>
+    <div className={`grid ${fullscreen?"h-full":""}`} aria-busy={pendingMap!==null} id={`${id}-panel`} role="tabpanel" aria-labelledby={`${id}-${active.id}`}>
+      <AnimatePresence initial={false}><MapLayer key={`${active.id}-${active.image}`} fullscreen={fullscreen}><SolutionsSection variant="catalog" assetBase={assetBase} mapImage={resolve(active.image)} mapPoints={active.points} waveMarkers fullscreen={fullscreen} mobileHome={fullscreen}/></MapLayer></AnimatePresence>
     </div>
     <div ref={tabs} data-map-videos role="tablist" aria-label="Choose solution map" onKeyDown={onKeyDown} className={`absolute left-1/2 z-40 isolate flex [transform:translateZ(0)] [backface-visibility:hidden] -translate-x-1/2 gap-1.5 md:gap-2 lg:gap-3 ${fullscreen ? "bottom-6 md:bottom-8" : "bottom-[14%]"}`}>
-      {maps.map(map => <button key={map.id} id={`${id}-${map.id}`} type="button" role="tab" aria-label={map.label} aria-selected={map.id === active.id} aria-controls={`${id}-panel`} tabIndex={map.id === active.id ? 0 : -1} title={map.label} onClick={() => setSelected(map.id)} className="relative isolate block size-11 shrink-0 cursor-pointer [transform:translateZ(0)] [backface-visibility:hidden] overflow-hidden rounded-lg border border-white/90 bg-white shadow-[0_5px_14px_#0d579225] transition-shadow aria-selected:border-[#005eff] aria-selected:shadow-[0_0_0_2px_#005eff,0_5px_18px_#005eff35] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#005eff] md:size-14 lg:size-[clamp(56px,5.1vw,71px)] motion-reduce:transition-none">
-        <TabVideo src={resolve(map.iconVideo)}/>
+      {maps.map(map => <button key={map.id} id={`${id}-${map.id}`} type="button" role="tab" aria-label={map.label} aria-selected={map.id === active.id} aria-controls={`${id}-panel`} tabIndex={map.id === active.id ? 0 : -1} title={map.label} onPointerEnter={()=>{void prepare(map.image);}} onFocus={()=>{void prepare(map.image);}} aria-busy={pendingMap===map.id} onClick={() => chooseMap(map.id)} className="relative isolate block size-11 shrink-0 cursor-pointer [transform:translateZ(0)] [backface-visibility:hidden] overflow-hidden rounded-lg border border-white/90 bg-white shadow-[0_5px_14px_#0d579225] transition-shadow aria-selected:border-[#005eff] aria-selected:shadow-[0_0_0_2px_#005eff,0_5px_18px_#005eff35] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#005eff] md:size-14 lg:size-[clamp(56px,5.1vw,71px)] motion-reduce:transition-none">
+        {/\.(mp4|mov|webm)(?:[?#]|$)/i.test(map.iconVideo)?<TabVideo key={map.iconVideo} src={resolve(map.iconVideo)}/>:<Image src={resolve(map.iconVideo)} alt="" fill sizes="71px" className="size-full object-contain"/>}
       </button>)}
     </div>
   </div>;

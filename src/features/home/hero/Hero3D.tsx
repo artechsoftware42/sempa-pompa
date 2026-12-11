@@ -9,6 +9,7 @@ import {
   useState,
   useTransition,
 } from "react";
+import Image from "next/image";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useEnvironment, useGLTF, useProgress } from "@react-three/drei";
 import { gsap } from "@/lib/gsap";
@@ -310,18 +311,22 @@ function HeroLoadingProgress() {
 }
 
 function HeroStartupWarmup() {
-  const { gl, scene, camera } = useThree();
+  const { gl, scene, camera, invalidate } = useThree();
   const compiled = useRef(false);
   const frames = useRef(0);
   const signaled = useRef(false);
   useEffect(() => {
     let disposed = false;
-    // Prepare GPU programs while the lightweight startup screen is visible.
-    void gl.compileAsync(scene, camera).catch(() => {}).finally(() => {
-      if (!disposed) compiled.current = true;
-    });
-    return () => { disposed = true; delete document.documentElement.dataset.heroReady; delete document.documentElement.dataset.heroProgress; };
-  }, [gl, scene, camera]);
+    compiled.current=false;frames.current=0;signaled.current=false;
+    delete document.documentElement.dataset.heroReady;
+    delete document.documentElement.dataset.heroAssemblyProgress;
+    const prepared=()=>{if(!disposed){compiled.current=true;invalidate();}};
+    // Some drivers never resolve parallel shader compilation. The following
+    // real render frames can compile synchronously instead of deadlocking startup.
+    const fallback=window.setTimeout(prepared,1500);
+    void gl.compileAsync(scene,camera).catch(()=>{}).finally(prepared);
+    return()=>{disposed=true;clearTimeout(fallback);delete document.documentElement.dataset.heroReady;delete document.documentElement.dataset.heroProgress;delete document.documentElement.dataset.heroAssemblyProgress;};
+  }, [gl, scene, camera, invalidate]);
   useFrame(() => {
     if (signaled.current || !compiled.current) return;
     if (++frames.current < 2) return;
@@ -456,7 +461,14 @@ function ExplodableProduct({
   }, [isGroupedPump, introPlayedRef, transitionRole]);
 
   useEffect(() => {
-    onModelReady?.();
+    let secondFrame = 0;
+    const firstFrame = requestAnimationFrame(() => {
+      secondFrame = requestAnimationFrame(() => onModelReady?.());
+    });
+    return () => {
+      cancelAnimationFrame(firstFrame);
+      cancelAnimationFrame(secondFrame);
+    };
   }, [onModelReady]);
 
   const rootRef = useRef<THREE.Group | null>(null);
@@ -1312,12 +1324,9 @@ function ExplodableProduct({
             : viewport.height * 0.1;
 
   const isTablet = size.width >= 768 && size.width < 1024;
-  // Apply the same mobile reduction to the assembled pump and its fragments.
-  // Explosion paths retain their original coordinates, so their spread shrinks too.
-  const mobileModelScale = size.width < 768 ? 0.75 : 1;
   const productModelScale =
-    heroModelScale * (isTablet ? 0.43 : size.width < 768 ? 0.86 : 0.88) * mobileModelScale;
-  const introModelScale = isTablet ? productModelScale : heroModelScale * mobileModelScale;
+    heroModelScale * (isTablet ? 0.43 : size.width < 768 ? 0.86 : 0.88);
+  const introModelScale = isTablet ? productModelScale : heroModelScale;
 
   const JOURNEY_DROP = viewport.height * 0.12;
 
@@ -1368,6 +1377,11 @@ function ExplodableProduct({
     const startupVisible = document.documentElement.dataset.startupReady !== "true";
     if (initialAssemblyEligibleRef.current && !startupVisible) {
       initialAssemblyTimeRef.current += delta;
+      // Let the startup veil follow the existing assembly clock. This only
+      // reports progress; the authored poses, timing and easing stay intact.
+      document.documentElement.dataset.heroAssemblyProgress = String(
+        clamp01(initialAssemblyTimeRef.current / 1.9),
+      );
       if (initialAssemblyTimeRef.current >= 1.9) {
         initialAssemblyEligibleRef.current = false;
       }
@@ -1734,6 +1748,15 @@ function ExplodableProduct({
   );
 }
 
+function PreparePumpModel({ modelUrl, onReady }: {
+  modelUrl: string;
+  onReady: (modelUrl: string) => void;
+}) {
+  useGLTF(resolveModelUrl(modelUrl));
+  useEffect(() => onReady(modelUrl), [modelUrl, onReady]);
+  return null;
+}
+
 export function Hero3D({
   blastRef,
   explosionProgressRef,
@@ -1747,8 +1770,11 @@ export function Hero3D({
   const hostRef = useRef<HTMLDivElement>(null);
   const [renderActive, setRenderActive] = useState(true);
   const [selectedModelUrl, setSelectedModelUrl] = useState(DEFAULT_MODEL_URL);
+  const [requestedModelUrl, setRequestedModelUrl] = useState<string | null>(null);
   const [outgoingModelUrl, setOutgoingModelUrl] = useState<string | null>(null);
-  const [, startModelTransition] = useTransition();
+  const [modelTransitionPending, startModelTransition] = useTransition();
+  const [modelLoading, setModelLoading] = useState(false);
+  const [mountedModelUrl, setMountedModelUrl] = useState(DEFAULT_MODEL_URL);
 
   const selectedUrlRef = useRef(DEFAULT_MODEL_URL);
   const introPlayedRef = useRef(false);
@@ -1762,6 +1788,16 @@ export function Hero3D({
   const activeModelUrl = resolveModelUrl(selectedModelUrl);
 
   const isSceSelected = activeModelUrl === NEW_SCE_URL;
+
+  useEffect(() => {
+    if (isSceSelected && heroModelReadyRef.current && selectedUrlRef.current === DEFAULT_MODEL_URL) {
+      const frame = requestAnimationFrame(() => {
+        setMountedModelUrl(DEFAULT_MODEL_URL);
+        setModelLoading(false);
+      });
+      return () => cancelAnimationFrame(frame);
+    }
+  }, [isSceSelected, modelLoading]);
 
   const finishHeroReturn = useCallback(() => {
     if (
@@ -1778,7 +1814,26 @@ export function Hero3D({
     });
   }, []);
 
+  const showPreparedModel = useCallback((modelUrl: string) => {
+    if (selectedUrlRef.current !== modelUrl) return;
+    startModelTransition(() => {
+      setSelectedModelUrl(modelUrl);
+      setRequestedModelUrl(null);
+    });
+  }, [startModelTransition]);
+
+  const handleSelectedModelReady = useCallback(() => {
+    if (activeModelUrl === resolveModelUrl(selectedUrlRef.current)) {
+      setMountedModelUrl(activeModelUrl);
+      setModelLoading(false);
+    }
+  }, [activeModelUrl]);
+
   const handleHeroModelReady = useCallback(() => {
+    if (selectedUrlRef.current === DEFAULT_MODEL_URL) {
+      setMountedModelUrl(DEFAULT_MODEL_URL);
+      setModelLoading(false);
+    }
     heroModelReadyRef.current = true;
     finishHeroReturn();
   }, [finishHeroReturn]);
@@ -1826,6 +1881,7 @@ export function Hero3D({
         return;
       }
 
+      setModelLoading(true);
       selectedUrlRef.current = nextModelUrl;
       if (hostRef.current) {
         gsap.killTweensOf(hostRef.current);
@@ -1840,9 +1896,7 @@ export function Hero3D({
       morphProgressRef.current.progress = 1;
       setOutgoingModelUrl(null);
 
-      useGLTF.preload(resolveModelUrl(nextModelUrl));
-      // Keep the current pump visible until the requested model finishes decoding.
-      startModelTransition(() => setSelectedModelUrl(nextModelUrl));
+      setRequestedModelUrl(nextModelUrl);
     };
 
     window.addEventListener(PUMP_MODEL_SELECT_EVENT, handleModelSelect);
@@ -1852,6 +1906,7 @@ export function Hero3D({
       const host = hostRef.current;
       if (!host || selectedUrlRef.current === DEFAULT_MODEL_URL || matchMedia("(prefers-reduced-motion: reduce)").matches) {
         selectedUrlRef.current = DEFAULT_MODEL_URL;
+        setRequestedModelUrl(null);
         setSelectedModelUrl(DEFAULT_MODEL_URL);
         window.dispatchEvent(new Event(HERO_RETURN_COMPLETE_EVENT));
         return;
@@ -1864,6 +1919,7 @@ export function Hero3D({
       // Only one pump is rendered, and the hero is already decoded/mounted.
       gsap.to(host, { x: 36, opacity: 0, duration: 0.24, ease: "power2.in", onComplete: () => {
         selectedUrlRef.current = DEFAULT_MODEL_URL;
+        setRequestedModelUrl(null);
         setOutgoingModelUrl(null);
         setSelectedModelUrl(DEFAULT_MODEL_URL);
         requestAnimationFrame(() => {
@@ -1889,7 +1945,7 @@ export function Hero3D({
       }
       window.dispatchEvent(new Event(HERO_RETURN_COMPLETE_EVENT));
     };
-  }, [startModelTransition, finishHeroReturn]);
+  }, [finishHeroReturn]);
 
   return (
     <div
@@ -1898,6 +1954,15 @@ export function Hero3D({
       data-home-model={activeModelUrl}
     >
       <HeroLoadingProgress />
+      {(modelLoading || modelTransitionPending || mountedModelUrl !== activeModelUrl) && (
+        <div role="status" aria-label="Loading pump" className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center">
+          <div className="relative flex size-16 items-center justify-center rounded-full border border-sky-200/20 bg-[#103b4c]/45 shadow-[0_0_36px_#6db7e025] backdrop-blur-sm sm:size-20">
+            <span className="absolute inset-2 animate-spin rounded-full border-2 border-sky-100/15 border-t-sky-100/90 motion-reduce:animate-none" />
+            <Image src="/home/hero/sempa-icon-white.png" alt="" width={32} height={32} unoptimized className="relative size-7 object-contain sm:size-8" />
+            <span className="sr-only">Loading pump…</span>
+          </div>
+        </div>
+      )}
       <Canvas
         frameloop={renderActive ? "always" : "never"}
         camera={{
@@ -1925,15 +1990,21 @@ export function Hero3D({
         <directionalLight position={[2.5, 4, 2]} intensity={1.4} />
 
         <HeroRenderBudget qualityRef={contactQualityRef} />
+        {requestedModelUrl && (
+          <Suspense fallback={null}>
+            <PreparePumpModel modelUrl={requestedModelUrl} onReady={showPreparedModel} />
+          </Suspense>
+        )}
         <Suspense fallback={null}>
           <PumpStudioEnvironment />
 
+          {/* Keep the previously revealed scene visible during a model transition. */}
           {!isSceSelected && (
-            <Suspense fallback={null}>
             <ExplodableProduct
               selectionReadyRef={selectionReadyRef}
               key={activeModelUrl}
               modelUrl={activeModelUrl}
+              onModelReady={handleSelectedModelReady}
               blastRef={blastRef}
               explosionProgressRef={explosionProgressRef}
               pointerRef={pointerRef}
@@ -1946,7 +2017,6 @@ export function Hero3D({
               morphProgressRef={morphProgressRef}
               transitionRole="main"
             />
-            </Suspense>
           )}
 
           <group visible={isSceSelected}>

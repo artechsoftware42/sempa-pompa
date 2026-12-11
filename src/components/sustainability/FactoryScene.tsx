@@ -23,8 +23,8 @@ function StudioLight() {
   </>;
 }
 
-function Factory({ onReady }: { onReady: () => void }) {
-  const { scene } = useGLTF("/sustainability/fabrika.glb");
+function Factory({ onReady,src }: { onReady: () => void;src:string }) {
+  const { scene } = useGLTF(src);
   const fitted = useMemo(() => {
     const object = scene.clone(true);
     // Keep the complete GLB hierarchy and the loader's original PBR materials,
@@ -39,7 +39,7 @@ function Factory({ onReady }: { onReady: () => void }) {
     const box = new Box3().setFromObject(object);
     const size = box.getSize(new Vector3());
     const center = box.getCenter(new Vector3());
-    return { object, center, scale: 3.6 / Math.max(size.x, size.y, size.z) };
+    return { object, center, scale: 3.6 / Math.max(size.x, size.y, size.z,0.001) };
   }, [scene]);
   useEffect(onReady, [onReady]);
   return <group scale={fitted.scale}>
@@ -47,13 +47,15 @@ function Factory({ onReady }: { onReady: () => void }) {
   </group>;
 }
 
-export default function FactoryScene({ active, reduced, onReady }: {
+export default function FactoryScene({ active, reduced, onReady,src,label }: {
+  src:string;
+  label:string;
   active: boolean;
   reduced: boolean;
   onReady: () => void;
 }) {
   const controls = useRef<OrbitControlsImpl>(null);
-  return <div role="img" aria-label="Interactive SEMPA factory model. Drag to rotate, or use the left and right arrow keys." aria-keyshortcuts="ArrowLeft ArrowRight" tabIndex={0}
+  return <div role="img" aria-label={label} aria-keyshortcuts="ArrowLeft ArrowRight" tabIndex={0}
     className="size-full cursor-grab rounded-[28px] outline-none select-none focus-visible:ring-2 focus-visible:ring-[#005eff]/50 active:cursor-grabbing md:rounded-[40px]"
     onKeyDown={event => {
       if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
@@ -67,7 +69,7 @@ export default function FactoryScene({ active, reduced, onReady }: {
       fallback={<span>Interactive 3D factory</span>}>
       <Suspense fallback={null}>
         <StudioLight />
-        <Factory onReady={onReady} />
+        <Factory src={src} onReady={onReady} />
       </Suspense>
       <OrbitControls ref={controls} makeDefault enablePan={false} enableZoom={false} enableDamping dampingFactor={.075}
         autoRotate={active && !reduced} autoRotateSpeed={.45} rotateSpeed={.55} minPolarAngle={.65} maxPolarAngle={1.25} />

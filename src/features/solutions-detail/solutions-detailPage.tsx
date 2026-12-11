@@ -1,8 +1,15 @@
 "use client";
 import Image from "next/image";
+import SiteLink from "@/components/routing/SiteLink";
+import {useSolutions,solutionViews} from "./SolutionsData";
+import {solutionHref} from "./solutions";
 import WaveButton from "@/components/ui/WaveButton";
 import { solutions, type Solution, type SolutionHotspot } from "./solutions";
 import RelatedProducts from "@/components/related-products/RelatedProducts";
+import {validateContactFields} from "@/lib/content/contact-form-validation";
+import HumanVerification from "@/components/security/HumanVerification";
+import {FORM_SECURITY_COPY} from "@/lib/content/form-security";
+import {CONTACT_DEFAULTS} from "@/lib/content/contact";
 import SendButton from "@/components/ui/SendButton";
 import NewsletterSubscription from "@/components/newsletter/NewsletterSubscription";
 import useRepeatingTitle from "@/components/ui/useRepeatingTitle";
@@ -305,10 +312,11 @@ function IndustryPopup({
 function SolutionDetailsHero({ solution }: { solution: Solution }) {
   const hasCategoryPrefix = solution.category === "special-area" || solution.category === "infrastructure";
   const headingPrefix = solution.category === "infrastructure" ? "Infrastructure & Superstructure" : "Specialized Areas";
-  const headingLabel = hasCategoryPrefix ? `${headingPrefix} (${solution.title})` : solution.title;
-  const headingWords = hasCategoryPrefix ? [...headingPrefix.split(" "), `(${solution.title})`] : solution.title.split(" ");
+  const headingLabel = solution.headingTitle || (hasCategoryPrefix ? `${headingPrefix} (${solution.title})` : solution.title);
+  const headingWords = solution.headingTitle ? solution.headingTitle.split(/\s+/) : hasCategoryPrefix ? [...headingPrefix.split(" "), `(${solution.title})`] : solution.title.split(" ");
   const reduced = useReducedMotion() ?? false;
   const flowTitle = useRepeatingTitle(2700);
+  const [mapAspect,setMapAspect]=useState(1376/768);
   const [imageUnavailable, setImageUnavailable] = useState(false);
   const [activeHotspot, setActiveHotspot] =
     useState<IndustryHotspotData | null>(null);
@@ -406,11 +414,12 @@ function SolutionDetailsHero({ solution }: { solution: Solution }) {
         {...heroEnter(reduced, 0.43, 30)}
         className="industry-illustration [.solutions-detail-page_&]:[position:relative] [.solutions-detail-page_&]:[width:100%] [.solutions-detail-page_&]:[max-width:calc(1440_*_var(--industry-unit))] [.solutions-detail-page_&]:[margin-top:calc(40_*_var(--industry-unit))] [.solutions-detail-page_&]:[margin-right:auto] [.solutions-detail-page_&]:[margin-bottom:0] [.solutions-detail-page_&]:[margin-left:auto]"
       >
-        <div data-wave-group className="industry-artwork [.solutions-detail-page_&]:[position:relative] [.solutions-detail-page_&]:[width:100%] [.solutions-detail-page_&]:[aspect-ratio:1376_/_768] [.solutions-detail-page_&::before]:[content:''] [.solutions-detail-page_&::before]:[position:absolute] [.solutions-detail-page_&::before]:[top:0] [.solutions-detail-page_&::before]:[right:0] [.solutions-detail-page_&::before]:[bottom:0] [.solutions-detail-page_&::before]:[left:0] [.solutions-detail-page_&::before]:[background:radial-gradient(ellipse_at_50%_52%,_#e6f1fa35,_transparent_72%)] [.solutions-detail-page_&::before]:[pointer-events:none]">
+        <div data-wave-group style={{aspectRatio:mapAspect}} className="industry-artwork [.solutions-detail-page_&]:[position:relative] [.solutions-detail-page_&]:[width:100%] [.solutions-detail-page_&]:[aspect-ratio:1376_/_768] [.solutions-detail-page_&::before]:[content:''] [.solutions-detail-page_&::before]:[position:absolute] [.solutions-detail-page_&::before]:[top:0] [.solutions-detail-page_&::before]:[right:0] [.solutions-detail-page_&::before]:[bottom:0] [.solutions-detail-page_&::before]:[left:0] [.solutions-detail-page_&::before]:[background:radial-gradient(ellipse_at_50%_52%,_#e6f1fa35,_transparent_72%)] [.solutions-detail-page_&::before]:[pointer-events:none]">
           <div className={`absolute inset-0 ${solution.image.includes("-poster.webp") ? "max-md:left-[-60%] max-md:top-[-30%] max-md:h-[160%] max-md:w-[160%]" : ""}`}>
-          {!imageUnavailable ? (
+          {!imageUnavailable && solution.image ? (
             <Image
               src={solution.image}
+              onLoad={event=>{const image=event.currentTarget;if(image.naturalWidth&&image.naturalHeight)setMapAspect(image.naturalWidth/image.naturalHeight);}}
               alt={`${solution.title} pumping infrastructure map`}
               fill
               sizes="100vw"
@@ -466,7 +475,6 @@ function IndustryCarouselItem({
 }) {
   const itemRef = useRef<HTMLLIElement>(null);
   const previousActive = useRef(active);
-  const previousText = useRef<Array<{ node: HTMLElement; left: number; top: number; width: number; height: number }>>([]);
   useLayoutEffect(() => {
     const item = itemRef.current;
     if (!item || !slotWidth) return;
@@ -475,40 +483,8 @@ function IndustryCarouselItem({
     const changed = previousActive.current !== active;
     previousActive.current = active;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const itemBounds = item.getBoundingClientRect();
-    // Store the fully laid-out text, so old and new line breaks can crossfade
-    // without animating font sizes or paragraph widths.
-    const nextText = surfaces.map((surface) => {
-      const bounds = surface.getBoundingClientRect();
-      const node = surface.cloneNode(true) as HTMLElement;
-      const originals = [surface, ...surface.querySelectorAll("*")];
-      const copies = [node, ...node.querySelectorAll("*")];
-      originals.forEach((original, index) => {
-        const computed = getComputedStyle(original);
-        (copies[index] as HTMLElement).style.cssText = Array.from(computed)
-          .map((property) => `${property}:${computed.getPropertyValue(property)} !important;`).join("");
-      });
-      return { node, left: bounds.left - itemBounds.left, top: bounds.top - itemBounds.top, width: bounds.width, height: bounds.height };
-    });
+    // Keep the incoming animation, without overlaying an outgoing text snapshot.
     if (changed && !reduced) {
-        previousText.current.forEach(({ node, left, top, width, height }) => {
-          node.classList.add("industry-text-ghost");
-          node.setAttribute("aria-hidden", "true");
-          node.inert = true;
-          const geometry = { position: "absolute", left: `${left}px`, top: `${top}px`, width: `${width}px`, height: `${height}px`, margin: "0", transform: "none", opacity: "1", transition: "none", pointerEvents: "none", zIndex: "2" };
-          Object.entries(geometry).forEach(([property, value]) => {
-            node.style.setProperty(property.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`), value, "important");
-          });
-          // Animation owns opacity/transform; all other snapshot styles stay frozen.
-          node.style.removeProperty("opacity");
-          node.style.removeProperty("transform");
-          item.appendChild(node);
-          const animation = node.animate([
-            { opacity: 1, transform: "translateY(0)" },
-            { opacity: 0, transform: `translateY(${active ? -8 : 8}px)` },
-          ], { duration: 550, easing: "cubic-bezier(0.4, 0, 0.2, 1)", fill: "forwards" });
-          animation.onfinish = () => node.remove();
-        });
         surfaces.forEach((surface) => {
           surface.getAnimations().forEach((animation) => animation.cancel());
           surface.animate([
@@ -518,7 +494,6 @@ function IndustryCarouselItem({
           ], { duration: 900, easing: "cubic-bezier(0.4, 0, 0.2, 1)" });
         });
     }
-    previousText.current = nextText;
   }, [active, slotWidth]);
   const Arrow = active ? FiArrowDownRight : FiArrowUpRight;
   return (
@@ -887,9 +862,9 @@ export function IndustryCarousel({
     </motion.section>
   );
 }
-const CONSULTATION_BANNER_IMAGE =
-  "/solutions-detail/solutions-detail-request-engineering.webp";
 function EngineeringConsultationBanner() {
+  const {content}=useSolutions();
+  const CONSULTATION_BANNER_IMAGE=content.solution_consultation.images.background;
   const reduced = useReducedMotion() ?? false;
   return (
     <motion.div
@@ -921,18 +896,8 @@ function EngineeringConsultationBanner() {
         </svg>
       )}
       <div className="consultation-banner-copy [.solutions-detail-page_&]:[width:52%] [.solutions-detail-page_&]:[padding-top:calc(60_*_var(--industry-unit))] [.solutions-detail-page_&]:[padding-right:calc(67_*_var(--industry-unit))] [.solutions-detail-page_&]:[padding-bottom:calc(60_*_var(--industry-unit))] [.solutions-detail-page_&]:[padding-left:calc(67_*_var(--industry-unit))] [.solutions-detail-page_&]:[color:#f7f7f7]! [.solutions-detail-page_&_h2]:[margin-top:0] [.solutions-detail-page_&_h2]:[margin-right:0] [.solutions-detail-page_&_h2]:[margin-bottom:0] [.solutions-detail-page_&_h2]:[margin-left:0] [.solutions-detail-page_&_h2]:[font-size:calc(50_*_var(--industry-unit))]! [.solutions-detail-page_&_h2]:[font-weight:410]! [.solutions-detail-page_&_h2]:[line-height:1]! [.solutions-detail-page_&_p]:[margin-top:calc(30_*_var(--industry-unit))] [.solutions-detail-page_&_p]:[margin-right:0] [.solutions-detail-page_&_p]:[margin-bottom:0] [.solutions-detail-page_&_p]:[margin-left:0] [.solutions-detail-page_&_p]:[font-size:calc(15_*_var(--industry-unit))]! [.solutions-detail-page_&_p]:[line-height:1]! max-xl:[.solutions-detail-page_&]:[width:65%] max-xl:[.solutions-detail-page_&]:[padding-left:40px] max-xl:[.solutions-detail-page_&]:[padding-right:40px] max-xl:[.solutions-detail-page_&_h2]:[font-size:42px]! max-xl:[.solutions-detail-page_&_p]:[line-height:1.2]! max-md:[.solutions-detail-page_&]:[display:contents]! max-md:[.solutions-detail-page_&_h2]:[font-size:clamp(30px,_8vw,_42px)]! max-md:[.solutions-detail-page_&_h2]:[order:0] max-md:[.solutions-detail-page_&_h2]:[margin-top:26px] max-md:[.solutions-detail-page_&_h2]:[margin-right:24px] max-md:[.solutions-detail-page_&_h2]:[margin-bottom:20px] max-md:[.solutions-detail-page_&_h2]:[margin-left:24px] max-md:[.solutions-detail-page_&_p]:[order:2] max-md:[.solutions-detail-page_&_p]:[margin-top:20px] max-md:[.solutions-detail-page_&_p]:[margin-right:24px] max-md:[.solutions-detail-page_&_p]:[margin-bottom:26px] max-md:[.solutions-detail-page_&_p]:[margin-left:24px] max-md:[.solutions-detail-page_&_p]:[font-size:13px]! max-md:[.solutions-detail-page_&_p]:[line-height:1.2]!">
-        <h2 id="consultation-title">
-          Request
-          <br />
-          Engineering
-          <br />
-          Consultation
-        </h2>
-        <p>
-          Share your technical requirements, and our expert engineering team
-          will reach out to design the optimal hydraulic infrastructure for your
-          system.
-        </p>
+        <h2 id="consultation-title">{content.solution_consultation.heading.title.split(/\s+/).map((word,index)=><span key={index} className="block">{word}</span>)}</h2>
+        <p>{content.solution_consultation.heading.description}</p>
       </div>
     </motion.div>
   );
@@ -963,7 +928,7 @@ const contactFields: ConsultationFieldData[] = [
     autoComplete: "name",
     required: true,
   },
-  { name: "company", label: "Company Name", autoComplete: "organization" },
+  { name: "company", label: "Company Name", autoComplete: "organization", required:true },
   {
     name: "email",
     label: "Corporate Email",
@@ -971,7 +936,7 @@ const contactFields: ConsultationFieldData[] = [
     autoComplete: "email",
     required: true,
   },
-  { name: "phone", label: "Phone Number", type: "tel", autoComplete: "tel" },
+  { name: "phone", label: "Phone Number", type: "tel", autoComplete: "tel", required:true },
 ];
 const specificationFields: ConsultationFieldData[] = [
   { name: "industry", label: "Industry" },
@@ -983,7 +948,11 @@ function ConsultationInput({
   field,
   value,
   onChange,
+  disabled=false,
+  error="",
 }: {
+  disabled?:boolean;
+  error?:string;
   field: ConsultationFieldData;
   value: string;
   onChange: (name: keyof ConsultationValues, value: string) => void;
@@ -991,23 +960,28 @@ function ConsultationInput({
   const id = `consultation-${field.name}`;
   return (
     <div
-      className="consultation-field [.solutions-detail-page_&]:[min-width:0] [.solutions-detail-page_&_input]:[display:block]! [.solutions-detail-page_&_input]:[width:100%] [.solutions-detail-page_&_input]:[height:calc(45_*_var(--industry-unit))] [.solutions-detail-page_&_input]:[min-height:44px] [.solutions-detail-page_&_input]:[padding-top:calc(12_*_var(--industry-unit))] [.solutions-detail-page_&_input]:[padding-right:calc(37_*_var(--industry-unit))] [.solutions-detail-page_&_input]:[padding-bottom:calc(12_*_var(--industry-unit))] [.solutions-detail-page_&_input]:[padding-left:calc(37_*_var(--industry-unit))] [.solutions-detail-page_&_input]:[border:1px_solid_transparent] [.solutions-detail-page_&_input]:[border-radius:calc(8_*_var(--industry-unit))] [.solutions-detail-page_&_input]:[background:#f7f7f7] [.solutions-detail-page_&_input]:[color:#334155]! [.solutions-detail-page_&_input]:[font-style:inherit] [.solutions-detail-page_&_input]:[font-variant:inherit] [.solutions-detail-page_&_input]:[font-weight:inherit]! [.solutions-detail-page_&_input]:[font-stretch:inherit]! [.solutions-detail-page_&_input]:[font-size:calc(15_*_var(--industry-unit))]! [.solutions-detail-page_&_input]:[line-height:1.07]! [.solutions-detail-page_&_input]:[font-family:inherit]! [.solutions-detail-page_&_input]:[font-feature-settings:inherit] [.solutions-detail-page_&_input]:[font-variation-settings:inherit]! [.solutions-detail-page_&_textarea]:[display:block]! [.solutions-detail-page_&_textarea]:[width:100%] [.solutions-detail-page_&_textarea]:[height:calc(188_*_var(--industry-unit))] [.solutions-detail-page_&_textarea]:[min-height:44px] [.solutions-detail-page_&_textarea]:[padding-top:calc(23_*_var(--industry-unit))] [.solutions-detail-page_&_textarea]:[padding-right:calc(37_*_var(--industry-unit))] [.solutions-detail-page_&_textarea]:[padding-bottom:calc(23_*_var(--industry-unit))] [.solutions-detail-page_&_textarea]:[padding-left:calc(37_*_var(--industry-unit))] [.solutions-detail-page_&_textarea]:[border:1px_solid_transparent] [.solutions-detail-page_&_textarea]:[border-radius:calc(8_*_var(--industry-unit))] [.solutions-detail-page_&_textarea]:[background:#f7f7f7] [.solutions-detail-page_&_textarea]:[color:#334155]! [.solutions-detail-page_&_textarea]:[font-style:inherit] [.solutions-detail-page_&_textarea]:[font-variant:inherit] [.solutions-detail-page_&_textarea]:[font-weight:inherit]! [.solutions-detail-page_&_textarea]:[font-stretch:inherit]! [.solutions-detail-page_&_textarea]:[font-size:calc(15_*_var(--industry-unit))]! [.solutions-detail-page_&_textarea]:[line-height:1.07]! [.solutions-detail-page_&_textarea]:[font-family:inherit]! [.solutions-detail-page_&_textarea]:[font-feature-settings:inherit] [.solutions-detail-page_&_textarea]:[font-variation-settings:inherit]! [.solutions-detail-page_&_input::placeholder]:[color:#9eb7d0]! [.solutions-detail-page_&_input::placeholder]:[opacity:1] [.solutions-detail-page_&_textarea::placeholder]:[color:#9eb7d0]! [.solutions-detail-page_&_textarea::placeholder]:[opacity:1] [.solutions-detail-page_&_textarea]:[resize:vertical] [.solutions-detail-page_&_input:focus]:[outline:none] [.solutions-detail-page_&_input:focus]:[border-color:#005eff] [.solutions-detail-page_&_input:focus]:[box-shadow:0_0_0_2px_#005eff12] [.solutions-detail-page_&_textarea:focus]:[outline:none] [.solutions-detail-page_&_textarea:focus]:[border-color:#005eff] [.solutions-detail-page_&_textarea:focus]:[box-shadow:0_0_0_2px_#005eff12] max-md:[.solutions-detail-page_&[data-field='phone']]:[order:2] max-md:[.solutions-detail-page_&[data-field='email']]:[order:3] max-md:[.solutions-detail-page_&_input]:[padding-left:22px] max-md:[.solutions-detail-page_&_input]:[padding-right:22px] max-md:[.solutions-detail-page_&_textarea]:[padding-left:22px] max-md:[.solutions-detail-page_&_textarea]:[padding-right:22px] max-md:[.solutions-detail-page_&_textarea]:[height:188px] max-md:[.solutions-detail-page_&_textarea]:[resize:vertical]"
+      className="consultation-field [.solutions-detail-page_&]:[min-width:0] [.solutions-detail-page_&_input]:[display:block]! [.solutions-detail-page_&_input]:[width:100%] [.solutions-detail-page_&_input]:[height:calc(45_*_var(--industry-unit))] [.solutions-detail-page_&_input]:[min-height:44px] [.solutions-detail-page_&_input]:[padding-top:calc(12_*_var(--industry-unit))] [.solutions-detail-page_&_input]:[padding-right:calc(37_*_var(--industry-unit))] [.solutions-detail-page_&_input]:[padding-bottom:calc(12_*_var(--industry-unit))] [.solutions-detail-page_&_input]:[padding-left:calc(37_*_var(--industry-unit))] [.solutions-detail-page_&_input]:[border:1px_solid_transparent] [.solutions-detail-page_&_input]:[border-radius:calc(8_*_var(--industry-unit))] [.solutions-detail-page_&_input]:[background:#f7f7f7] [.solutions-detail-page_&_input]:[color:#334155]! [.solutions-detail-page_&_input]:[font-style:inherit] [.solutions-detail-page_&_input]:[font-variant:inherit] [.solutions-detail-page_&_input]:[font-weight:inherit]! [.solutions-detail-page_&_input]:[font-stretch:inherit]! [.solutions-detail-page_&_input]:[font-size:calc(15_*_var(--industry-unit))]! [.solutions-detail-page_&_input]:[line-height:1.07]! [.solutions-detail-page_&_input]:[font-family:inherit]! [.solutions-detail-page_&_input]:[font-feature-settings:inherit] [.solutions-detail-page_&_input]:[font-variation-settings:inherit]! [.solutions-detail-page_&_textarea]:[display:block]! [.solutions-detail-page_&_textarea]:[width:100%] [.solutions-detail-page_&_textarea]:[height:calc(188_*_var(--industry-unit))] [.solutions-detail-page_&_textarea]:[min-height:44px] [.solutions-detail-page_&_textarea]:[padding-top:calc(23_*_var(--industry-unit))] [.solutions-detail-page_&_textarea]:[padding-right:calc(37_*_var(--industry-unit))] [.solutions-detail-page_&_textarea]:[padding-bottom:calc(23_*_var(--industry-unit))] [.solutions-detail-page_&_textarea]:[padding-left:calc(37_*_var(--industry-unit))] [.solutions-detail-page_&_textarea]:[border:1px_solid_transparent] [.solutions-detail-page_&_textarea]:[border-radius:calc(8_*_var(--industry-unit))] [.solutions-detail-page_&_textarea]:[background:#f7f7f7] [.solutions-detail-page_&_textarea]:[color:#334155]! [.solutions-detail-page_&_textarea]:[font-style:inherit] [.solutions-detail-page_&_textarea]:[font-variant:inherit] [.solutions-detail-page_&_textarea]:[font-weight:inherit]! [.solutions-detail-page_&_textarea]:[font-stretch:inherit]! [.solutions-detail-page_&_textarea]:[font-size:calc(15_*_var(--industry-unit))]! [.solutions-detail-page_&_textarea]:[line-height:1.07]! [.solutions-detail-page_&_textarea]:[font-family:inherit]! [.solutions-detail-page_&_textarea]:[font-feature-settings:inherit] [.solutions-detail-page_&_textarea]:[font-variation-settings:inherit]! [.solutions-detail-page_&_input::placeholder]:[color:#9eb7d0]! [.solutions-detail-page_&_input::placeholder]:[opacity:1] [.solutions-detail-page_&_textarea::placeholder]:[color:#9eb7d0]! [.solutions-detail-page_&_textarea::placeholder]:[opacity:1] [.solutions-detail-page_&_textarea]:[resize:vertical] [.solutions-detail-page_&_input:focus]:[outline:none] [.solutions-detail-page_&_input:focus]:[border-color:#005eff] [.solutions-detail-page_&_input:focus]:[box-shadow:0_0_0_2px_#005eff12] [.solutions-detail-page_&_textarea:focus]:[outline:none] [.solutions-detail-page_&_textarea:focus]:[border-color:#005eff] [.solutions-detail-page_&_textarea:focus]:[box-shadow:0_0_0_2px_#005eff12] max-md:[.solutions-detail-page_&_input]:[padding-left:22px] max-md:[.solutions-detail-page_&_input]:[padding-right:22px] max-md:[.solutions-detail-page_&_textarea]:[padding-left:22px] max-md:[.solutions-detail-page_&_textarea]:[padding-right:22px] max-md:[.solutions-detail-page_&_textarea]:[height:188px] max-md:[.solutions-detail-page_&_textarea]:[resize:vertical]"
       data-field={field.name}
     >
       <label className="sr-only" htmlFor={id}>
         {field.label}
       </label>
       <input
+        disabled={disabled}
+        aria-invalid={Boolean(error)}
+        aria-describedby={error?id+"-error":undefined}
         id={id}
         name={field.name}
         type={field.type || "text"}
+        maxLength={({fullName:160,company:200,email:254,phone:30,industry:200,fluid:200,flow:80,pressure:80,details:10000})[field.name]}
         autoComplete={field.autoComplete}
         inputMode={field.inputMode}
         required={field.required}
         placeholder={field.label}
         value={value}
-        onChange={(event) => onChange(field.name, event.target.value)}
+        onChange={(event) => {event.currentTarget.setCustomValidity("");onChange(field.name, event.target.value);}}
       />
+      {error&&<p id={id+"-error"} role="alert" className="mt-2 text-xs leading-relaxed text-red-600">{error}</p>}
     </div>
   );
 }
@@ -1017,27 +991,26 @@ function technicalFileKey(file: File) {
 function TechnicalDocumentUpload({
   files,
   onChange,
+  disabled=false,
 }: {
+  disabled?:boolean;
   files: File[];
   onChange: (files: File[]) => void;
 }) {
+  const {content,locale}=useSolutions();
+  const fileCopy=CONTACT_DEFAULTS[locale].contact_form.details;
   const inputRef = useRef<HTMLInputElement>(null);
   const [dragging, setDragging] = useState(false);
   const [error, setError] = useState("");
   const addFiles = (incoming: File[]) => {
-    const accepted = incoming.filter((file) =>
-      /\.(pdf|jpe?g|png|docx?)$/i.test(file.name),
-    );
-    setError(
-      accepted.length !== incoming.length
-        ? "Please select PDF, JPG, PNG, DOC or DOCX files."
-        : "",
-    );
-    const combined = new Map(
-      files.map((file) => [technicalFileKey(file), file]),
-    );
-    accepted.forEach((file) => combined.set(technicalFileKey(file), file));
-    onChange([...combined.values()]);
+    if(disabled)return;
+    if(incoming.some(file=>! /\.(pdf|jpe?g|png|docx?)$/i.test(file.name))){setError(fileCopy.typeError);return;}
+    const combined=new Map(files.map(file=>[technicalFileKey(file),file]));
+    incoming.forEach(file=>combined.set(technicalFileKey(file),file));
+    const next=[...combined.values()];
+    if(next.length>5){setError(fileCopy.countError);return;}
+    if(next.some(file=>file.size>10*1024*1024)||next.reduce((size,file)=>size+file.size,0)>25*1024*1024){setError(fileCopy.sizeError);return;}
+    setError('');onChange(next);
   };
   return (
     <div className="consultation-upload-field [.solutions-detail-page_&]:[min-width:0]">
@@ -1045,10 +1018,11 @@ function TechnicalDocumentUpload({
         ref={inputRef}
         className="sr-only"
         type="file"
+        disabled={disabled}
         multiple
         accept=".pdf,.jpg,.jpeg,.png,.doc,.docx"
         tabIndex={-1}
-        aria-label="Upload Technical Documents"
+        aria-label={content.solution_form.fields.upload}
         onChange={(event) => {
           addFiles(Array.from(event.target.files || []));
           event.target.value = "";
@@ -1058,11 +1032,12 @@ function TechnicalDocumentUpload({
         className="consultation-upload [.solutions-detail-page_&]:[display:flex]! [.solutions-detail-page_&]:[flex-direction:column] [.solutions-detail-page_&]:[gap:12px] [.solutions-detail-page_&]:[height:calc(188_*_var(--industry-unit))] [.solutions-detail-page_&]:[padding-top:calc(23_*_var(--industry-unit))] [.solutions-detail-page_&]:[padding-right:calc(37_*_var(--industry-unit))] [.solutions-detail-page_&]:[padding-bottom:calc(23_*_var(--industry-unit))] [.solutions-detail-page_&]:[padding-left:calc(37_*_var(--industry-unit))] [.solutions-detail-page_&]:[border:1px_solid_transparent] [.solutions-detail-page_&]:[border-radius:calc(8_*_var(--industry-unit))] [.solutions-detail-page_&]:[background:#f7f7f7] [.solutions-detail-page_&]:[color:#9eb7d0]! [.solutions-detail-page_&]:[cursor:pointer] [.solutions-detail-page_&[data-dragging='true']]:[border-color:#005eff] [.solutions-detail-page_&[data-dragging='true']]:[background:#eff6ff] [.solutions-detail-page_&:focus-visible]:[outline:2px_solid_#005eff] [.solutions-detail-page_&:focus-visible]:[outline-offset:3px] max-md:[.solutions-detail-page_&]:[height:188px] max-md:[.solutions-detail-page_&]:[padding-top:23px] max-md:[.solutions-detail-page_&]:[padding-right:18px] max-md:[.solutions-detail-page_&]:[padding-bottom:23px] max-md:[.solutions-detail-page_&]:[padding-left:18px] max-md:[.solutions-detail-page_&]:[align-items:center] max-md:[.solutions-detail-page_&]:[gap:14px]"
         data-dragging={dragging}
         role="button"
-        tabIndex={0}
-        aria-label="Upload Technical Documents: PDF, JPG, PNG, DOC or DOCX"
-        onClick={() => inputRef.current?.click()}
+        tabIndex={disabled?-1:0}
+        aria-disabled={disabled}
+        aria-label={content.solution_form.fields.upload+": PDF, JPG, PNG, DOC, DOCX"}
+        onClick={() => {if(!disabled)inputRef.current?.click();}}
         onKeyDown={(event) => {
-          if (event.target !== event.currentTarget) return;
+          if (disabled||event.target !== event.currentTarget) return;
           if (event.key === "Enter" || event.key === " ") {
             event.preventDefault();
             inputRef.current?.click();
@@ -1086,7 +1061,7 @@ function TechnicalDocumentUpload({
         }}
       >
         <span className="consultation-upload-title [.solutions-detail-page_&]:[font-size:calc(15_*_var(--industry-unit))]! [.solutions-detail-page_&]:[line-height:1.07]! max-md:[.solutions-detail-page_&]:[text-align:center]">
-          Upload Technical Documents
+          {content.solution_form.fields.upload}
         </span>
         <span
           className="consultation-upload-symbol [.solutions-detail-page_&]:[display:none]! max-md:[.solutions-detail-page_&]:[display:grid]! max-md:[.solutions-detail-page_&]:[place-items:center] max-md:[.solutions-detail-page_&]:[flex-shrink:0] max-md:[.solutions-detail-page_&]:[width:48px] max-md:[.solutions-detail-page_&]:[height:48px] max-md:[.solutions-detail-page_&]:[border-radius:50%] max-md:[.solutions-detail-page_&]:[background:#e2e8f0] max-md:[.solutions-detail-page_&]:[color:#475569]! max-md:[.solutions-detail-page_&_svg]:[width:24px] max-md:[.solutions-detail-page_&_svg]:[height:24px]"
@@ -1100,6 +1075,7 @@ function TechnicalDocumentUpload({
               <span>{file.name}</span>
               <button
                 type="button"
+                disabled={disabled}
                 aria-label={`Remove ${file.name}`}
                 onClick={(event) => {
                   event.stopPropagation();
@@ -1146,7 +1122,12 @@ function TechnicalDocumentUpload({
     </div>
   );
 }
-function EngineeringConsultationForm() {
+function EngineeringConsultationForm({solution}:{solution:Solution}) {
+  const {content,locale,siteKey}=useSolutions(),copy=content.solution_form;
+  const formCopy=CONTACT_DEFAULTS[locale].contact_form;
+  const [sending,setSending]=useState(false),[turnstileToken,setTurnstileToken]=useState(""),[turnstileReset,setTurnstileReset]=useState(0);
+  const [fieldErrors,setFieldErrors]=useState<Record<string,string>>({}),[verificationPaused,setVerificationPaused]=useState(false);
+  const sendLock=useRef(false),messageRequest=useRef<{id:string;fingerprint:string}|null>(null);
   const reduced = useReducedMotion() ?? false;
   const [values, setValues] = useState<ConsultationValues>({
     fullName: "",
@@ -1164,27 +1145,55 @@ function EngineeringConsultationForm() {
   const [feedback, setFeedback] = useState("");
   const updateValue = (name: keyof ConsultationValues, value: string) => {
     setValues((current) => ({ ...current, [name]: value }));
+    setFieldErrors(current=>{const next={...current};delete next[name];return next;});
     setFeedback("");
   };
-  const submitPreview = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    if (!event.currentTarget.reportValidity()) return;
-    // Selected documents stay in browser memory; no submission is performed.
-    setFeedback("Danışmanlık talep sistemi yakında aktif olacaktır.");
+  const submit = async(event:FormEvent<HTMLFormElement>)=>{
+    event.preventDefault();if(sendLock.current)return;
+    const form=event.currentTarget;
+    for(const input of Array.from(form.elements))if(input instanceof HTMLInputElement||input instanceof HTMLTextAreaElement)input.setCustomValidity('');
+    const names={fullName:'fullName',company:'companyName',email:'corporateEmail',phone:'phoneNumber',industry:'industry',fluid:'fluidType',flow:'estimatedFlowRate',pressure:'estimatedPressure',details:'projectDetails'};
+    const data=Object.fromEntries(Object.entries(names).map(([name,key])=>[key,values[name as keyof ConsultationValues]]));
+    const errors=validateContactFields(data,formCopy.contact);
+    const localErrors=Object.fromEntries(Object.entries(errors).map(([key,error])=>[Object.entries(names).find(([,field])=>field===key)?.[0]??key,error]));
+    setFieldErrors(localErrors);
+    if(Object.keys(errors).length){setFeedback(Object.values(errors)[0]);requestAnimationFrame(()=>form.querySelector<HTMLInputElement>('[aria-invalid="true"]')?.focus());return;}
+    if(!form.reportValidity()||!consent){setFeedback(formCopy.submission.validationError);return;}
+    if(!turnstileToken){setFeedback(FORM_SECURITY_COPY[locale].required);return;}
+    const fingerprint=JSON.stringify({values,files:files.map(file=>[file.name,file.size,file.lastModified]),locale,slug:solution.slug});
+    if(messageRequest.current?.fingerprint!==fingerprint)messageRequest.current={id:crypto.randomUUID(),fingerprint};
+    const body=new FormData();for(const [name,key] of Object.entries(names))body.set(key,values[name as keyof ConsultationValues]);
+    body.set('locale',locale);body.set('privacyConsent','true');body.set('requestId',messageRequest.current.id);body.set('source','solutions-detail');body.set('solutionSlug',solution.slug);
+    for(const file of files)body.append('attachments',file);
+    sendLock.current=true;setSending(true);setFeedback('');
+    try{
+      const response=await fetch('/api/contact/messages',{method:'POST',headers:{'x-turnstile-token':turnstileToken,'x-form-locale':locale},body});
+      if(!response.headers.get('content-type')?.includes('application/json'))throw Error(formCopy.submission.errorMessage);
+      const result=await response.json();
+      if(!response.ok){
+        const errors=Object.fromEntries(Object.entries(result.fields??{}).map(([key,error])=>[Object.entries(names).find(([,field])=>field===key)?.[0]??key,String(error)]));
+        setFieldErrors(errors);
+        throw Error(Object.values(errors)[0]??result.error??formCopy.submission.errorMessage);
+      }
+      setFeedback(formCopy.submission.readyMessage);setValues(Object.fromEntries(Object.keys(values).map(key=>[key,''])) as ConsultationValues);setFiles([]);setConsent(false);setFieldErrors({});setVerificationPaused(false);messageRequest.current=null;
+    }catch(error){setFeedback(error instanceof Error?error.message:formCopy.submission.errorMessage);setVerificationPaused(true);}
+    finally{sendLock.current=false;setSending(false);setTurnstileToken('');setTurnstileReset(value=>value+1);}
   };
   return (
     <form
       className="consultation-form [.solutions-detail-page_&]:[margin-top:calc(75_*_var(--industry-unit))] [.solutions-detail-page_&_fieldset]:[min-width:0] [.solutions-detail-page_&_fieldset]:[margin-top:0] [.solutions-detail-page_&_fieldset]:[margin-right:0] [.solutions-detail-page_&_fieldset]:[margin-bottom:calc(48_*_var(--industry-unit))] [.solutions-detail-page_&_fieldset]:[margin-left:0] [.solutions-detail-page_&_fieldset]:[padding-top:0] [.solutions-detail-page_&_fieldset]:[padding-right:0] [.solutions-detail-page_&_fieldset]:[padding-bottom:0] [.solutions-detail-page_&_fieldset]:[padding-left:0] [.solutions-detail-page_&_fieldset]:[border:0] [.solutions-detail-page_&_legend]:[margin-bottom:calc(27_*_var(--industry-unit))] [.solutions-detail-page_&_legend]:[padding-top:0] [.solutions-detail-page_&_legend]:[padding-right:0] [.solutions-detail-page_&_legend]:[padding-bottom:0] [.solutions-detail-page_&_legend]:[padding-left:0] [.solutions-detail-page_&_legend]:[font-size:calc(25_*_var(--industry-unit))]! [.solutions-detail-page_&_legend]:[font-weight:540]! [.solutions-detail-page_&_legend]:[font-variation-settings:'wght'_540,_'wdth'_125]! [.solutions-detail-page_&_legend]:[line-height:1.12]! [.solutions-detail-page_&_legend]:[color:#005eff]! max-md:[.solutions-detail-page_&]:[margin-top:48px] max-md:[.solutions-detail-page_&_fieldset]:[margin-bottom:32px] max-md:[.solutions-detail-page_&_legend]:[margin-bottom:18px] max-md:[.solutions-detail-page_&_legend]:[font-size:clamp(20px,_5.4vw,_25px)]!"
       noValidate
-      onSubmit={submitPreview}
+      onSubmit={submit}
     >
       <motion.fieldset {...reveal("up", 0.03, reduced, 0.13)}>
-        <legend>Contact Information</legend>
+        <legend>{copy.contactTitle}</legend>
         <div className="consultation-input-grid [.solutions-detail-page_&]:[display:grid]! [.solutions-detail-page_&]:[grid-template-columns:repeat(2,_minmax(0,_1fr))] [.solutions-detail-page_&]:[gap:calc(23_*_var(--industry-unit))_calc(37_*_var(--industry-unit))] max-md:[.solutions-detail-page_&]:[grid-template-columns:1fr] max-md:[.solutions-detail-page_&]:[gap:10px]">
           {contactFields.map((field) => (
             <ConsultationInput
               key={field.name}
-              field={field}
+              disabled={sending}
+              error={fieldErrors[field.name]}
+              field={{...field,label:copy.fields[field.name]}}
               value={values[field.name]}
               onChange={updateValue}
             />
@@ -1192,12 +1201,14 @@ function EngineeringConsultationForm() {
         </div>
       </motion.fieldset>
       <motion.fieldset {...reveal("up", 0.05, reduced, 0.13)}>
-        <legend>Project Specifications</legend>
+        <legend>{copy.projectTitle}</legend>
         <div className="consultation-input-grid [.solutions-detail-page_&]:[display:grid]! [.solutions-detail-page_&]:[grid-template-columns:repeat(2,_minmax(0,_1fr))] [.solutions-detail-page_&]:[gap:calc(23_*_var(--industry-unit))_calc(37_*_var(--industry-unit))] max-md:[.solutions-detail-page_&]:[grid-template-columns:1fr] max-md:[.solutions-detail-page_&]:[gap:10px]">
           {specificationFields.map((field) => (
             <ConsultationInput
               key={field.name}
-              field={field}
+              disabled={sending}
+              error={fieldErrors[field.name]}
+              field={{...field,label:copy.fields[field.name]}}
               value={values[field.name]}
               onChange={updateValue}
             />
@@ -1205,21 +1216,24 @@ function EngineeringConsultationForm() {
         </div>
       </motion.fieldset>
       <motion.fieldset {...reveal("up", 0.07, reduced, 0.13)}>
-        <legend>Details &amp; Attachments</legend>
+        <legend>{copy.detailsTitle}</legend>
         <div className="consultation-details-grid [.solutions-detail-page_&]:[display:grid]! [.solutions-detail-page_&]:[grid-template-columns:repeat(2,_minmax(0,_1fr))] [.solutions-detail-page_&]:[gap:calc(23_*_var(--industry-unit))_calc(37_*_var(--industry-unit))] max-md:[.solutions-detail-page_&]:[grid-template-columns:1fr] max-md:[.solutions-detail-page_&]:[gap:10px]">
-          <div className="consultation-field [.solutions-detail-page_&]:[min-width:0] [.solutions-detail-page_&_input]:[display:block]! [.solutions-detail-page_&_input]:[width:100%] [.solutions-detail-page_&_input]:[height:calc(45_*_var(--industry-unit))] [.solutions-detail-page_&_input]:[min-height:44px] [.solutions-detail-page_&_input]:[padding-top:calc(12_*_var(--industry-unit))] [.solutions-detail-page_&_input]:[padding-right:calc(37_*_var(--industry-unit))] [.solutions-detail-page_&_input]:[padding-bottom:calc(12_*_var(--industry-unit))] [.solutions-detail-page_&_input]:[padding-left:calc(37_*_var(--industry-unit))] [.solutions-detail-page_&_input]:[border:1px_solid_transparent] [.solutions-detail-page_&_input]:[border-radius:calc(8_*_var(--industry-unit))] [.solutions-detail-page_&_input]:[background:#f7f7f7] [.solutions-detail-page_&_input]:[color:#334155]! [.solutions-detail-page_&_input]:[font-style:inherit] [.solutions-detail-page_&_input]:[font-variant:inherit] [.solutions-detail-page_&_input]:[font-weight:inherit]! [.solutions-detail-page_&_input]:[font-stretch:inherit]! [.solutions-detail-page_&_input]:[font-size:calc(15_*_var(--industry-unit))]! [.solutions-detail-page_&_input]:[line-height:1.07]! [.solutions-detail-page_&_input]:[font-family:inherit]! [.solutions-detail-page_&_input]:[font-feature-settings:inherit] [.solutions-detail-page_&_input]:[font-variation-settings:inherit]! [.solutions-detail-page_&_textarea]:[display:block]! [.solutions-detail-page_&_textarea]:[width:100%] [.solutions-detail-page_&_textarea]:[height:calc(188_*_var(--industry-unit))] [.solutions-detail-page_&_textarea]:[min-height:44px] [.solutions-detail-page_&_textarea]:[padding-top:calc(23_*_var(--industry-unit))] [.solutions-detail-page_&_textarea]:[padding-right:calc(37_*_var(--industry-unit))] [.solutions-detail-page_&_textarea]:[padding-bottom:calc(23_*_var(--industry-unit))] [.solutions-detail-page_&_textarea]:[padding-left:calc(37_*_var(--industry-unit))] [.solutions-detail-page_&_textarea]:[border:1px_solid_transparent] [.solutions-detail-page_&_textarea]:[border-radius:calc(8_*_var(--industry-unit))] [.solutions-detail-page_&_textarea]:[background:#f7f7f7] [.solutions-detail-page_&_textarea]:[color:#334155]! [.solutions-detail-page_&_textarea]:[font-style:inherit] [.solutions-detail-page_&_textarea]:[font-variant:inherit] [.solutions-detail-page_&_textarea]:[font-weight:inherit]! [.solutions-detail-page_&_textarea]:[font-stretch:inherit]! [.solutions-detail-page_&_textarea]:[font-size:calc(15_*_var(--industry-unit))]! [.solutions-detail-page_&_textarea]:[line-height:1.07]! [.solutions-detail-page_&_textarea]:[font-family:inherit]! [.solutions-detail-page_&_textarea]:[font-feature-settings:inherit] [.solutions-detail-page_&_textarea]:[font-variation-settings:inherit]! [.solutions-detail-page_&_input::placeholder]:[color:#9eb7d0]! [.solutions-detail-page_&_input::placeholder]:[opacity:1] [.solutions-detail-page_&_textarea::placeholder]:[color:#9eb7d0]! [.solutions-detail-page_&_textarea::placeholder]:[opacity:1] [.solutions-detail-page_&_textarea]:[resize:vertical] [.solutions-detail-page_&_input:focus]:[outline:none] [.solutions-detail-page_&_input:focus]:[border-color:#005eff] [.solutions-detail-page_&_input:focus]:[box-shadow:0_0_0_2px_#005eff12] [.solutions-detail-page_&_textarea:focus]:[outline:none] [.solutions-detail-page_&_textarea:focus]:[border-color:#005eff] [.solutions-detail-page_&_textarea:focus]:[box-shadow:0_0_0_2px_#005eff12] max-md:[.solutions-detail-page_&[data-field='phone']]:[order:2] max-md:[.solutions-detail-page_&[data-field='email']]:[order:3] max-md:[.solutions-detail-page_&_input]:[padding-left:22px] max-md:[.solutions-detail-page_&_input]:[padding-right:22px] max-md:[.solutions-detail-page_&_textarea]:[padding-left:22px] max-md:[.solutions-detail-page_&_textarea]:[padding-right:22px] max-md:[.solutions-detail-page_&_textarea]:[height:188px] max-md:[.solutions-detail-page_&_textarea]:[resize:vertical]">
+          <div className="consultation-field [.solutions-detail-page_&]:[min-width:0] [.solutions-detail-page_&_input]:[display:block]! [.solutions-detail-page_&_input]:[width:100%] [.solutions-detail-page_&_input]:[height:calc(45_*_var(--industry-unit))] [.solutions-detail-page_&_input]:[min-height:44px] [.solutions-detail-page_&_input]:[padding-top:calc(12_*_var(--industry-unit))] [.solutions-detail-page_&_input]:[padding-right:calc(37_*_var(--industry-unit))] [.solutions-detail-page_&_input]:[padding-bottom:calc(12_*_var(--industry-unit))] [.solutions-detail-page_&_input]:[padding-left:calc(37_*_var(--industry-unit))] [.solutions-detail-page_&_input]:[border:1px_solid_transparent] [.solutions-detail-page_&_input]:[border-radius:calc(8_*_var(--industry-unit))] [.solutions-detail-page_&_input]:[background:#f7f7f7] [.solutions-detail-page_&_input]:[color:#334155]! [.solutions-detail-page_&_input]:[font-style:inherit] [.solutions-detail-page_&_input]:[font-variant:inherit] [.solutions-detail-page_&_input]:[font-weight:inherit]! [.solutions-detail-page_&_input]:[font-stretch:inherit]! [.solutions-detail-page_&_input]:[font-size:calc(15_*_var(--industry-unit))]! [.solutions-detail-page_&_input]:[line-height:1.07]! [.solutions-detail-page_&_input]:[font-family:inherit]! [.solutions-detail-page_&_input]:[font-feature-settings:inherit] [.solutions-detail-page_&_input]:[font-variation-settings:inherit]! [.solutions-detail-page_&_textarea]:[display:block]! [.solutions-detail-page_&_textarea]:[width:100%] [.solutions-detail-page_&_textarea]:[height:calc(188_*_var(--industry-unit))] [.solutions-detail-page_&_textarea]:[min-height:44px] [.solutions-detail-page_&_textarea]:[padding-top:calc(23_*_var(--industry-unit))] [.solutions-detail-page_&_textarea]:[padding-right:calc(37_*_var(--industry-unit))] [.solutions-detail-page_&_textarea]:[padding-bottom:calc(23_*_var(--industry-unit))] [.solutions-detail-page_&_textarea]:[padding-left:calc(37_*_var(--industry-unit))] [.solutions-detail-page_&_textarea]:[border:1px_solid_transparent] [.solutions-detail-page_&_textarea]:[border-radius:calc(8_*_var(--industry-unit))] [.solutions-detail-page_&_textarea]:[background:#f7f7f7] [.solutions-detail-page_&_textarea]:[color:#334155]! [.solutions-detail-page_&_textarea]:[font-style:inherit] [.solutions-detail-page_&_textarea]:[font-variant:inherit] [.solutions-detail-page_&_textarea]:[font-weight:inherit]! [.solutions-detail-page_&_textarea]:[font-stretch:inherit]! [.solutions-detail-page_&_textarea]:[font-size:calc(15_*_var(--industry-unit))]! [.solutions-detail-page_&_textarea]:[line-height:1.07]! [.solutions-detail-page_&_textarea]:[font-family:inherit]! [.solutions-detail-page_&_textarea]:[font-feature-settings:inherit] [.solutions-detail-page_&_textarea]:[font-variation-settings:inherit]! [.solutions-detail-page_&_input::placeholder]:[color:#9eb7d0]! [.solutions-detail-page_&_input::placeholder]:[opacity:1] [.solutions-detail-page_&_textarea::placeholder]:[color:#9eb7d0]! [.solutions-detail-page_&_textarea::placeholder]:[opacity:1] [.solutions-detail-page_&_textarea]:[resize:vertical] [.solutions-detail-page_&_input:focus]:[outline:none] [.solutions-detail-page_&_input:focus]:[border-color:#005eff] [.solutions-detail-page_&_input:focus]:[box-shadow:0_0_0_2px_#005eff12] [.solutions-detail-page_&_textarea:focus]:[outline:none] [.solutions-detail-page_&_textarea:focus]:[border-color:#005eff] [.solutions-detail-page_&_textarea:focus]:[box-shadow:0_0_0_2px_#005eff12] max-md:[.solutions-detail-page_&_input]:[padding-left:22px] max-md:[.solutions-detail-page_&_input]:[padding-right:22px] max-md:[.solutions-detail-page_&_textarea]:[padding-left:22px] max-md:[.solutions-detail-page_&_textarea]:[padding-right:22px] max-md:[.solutions-detail-page_&_textarea]:[height:188px] max-md:[.solutions-detail-page_&_textarea]:[resize:vertical]">
             <label className="sr-only" htmlFor="consultation-details">
-              Project Details &amp; Challenges
+              {copy.fields.details}
             </label>
             <textarea
               id="consultation-details"
               name="details"
-              placeholder="Project Details & Challenges"
+              maxLength={10000}
+              disabled={sending}
+              placeholder={copy.fields.details}
               value={values.details}
               onChange={(event) => updateValue("details", event.target.value)}
             />
           </div>
           <TechnicalDocumentUpload
+            disabled={sending}
             files={files}
             onChange={(next) => {
               setFiles(next);
@@ -1238,29 +1252,36 @@ function EngineeringConsultationForm() {
               type="checkbox"
               required
               checked={consent}
+              disabled={sending}
               onChange={(event) => {
                 setConsent(event.target.checked);
+                setTurnstileToken("");
+                setVerificationPaused(false);
                 setFeedback("");
               }}
             />
             <FiCheck aria-hidden="true" />
           </span>
-          <span>I have read and agree to the Privacy Policy.</span>
+          <span>{copy.privacyText}</span>
         </label>
-        <SendButton />
+        <div className="flex w-full min-w-0 flex-col items-center gap-4 md:w-auto md:min-w-[min(330px,100%)]">
+          {consent&&verificationPaused&&<button type="button" onClick={()=>{setVerificationPaused(false);setTurnstileReset(value=>value+1);}} className="cursor-pointer rounded-full border border-[#9eb7d0]/60 bg-white/60 px-4 py-2 text-sm text-[#0d5792]">{({tr:'Yeniden doğrula',en:'Verify again',es:'Verificar de nuevo',ru:'Подтвердить снова'})[locale]}</button>}
+          <HumanVerification enabled={consent&&!verificationPaused} action="contact" siteKey={siteKey} locale={locale} resetKey={turnstileReset} onTokenChange={setTurnstileToken}/>
+          <SendButton label={sending?formCopy.submission.sendingMessage:copy.buttonText} disabled={sending||!consent||!turnstileToken}/>
+        </div>
       </motion.div>
       <p
         className="consultation-feedback [.solutions-detail-page_&]:[min-height:20px] [.solutions-detail-page_&]:[margin-top:16px] [.solutions-detail-page_&]:[margin-right:0] [.solutions-detail-page_&]:[margin-bottom:0] [.solutions-detail-page_&]:[margin-left:0] [.solutions-detail-page_&]:[font-size:calc(12_*_var(--industry-unit))]! [.solutions-detail-page_&]:[color:#0d5792]!"
         role="status"
         aria-live="polite"
-        lang="tr"
+        lang={locale}
       >
         {feedback}
       </p>
     </form>
   );
 }
-function EngineeringConsultationSection() {
+function EngineeringConsultationSection({solution}:{solution:Solution}) {
   return (
     <section
       className="engineering-consultation [.solutions-detail-page_&]:[padding-top:0] [.solutions-detail-page_&]:[padding-right:24px] [.solutions-detail-page_&]:[padding-bottom:0] [.solutions-detail-page_&]:[padding-left:24px] max-md:[.solutions-detail-page_&]:[padding-left:20px] max-md:[.solutions-detail-page_&]:[padding-right:20px]"
@@ -1268,25 +1289,11 @@ function EngineeringConsultationSection() {
     >
       <div className="consultation-inner [.solutions-detail-page_&]:[width:100%] [.solutions-detail-page_&]:[max-width:calc(1200_*_var(--industry-unit))] [.solutions-detail-page_&]:[margin-left:auto] [.solutions-detail-page_&]:[margin-right:auto]">
         <EngineeringConsultationBanner />
-        <EngineeringConsultationForm />
+        <EngineeringConsultationForm solution={solution}/>
       </div>
     </section>
   );
 }
-type SolutionSlide = {
-  id: string;
-  image: string;
-  titleLines: [string, string, string];
-};
-// Reference repeats are preview data, not separate invented solution/product models.
-const otherSolutionSlides: SolutionSlide[] = Array.from(
-  { length: 12 },
-  (_, index) => ({
-    id: `infrastructure-preview-${index + 1}`,
-    image: "/solutions-detail/solution-basic.webp",
-    titleLines: ["Infrastructure", "Superstructure", "(Civil Construction)"],
-  }),
-);
 function useSolutionSlider(
   itemCount: number,
   viewportRef: RefObject<HTMLDivElement | null>,
@@ -1294,6 +1301,7 @@ function useSolutionSlider(
   initialPeek = 0.8,
 ) {
   const [isDragging, setIsDragging] = useState(false);
+  const suppressClick=useRef(false);
   const pointerStart = useRef<{
     x: number;
     y: number;
@@ -1354,6 +1362,7 @@ function useSolutionSlider(
     if (event.pointerType === "touch" || !event.isPrimary || event.button !== 0)
       return;
     event.preventDefault();
+    suppressClick.current=false;
     pointerStart.current = {
       x: event.clientX,
       y: event.clientY,
@@ -1368,6 +1377,7 @@ function useSolutionSlider(
       return;
     }
     const touch = event.touches[0];
+    suppressClick.current=false;
     pointerStart.current = { x: touch.clientX, y: touch.clientY, id: -1 };
   };
   const onTouchEnd = (event: ReactTouchEvent<HTMLDivElement>) => {
@@ -1377,7 +1387,7 @@ function useSolutionSlider(
     if (!start || start.id !== -1 || !touch) return;
     const dx = touch.clientX - start.x;
     const dy = touch.clientY - start.y;
-    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) move(dx < 0 ? 1 : -1);
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {suppressClick.current=true;move(dx < 0 ? 1 : -1);}
   };
   const onPointerUp = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (event.pointerType === "touch") return;
@@ -1389,7 +1399,7 @@ function useSolutionSlider(
     if (!start || start.id !== event.pointerId) return;
     const dx = event.clientX - start.x;
     const dy = event.clientY - start.y;
-    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) move(dx < 0 ? 1 : -1);
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {suppressClick.current=true;move(dx < 0 ? 1 : -1);}
   };
   const visible = (index: number) =>
     !position.viewportWidth ||
@@ -1408,6 +1418,7 @@ function useSolutionSlider(
     next: () => move(1),
     visible,
     pointerHandlers: {
+      onClickCapture:(event:{preventDefault:()=>void;stopPropagation:()=>void})=>{if(suppressClick.current){event.preventDefault();event.stopPropagation();suppressClick.current=false;}},
       onPointerDown,
       onPointerUp,
       onTouchStart,
@@ -1481,6 +1492,8 @@ function SolutionSliderEdgeBlur() {
   );
 }
 function OtherSolutionsHeading() {
+  const {content}=useSolutions();
+  const otherSolutionSlides=solutionViews(content).map(solution=>({id:solution.slug,image:solution.image||'/solutions-detail/solution-basic.webp',titleLines:[solution.title],href:solutionHref(solution.slug)}));
   const reduced = useReducedMotion() ?? false;
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLOListElement>(null);
@@ -1500,7 +1513,7 @@ function OtherSolutionsHeading() {
           id="other-solutions-title"
           {...reveal("left", 0.02, reduced, 0.22)}
         >
-          Other Solutions
+          {content.solution_other.heading.title}
         </motion.h2>
         <SolutionSliderArrows
           slider={slider}
@@ -1529,7 +1542,7 @@ function OtherSolutionsHeading() {
                 className="other-solution-card [.solutions-detail-page_&]:[flex:0_0_calc(292_*_var(--industry-unit))] [.solutions-detail-page_&]:[min-width:0] [.solutions-detail-page_&]:[min-height:calc(375_*_var(--industry-unit))] [.solutions-detail-page_&]:[padding-top:calc(12_*_var(--industry-unit))] [.solutions-detail-page_&]:[padding-right:calc(17_*_var(--industry-unit))] [.solutions-detail-page_&]:[padding-bottom:calc(12_*_var(--industry-unit))] [.solutions-detail-page_&]:[padding-left:calc(17_*_var(--industry-unit))] [.solutions-detail-page_&]:[border-radius:calc(15_*_var(--industry-unit))] [.solutions-detail-page_&]:[background:#f7f7f7] [.solutions-detail-page_&_h3]:[margin-top:calc(25_*_var(--industry-unit))] [.solutions-detail-page_&_h3]:[margin-right:0] [.solutions-detail-page_&_h3]:[margin-bottom:0] [.solutions-detail-page_&_h3]:[margin-left:0] [.solutions-detail-page_&_h3]:[color:#000]! [.solutions-detail-page_&_h3]:[font-size:calc(20_*_var(--industry-unit))]! [.solutions-detail-page_&_h3]:[font-weight:410]! [.solutions-detail-page_&_h3]:[line-height:1.07]! [.solutions-detail-page_&_h3]:[text-align:center] [.solutions-detail-page_&_h3_span]:[display:block]! max-md:[.solutions-detail-page_&]:[flex-basis:min(292px,_calc(100vw_-_56px))]"
                 aria-hidden={!slider.visible(index)}
               >
-                <div className="other-solution-image [.solutions-detail-page_&]:[position:relative] [.solutions-detail-page_&]:[width:100%] [.solutions-detail-page_&]:[height:calc(240_*_var(--industry-unit))] [.solutions-detail-page_&]:[border-radius:calc(17_*_var(--industry-unit))] [.solutions-detail-page_&]:[overflow:hidden] [.solutions-detail-page_&_img]:[object-fit:cover]">
+                <SiteLink href={slide.href} className="block text-inherit no-underline [overflow-wrap:anywhere]"><div className="other-solution-image [.solutions-detail-page_&]:[position:relative] [.solutions-detail-page_&]:[width:100%] [.solutions-detail-page_&]:[height:calc(240_*_var(--industry-unit))] [.solutions-detail-page_&]:[border-radius:calc(17_*_var(--industry-unit))] [.solutions-detail-page_&]:[overflow:hidden] [.solutions-detail-page_&_img]:[object-fit:cover]">
                   <Image
                     src={slide.image}
                     alt="Isometric infrastructure and pumping systems"
@@ -1542,7 +1555,7 @@ function OtherSolutionsHeading() {
                   {slide.titleLines.map((line) => (
                     <span key={line}>{line}</span>
                   ))}
-                </h3>
+                </h3></SiteLink>
               </motion.li>
             ))}
           </ol>
@@ -1630,20 +1643,21 @@ const solutionsResponsive = [
 ].join(" ");
 
 export default function SolutionDetailsPage({ solution = solutions[0] }: { solution?: Solution }) {
+  const {content,locale}=useSolutions();
   const reduced = useReducedMotion() ?? false;
   return (
-    <main
+    <main lang={locale} data-content-page="solutions-detail"
       data-solution-slug={solution.slug}
       data-header-underlay
       className={`${solutionsResponsive} -mt-[var(--site-header-height,97px)] solutions-detail-page overflow-x-clip font-sans [--industry-unit:clamp(0.833333px,_0.0694444444vw,_1.777778px)] [width:100%] [background:radial-gradient(ellipse_at_28%_65%,_#acd5ff24,_transparent_62%),_radial-gradient(ellipse_at_48%_90%,_#c5e5ff33,_transparent_65%),_linear-gradient(105deg,_#d2e8ff_0%,_#dceeff_28%,_#ebf5ff_56%,_#fafcff_84%,_#fff_100%)] [letter-spacing:-0.04em] [body:has(&)_>_.site-header]:[background:#fff] [&_button:focus-visible]:[outline:2px_solid_#005eff] [&_button:focus-visible]:[outline-offset:3px] [&_a:focus-visible]:[outline:2px_solid_#005eff] [&_a:focus-visible]:[outline-offset:3px] max-xl:[--industry-unit:1px] motion-reduce:[&_*]:[transition:none]! motion-reduce:[&_*]:[animation:none]! [font-weight:410]! [font-stretch:125%]! [font-variation-settings:'wght'_410,_'wdth'_125]! [font-optical-sizing:auto]`}
     >
       <div data-solution-hero-flow className="max-md:bg-[linear-gradient(180deg,#ffffff_0%,#fcfeff_12%,#f7fbff_20%,#f0f8ff_28%,#e8f3ff_36%,#e0efff_44%,#d9ecff_52%,#d5eaff_60%,#d3e9ff_70%,#d3e9ff_82%,transparent_100%)]">
         <SolutionDetailsHero solution={solution} />
-        <IndustryCarousel />
+        {content.solution_applications.cards.length>0&&<IndustryCarousel items={content.solution_applications.cards}/>}
       </div>
-      <EngineeringConsultationSection />
+      <EngineeringConsultationSection solution={solution}/>
       <OtherSolutionsHeading />
-      <RelatedProducts title={<>Our Pump Solutions<br />for Infrastructure</>} />
+      <RelatedProducts title={content.solution_detail_related.heading.title} description={content.solution_detail_related.heading.description} />
       <motion.div
         {...reveal("up", 0.03, reduced, 0.12)}
         className="solution-newsletter [.solutions-detail-page_&]:[padding-top:0] [.solutions-detail-page_&]:[padding-right:24px] [.solutions-detail-page_&]:[padding-bottom:calc(110_*_var(--industry-unit))] [.solutions-detail-page_&]:[padding-left:24px] max-md:[.solutions-detail-page_&]:[padding-top:0] max-md:[.solutions-detail-page_&]:[padding-right:20px] max-md:[.solutions-detail-page_&]:[padding-bottom:80px] max-md:[.solutions-detail-page_&]:[padding-left:20px]"
@@ -1656,6 +1670,8 @@ export default function SolutionDetailsPage({ solution = solutions[0] }: { solut
         .solutions-detail-page .industry-card-title {
           max-width: 100%;
           overflow-wrap: anywhere;
+          hyphens: auto;
+          word-break: normal;
           text-wrap: balance;
         }
         .solutions-detail-page
@@ -1760,7 +1776,7 @@ const twsolutionsdetailPageRules: Record<string, string> = {
   "consultation-details-grid":
     "[.solutions-detail-page_&]:[display:grid]! [.solutions-detail-page_&]:[grid-template-columns:repeat(2,_minmax(0,_1fr))] [.solutions-detail-page_&]:[gap:calc(23_*_var(--industry-unit))_calc(37_*_var(--industry-unit))] max-md:[.solutions-detail-page_&]:[grid-template-columns:1fr] max-md:[.solutions-detail-page_&]:[gap:10px]",
   "consultation-field":
-    "[.solutions-detail-page_&]:[min-width:0] [.solutions-detail-page_&_input]:[display:block]! [.solutions-detail-page_&_input]:[width:100%] [.solutions-detail-page_&_input]:[height:calc(45_*_var(--industry-unit))] [.solutions-detail-page_&_input]:[min-height:44px] [.solutions-detail-page_&_input]:[padding-top:calc(12_*_var(--industry-unit))] [.solutions-detail-page_&_input]:[padding-right:calc(37_*_var(--industry-unit))] [.solutions-detail-page_&_input]:[padding-bottom:calc(12_*_var(--industry-unit))] [.solutions-detail-page_&_input]:[padding-left:calc(37_*_var(--industry-unit))] [.solutions-detail-page_&_input]:[border:1px_solid_transparent] [.solutions-detail-page_&_input]:[border-radius:calc(8_*_var(--industry-unit))] [.solutions-detail-page_&_input]:[background:#f7f7f7] [.solutions-detail-page_&_input]:[color:#334155]! [.solutions-detail-page_&_input]:[font-style:inherit] [.solutions-detail-page_&_input]:[font-variant:inherit] [.solutions-detail-page_&_input]:[font-weight:inherit]! [.solutions-detail-page_&_input]:[font-stretch:inherit]! [.solutions-detail-page_&_input]:[font-size:calc(15_*_var(--industry-unit))]! [.solutions-detail-page_&_input]:[line-height:1.07]! [.solutions-detail-page_&_input]:[font-family:inherit]! [.solutions-detail-page_&_input]:[font-feature-settings:inherit] [.solutions-detail-page_&_input]:[font-variation-settings:inherit]! [.solutions-detail-page_&_textarea]:[display:block]! [.solutions-detail-page_&_textarea]:[width:100%] [.solutions-detail-page_&_textarea]:[height:calc(188_*_var(--industry-unit))] [.solutions-detail-page_&_textarea]:[min-height:44px] [.solutions-detail-page_&_textarea]:[padding-top:calc(23_*_var(--industry-unit))] [.solutions-detail-page_&_textarea]:[padding-right:calc(37_*_var(--industry-unit))] [.solutions-detail-page_&_textarea]:[padding-bottom:calc(23_*_var(--industry-unit))] [.solutions-detail-page_&_textarea]:[padding-left:calc(37_*_var(--industry-unit))] [.solutions-detail-page_&_textarea]:[border:1px_solid_transparent] [.solutions-detail-page_&_textarea]:[border-radius:calc(8_*_var(--industry-unit))] [.solutions-detail-page_&_textarea]:[background:#f7f7f7] [.solutions-detail-page_&_textarea]:[color:#334155]! [.solutions-detail-page_&_textarea]:[font-style:inherit] [.solutions-detail-page_&_textarea]:[font-variant:inherit] [.solutions-detail-page_&_textarea]:[font-weight:inherit]! [.solutions-detail-page_&_textarea]:[font-stretch:inherit]! [.solutions-detail-page_&_textarea]:[font-size:calc(15_*_var(--industry-unit))]! [.solutions-detail-page_&_textarea]:[line-height:1.07]! [.solutions-detail-page_&_textarea]:[font-family:inherit]! [.solutions-detail-page_&_textarea]:[font-feature-settings:inherit] [.solutions-detail-page_&_textarea]:[font-variation-settings:inherit]! [.solutions-detail-page_&_input::placeholder]:[color:#9eb7d0]! [.solutions-detail-page_&_input::placeholder]:[opacity:1] [.solutions-detail-page_&_textarea::placeholder]:[color:#9eb7d0]! [.solutions-detail-page_&_textarea::placeholder]:[opacity:1] [.solutions-detail-page_&_textarea]:[resize:vertical] [.solutions-detail-page_&_input:focus]:[outline:none] [.solutions-detail-page_&_input:focus]:[border-color:#005eff] [.solutions-detail-page_&_input:focus]:[box-shadow:0_0_0_2px_#005eff12] [.solutions-detail-page_&_textarea:focus]:[outline:none] [.solutions-detail-page_&_textarea:focus]:[border-color:#005eff] [.solutions-detail-page_&_textarea:focus]:[box-shadow:0_0_0_2px_#005eff12] max-md:[.solutions-detail-page_&[data-field='phone']]:[order:2] max-md:[.solutions-detail-page_&[data-field='email']]:[order:3] max-md:[.solutions-detail-page_&_input]:[padding-left:22px] max-md:[.solutions-detail-page_&_input]:[padding-right:22px] max-md:[.solutions-detail-page_&_textarea]:[padding-left:22px] max-md:[.solutions-detail-page_&_textarea]:[padding-right:22px] max-md:[.solutions-detail-page_&_textarea]:[height:188px] max-md:[.solutions-detail-page_&_textarea]:[resize:vertical]",
+    "[.solutions-detail-page_&]:[min-width:0] [.solutions-detail-page_&_input]:[display:block]! [.solutions-detail-page_&_input]:[width:100%] [.solutions-detail-page_&_input]:[height:calc(45_*_var(--industry-unit))] [.solutions-detail-page_&_input]:[min-height:44px] [.solutions-detail-page_&_input]:[padding-top:calc(12_*_var(--industry-unit))] [.solutions-detail-page_&_input]:[padding-right:calc(37_*_var(--industry-unit))] [.solutions-detail-page_&_input]:[padding-bottom:calc(12_*_var(--industry-unit))] [.solutions-detail-page_&_input]:[padding-left:calc(37_*_var(--industry-unit))] [.solutions-detail-page_&_input]:[border:1px_solid_transparent] [.solutions-detail-page_&_input]:[border-radius:calc(8_*_var(--industry-unit))] [.solutions-detail-page_&_input]:[background:#f7f7f7] [.solutions-detail-page_&_input]:[color:#334155]! [.solutions-detail-page_&_input]:[font-style:inherit] [.solutions-detail-page_&_input]:[font-variant:inherit] [.solutions-detail-page_&_input]:[font-weight:inherit]! [.solutions-detail-page_&_input]:[font-stretch:inherit]! [.solutions-detail-page_&_input]:[font-size:calc(15_*_var(--industry-unit))]! [.solutions-detail-page_&_input]:[line-height:1.07]! [.solutions-detail-page_&_input]:[font-family:inherit]! [.solutions-detail-page_&_input]:[font-feature-settings:inherit] [.solutions-detail-page_&_input]:[font-variation-settings:inherit]! [.solutions-detail-page_&_textarea]:[display:block]! [.solutions-detail-page_&_textarea]:[width:100%] [.solutions-detail-page_&_textarea]:[height:calc(188_*_var(--industry-unit))] [.solutions-detail-page_&_textarea]:[min-height:44px] [.solutions-detail-page_&_textarea]:[padding-top:calc(23_*_var(--industry-unit))] [.solutions-detail-page_&_textarea]:[padding-right:calc(37_*_var(--industry-unit))] [.solutions-detail-page_&_textarea]:[padding-bottom:calc(23_*_var(--industry-unit))] [.solutions-detail-page_&_textarea]:[padding-left:calc(37_*_var(--industry-unit))] [.solutions-detail-page_&_textarea]:[border:1px_solid_transparent] [.solutions-detail-page_&_textarea]:[border-radius:calc(8_*_var(--industry-unit))] [.solutions-detail-page_&_textarea]:[background:#f7f7f7] [.solutions-detail-page_&_textarea]:[color:#334155]! [.solutions-detail-page_&_textarea]:[font-style:inherit] [.solutions-detail-page_&_textarea]:[font-variant:inherit] [.solutions-detail-page_&_textarea]:[font-weight:inherit]! [.solutions-detail-page_&_textarea]:[font-stretch:inherit]! [.solutions-detail-page_&_textarea]:[font-size:calc(15_*_var(--industry-unit))]! [.solutions-detail-page_&_textarea]:[line-height:1.07]! [.solutions-detail-page_&_textarea]:[font-family:inherit]! [.solutions-detail-page_&_textarea]:[font-feature-settings:inherit] [.solutions-detail-page_&_textarea]:[font-variation-settings:inherit]! [.solutions-detail-page_&_input::placeholder]:[color:#9eb7d0]! [.solutions-detail-page_&_input::placeholder]:[opacity:1] [.solutions-detail-page_&_textarea::placeholder]:[color:#9eb7d0]! [.solutions-detail-page_&_textarea::placeholder]:[opacity:1] [.solutions-detail-page_&_textarea]:[resize:vertical] [.solutions-detail-page_&_input:focus]:[outline:none] [.solutions-detail-page_&_input:focus]:[border-color:#005eff] [.solutions-detail-page_&_input:focus]:[box-shadow:0_0_0_2px_#005eff12] [.solutions-detail-page_&_textarea:focus]:[outline:none] [.solutions-detail-page_&_textarea:focus]:[border-color:#005eff] [.solutions-detail-page_&_textarea:focus]:[box-shadow:0_0_0_2px_#005eff12] max-md:[.solutions-detail-page_&_input]:[padding-left:22px] max-md:[.solutions-detail-page_&_input]:[padding-right:22px] max-md:[.solutions-detail-page_&_textarea]:[padding-left:22px] max-md:[.solutions-detail-page_&_textarea]:[padding-right:22px] max-md:[.solutions-detail-page_&_textarea]:[height:188px] max-md:[.solutions-detail-page_&_textarea]:[resize:vertical]",
   "consultation-upload-field": "[.solutions-detail-page_&]:[min-width:0]",
   "consultation-upload":
     "[.solutions-detail-page_&]:[display:flex]! [.solutions-detail-page_&]:[flex-direction:column] [.solutions-detail-page_&]:[gap:12px] [.solutions-detail-page_&]:[height:calc(188_*_var(--industry-unit))] [.solutions-detail-page_&]:[padding-top:calc(23_*_var(--industry-unit))] [.solutions-detail-page_&]:[padding-right:calc(37_*_var(--industry-unit))] [.solutions-detail-page_&]:[padding-bottom:calc(23_*_var(--industry-unit))] [.solutions-detail-page_&]:[padding-left:calc(37_*_var(--industry-unit))] [.solutions-detail-page_&]:[border:1px_solid_transparent] [.solutions-detail-page_&]:[border-radius:calc(8_*_var(--industry-unit))] [.solutions-detail-page_&]:[background:#f7f7f7] [.solutions-detail-page_&]:[color:#9eb7d0]! [.solutions-detail-page_&]:[cursor:pointer] [.solutions-detail-page_&[data-dragging='true']]:[border-color:#005eff] [.solutions-detail-page_&[data-dragging='true']]:[background:#eff6ff] [.solutions-detail-page_&:focus-visible]:[outline:2px_solid_#005eff] [.solutions-detail-page_&:focus-visible]:[outline-offset:3px] max-md:[.solutions-detail-page_&]:[height:188px] max-md:[.solutions-detail-page_&]:[padding-top:23px] max-md:[.solutions-detail-page_&]:[padding-right:18px] max-md:[.solutions-detail-page_&]:[padding-bottom:23px] max-md:[.solutions-detail-page_&]:[padding-left:18px] max-md:[.solutions-detail-page_&]:[align-items:center] max-md:[.solutions-detail-page_&]:[gap:14px]",

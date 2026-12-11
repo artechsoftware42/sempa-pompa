@@ -1,0 +1,698 @@
+{
+  "en": {
+    "hero": {
+      "title": "Innovation & Design",
+      "cards": [
+        {
+          "id": "foundry",
+          "title": "Foundry"
+        },
+        {
+          "id": "mold",
+          "title": "Mold"
+        },
+        {
+          "id": "design",
+          "title": "Innovation & Design"
+        },
+        {
+          "id": "park",
+          "title": "Machine Park"
+        },
+        {
+          "id": "test",
+          "title": "Testing"
+        }
+      ],
+      "images": {
+        "foundry": "/production/foundry.jpeg",
+        "mold": "/production/mold.jpeg",
+        "design": "/production/design.jpeg",
+        "park": "/production/park.jpeg",
+        "test": "/production/test.jpeg",
+        "pin": "/production/pin.png"
+      }
+    },
+    "innovation": {
+      "cards": [
+        {
+          "id": "vision",
+          "title": "Continuous R&D Vision",
+          "description": "We continuously invest in research and development to shape the future of fluid technologies, taking innovative steps that set global standards."
+        },
+        {
+          "id": "engineering",
+          "title": "Advanced Engineering & Simulation",
+          "description": "Utilizing Computational Fluid Dynamics (CFD) and advanced 3D modeling, we optimize and perfect our designs in a virtual environment prior to production."
+        },
+        {
+          "id": "efficiency",
+          "title": "Maximum Energy Efficiency",
+          "description": "Driven by a sustainable ecosystem goal, we engineer hydraulic structures using modern approaches to deliver peak performance with minimum energy consumption."
+        },
+        {
+          "id": "materials",
+          "title": "Innovative Material Technology",
+          "description": "We integrate premium alloys into our manufacturing processes, ensuring minimal friction loss and long-lasting durability to withstand the harshest industrial conditions."
+        },
+        {
+          "id": "solutions",
+          "title": "Custom & Industry-Specific Solutions",
+          "description": "Going beyond standard production molds, we develop tailored designs that precisely meet the specialized fluid transfer demands of international industries."
+        },
+        {
+          "id": "performance",
+          "title": "Comprehensive Performance Analysis",
+          "description": "Every innovative concept we design undergoes rigorous testing and validation processes in our advanced facilities to ensure reliability and performance."
+        }
+      ],
+      "images": {
+        "part": "/production/ic-parca.png"
+      }
+    },
+    "engineering_gallery": {
+      "title": "Where Advanced Engineering",
+      "subtitle": "Meets Innovation",
+      "images": {
+        "photo1": "/production/engineering-lab.jpg",
+        "photo2": "/production/engineering-lab.jpg",
+        "photo3": "/production/engineering-lab.jpg",
+        "photo4": "/production/engineering-lab.jpg"
+      }
+    },
+    "engineering_stages": {
+      "cards": [
+        {
+          "id": "strategy",
+          "title": "R&D Strategy",
+          "description": "An innovative research approach focused on continuous improvement, centering on the hydraulic technologies of the future."
+        },
+        {
+          "id": "validation",
+          "title": "Testing & Validation",
+          "description": "Verifying every developed model in advanced laboratories according to rigorous global quality guidelines."
+        },
+        {
+          "id": "strategy-focus",
+          "title": "R&D Strategy",
+          "description": "An innovative research approach focused on continuous improvement, centering on the hydraulic technologies of the future."
+        },
+        {
+          "id": "cfd",
+          "title": "CFD Simulations",
+          "description": "Analyzing fluid dynamics in a virtual environment to guarantee maximum operational efficiency prior to manufacturing."
+        },
+        {
+          "id": "sustainable",
+          "title": "Sustainable Design",
+          "description": "Ecological engineering standards shaped by the principles of low energy consumption and high environmental compliance."
+        }
+      ]
+    },
+    "episode_video": {
+      "prefix": "Watch the",
+      "title": "Episode Video",
+      "name": "Sempa Pump Manufacturing Plant Promotional Video",
+      "videos": {
+        "main": "/home/home-video/home-video.webm"
+      }
+    },
+    "other_sections": {
+      "title": "Other Sections",
+      "cards": [
+        {
+          "id": "mold-1",
+          "title": "Mold Park",
+          "target": "mold"
+        },
+        {
+          "id": "mold-2",
+          "title": "Mold Park",
+          "target": "mold"
+        },
+        {
+          "id": "mold-3",
+          "title": "Mold Park",
+          "target": "mold"
+        },
+        {
+          "id": "mold-4",
+          "title": "Mold Park",
+          "target": "mold"
+        },
+        {
+          "id": "mold-5",
+          "title": "Mold Park",
+          "target": "mold"
+        },
+        {
+          "id": "mold-6",
+          "title": "Mold Park",
+          "target": "mold"
+        },
+        {
+          "id": "mold-7",
+          "title": "Mold Park",
+          "target": "mold"
+        },
+        {
+          "id": "mold-8",
+          "title": "Mold Park",
+          "target": "mold"
+        }
+      ],
+      "images": {
+        "mold-1": "/production/mold-park.jpg",
+        "mold-2": "/production/mold-park.jpg",
+        "mold-3": "/production/mold-park.jpg",
+        "mold-4": "/production/mold-park.jpg",
+        "mold-5": "/production/mold-park.jpg",
+        "mold-6": "/production/mold-park.jpg",
+        "mold-7": "/production/mold-park.jpg",
+        "mold-8": "/production/mold-park.jpg"
+      }
+    }
+  },
+  "tr": {
+    "hero": {
+      "title": "İnovasyon ve Tasarım",
+      "cards": [
+        {
+          "id": "foundry",
+          "title": "Dökümhane"
+        },
+        {
+          "id": "mold",
+          "title": "Kalıp"
+        },
+        {
+          "id": "design",
+          "title": "İnovasyon ve Tasarım"
+        },
+        {
+          "id": "park",
+          "title": "Makine Parkı"
+        },
+        {
+          "id": "test",
+          "title": "Test"
+        }
+      ],
+      "images": {
+        "foundry": "/production/foundry.jpeg",
+        "mold": "/production/mold.jpeg",
+        "design": "/production/design.jpeg",
+        "park": "/production/park.jpeg",
+        "test": "/production/test.jpeg",
+        "pin": "/production/pin.png"
+      }
+    },
+    "innovation": {
+      "cards": [
+        {
+          "id": "vision",
+          "title": "Sürekli Ar-Ge Vizyonu",
+          "description": "Akışkan teknolojilerinin geleceğini şekillendirmek için araştırma ve geliştirmeye sürekli yatırım yapıyor, küresel standartları belirleyen yenilikçi adımlar atıyoruz."
+        },
+        {
+          "id": "engineering",
+          "title": "İleri Mühendislik ve Simülasyon",
+          "description": "Hesaplamalı akışkanlar dinamiği ve ileri 3B modellemeyle tasarımlarımızı üretim öncesinde sanal ortamda test edip iyileştiriyoruz."
+        },
+        {
+          "id": "efficiency",
+          "title": "Maksimum Enerji Verimliliği",
+          "description": "Sürdürülebilir bir ekosistem hedefiyle hidrolik yapılarımızı en az enerji tüketimiyle en yüksek performansı sağlayacak şekilde tasarlıyoruz."
+        },
+        {
+          "id": "materials",
+          "title": "Yenilikçi Malzeme Teknolojisi",
+          "description": "Zorlu endüstriyel koşullarda sürtünme kaybını azaltmak ve uzun ömür sağlamak için üretimde yüksek kaliteli alaşımlar kullanıyoruz."
+        },
+        {
+          "id": "solutions",
+          "title": "Sektöre Özel Çözümler",
+          "description": "Standart üretim kalıplarının ötesine geçerek uluslararası sektörlerin akışkan transferi ihtiyaçlarına özel tasarımlar geliştiriyoruz."
+        },
+        {
+          "id": "performance",
+          "title": "Kapsamlı Performans Analizi",
+          "description": "Her yeni tasarımımız, güvenilirliğini ve performansını doğrulamak üzere tesislerimizde kapsamlı testlerden geçiyor."
+        }
+      ],
+      "images": {
+        "part": "/production/ic-parca.png"
+      }
+    },
+    "engineering_gallery": {
+      "title": "İleri Mühendisliğin",
+      "subtitle": "İnovasyonla Buluştuğu Yer",
+      "images": {
+        "photo1": "/production/engineering-lab.jpg",
+        "photo2": "/production/engineering-lab.jpg",
+        "photo3": "/production/engineering-lab.jpg",
+        "photo4": "/production/engineering-lab.jpg"
+      }
+    },
+    "engineering_stages": {
+      "cards": [
+        {
+          "id": "strategy",
+          "title": "Ar-Ge Stratejisi",
+          "description": "Geleceğin hidrolik teknolojilerini merkeze alarak sürekli iyileştirmeye odaklanan yenilikçi bir araştırma yaklaşımı."
+        },
+        {
+          "id": "validation",
+          "title": "Test ve Doğrulama",
+          "description": "Geliştirilen her modeli, uluslararası kalite standartlarına göre ileri laboratuvarlarda doğruluyoruz."
+        },
+        {
+          "id": "strategy-focus",
+          "title": "Ar-Ge Stratejisi",
+          "description": "Geleceğin hidrolik teknolojilerini merkeze alarak sürekli iyileştirmeye odaklanan yenilikçi bir araştırma yaklaşımı."
+        },
+        {
+          "id": "cfd",
+          "title": "CFD Simülasyonları",
+          "description": "Üretim öncesinde çalışma verimini artırmak için akışkan davranışını sanal ortamda inceliyoruz."
+        },
+        {
+          "id": "sustainable",
+          "title": "Sürdürülebilir Tasarım",
+          "description": "Düşük enerji tüketimi ve çevresel uyumu esas alan mühendislik standartları."
+        }
+      ]
+    },
+    "episode_video": {
+      "prefix": "Bölüm Videosunu",
+      "title": "İzleyin",
+      "name": "Sempa Pompa Üretim Tesisi Tanıtım Filmi",
+      "videos": {
+        "main": "/home/home-video/home-video.webm"
+      }
+    },
+    "other_sections": {
+      "title": "Diğer Bölümler",
+      "cards": [
+        {
+          "id": "mold-1",
+          "title": "Kalıp Parkı",
+          "target": "mold"
+        },
+        {
+          "id": "mold-2",
+          "title": "Kalıp Parkı",
+          "target": "mold"
+        },
+        {
+          "id": "mold-3",
+          "title": "Kalıp Parkı",
+          "target": "mold"
+        },
+        {
+          "id": "mold-4",
+          "title": "Kalıp Parkı",
+          "target": "mold"
+        },
+        {
+          "id": "mold-5",
+          "title": "Kalıp Parkı",
+          "target": "mold"
+        },
+        {
+          "id": "mold-6",
+          "title": "Kalıp Parkı",
+          "target": "mold"
+        },
+        {
+          "id": "mold-7",
+          "title": "Kalıp Parkı",
+          "target": "mold"
+        },
+        {
+          "id": "mold-8",
+          "title": "Kalıp Parkı",
+          "target": "mold"
+        }
+      ],
+      "images": {
+        "mold-1": "/production/mold-park.jpg",
+        "mold-2": "/production/mold-park.jpg",
+        "mold-3": "/production/mold-park.jpg",
+        "mold-4": "/production/mold-park.jpg",
+        "mold-5": "/production/mold-park.jpg",
+        "mold-6": "/production/mold-park.jpg",
+        "mold-7": "/production/mold-park.jpg",
+        "mold-8": "/production/mold-park.jpg"
+      }
+    }
+  },
+  "es": {
+    "hero": {
+      "title": "Innovación y diseño",
+      "cards": [
+        {
+          "id": "foundry",
+          "title": "Fundición"
+        },
+        {
+          "id": "mold",
+          "title": "Moldes"
+        },
+        {
+          "id": "design",
+          "title": "Innovación y diseño"
+        },
+        {
+          "id": "park",
+          "title": "Parque de maquinaria"
+        },
+        {
+          "id": "test",
+          "title": "Pruebas"
+        }
+      ],
+      "images": {
+        "foundry": "/production/foundry.jpeg",
+        "mold": "/production/mold.jpeg",
+        "design": "/production/design.jpeg",
+        "park": "/production/park.jpeg",
+        "test": "/production/test.jpeg",
+        "pin": "/production/pin.png"
+      }
+    },
+    "innovation": {
+      "cards": [
+        {
+          "id": "vision",
+          "title": "Visión continua de I+D",
+          "description": "Invertimos continuamente en investigación y desarrollo para dar forma al futuro de las tecnologías de fluidos y establecer estándares internacionales."
+        },
+        {
+          "id": "engineering",
+          "title": "Ingeniería avanzada y simulación",
+          "description": "Utilizamos dinámica de fluidos computacional y modelado 3D avanzado para optimizar nuestros diseños antes de iniciar la producción."
+        },
+        {
+          "id": "efficiency",
+          "title": "Máxima eficiencia energética",
+          "description": "Diseñamos sistemas hidráulicos con técnicas modernas que ofrecen el máximo rendimiento con el mínimo consumo de energía."
+        },
+        {
+          "id": "materials",
+          "title": "Tecnología de materiales innovadores",
+          "description": "Incorporamos aleaciones de alta calidad para reducir las pérdidas por fricción y garantizar la durabilidad en condiciones industriales exigentes."
+        },
+        {
+          "id": "solutions",
+          "title": "Soluciones a medida para cada industria",
+          "description": "Desarrollamos diseños a medida que responden a las necesidades específicas de transporte de fluidos de las industrias internacionales."
+        },
+        {
+          "id": "performance",
+          "title": "Análisis integral del rendimiento",
+          "description": "Sometemos cada nuevo diseño a pruebas y procesos de validación rigurosos en nuestras instalaciones para garantizar su fiabilidad y rendimiento."
+        }
+      ],
+      "images": {
+        "part": "/production/ic-parca.png"
+      }
+    },
+    "engineering_gallery": {
+      "title": "Donde la ingeniería avanzada",
+      "subtitle": "se une a la innovación",
+      "images": {
+        "photo1": "/production/engineering-lab.jpg",
+        "photo2": "/production/engineering-lab.jpg",
+        "photo3": "/production/engineering-lab.jpg",
+        "photo4": "/production/engineering-lab.jpg"
+      }
+    },
+    "engineering_stages": {
+      "cards": [
+        {
+          "id": "strategy",
+          "title": "Estrategia de I+D",
+          "description": "Un enfoque innovador de mejora continua centrado en las tecnologías hidráulicas del futuro."
+        },
+        {
+          "id": "validation",
+          "title": "Pruebas y validación",
+          "description": "Verificamos cada modelo en laboratorios avanzados según estrictas normas internacionales de calidad."
+        },
+        {
+          "id": "strategy-focus",
+          "title": "Estrategia de I+D",
+          "description": "Un enfoque innovador de mejora continua centrado en las tecnologías hidráulicas del futuro."
+        },
+        {
+          "id": "cfd",
+          "title": "Simulaciones CFD",
+          "description": "Analizamos la dinámica de fluidos en un entorno virtual para optimizar la eficiencia antes de fabricar."
+        },
+        {
+          "id": "sustainable",
+          "title": "Diseño sostenible",
+          "description": "Normas de ingeniería basadas en el bajo consumo de energía y el respeto al medio ambiente."
+        }
+      ]
+    },
+    "episode_video": {
+      "prefix": "Ver el vídeo",
+      "title": "del episodio",
+      "name": "Vídeo de presentación de la planta de fabricación de bombas Sempa",
+      "videos": {
+        "main": "/home/home-video/home-video.webm"
+      }
+    },
+    "other_sections": {
+      "title": "Otras secciones",
+      "cards": [
+        {
+          "id": "mold-1",
+          "title": "Parque de moldes",
+          "target": "mold"
+        },
+        {
+          "id": "mold-2",
+          "title": "Parque de moldes",
+          "target": "mold"
+        },
+        {
+          "id": "mold-3",
+          "title": "Parque de moldes",
+          "target": "mold"
+        },
+        {
+          "id": "mold-4",
+          "title": "Parque de moldes",
+          "target": "mold"
+        },
+        {
+          "id": "mold-5",
+          "title": "Parque de moldes",
+          "target": "mold"
+        },
+        {
+          "id": "mold-6",
+          "title": "Parque de moldes",
+          "target": "mold"
+        },
+        {
+          "id": "mold-7",
+          "title": "Parque de moldes",
+          "target": "mold"
+        },
+        {
+          "id": "mold-8",
+          "title": "Parque de moldes",
+          "target": "mold"
+        }
+      ],
+      "images": {
+        "mold-1": "/production/mold-park.jpg",
+        "mold-2": "/production/mold-park.jpg",
+        "mold-3": "/production/mold-park.jpg",
+        "mold-4": "/production/mold-park.jpg",
+        "mold-5": "/production/mold-park.jpg",
+        "mold-6": "/production/mold-park.jpg",
+        "mold-7": "/production/mold-park.jpg",
+        "mold-8": "/production/mold-park.jpg"
+      }
+    }
+  },
+  "ru": {
+    "hero": {
+      "title": "Инновации и проектирование",
+      "cards": [
+        {
+          "id": "foundry",
+          "title": "Литейный цех"
+        },
+        {
+          "id": "mold",
+          "title": "Формы"
+        },
+        {
+          "id": "design",
+          "title": "Инновации и проектирование"
+        },
+        {
+          "id": "park",
+          "title": "Станочный парк"
+        },
+        {
+          "id": "test",
+          "title": "Испытания"
+        }
+      ],
+      "images": {
+        "foundry": "/production/foundry.jpeg",
+        "mold": "/production/mold.jpeg",
+        "design": "/production/design.jpeg",
+        "park": "/production/park.jpeg",
+        "test": "/production/test.jpeg",
+        "pin": "/production/pin.png"
+      }
+    },
+    "innovation": {
+      "cards": [
+        {
+          "id": "vision",
+          "title": "Непрерывное развитие НИОКР",
+          "description": "Мы постоянно инвестируем в исследования и разработки, определяя будущее технологий перекачки и формируя международные стандарты."
+        },
+        {
+          "id": "engineering",
+          "title": "Передовая инженерия и моделирование",
+          "description": "Вычислительная гидродинамика и трёхмерное моделирование позволяют нам оптимизировать конструкции в виртуальной среде до начала производства."
+        },
+        {
+          "id": "efficiency",
+          "title": "Максимальная энергоэффективность",
+          "description": "Мы проектируем гидравлические системы, обеспечивающие максимальную производительность при минимальном энергопотреблении."
+        },
+        {
+          "id": "materials",
+          "title": "Инновационные материалы",
+          "description": "Мы используем высококачественные сплавы, чтобы уменьшить потери на трение и обеспечить долговечность в сложных промышленных условиях."
+        },
+        {
+          "id": "solutions",
+          "title": "Индивидуальные отраслевые решения",
+          "description": "Мы разрабатываем индивидуальные решения с учётом отраслевых требований к перекачке жидкостей по всему миру."
+        },
+        {
+          "id": "performance",
+          "title": "Комплексный анализ производительности",
+          "description": "Каждая новая конструкция проходит строгие испытания на наших установках для подтверждения надёжности и рабочих характеристик."
+        }
+      ],
+      "images": {
+        "part": "/production/ic-parca.png"
+      }
+    },
+    "engineering_gallery": {
+      "title": "Где передовая инженерия",
+      "subtitle": "встречается с инновациями",
+      "images": {
+        "photo1": "/production/engineering-lab.jpg",
+        "photo2": "/production/engineering-lab.jpg",
+        "photo3": "/production/engineering-lab.jpg",
+        "photo4": "/production/engineering-lab.jpg"
+      }
+    },
+    "engineering_stages": {
+      "cards": [
+        {
+          "id": "strategy",
+          "title": "Стратегия НИОКР",
+          "description": "Исследовательский подход, основанный на постоянном совершенствовании гидравлических технологий будущего."
+        },
+        {
+          "id": "validation",
+          "title": "Испытания и проверка",
+          "description": "Каждая модель проходит проверку в современных лабораториях по международным стандартам качества."
+        },
+        {
+          "id": "strategy-focus",
+          "title": "Стратегия НИОКР",
+          "description": "Исследовательский подход, основанный на постоянном совершенствовании гидравлических технологий будущего."
+        },
+        {
+          "id": "cfd",
+          "title": "Моделирование CFD",
+          "description": "Мы анализируем движение жидкости в виртуальной среде для повышения эффективности до запуска производства."
+        },
+        {
+          "id": "sustainable",
+          "title": "Экологичное проектирование",
+          "description": "Инженерные стандарты основаны на низком энергопотреблении и соблюдении экологических требований."
+        }
+      ]
+    },
+    "episode_video": {
+      "prefix": "Смотреть видео",
+      "title": "о подразделении",
+      "name": "Презентационный фильм о заводе насосов Sempa",
+      "videos": {
+        "main": "/home/home-video/home-video.webm"
+      }
+    },
+    "other_sections": {
+      "title": "Другие разделы",
+      "cards": [
+        {
+          "id": "mold-1",
+          "title": "Парк оснастки",
+          "target": "mold"
+        },
+        {
+          "id": "mold-2",
+          "title": "Парк оснастки",
+          "target": "mold"
+        },
+        {
+          "id": "mold-3",
+          "title": "Парк оснастки",
+          "target": "mold"
+        },
+        {
+          "id": "mold-4",
+          "title": "Парк оснастки",
+          "target": "mold"
+        },
+        {
+          "id": "mold-5",
+          "title": "Парк оснастки",
+          "target": "mold"
+        },
+        {
+          "id": "mold-6",
+          "title": "Парк оснастки",
+          "target": "mold"
+        },
+        {
+          "id": "mold-7",
+          "title": "Парк оснастки",
+          "target": "mold"
+        },
+        {
+          "id": "mold-8",
+          "title": "Парк оснастки",
+          "target": "mold"
+        }
+      ],
+      "images": {
+        "mold-1": "/production/mold-park.jpg",
+        "mold-2": "/production/mold-park.jpg",
+        "mold-3": "/production/mold-park.jpg",
+        "mold-4": "/production/mold-park.jpg",
+        "mold-5": "/production/mold-park.jpg",
+        "mold-6": "/production/mold-park.jpg",
+        "mold-7": "/production/mold-park.jpg",
+        "mold-8": "/production/mold-park.jpg"
+      }
+    }
+  }
+}

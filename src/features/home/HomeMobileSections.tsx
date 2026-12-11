@@ -1,8 +1,9 @@
 "use client";
+import {useHomeContent,useUpcomingEvents,useUpcomingEventContent,useHomeEventDates,useHomeLocale,homeLines} from "./HomeData";
 
 import Image from "next/image";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import Link from "@/components/routing/SiteLink";
+import {useSiteRouter} from "@/components/routing/RoutingProvider";
 import { useState, useSyncExternalStore, useRef, useLayoutEffect, type ReactNode } from "react";
 import HomeMediaVideo from "./HomeMediaVideo";
 
@@ -35,9 +36,9 @@ export function MobilePill({
     <Link
       href={href}
       style={{ color: blueButton ? "#F7F7F7" : "#27272A" }}
-      className={`inline-flex min-h-11 max-w-full self-start shrink-0 items-center gap-5 rounded-full border border-[#9eb7d080] py-1.5 pl-4 pr-1.5 text-[15px] leading-none shadow-[0_3px_18px_#005eff20] ${blueButton ? `${blue} text-white` : "bg-white/45 text-[#27272a]"}`}
+      className={`inline-flex min-h-11 max-w-full self-start shrink-0 items-center gap-3 rounded-full border border-[#9eb7d080] py-1.5 pl-4 pr-1.5 text-[15px] leading-none shadow-[0_3px_18px_#005eff20] ${blueButton ? `${blue} text-white` : "bg-white/45 text-[#27272a]"}`}
     >
-      <span>{children}</span>
+      <span className="min-w-0 break-words [overflow-wrap:anywhere]">{children}</span>
       <span
         aria-hidden="true"
         className={`size-8 shrink-0 rounded-full ${blue} shadow-[0_0_15px_#005eff55]`}
@@ -52,7 +53,7 @@ function FactoryMobileLink({
   href: string;
   children: ReactNode;
 }) {
-  const router = useRouter();
+  const router = useSiteRouter();
   const [opening, setOpening] = useState(false);
   return (
     <Link
@@ -77,7 +78,7 @@ function FactoryMobileLink({
       className="relative block h-11 w-full max-w-[190px] shrink-0 overflow-hidden rounded-full border border-[#9eb7d080] shadow-[0_4px_15px_#005eff30] transition-[background,color] duration-500"
     >
       <span
-        className="absolute top-1/2 -translate-y-1/2 whitespace-nowrap text-[clamp(11px,3.3vw,15px)] leading-none transition-[left] duration-500 ease-[cubic-bezier(.22,1,.36,1)]"
+        className="absolute top-1/2 w-[calc(100%-60px)] -translate-y-1/2 break-words text-[clamp(11px,3.3vw,15px)] leading-[1.05] transition-[left] duration-500 ease-[cubic-bezier(.22,1,.36,1)]"
         style={{ left: opening ? 44 : 14 }}
       >
         {children}
@@ -110,29 +111,8 @@ function FactoryMobileLink({
 }
 
 export function MobileFactory() {
-  const stats = [
-    {
-      value: "330+",
-      label: "Employee Recruitment",
-      copy: "A strong workforce driving our manufacturing excellence.",
-      button: "Join Our Team",
-      href: "/career",
-    },
-    {
-      value: "132K",
-      label: "Production Facility",
-      copy: "Advanced engineering powered by a massive scale of manufacturing.",
-      button: "Factory Tour",
-      href: "/production",
-    },
-    {
-      value: "100+",
-      label: "Export Country",
-      copy: "Bringing Sempa reliability to more than 100 countries globally.",
-      button: "Export Map",
-      href: "/global",
-    },
-  ];
+  const copy=useHomeContent().home_factory;
+  const stats=copy.cards.map(c=>({id:c.id,value:c.value,label:c.title,copy:c.description,button:c.button.text,href:c.button.href}));
   return (
     <section
       id="factory"
@@ -140,43 +120,41 @@ export function MobileFactory() {
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_25%_65%,#005eff66,transparent_56%)] [mask-image:linear-gradient(to_bottom,transparent,black_15%,black_75%,transparent)]" />
       <div className="mx-auto max-w-[720px]">
-        <div className="mx-auto mb-6 h-12 w-20"><Image src="/home/solution-factory/koordinat.webp" alt="Since 1972" width={80} height={48} className="size-full object-contain mix-blend-multiply" /></div>
+        <div className="mx-auto mb-6 h-12 w-20"><Image src={copy.images.coordinates} alt="Since 1972" width={80} height={48} className="size-full object-contain mix-blend-multiply" /></div>
         <h2 className={`${heading} bg-linear-to-b from-[#005eff] to-[#001ea2] bg-clip-text text-center text-transparent`}>
-          High-Performance Pumping Solutions for Global Industries
+          {copy.heading.title}
         </h2>
         <p className="mx-auto mb-6 mt-6 max-w-xl px-4 text-center text-[clamp(16px,4.15vw,24px)] leading-[1.15] text-[#27272a]">
-          Sempa Pompa delivers advanced engineering and innovative fluid
-          transfer technologies tailored to the unique demands of diverse
-          sectors.
+          {copy.heading.description}
         </p>
         {stats.map((s, i) => (
-          <div key={s.value}>
+          <div key={s.id}>
             {i === 1 && (
               <HomeMediaVideo
                 autoPlay
                 muted
                 loop
                 playsInline
-                src="/home/solution-factory/factory.webm"
+                src={copy.videos.background}
                 className="relative -z-10 -my-4 h-[38vw] max-h-72 w-full scale-150 object-cover mix-blend-multiply [mask-image:linear-gradient(to_bottom,transparent,black_15%,black_80%,transparent)]"
               />
             )}
             <article className="relative my-3 grid min-h-[43vw] grid-cols-[39%_61%] rounded-[28px] border border-white/75 bg-white/20 md:min-h-[210px]">
               <div
-                className={`flex flex-col justify-between rounded-[28px] p-4 text-white shadow-[0_8px_30px_#005eff40] ${blue}`}
+                className={`flex min-w-0 flex-col justify-between rounded-[28px] p-4 text-white shadow-[0_8px_30px_#005eff40] ${blue}`}
               >
                 <HomeMediaVideo
                   autoPlay
                   muted
                   loop
                   playsInline
-                  src={`/home/solution-factory/icon0${i + 1}.webm`}
+                  src={copy.videos[s.id]}
                   className="size-9 object-contain mix-blend-screen"
                 />
                 <strong className="mt-3 text-[clamp(36px,11vw,64px)] font-normal leading-none tracking-[-.06em]">
                   {s.value}
                 </strong>
-                <span className="mt-1 max-w-28 text-[clamp(11px,2.9vw,14px)] leading-none">
+                <span className="mt-1 max-w-28 break-words [overflow-wrap:anywhere] text-[clamp(11px,2.9vw,14px)] leading-none">
                   {s.label}
                 </span>
               </div>
@@ -190,8 +168,8 @@ export function MobileFactory() {
           </div>
         ))}
         <div className="mt-16 flex flex-col items-center gap-3 text-[13px] text-[#9eb7d0]">
-          <span>Scroll Down to Learn more</span>
-          <div className="size-14 overflow-hidden rounded-xl bg-[#9eb7d0]"><HomeMediaVideo src="/home/solution/scroll-down.mp4" autoPlay muted loop playsInline aria-hidden="true" className="size-full object-cover mix-blend-screen" /></div>
+          <span>{copy.scrollText}</span>
+          <div className="size-14 overflow-hidden rounded-xl bg-[#9eb7d0]"><HomeMediaVideo src={copy.videos.scroll} autoPlay muted loop playsInline aria-hidden="true" className="size-full object-cover mix-blend-screen" /></div>
         </div>
       </div>
     </section>
@@ -234,18 +212,18 @@ export function MobileStack({ cards }: { cards: MobileStackItem[] }) {
               color: card.titleColor,
             }}
           >
-            <h2 className={`${heading} mb-5 shrink-0`}>{card.title}</h2>
-            <div className="flex shrink-0 flex-col items-start gap-1.5">
+            <h2 className={`${heading} mb-5 shrink-0 line-clamp-2`}>{card.title}</h2>
+            <div className="flex max-h-[12svh] shrink-0 flex-wrap items-start gap-1.5 overflow-hidden">
               {card.tags.map((t) => (
                 <span
                   key={t.id}
-                  className="rounded border border-current/30 px-2 py-1 text-[10px]"
+                  className="max-w-full break-words rounded border border-current/30 px-2 py-1 text-[10px]"
                 >
                   {t.text}
                 </span>
               ))}
             </div>
-            <p className="mb-5 mt-5 shrink-0 text-[clamp(13px,3.9vw,19px)] leading-[1.08] md:max-w-xl md:text-xl">
+            <p className="mb-5 mt-5 max-h-[20svh] shrink-0 overflow-hidden line-clamp-6 text-[clamp(13px,3.9vw,19px)] leading-[1.08] md:max-w-xl md:text-xl">
               {card.description}
             </p>
             <MobilePill href={card.href} blueButton>
@@ -266,6 +244,7 @@ export function MobileStack({ cards }: { cards: MobileStackItem[] }) {
   );
 }
 export function MobileSmartPump() {
+ const copy=useHomeContent().home_smart_pump;
   return (
     <section
       id="smart-pump"
@@ -274,23 +253,18 @@ export function MobileSmartPump() {
       <div className="mx-auto max-w-[720px]">
         <div className="px-6">
           <h2 className={heading}>
-            Smart Pump
-            <br />
-            Selection Assistant
+            {copy.heading.title}
           </h2>
           <p className="mt-6 text-[17px] leading-[1.16] text-[#9eb7d0] md:max-w-xl md:text-xl">
-            Discover the most efficient pumping solution in seconds. Simply
-            enter your technical parameters such as flow rate, pressure, and
-            fluid type, and let our advanced configurator select the ideal Sempa
-            pump for your specific industry needs.
+            {copy.heading.description}
           </p>
         </div>
         <div className="relative mt-12 h-[390px] md:h-[550px]">
-          <div className="absolute left-6 top-0 z-10">
-            <MobilePill href="/all-products">Pump Selection</MobilePill>
+          <div className="absolute left-6 right-6 top-0 z-10">
+            <MobilePill href={copy.button.href}>{copy.button.text}</MobilePill>
           </div>
           <Image
-            src="/home/smart-pump/robot-el.webp"
+            src={copy.images.hand}
             alt="Robotic hand holding a Sempa pump"
             fill
             sizes="(max-width:767px) 115vw,800px"
@@ -302,15 +276,10 @@ export function MobileSmartPump() {
           className="relative z-10 -mt-2 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-6 [scrollbar-width:none]"
           aria-label="Pump selection steps"
         >
-          {[
-            "Input System Parameters",
-            "Smart Matching Connection",
-            "View Performance Curves",
-            "Export Technical Data",
-          ].map((label) => (
+          {copy.cards.map(({title:label}) => (
             <article
               key={label}
-              className="flex min-h-[230px] w-[66vw] max-w-[320px] shrink-0 snap-start items-center rounded-[36px] border border-white/70 bg-linear-to-br from-[#a7cbff80] to-white/60 p-8 text-[28px] leading-[1.05] tracking-[-.04em] shadow-[inset_0_0_30px_#005eff0a] md:w-[310px]"
+              className="flex min-h-[230px] break-words [overflow-wrap:anywhere] w-[66vw] max-w-[320px] shrink-0 snap-start items-center rounded-[36px] border border-white/70 bg-linear-to-br from-[#a7cbff80] to-white/60 p-8 text-[28px] leading-[1.05] tracking-[-.04em] shadow-[inset_0_0_30px_#005eff0a] md:w-[310px]"
             >
               {label}
             </article>
@@ -318,14 +287,14 @@ export function MobileSmartPump() {
         </div>
         <div className="mx-5 mt-10 flex min-h-[180px] items-center gap-4 rounded-[30px] border-l border-t border-white bg-white/30 p-6">
           <h3 className="w-1/2 text-[27px] leading-[1.05] tracking-[-.04em]">
-            Find the Perfect Match for Your Project
+            {copy.cardTitle}
           </h3>
           <HomeMediaVideo
             autoPlay
             muted
             loop
             playsInline
-            src="/home/solution-factory/fingerprint.mp4"
+            src={copy.videos.fingerprint}
             className="w-1/2 object-contain mix-blend-multiply"
           />
         </div>
@@ -343,14 +312,28 @@ type MobileNewsItem = {
   href: string;
 };
 export function MobileNews({ items }: { items: MobileNewsItem[] }) {
+ const copy=useHomeContent().home_news;
+ const locale=useHomeLocale();
+ const events=useUpcomingEvents(),eventContent=useUpcomingEventContent(),eventDates=useHomeEventDates();
+ const calendarDays=eventDates.map(value=>{const date=new Date(value);return {value,day:date.getUTCDate(),label:new Intl.DateTimeFormat(locale,{weekday:"short",timeZone:"UTC"}).format(date)};});
   const [day, setDay] = useState(0);
+ const scheduledDates=new Set(events.map(event=>Date.parse(event.date+"T12:00:00Z")));
+ const selectedEvents=events.filter(event=>Date.parse(event.date+"T12:00:00Z")===eventDates[day]);
+ const displayedEvents=selectedEvents.length?[...selectedEvents,...events.filter(event=>!selectedEvents.includes(event))]:events;
   const dates = useRef<HTMLDivElement>(null);
-  const selectDay = (next: number) => {
-    const selected = Math.max(0, Math.min(6, next));
+  const lastEventIndex=Math.max(0,calendarDays.findLastIndex(entry=>scheduledDates.has(entry.value)));
+  const selectDay = (next: number, alignToStart = false) => {
+    const selected = Math.max(0, Math.min(lastEventIndex, next));
     setDay(selected);
     const rail = dates.current;
     const button = rail?.children[selected] as HTMLElement | undefined;
-    if (rail && button) rail.scrollTo({ left: button.offsetLeft - (rail.clientWidth - button.offsetWidth) / 2, behavior: "smooth" });
+    if (rail && button) {
+      const offset = alignToStart ? 0 : (rail.clientWidth - button.offsetWidth) / 2;
+      rail.scrollTo({
+        left: button.offsetLeft - offset,
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+      });
+    }
   };
   return (
     <section
@@ -363,14 +346,10 @@ export function MobileNews({ items }: { items: MobileNewsItem[] }) {
     >
       <div className="mx-auto max-w-[720px]">
         <h2 className={`${heading} bg-linear-to-b from-[#005eff] to-[#001ea2] bg-clip-text text-center text-transparent`}>
-          Latest News &amp;
-          <br />
-          Announcements
+          {copy.heading.title}
         </h2>
         <p className="mb-14 mt-6 px-3 text-center text-[17px] leading-[1.17] text-[#9eb7d0]">
-          Stay up-to-date with our latest global projects, technological
-          innovations, and corporate developments. Discover how Sempa is making
-          an impact across industries worldwide.
+          {copy.heading.description}
         </p>
         {items.map((item) => (
           <article
@@ -378,14 +357,14 @@ export function MobileNews({ items }: { items: MobileNewsItem[] }) {
             className="mb-6 rounded-[30px] border border-[#9eb7d080] bg-[#f7f7f7] p-5 md:p-8"
           >
             <p className="mb-10 text-[16px] text-[#9eb7d0]">{item.category}</p>
-            <h3 className="text-[29px] leading-[1.04] tracking-[-.04em] text-[#0d5792] md:text-[38px]">
+            <h3 className="line-clamp-3 text-[29px] leading-[1.04] break-words [overflow-wrap:anywhere] tracking-[-.04em] text-[#0d5792] md:text-[38px]">
               {item.title}
             </h3>
-            <p className="mb-12 mt-6 text-[16px] leading-[1.15] text-[#27272a]">
+            <p className="mb-12 mt-6 line-clamp-4 break-words [overflow-wrap:anywhere] text-[16px] leading-[1.15] text-[#27272a]">
               {item.description}
             </p>
             <MobilePill href={item.href} blueButton>
-              Discover
+              {copy.discoverText}
             </MobilePill>
             <p className="mb-7 mt-6 text-[16px] text-[#9eb7d0]">{item.date}</p>
             <Image
@@ -399,39 +378,40 @@ export function MobileNews({ items }: { items: MobileNewsItem[] }) {
           </article>
         ))}
         <div className="my-12 text-center">
-          <MobilePill href="/news">View All</MobilePill>
+          <MobilePill href={copy.viewAll.href}>{copy.viewAll.text}</MobilePill>
         </div>
         <h2 className={`${heading} mt-20 text-center text-[#0d5792]`}>
-          Upcoming Events
-          <br />
-          Discover Now
+          {copy.eventsTitle}
         </h2>
-        <div className="my-10 flex min-w-0 items-center gap-1">
-          <button type="button" aria-label="Previous event date" onClick={() => selectDay(day - 1)} className="shrink-0 p-2 text-3xl text-[#9eb7d0]">←</button>
-          <div ref={dates} className="relative flex min-w-0 flex-1 gap-3 overflow-x-auto overflow-y-hidden py-2 [scrollbar-width:none]" aria-label="Event date">
-          {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((label, i) => (
+        <div className="relative my-10 flex min-w-0 items-center gap-1">
+          <span className="absolute -top-5 left-1/2 -translate-x-1/2 whitespace-nowrap text-sm text-[#005eff]">{new Intl.DateTimeFormat(locale,{month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(eventDates[day]))}</span>
+          <button type="button" aria-label="Previous event date" disabled={day===0} onClick={() => selectDay(day - 1)} className="shrink-0 cursor-pointer p-2 text-3xl text-[#9eb7d0] disabled:cursor-default disabled:opacity-40">←</button>
+          <div ref={dates} className="relative flex min-w-0 flex-1 gap-3 overflow-x-auto overflow-y-hidden py-2 [scrollbar-width:none] after:shrink-0 after:basis-[max(0px,calc(100%-70px))]" aria-label="Event date">
+          {calendarDays.map(({value,day:calendarDay,label}, i) => (
             <button
-              key={label}
-              aria-pressed={day === i}
-              onClick={() => selectDay(i)}
-              className={`flex min-h-[90px] min-w-[58px] flex-col justify-center gap-2 rounded-2xl p-2 text-lg ${day === i ? `${blue} text-white` : "text-[#9eb7d0]"}`}
+              key={value}
+              aria-pressed={day === i&&scheduledDates.has(value)}
+              disabled={!scheduledDates.has(value)}
+              aria-label={new Intl.DateTimeFormat(locale,{dateStyle:"full",timeZone:"UTC"}).format(new Date(value))}
+              onClick={() => selectDay(i, true)}
+              className={`flex cursor-pointer min-h-[90px] min-w-[58px] flex-col justify-center gap-2 rounded-2xl p-2 text-lg disabled:cursor-default ${day === i&&scheduledDates.has(value) ? `${blue} text-white` : "text-[#9eb7d0]"}`}
             >
-              <span>{22 + i}</span>
+              <span>{calendarDay}</span>
               <span>{label}</span>
             </button>
           ))}
           </div>
-          <button type="button" aria-label="Next event date" onClick={() => selectDay(day + 1)} className="shrink-0 p-2 text-3xl text-[#9eb7d0]">→</button>
+          <button type="button" aria-label="Next event date" disabled={day===lastEventIndex} onClick={() => selectDay(day + 1)} className="shrink-0 cursor-pointer p-2 text-3xl text-[#9eb7d0] disabled:cursor-default disabled:opacity-40">→</button>
         </div>
-        {[0, 1].map((i) => (
+        {displayedEvents.map((event) => (
           <Link
-            href="/news"
-            key={i}
+            href={event.href}
+            key={event.id}
             style={{ color: "#F7F7F7" }}
             className={`mb-4 flex items-center gap-4 rounded-[30px] p-5 text-white ${blue}`}
           >
             <Image
-              src="/home/home-news/event.webp"
+              src={eventContent.images[event.id]}
               width={150}
               height={150}
               alt="SEMPA trade show"
@@ -440,9 +420,9 @@ export function MobileNews({ items }: { items: MobileNewsItem[] }) {
             />
             <div className="min-w-0">
               <h3 className="text-[20px] leading-[1.04] md:text-[28px]">
-                We Are Participating in the IFAT Munich Trade Show
+                {event.title}
               </h3>
-              <p className="mt-5 text-sm text-[#9eb7d0]">05.05.2027</p>
+              <p className="mt-5 text-sm text-[#9eb7d0]">{event.date.split("-").reverse().join(".")}</p>
             </div>
           </Link>
         ))}
@@ -455,12 +435,13 @@ export function MobileTrust({
 }: {
   logos: { src: string; alt: string }[];
 }) {
+ const copy=useHomeContent().home_trust;
   return (
     <section id="global-trust" className="overflow-hidden bg-white pb-16 pt-12">
       <div className="relative mx-auto mb-8 w-full max-w-[680px] px-3">
         <Image
           data-mobile-trust-image
-          src="/home/global-trust/ikon.png"
+          src={copy.images.symbol}
           alt="SEMPA engineering trusted worldwide"
           width={1128}
           height={680}
@@ -469,15 +450,13 @@ export function MobileTrust({
         />
       </div>
       <h2 className={`${heading} bg-linear-to-b from-[#005eff] to-[#001ea2] bg-clip-text px-6 text-center text-transparent`}>
-        Proven Performance.
-        <br />
-        Global Trust.
+        {homeLines(copy.heading.title,["Proven Performance.","Global Trust."]).map((line,i)=><span key={i} className="block">{line}</span>)}
       </h2>
       <div aria-label="Trusted partners" className="mt-[14vw] overflow-hidden pb-6">
         <div className="mobile-trust-marquee flex w-max">
           {[0, 1].map(group => (
             <div key={group} aria-hidden={group === 1 ? true : undefined} className="flex shrink-0 items-center gap-[10vw] pr-[10vw]">
-              {logos.map(logo => <Image key={logo.src} src={logo.src} alt={group === 0 ? logo.alt : ""} width={180} height={110} sizes="20vw" className="h-[14vw] max-h-28 w-[20vw] max-w-[180px] shrink-0 object-contain" />)}
+              {logos.map(logo => <Image key={logo.alt} src={logo.src} alt={group === 0 ? logo.alt : ""} width={180} height={110} sizes="20vw" className="h-[14vw] max-h-28 w-[20vw] max-w-[180px] shrink-0 object-contain" />)}
             </div>
           ))}
         </div>

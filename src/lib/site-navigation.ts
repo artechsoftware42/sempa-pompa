@@ -3,7 +3,8 @@ export type NavigationLink = {
   href: string;
 };
 
-// Shared by the desktop/mobile header and every footer variant.
+// Legacy exports. Runtime header/footer navigation is managed together by
+// site-chrome content and ChromeContentProvider.
 export const navigationSections = {
   Corporate: [
     { label: "About Us", href: "/about-us" },

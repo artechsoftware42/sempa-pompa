@@ -1,0 +1,2190 @@
+{
+  "en": {
+    "solution_categories": {
+      "categories": [
+        {
+          "id": "special-area",
+          "title": "SPECIAL AREA",
+          "description": "Developing sustainable solutions and creating integrated systems is our area of expertise."
+        },
+        {
+          "id": "infrastructure",
+          "title": "INFRASTRUCTURE SUPERSTRUCTURE",
+          "description": "Developing sustainable solutions and creating integrated systems is our area of expertise."
+        },
+        {
+          "id": "wastewater",
+          "title": "WASTEWATER MANAGEMENT",
+          "description": "Developing sustainable solutions and creating integrated systems is our area of expertise."
+        },
+        {
+          "id": "agriculture",
+          "title": "AGRICULTURE",
+          "description": "Developing sustainable solutions and creating integrated systems is our area of expertise."
+        }
+      ],
+      "images": {
+        "special-area": {
+          "video": "/solutions-category/solutions-detail-special-area.webm",
+          "poster": "/solutions-category/solutions-detail-special-area-poster.webp"
+        },
+        "infrastructure": {
+          "video": "/solutions-category/solutions-detail-infrastructure.webm",
+          "poster": "/solutions-category/solutions-detail-infrastructure-poster.webp"
+        },
+        "wastewater": {
+          "video": "/solutions-category/solutions-detail-wastewater.webm",
+          "poster": "/solutions-category/solutions-detail-wastewater-poster.webp"
+        },
+        "agriculture": {
+          "video": "/solutions-category/solutions-detail-agriculture.webm",
+          "poster": "/solutions-category/solutions-detail-agriculture-poster.webp"
+        }
+      }
+    },
+    "solution_buttons": {
+      "viewAll": {
+        "text": "View All"
+      }
+    },
+    "solution_records": {
+      "solutions": [
+        {
+          "id": "industry",
+          "slug": "industry",
+          "categoryId": "special-area",
+          "title": "Industry",
+          "heading": {
+            "title": "Specialized Areas (Industry)",
+            "description": "We offer advanced water management solutions for industries and specific applications, including mining, Oil & Gas, fish farming, steel production, artificial snowmaking, and various industrial sectors."
+          },
+          "hotspots": [
+            {
+              "id": "wastewater-left",
+              "title": "Wastewater Management",
+              "x": "19.5",
+              "y": "50.9",
+              "products": [
+                {
+                  "id": "pump-one",
+                  "name": "DPT"
+                },
+                {
+                  "id": "pump-two",
+                  "name": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "wastewater-center",
+              "title": "Wastewater Management",
+              "x": "35.5",
+              "y": "48.1",
+              "products": [
+                {
+                  "id": "pump-one",
+                  "name": "DPT"
+                },
+                {
+                  "id": "pump-two",
+                  "name": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "wastewater-top",
+              "title": "Wastewater Management",
+              "x": "51",
+              "y": "21.7",
+              "products": [
+                {
+                  "id": "pump-one",
+                  "name": "DPT"
+                },
+                {
+                  "id": "pump-two",
+                  "name": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "wastewater-right",
+              "title": "Wastewater Management",
+              "x": "64.2",
+              "y": "38.3",
+              "products": [
+                {
+                  "id": "pump-one",
+                  "name": "DPT"
+                },
+                {
+                  "id": "pump-two",
+                  "name": "DPT-DI"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "snowmaking",
+          "slug": "snowmaking",
+          "categoryId": "special-area",
+          "title": "Snowmaking",
+          "heading": {
+            "title": "Specialized Areas (Snowmaking)",
+            "description": "Developing sustainable solutions and creating integrated systems is our area of expertise."
+          },
+          "hotspots": [
+            {
+              "id": "snowmaking-intake",
+              "title": "Snowmaking Water Supply",
+              "x": "40",
+              "y": "66",
+              "products": [
+                {
+                  "id": "pump-one",
+                  "name": "DPT"
+                },
+                {
+                  "id": "pump-two",
+                  "name": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "snowmaking-station",
+              "title": "Snowmaking Pump Station",
+              "x": "52",
+              "y": "42",
+              "products": [
+                {
+                  "id": "pump-one",
+                  "name": "DPT"
+                },
+                {
+                  "id": "pump-two",
+                  "name": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "snowmaking-distribution",
+              "title": "Snowmaking Distribution",
+              "x": "70",
+              "y": "26",
+              "products": [
+                {
+                  "id": "pump-one",
+                  "name": "DPT"
+                },
+                {
+                  "id": "pump-two",
+                  "name": "DPT-DI"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mining",
+          "slug": "mining",
+          "categoryId": "special-area",
+          "title": "Mining",
+          "heading": {
+            "title": "Specialized Areas (Mining)",
+            "description": "Developing sustainable solutions and creating integrated systems is our area of expertise."
+          },
+          "hotspots": [
+            {
+              "id": "mining-process",
+              "title": "Mining Process Water",
+              "x": "31",
+              "y": "48",
+              "products": [
+                {
+                  "id": "pump-one",
+                  "name": "DPT"
+                },
+                {
+                  "id": "pump-two",
+                  "name": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "mining-drainage",
+              "title": "Mine Drainage",
+              "x": "45",
+              "y": "75",
+              "products": [
+                {
+                  "id": "pump-one",
+                  "name": "DPT"
+                },
+                {
+                  "id": "pump-two",
+                  "name": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "mining-transfer",
+              "title": "Mining Water Transfer",
+              "x": "69",
+              "y": "43",
+              "products": [
+                {
+                  "id": "pump-one",
+                  "name": "DPT"
+                },
+                {
+                  "id": "pump-two",
+                  "name": "DPT-DI"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "offshore",
+          "slug": "offshore",
+          "categoryId": "special-area",
+          "title": "Offshore",
+          "heading": {
+            "title": "Specialized Areas (Offshore)",
+            "description": "Developing sustainable solutions and creating integrated systems is our area of expertise."
+          },
+          "hotspots": [
+            {
+              "id": "offshore-platform",
+              "title": "Offshore Platform Supply",
+              "x": "85",
+              "y": "62",
+              "products": [
+                {
+                  "id": "pump-one",
+                  "name": "DPT"
+                },
+                {
+                  "id": "pump-two",
+                  "name": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "offshore-circulation",
+              "title": "Offshore Water Circulation",
+              "x": "76",
+              "y": "66",
+              "products": [
+                {
+                  "id": "pump-one",
+                  "name": "DPT"
+                },
+                {
+                  "id": "pump-two",
+                  "name": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "offshore-transfer",
+              "title": "Offshore Fluid Transfer",
+              "x": "77",
+              "y": "55",
+              "products": [
+                {
+                  "id": "pump-one",
+                  "name": "DPT"
+                },
+                {
+                  "id": "pump-two",
+                  "name": "DPT-DI"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "construction-sites",
+          "slug": "construction-sites",
+          "categoryId": "infrastructure",
+          "title": "Construction Sites",
+          "heading": {
+            "title": "Infrastructure & Superstructure (Construction Sites)",
+            "description": "Developing sustainable solutions and creating integrated systems is our area of expertise."
+          },
+          "hotspots": []
+        },
+        {
+          "id": "transport",
+          "slug": "transport",
+          "categoryId": "infrastructure",
+          "title": "Transport",
+          "heading": {
+            "title": "Infrastructure & Superstructure (Transport)",
+            "description": "Developing sustainable solutions and creating integrated systems is our area of expertise."
+          },
+          "hotspots": []
+        },
+        {
+          "id": "civil-construction",
+          "slug": "civil-construction",
+          "categoryId": "infrastructure",
+          "title": "Civil Construction",
+          "heading": {
+            "title": "Infrastructure & Superstructure (Civil Construction)",
+            "description": "Developing sustainable solutions and creating integrated systems is our area of expertise."
+          },
+          "hotspots": []
+        },
+        {
+          "id": "road-construction-sites",
+          "slug": "road-construction-sites",
+          "categoryId": "infrastructure",
+          "title": "Road Construction Sites",
+          "heading": {
+            "title": "Infrastructure & Superstructure (Road Construction Sites)",
+            "description": "Developing sustainable solutions and creating integrated systems is our area of expertise."
+          },
+          "hotspots": []
+        },
+        {
+          "id": "wastewater",
+          "slug": "wastewater",
+          "categoryId": "wastewater",
+          "title": "Wastewater Management",
+          "heading": {
+            "title": "Wastewater Management",
+            "description": "Developing sustainable solutions and creating integrated systems is our area of expertise."
+          },
+          "hotspots": []
+        },
+        {
+          "id": "agriculture",
+          "slug": "agriculture",
+          "categoryId": "agriculture",
+          "title": "Agriculture",
+          "heading": {
+            "title": "Agriculture",
+            "description": "Developing sustainable solutions and creating integrated systems is our area of expertise."
+          },
+          "hotspots": []
+        }
+      ],
+      "images": {
+        "industry": {
+          "map": "/solutions-detail/SPECIAL_AREA/industry.png",
+          "points": {
+            "wastewater-left": {
+              "pump-one": "/solutions-detail/02.webp",
+              "pump-two": "/solutions-detail/03.png"
+            },
+            "wastewater-center": {
+              "pump-one": "/solutions-detail/02.webp",
+              "pump-two": "/solutions-detail/03.png"
+            },
+            "wastewater-top": {
+              "pump-one": "/solutions-detail/02.webp",
+              "pump-two": "/solutions-detail/03.png"
+            },
+            "wastewater-right": {
+              "pump-one": "/solutions-detail/02.webp",
+              "pump-two": "/solutions-detail/03.png"
+            }
+          }
+        },
+        "snowmaking": {
+          "map": "/solutions-detail/SPECIAL_AREA/snow%20making.jpeg",
+          "points": {
+            "snowmaking-intake": {
+              "pump-one": "/solutions-detail/02.webp",
+              "pump-two": "/solutions-detail/03.png"
+            },
+            "snowmaking-station": {
+              "pump-one": "/solutions-detail/02.webp",
+              "pump-two": "/solutions-detail/03.png"
+            },
+            "snowmaking-distribution": {
+              "pump-one": "/solutions-detail/02.webp",
+              "pump-two": "/solutions-detail/03.png"
+            }
+          }
+        },
+        "mining": {
+          "map": "/solutions-detail/SPECIAL_AREA/mining.jpeg",
+          "points": {
+            "mining-process": {
+              "pump-one": "/solutions-detail/02.webp",
+              "pump-two": "/solutions-detail/03.png"
+            },
+            "mining-drainage": {
+              "pump-one": "/solutions-detail/02.webp",
+              "pump-two": "/solutions-detail/03.png"
+            },
+            "mining-transfer": {
+              "pump-one": "/solutions-detail/02.webp",
+              "pump-two": "/solutions-detail/03.png"
+            }
+          }
+        },
+        "offshore": {
+          "map": "/solutions-category/solutions-detail-special-area-poster.webp",
+          "points": {
+            "offshore-platform": {
+              "pump-one": "/solutions-detail/02.webp",
+              "pump-two": "/solutions-detail/03.png"
+            },
+            "offshore-circulation": {
+              "pump-one": "/solutions-detail/02.webp",
+              "pump-two": "/solutions-detail/03.png"
+            },
+            "offshore-transfer": {
+              "pump-one": "/solutions-detail/02.webp",
+              "pump-two": "/solutions-detail/03.png"
+            }
+          }
+        },
+        "construction-sites": {
+          "map": "/solutions-detail/INFRASTRUCTURE_SUPERSTRUCTURE/Construction%20Sites.jpeg",
+          "points": {}
+        },
+        "transport": {
+          "map": "/solutions-detail/INFRASTRUCTURE_SUPERSTRUCTURE/Transport.jpeg",
+          "points": {}
+        },
+        "civil-construction": {
+          "map": "/solutions-detail/INFRASTRUCTURE_SUPERSTRUCTURE/Civil%20Construction.jpeg",
+          "points": {}
+        },
+        "road-construction-sites": {
+          "map": "/solutions-detail/INFRASTRUCTURE_SUPERSTRUCTURE/Road%20Construction%20Sites.jpeg",
+          "points": {}
+        },
+        "wastewater": {
+          "map": "/solutions-category/solutions-detail-wastewater-poster.webp",
+          "points": {}
+        },
+        "agriculture": {
+          "map": "/solutions-category/solutions-detail-agriculture-poster.webp",
+          "points": {}
+        }
+      }
+    },
+    "solution_category_related": {
+      "heading": {
+        "title": "Related Other Products",
+        "description": "Discover the most efficient pumping solution in seconds. Simply enter your technical parameters such as flow rate, pressure, and fluid type, and let our advanced configurator select the ideal Sempa pump for your specific industry needs."
+      }
+    },
+    "solution_applications": {
+      "cards": [
+        {
+          "id": "industrial",
+          "title": "Specialized Industrial Processes",
+          "description": "Uninterrupted fluid transfer for heavy industry and demanding production processes. We provide engineering solutions that ensure maximum stability in specific operations requiring high pressure and temperature."
+        },
+        {
+          "id": "chemical",
+          "title": "Chemical and Petrochemical Applications",
+          "description": "Superior sealing technology for the transfer of corrosive and aggressive fluids. We maximize your facility's safety and system lifespan using advanced alloy materials."
+        },
+        {
+          "id": "facility",
+          "title": "Heavy Duty and Facility Solutions",
+          "description": "Extra wear-resistant structural equipment built for 24/7 continuous operation. We ensure seamless integration with the complex flow and pressure requirements of your industrial infrastructure."
+        },
+        {
+          "id": "engineering",
+          "title": "Custom Engineering and Integration",
+          "description": "Tailored hydraulic designs for niche sectors where standard production molds fall short. We build compact, highly energy-efficient systems focused entirely on the unique needs of your facility."
+        },
+        {
+          "id": "hygiene",
+          "title": "Food, Beverage, and Pharmaceutical Industries",
+          "description": "Specialized surface designs for sensitive processes where hygiene standards are paramount. We provide reliable, stainless steel solutions for sterile fluid transfer in full compliance with international health norms."
+        }
+      ]
+    },
+    "solution_consultation": {
+      "heading": {
+        "title": "Request Engineering Consultation",
+        "description": "Share your technical requirements, and our expert engineering team will reach out to design the optimal hydraulic infrastructure for your system."
+      },
+      "images": {
+        "background": "/solutions-detail/solutions-detail-request-engineering.webp"
+      }
+    },
+    "solution_form": {
+      "contactTitle": "Contact Information",
+      "projectTitle": "Project Specifications",
+      "detailsTitle": "Details & Attachments",
+      "fields": {
+        "fullName": "Full Name",
+        "company": "Company Name",
+        "email": "Corporate Email",
+        "phone": "Phone Number",
+        "industry": "Industry",
+        "fluid": "Fluid Type",
+        "flow": "Estimated Flow Rate",
+        "pressure": "Estimated Pressure",
+        "details": "Project Details & Challenges",
+        "upload": "Upload Technical Documents"
+      },
+      "privacyText": "I have read and agree to the Privacy Policy.",
+      "buttonText": "Send"
+    },
+    "solution_other": {
+      "heading": {
+        "title": "Other Solutions"
+      }
+    },
+    "solution_detail_related": {
+      "heading": {
+        "title": "Our Pump Solutions for Infrastructure",
+        "description": "Discover the most efficient pumping solution in seconds. Simply enter your technical parameters such as flow rate, pressure, and fluid type, and let our advanced configurator select the ideal Sempa pump for your specific industry needs."
+      }
+    }
+  },
+  "tr": {
+    "solution_categories": {
+      "categories": [
+        {
+          "id": "special-area",
+          "title": "ÖZEL ALANLAR",
+          "description": "Sürdürülebilir çözümler geliştirmek ve entegre sistemler oluşturmak uzmanlık alanımızdır."
+        },
+        {
+          "id": "infrastructure",
+          "title": "ALTYAPI ÜSTYAPI",
+          "description": "Sürdürülebilir çözümler geliştirmek ve entegre sistemler oluşturmak uzmanlık alanımızdır."
+        },
+        {
+          "id": "wastewater",
+          "title": "ATIK SU YÖNETİMİ",
+          "description": "Sürdürülebilir çözümler geliştirmek ve entegre sistemler oluşturmak uzmanlık alanımızdır."
+        },
+        {
+          "id": "agriculture",
+          "title": "TARIM",
+          "description": "Sürdürülebilir çözümler geliştirmek ve entegre sistemler oluşturmak uzmanlık alanımızdır."
+        }
+      ],
+      "images": {
+        "special-area": {
+          "video": "/solutions-category/solutions-detail-special-area.webm",
+          "poster": "/solutions-category/solutions-detail-special-area-poster.webp"
+        },
+        "infrastructure": {
+          "video": "/solutions-category/solutions-detail-infrastructure.webm",
+          "poster": "/solutions-category/solutions-detail-infrastructure-poster.webp"
+        },
+        "wastewater": {
+          "video": "/solutions-category/solutions-detail-wastewater.webm",
+          "poster": "/solutions-category/solutions-detail-wastewater-poster.webp"
+        },
+        "agriculture": {
+          "video": "/solutions-category/solutions-detail-agriculture.webm",
+          "poster": "/solutions-category/solutions-detail-agriculture-poster.webp"
+        }
+      }
+    },
+    "solution_buttons": {
+      "viewAll": {
+        "text": "Tümünü Görüntüle"
+      }
+    },
+    "solution_records": {
+      "solutions": [
+        {
+          "id": "industry",
+          "slug": "industry",
+          "categoryId": "special-area",
+          "title": "Sanayi",
+          "heading": {
+            "title": "Özel Alanlar (Sanayi)",
+            "description": "We offer advanced water management solutions for industries and specific applications, including mining, Oil & Gas, fish farming, steel production, artificial snowmaking, and various industrial sectors."
+          },
+          "hotspots": [
+            {
+              "id": "wastewater-left",
+              "title": "Atık Su Yönetimi",
+              "x": "19.5",
+              "y": "50.9",
+              "products": [
+                {
+                  "id": "pump-one",
+                  "name": "DPT"
+                },
+                {
+                  "id": "pump-two",
+                  "name": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "wastewater-center",
+              "title": "Atık Su Yönetimi",
+              "x": "35.5",
+              "y": "48.1",
+              "products": [
+                {
+                  "id": "pump-one",
+                  "name": "DPT"
+                },
+                {
+                  "id": "pump-two",
+                  "name": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "wastewater-top",
+              "title": "Atık Su Yönetimi",
+              "x": "51",
+              "y": "21.7",
+              "products": [
+                {
+                  "id": "pump-one",
+                  "name": "DPT"
+                },
+                {
+                  "id": "pump-two",
+                  "name": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "wastewater-right",
+              "title": "Atık Su Yönetimi",
+              "x": "64.2",
+              "y": "38.3",
+              "products": [
+                {
+                  "id": "pump-one",
+                  "name": "DPT"
+                },
+                {
+                  "id": "pump-two",
+                  "name": "DPT-DI"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "snowmaking",
+          "slug": "snowmaking",
+          "categoryId": "special-area",
+          "title": "Karlama",
+          "heading": {
+            "title": "Özel Alanlar (Karlama)",
+            "description": "Developing sustainable solutions and creating integrated systems is our area of expertise."
+          },
+          "hotspots": [
+            {
+              "id": "snowmaking-intake",
+              "title": "Snowmaking Water Supply",
+              "x": "40",
+              "y": "66",
+              "products": [
+                {
+                  "id": "pump-one",
+                  "name": "DPT"
+                },
+                {
+                  "id": "pump-two",
+                  "name": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "snowmaking-station",
+              "title": "Snowmaking Pump Station",
+              "x": "52",
+              "y": "42",
+              "products": [
+                {
+                  "id": "pump-one",
+                  "name": "DPT"
+                },
+                {
+                  "id": "pump-two",
+                  "name": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "snowmaking-distribution",
+              "title": "Snowmaking Distribution",
+              "x": "70",
+              "y": "26",
+              "products": [
+                {
+                  "id": "pump-one",
+                  "name": "DPT"
+                },
+                {
+                  "id": "pump-two",
+                  "name": "DPT-DI"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mining",
+          "slug": "mining",
+          "categoryId": "special-area",
+          "title": "Madencilik",
+          "heading": {
+            "title": "Özel Alanlar (Madencilik)",
+            "description": "Developing sustainable solutions and creating integrated systems is our area of expertise."
+          },
+          "hotspots": [
+            {
+              "id": "mining-process",
+              "title": "Mining Process Water",
+              "x": "31",
+              "y": "48",
+              "products": [
+                {
+                  "id": "pump-one",
+                  "name": "DPT"
+                },
+                {
+                  "id": "pump-two",
+                  "name": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "mining-drainage",
+              "title": "Mine Drainage",
+              "x": "45",
+              "y": "75",
+              "products": [
+                {
+                  "id": "pump-one",
+                  "name": "DPT"
+                },
+                {
+                  "id": "pump-two",
+                  "name": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "mining-transfer",
+              "title": "Mining Water Transfer",
+              "x": "69",
+              "y": "43",
+              "products": [
+                {
+                  "id": "pump-one",
+                  "name": "DPT"
+                },
+                {
+                  "id": "pump-two",
+                  "name": "DPT-DI"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "offshore",
+          "slug": "offshore",
+          "categoryId": "special-area",
+          "title": "Açık Deniz",
+          "heading": {
+            "title": "Özel Alanlar (Açık Deniz)",
+            "description": "Developing sustainable solutions and creating integrated systems is our area of expertise."
+          },
+          "hotspots": [
+            {
+              "id": "offshore-platform",
+              "title": "Offshore Platform Supply",
+              "x": "85",
+              "y": "62",
+              "products": [
+                {
+                  "id": "pump-one",
+                  "name": "DPT"
+                },
+                {
+                  "id": "pump-two",
+                  "name": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "offshore-circulation",
+              "title": "Offshore Water Circulation",
+              "x": "76",
+              "y": "66",
+              "products": [
+                {
+                  "id": "pump-one",
+                  "name": "DPT"
+                },
+                {
+                  "id": "pump-two",
+                  "name": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "offshore-transfer",
+              "title": "Offshore Fluid Transfer",
+              "x": "77",
+              "y": "55",
+              "products": [
+                {
+                  "id": "pump-one",
+                  "name": "DPT"
+                },
+                {
+                  "id": "pump-two",
+                  "name": "DPT-DI"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "construction-sites",
+          "slug": "construction-sites",
+          "categoryId": "infrastructure",
+          "title": "Şantiyeler",
+          "heading": {
+            "title": "Altyapı ve Üstyapı (Şantiyeler)",
+            "description": "Developing sustainable solutions and creating integrated systems is our area of expertise."
+          },
+          "hotspots": []
+        },
+        {
+          "id": "transport",
+          "slug": "transport",
+          "categoryId": "infrastructure",
+          "title": "Ulaşım",
+          "heading": {
+            "title": "Altyapı ve Üstyapı (Ulaşım)",
+            "description": "Developing sustainable solutions and creating integrated systems is our area of expertise."
+          },
+          "hotspots": []
+        },
+        {
+          "id": "civil-construction",
+          "slug": "civil-construction",
+          "categoryId": "infrastructure",
+          "title": "Sivil İnşaat",
+          "heading": {
+            "title": "Altyapı ve Üstyapı (Sivil İnşaat)",
+            "description": "Developing sustainable solutions and creating integrated systems is our area of expertise."
+          },
+          "hotspots": []
+        },
+        {
+          "id": "road-construction-sites",
+          "slug": "road-construction-sites",
+          "categoryId": "infrastructure",
+          "title": "Yol Şantiyeleri",
+          "heading": {
+            "title": "Altyapı ve Üstyapı (Yol Şantiyeleri)",
+            "description": "Developing sustainable solutions and creating integrated systems is our area of expertise."
+          },
+          "hotspots": []
+        },
+        {
+          "id": "wastewater",
+          "slug": "wastewater",
+          "categoryId": "wastewater",
+          "title": "Atık Su Yönetimi",
+          "heading": {
+            "title": "Atık Su Yönetimi",
+            "description": "Developing sustainable solutions and creating integrated systems is our area of expertise."
+          },
+          "hotspots": []
+        },
+        {
+          "id": "agriculture",
+          "slug": "agriculture",
+          "categoryId": "agriculture",
+          "title": "Tarım",
+          "heading": {
+            "title": "Tarım",
+            "description": "Developing sustainable solutions and creating integrated systems is our area of expertise."
+          },
+          "hotspots": []
+        }
+      ],
+      "images": {
+        "industry": {
+          "map": "/solutions-detail/SPECIAL_AREA/industry.png",
+          "points": {
+            "wastewater-left": {
+              "pump-one": "/solutions-detail/02.webp",
+              "pump-two": "/solutions-detail/03.png"
+            },
+            "wastewater-center": {
+              "pump-one": "/solutions-detail/02.webp",
+              "pump-two": "/solutions-detail/03.png"
+            },
+            "wastewater-top": {
+              "pump-one": "/solutions-detail/02.webp",
+              "pump-two": "/solutions-detail/03.png"
+            },
+            "wastewater-right": {
+              "pump-one": "/solutions-detail/02.webp",
+              "pump-two": "/solutions-detail/03.png"
+            }
+          }
+        },
+        "snowmaking": {
+          "map": "/solutions-detail/SPECIAL_AREA/snow%20making.jpeg",
+          "points": {
+            "snowmaking-intake": {
+              "pump-one": "/solutions-detail/02.webp",
+              "pump-two": "/solutions-detail/03.png"
+            },
+            "snowmaking-station": {
+              "pump-one": "/solutions-detail/02.webp",
+              "pump-two": "/solutions-detail/03.png"
+            },
+            "snowmaking-distribution": {
+              "pump-one": "/solutions-detail/02.webp",
+              "pump-two": "/solutions-detail/03.png"
+            }
+          }
+        },
+        "mining": {
+          "map": "/solutions-detail/SPECIAL_AREA/mining.jpeg",
+          "points": {
+            "mining-process": {
+              "pump-one": "/solutions-detail/02.webp",
+              "pump-two": "/solutions-detail/03.png"
+            },
+            "mining-drainage": {
+              "pump-one": "/solutions-detail/02.webp",
+              "pump-two": "/solutions-detail/03.png"
+            },
+            "mining-transfer": {
+              "pump-one": "/solutions-detail/02.webp",
+              "pump-two": "/solutions-detail/03.png"
+            }
+          }
+        },
+        "offshore": {
+          "map": "/solutions-category/solutions-detail-special-area-poster.webp",
+          "points": {
+            "offshore-platform": {
+              "pump-one": "/solutions-detail/02.webp",
+              "pump-two": "/solutions-detail/03.png"
+            },
+            "offshore-circulation": {
+              "pump-one": "/solutions-detail/02.webp",
+              "pump-two": "/solutions-detail/03.png"
+            },
+            "offshore-transfer": {
+              "pump-one": "/solutions-detail/02.webp",
+              "pump-two": "/solutions-detail/03.png"
+            }
+          }
+        },
+        "construction-sites": {
+          "map": "/solutions-detail/INFRASTRUCTURE_SUPERSTRUCTURE/Construction%20Sites.jpeg",
+          "points": {}
+        },
+        "transport": {
+          "map": "/solutions-detail/INFRASTRUCTURE_SUPERSTRUCTURE/Transport.jpeg",
+          "points": {}
+        },
+        "civil-construction": {
+          "map": "/solutions-detail/INFRASTRUCTURE_SUPERSTRUCTURE/Civil%20Construction.jpeg",
+          "points": {}
+        },
+        "road-construction-sites": {
+          "map": "/solutions-detail/INFRASTRUCTURE_SUPERSTRUCTURE/Road%20Construction%20Sites.jpeg",
+          "points": {}
+        },
+        "wastewater": {
+          "map": "/solutions-category/solutions-detail-wastewater-poster.webp",
+          "points": {}
+        },
+        "agriculture": {
+          "map": "/solutions-category/solutions-detail-agriculture-poster.webp",
+          "points": {}
+        }
+      }
+    },
+    "solution_category_related": {
+      "heading": {
+        "title": "İlgili Diğer Ürünler",
+        "description": "Discover the most efficient pumping solution in seconds. Simply enter your technical parameters such as flow rate, pressure, and fluid type, and let our advanced configurator select the ideal Sempa pump for your specific industry needs."
+      }
+    },
+    "solution_applications": {
+      "cards": [
+        {
+          "id": "industrial",
+          "title": "Özel Endüstriyel Prosesler",
+          "description": "Ağır sanayi ve zorlu üretim süreçleri için kesintisiz akışkan transferi. Yüksek basınç ve sıcaklık gerektiren özel operasyonlarda en yüksek kararlılığı sağlayan mühendislik çözümleri sunuyoruz."
+        },
+        {
+          "id": "chemical",
+          "title": "Kimya ve Petrokimya Uygulamaları",
+          "description": "Aşındırıcı ve agresif akışkanların transferi için üstün sızdırmazlık teknolojisi. Gelişmiş alaşımlarla tesisinizin güvenliğini ve sisteminizin kullanım ömrünü en üst düzeye çıkarıyoruz."
+        },
+        {
+          "id": "facility",
+          "title": "Ağır Hizmet ve Tesis Çözümleri",
+          "description": "7/24 kesintisiz çalışma için üretilmiş, aşınmaya dayanıklı ekipmanlar. Endüstriyel altyapınızın karmaşık debi ve basınç gereksinimlerine sorunsuz entegrasyon sağlıyoruz."
+        },
+        {
+          "id": "engineering",
+          "title": "Özel Mühendislik ve Entegrasyon",
+          "description": "Standart üretimin yeterli olmadığı özel sektörler için ihtiyaca uygun hidrolik tasarımlar. Tesisinizin gereksinimlerine odaklanan kompakt ve yüksek enerji verimliliğine sahip sistemler geliştiriyoruz."
+        },
+        {
+          "id": "hygiene",
+          "title": "Gıda, İçecek ve İlaç Endüstrileri",
+          "description": "Hijyen standartlarının öncelikli olduğu hassas süreçler için özel yüzey tasarımları. Uluslararası sağlık standartlarına uygun, steril akışkan transferi için güvenilir paslanmaz çelik çözümler sunuyoruz."
+        }
+      ]
+    },
+    "solution_consultation": {
+      "heading": {
+        "title": "Mühendislik Danışmanlığı Talebi",
+        "description": "Teknik gereksinimlerinizi paylaşın; uzman mühendislik ekibimiz sisteminiz için en uygun hidrolik altyapıyı tasarlamak üzere sizinle iletişime geçsin."
+      },
+      "images": {
+        "background": "/solutions-detail/solutions-detail-request-engineering.webp"
+      }
+    },
+    "solution_form": {
+      "contactTitle": "İletişim Bilgileri",
+      "projectTitle": "Proje Bilgileri",
+      "detailsTitle": "Detaylar ve Ekler",
+      "fields": {
+        "fullName": "Ad Soyad",
+        "company": "Şirket Adı",
+        "email": "Kurumsal E-posta",
+        "phone": "Telefon Numarası",
+        "industry": "Sektör",
+        "fluid": "Akışkan Türü",
+        "flow": "Tahmini Debi",
+        "pressure": "Tahmini Basınç",
+        "details": "Proje Detayları ve Gereksinimler",
+        "upload": "Teknik Belgeleri Yükleyin"
+      },
+      "privacyText": "Gizlilik Politikasını okudum ve kabul ediyorum.",
+      "buttonText": "Gönder"
+    },
+    "solution_other": {
+      "heading": {
+        "title": "Diğer Çözümler"
+      }
+    },
+    "solution_detail_related": {
+      "heading": {
+        "title": "Altyapı İçin Pompa Çözümlerimiz",
+        "description": "En verimli pompalama çözümünü saniyeler içinde keşfedin. Debi, basınç ve akışkan türü gibi teknik parametrelerinizi girin; gelişmiş yapılandırıcımız sektörünüzün ihtiyaçlarına uygun Sempa pompasını seçsin."
+      }
+    }
+  },
+  "es": {
+    "solution_categories": {
+      "categories": [
+        {
+          "id": "special-area",
+          "title": "ÁREAS ESPECIALES",
+          "description": "Desarrollar soluciones sostenibles y crear sistemas integrados es nuestra especialidad."
+        },
+        {
+          "id": "infrastructure",
+          "title": "INFRAESTRUCTURA Y SUPERESTRUCTURA",
+          "description": "Desarrollar soluciones sostenibles y crear sistemas integrados es nuestra especialidad."
+        },
+        {
+          "id": "wastewater",
+          "title": "GESTIÓN DE AGUAS RESIDUALES",
+          "description": "Desarrollar soluciones sostenibles y crear sistemas integrados es nuestra especialidad."
+        },
+        {
+          "id": "agriculture",
+          "title": "AGRICULTURA",
+          "description": "Desarrollar soluciones sostenibles y crear sistemas integrados es nuestra especialidad."
+        }
+      ],
+      "images": {
+        "special-area": {
+          "video": "/solutions-category/solutions-detail-special-area.webm",
+          "poster": "/solutions-category/solutions-detail-special-area-poster.webp"
+        },
+        "infrastructure": {
+          "video": "/solutions-category/solutions-detail-infrastructure.webm",
+          "poster": "/solutions-category/solutions-detail-infrastructure-poster.webp"
+        },
+        "wastewater": {
+          "video": "/solutions-category/solutions-detail-wastewater.webm",
+          "poster": "/solutions-category/solutions-detail-wastewater-poster.webp"
+        },
+        "agriculture": {
+          "video": "/solutions-category/solutions-detail-agriculture.webm",
+          "poster": "/solutions-category/solutions-detail-agriculture-poster.webp"
+        }
+      }
+    },
+    "solution_buttons": {
+      "viewAll": {
+        "text": "Ver Todo"
+      }
+    },
+    "solution_records": {
+      "solutions": [
+        {
+          "id": "industry",
+          "slug": "industry",
+          "categoryId": "special-area",
+          "title": "Industria",
+          "heading": {
+            "title": "Áreas Especializadas (Industria)",
+            "description": "We offer advanced water management solutions for industries and specific applications, including mining, Oil & Gas, fish farming, steel production, artificial snowmaking, and various industrial sectors."
+          },
+          "hotspots": [
+            {
+              "id": "wastewater-left",
+              "title": "Gestión de Aguas Residuales",
+              "x": "19.5",
+              "y": "50.9",
+              "products": [
+                {
+                  "id": "pump-one",
+                  "name": "DPT"
+                },
+                {
+                  "id": "pump-two",
+                  "name": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "wastewater-center",
+              "title": "Gestión de Aguas Residuales",
+              "x": "35.5",
+              "y": "48.1",
+              "products": [
+                {
+                  "id": "pump-one",
+                  "name": "DPT"
+                },
+                {
+                  "id": "pump-two",
+                  "name": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "wastewater-top",
+              "title": "Gestión de Aguas Residuales",
+              "x": "51",
+              "y": "21.7",
+              "products": [
+                {
+                  "id": "pump-one",
+                  "name": "DPT"
+                },
+                {
+                  "id": "pump-two",
+                  "name": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "wastewater-right",
+              "title": "Gestión de Aguas Residuales",
+              "x": "64.2",
+              "y": "38.3",
+              "products": [
+                {
+                  "id": "pump-one",
+                  "name": "DPT"
+                },
+                {
+                  "id": "pump-two",
+                  "name": "DPT-DI"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "snowmaking",
+          "slug": "snowmaking",
+          "categoryId": "special-area",
+          "title": "Innivación",
+          "heading": {
+            "title": "Áreas Especializadas (Innivación)",
+            "description": "Developing sustainable solutions and creating integrated systems is our area of expertise."
+          },
+          "hotspots": [
+            {
+              "id": "snowmaking-intake",
+              "title": "Snowmaking Water Supply",
+              "x": "40",
+              "y": "66",
+              "products": [
+                {
+                  "id": "pump-one",
+                  "name": "DPT"
+                },
+                {
+                  "id": "pump-two",
+                  "name": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "snowmaking-station",
+              "title": "Snowmaking Pump Station",
+              "x": "52",
+              "y": "42",
+              "products": [
+                {
+                  "id": "pump-one",
+                  "name": "DPT"
+                },
+                {
+                  "id": "pump-two",
+                  "name": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "snowmaking-distribution",
+              "title": "Snowmaking Distribution",
+              "x": "70",
+              "y": "26",
+              "products": [
+                {
+                  "id": "pump-one",
+                  "name": "DPT"
+                },
+                {
+                  "id": "pump-two",
+                  "name": "DPT-DI"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mining",
+          "slug": "mining",
+          "categoryId": "special-area",
+          "title": "Minería",
+          "heading": {
+            "title": "Áreas Especializadas (Minería)",
+            "description": "Developing sustainable solutions and creating integrated systems is our area of expertise."
+          },
+          "hotspots": [
+            {
+              "id": "mining-process",
+              "title": "Mining Process Water",
+              "x": "31",
+              "y": "48",
+              "products": [
+                {
+                  "id": "pump-one",
+                  "name": "DPT"
+                },
+                {
+                  "id": "pump-two",
+                  "name": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "mining-drainage",
+              "title": "Mine Drainage",
+              "x": "45",
+              "y": "75",
+              "products": [
+                {
+                  "id": "pump-one",
+                  "name": "DPT"
+                },
+                {
+                  "id": "pump-two",
+                  "name": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "mining-transfer",
+              "title": "Mining Water Transfer",
+              "x": "69",
+              "y": "43",
+              "products": [
+                {
+                  "id": "pump-one",
+                  "name": "DPT"
+                },
+                {
+                  "id": "pump-two",
+                  "name": "DPT-DI"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "offshore",
+          "slug": "offshore",
+          "categoryId": "special-area",
+          "title": "Alta Mar",
+          "heading": {
+            "title": "Áreas Especializadas (Alta Mar)",
+            "description": "Developing sustainable solutions and creating integrated systems is our area of expertise."
+          },
+          "hotspots": [
+            {
+              "id": "offshore-platform",
+              "title": "Offshore Platform Supply",
+              "x": "85",
+              "y": "62",
+              "products": [
+                {
+                  "id": "pump-one",
+                  "name": "DPT"
+                },
+                {
+                  "id": "pump-two",
+                  "name": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "offshore-circulation",
+              "title": "Offshore Water Circulation",
+              "x": "76",
+              "y": "66",
+              "products": [
+                {
+                  "id": "pump-one",
+                  "name": "DPT"
+                },
+                {
+                  "id": "pump-two",
+                  "name": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "offshore-transfer",
+              "title": "Offshore Fluid Transfer",
+              "x": "77",
+              "y": "55",
+              "products": [
+                {
+                  "id": "pump-one",
+                  "name": "DPT"
+                },
+                {
+                  "id": "pump-two",
+                  "name": "DPT-DI"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "construction-sites",
+          "slug": "construction-sites",
+          "categoryId": "infrastructure",
+          "title": "Obras de Construcción",
+          "heading": {
+            "title": "Infraestructura y Superestructura (Obras de Construcción)",
+            "description": "Developing sustainable solutions and creating integrated systems is our area of expertise."
+          },
+          "hotspots": []
+        },
+        {
+          "id": "transport",
+          "slug": "transport",
+          "categoryId": "infrastructure",
+          "title": "Transporte",
+          "heading": {
+            "title": "Infraestructura y Superestructura (Transporte)",
+            "description": "Developing sustainable solutions and creating integrated systems is our area of expertise."
+          },
+          "hotspots": []
+        },
+        {
+          "id": "civil-construction",
+          "slug": "civil-construction",
+          "categoryId": "infrastructure",
+          "title": "Construcción Civil",
+          "heading": {
+            "title": "Infraestructura y Superestructura (Construcción Civil)",
+            "description": "Developing sustainable solutions and creating integrated systems is our area of expertise."
+          },
+          "hotspots": []
+        },
+        {
+          "id": "road-construction-sites",
+          "slug": "road-construction-sites",
+          "categoryId": "infrastructure",
+          "title": "Obras Viales",
+          "heading": {
+            "title": "Infraestructura y Superestructura (Obras Viales)",
+            "description": "Developing sustainable solutions and creating integrated systems is our area of expertise."
+          },
+          "hotspots": []
+        },
+        {
+          "id": "wastewater",
+          "slug": "wastewater",
+          "categoryId": "wastewater",
+          "title": "Gestión de Aguas Residuales",
+          "heading": {
+            "title": "Gestión de Aguas Residuales",
+            "description": "Developing sustainable solutions and creating integrated systems is our area of expertise."
+          },
+          "hotspots": []
+        },
+        {
+          "id": "agriculture",
+          "slug": "agriculture",
+          "categoryId": "agriculture",
+          "title": "Agricultura",
+          "heading": {
+            "title": "Agricultura",
+            "description": "Developing sustainable solutions and creating integrated systems is our area of expertise."
+          },
+          "hotspots": []
+        }
+      ],
+      "images": {
+        "industry": {
+          "map": "/solutions-detail/SPECIAL_AREA/industry.png",
+          "points": {
+            "wastewater-left": {
+              "pump-one": "/solutions-detail/02.webp",
+              "pump-two": "/solutions-detail/03.png"
+            },
+            "wastewater-center": {
+              "pump-one": "/solutions-detail/02.webp",
+              "pump-two": "/solutions-detail/03.png"
+            },
+            "wastewater-top": {
+              "pump-one": "/solutions-detail/02.webp",
+              "pump-two": "/solutions-detail/03.png"
+            },
+            "wastewater-right": {
+              "pump-one": "/solutions-detail/02.webp",
+              "pump-two": "/solutions-detail/03.png"
+            }
+          }
+        },
+        "snowmaking": {
+          "map": "/solutions-detail/SPECIAL_AREA/snow%20making.jpeg",
+          "points": {
+            "snowmaking-intake": {
+              "pump-one": "/solutions-detail/02.webp",
+              "pump-two": "/solutions-detail/03.png"
+            },
+            "snowmaking-station": {
+              "pump-one": "/solutions-detail/02.webp",
+              "pump-two": "/solutions-detail/03.png"
+            },
+            "snowmaking-distribution": {
+              "pump-one": "/solutions-detail/02.webp",
+              "pump-two": "/solutions-detail/03.png"
+            }
+          }
+        },
+        "mining": {
+          "map": "/solutions-detail/SPECIAL_AREA/mining.jpeg",
+          "points": {
+            "mining-process": {
+              "pump-one": "/solutions-detail/02.webp",
+              "pump-two": "/solutions-detail/03.png"
+            },
+            "mining-drainage": {
+              "pump-one": "/solutions-detail/02.webp",
+              "pump-two": "/solutions-detail/03.png"
+            },
+            "mining-transfer": {
+              "pump-one": "/solutions-detail/02.webp",
+              "pump-two": "/solutions-detail/03.png"
+            }
+          }
+        },
+        "offshore": {
+          "map": "/solutions-category/solutions-detail-special-area-poster.webp",
+          "points": {
+            "offshore-platform": {
+              "pump-one": "/solutions-detail/02.webp",
+              "pump-two": "/solutions-detail/03.png"
+            },
+            "offshore-circulation": {
+              "pump-one": "/solutions-detail/02.webp",
+              "pump-two": "/solutions-detail/03.png"
+            },
+            "offshore-transfer": {
+              "pump-one": "/solutions-detail/02.webp",
+              "pump-two": "/solutions-detail/03.png"
+            }
+          }
+        },
+        "construction-sites": {
+          "map": "/solutions-detail/INFRASTRUCTURE_SUPERSTRUCTURE/Construction%20Sites.jpeg",
+          "points": {}
+        },
+        "transport": {
+          "map": "/solutions-detail/INFRASTRUCTURE_SUPERSTRUCTURE/Transport.jpeg",
+          "points": {}
+        },
+        "civil-construction": {
+          "map": "/solutions-detail/INFRASTRUCTURE_SUPERSTRUCTURE/Civil%20Construction.jpeg",
+          "points": {}
+        },
+        "road-construction-sites": {
+          "map": "/solutions-detail/INFRASTRUCTURE_SUPERSTRUCTURE/Road%20Construction%20Sites.jpeg",
+          "points": {}
+        },
+        "wastewater": {
+          "map": "/solutions-category/solutions-detail-wastewater-poster.webp",
+          "points": {}
+        },
+        "agriculture": {
+          "map": "/solutions-category/solutions-detail-agriculture-poster.webp",
+          "points": {}
+        }
+      }
+    },
+    "solution_category_related": {
+      "heading": {
+        "title": "Otros Productos Relacionados",
+        "description": "Discover the most efficient pumping solution in seconds. Simply enter your technical parameters such as flow rate, pressure, and fluid type, and let our advanced configurator select the ideal Sempa pump for your specific industry needs."
+      }
+    },
+    "solution_applications": {
+      "cards": [
+        {
+          "id": "industrial",
+          "title": "Procesos Industriales Especializados",
+          "description": "Transferencia continua de fluidos para la industria pesada y los procesos de producción exigentes. Ofrecemos soluciones de ingeniería que garantizan la máxima estabilidad en operaciones con altas presiones y temperaturas."
+        },
+        {
+          "id": "chemical",
+          "title": "Aplicaciones Químicas y Petroquímicas",
+          "description": "Tecnología avanzada de sellado para la transferencia de fluidos corrosivos y agresivos. Utilizamos aleaciones de alto rendimiento para aumentar la seguridad de su instalación y la vida útil de sus sistemas."
+        },
+        {
+          "id": "facility",
+          "title": "Soluciones para Servicio Pesado e Instalaciones",
+          "description": "Equipos resistentes al desgaste diseñados para funcionar de forma continua las 24 horas. Garantizamos una integración eficaz con los complejos requisitos de caudal y presión de su infraestructura industrial."
+        },
+        {
+          "id": "engineering",
+          "title": "Ingeniería e Integración a Medida",
+          "description": "Diseños hidráulicos personalizados para sectores cuyas necesidades superan la producción estándar. Desarrollamos sistemas compactos y de alta eficiencia energética adaptados a su instalación."
+        },
+        {
+          "id": "hygiene",
+          "title": "Industrias Alimentaria, de Bebidas y Farmacéutica",
+          "description": "Superficies especializadas para procesos sensibles con estrictas normas de higiene. Ofrecemos soluciones fiables de acero inoxidable para la transferencia estéril de fluidos conforme a las normas sanitarias internacionales."
+        }
+      ]
+    },
+    "solution_consultation": {
+      "heading": {
+        "title": "Solicitar Consulta Técnica",
+        "description": "Comparta sus requisitos técnicos y nuestro equipo de ingeniería se pondrá en contacto con usted para diseñar la infraestructura hidráulica más adecuada para su sistema."
+      },
+      "images": {
+        "background": "/solutions-detail/solutions-detail-request-engineering.webp"
+      }
+    },
+    "solution_form": {
+      "contactTitle": "Información de Contacto",
+      "projectTitle": "Especificaciones del Proyecto",
+      "detailsTitle": "Detalles y Adjuntos",
+      "fields": {
+        "fullName": "Nombre y Apellidos",
+        "company": "Nombre de la Empresa",
+        "email": "Correo Corporativo",
+        "phone": "Número de Teléfono",
+        "industry": "Sector",
+        "fluid": "Tipo de Fluido",
+        "flow": "Caudal Estimado",
+        "pressure": "Presión Estimada",
+        "details": "Detalles y Requisitos del Proyecto",
+        "upload": "Cargar Documentación Técnica"
+      },
+      "privacyText": "He leído y acepto la Política de Privacidad.",
+      "buttonText": "Enviar"
+    },
+    "solution_other": {
+      "heading": {
+        "title": "Otras Soluciones"
+      }
+    },
+    "solution_detail_related": {
+      "heading": {
+        "title": "Nuestras Soluciones de Bombeo para Infraestructuras",
+        "description": "Descubra la solución de bombeo más eficiente en segundos. Introduzca el caudal, la presión y el tipo de fluido, y nuestro configurador avanzado seleccionará la bomba Sempa adecuada para las necesidades de su sector."
+      }
+    }
+  },
+  "ru": {
+    "solution_categories": {
+      "categories": [
+        {
+          "id": "special-area",
+          "title": "СПЕЦИАЛЬНЫЕ ОБЛАСТИ",
+          "description": "Разработка устойчивых решений и создание интегрированных систем — наша специализация."
+        },
+        {
+          "id": "infrastructure",
+          "title": "ИНФРАСТРУКТУРА И НАДЗЕМНЫЕ СООРУЖЕНИЯ",
+          "description": "Разработка устойчивых решений и создание интегрированных систем — наша специализация."
+        },
+        {
+          "id": "wastewater",
+          "title": "УПРАВЛЕНИЕ СТОЧНЫМИ ВОДАМИ",
+          "description": "Разработка устойчивых решений и создание интегрированных систем — наша специализация."
+        },
+        {
+          "id": "agriculture",
+          "title": "СЕЛЬСКОЕ ХОЗЯЙСТВО",
+          "description": "Разработка устойчивых решений и создание интегрированных систем — наша специализация."
+        }
+      ],
+      "images": {
+        "special-area": {
+          "video": "/solutions-category/solutions-detail-special-area.webm",
+          "poster": "/solutions-category/solutions-detail-special-area-poster.webp"
+        },
+        "infrastructure": {
+          "video": "/solutions-category/solutions-detail-infrastructure.webm",
+          "poster": "/solutions-category/solutions-detail-infrastructure-poster.webp"
+        },
+        "wastewater": {
+          "video": "/solutions-category/solutions-detail-wastewater.webm",
+          "poster": "/solutions-category/solutions-detail-wastewater-poster.webp"
+        },
+        "agriculture": {
+          "video": "/solutions-category/solutions-detail-agriculture.webm",
+          "poster": "/solutions-category/solutions-detail-agriculture-poster.webp"
+        }
+      }
+    },
+    "solution_buttons": {
+      "viewAll": {
+        "text": "Смотреть все"
+      }
+    },
+    "solution_records": {
+      "solutions": [
+        {
+          "id": "industry",
+          "slug": "industry",
+          "categoryId": "special-area",
+          "title": "Промышленность",
+          "heading": {
+            "title": "Специализированные области (Промышленность)",
+            "description": "We offer advanced water management solutions for industries and specific applications, including mining, Oil & Gas, fish farming, steel production, artificial snowmaking, and various industrial sectors."
+          },
+          "hotspots": [
+            {
+              "id": "wastewater-left",
+              "title": "Управление сточными водами",
+              "x": "19.5",
+              "y": "50.9",
+              "products": [
+                {
+                  "id": "pump-one",
+                  "name": "DPT"
+                },
+                {
+                  "id": "pump-two",
+                  "name": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "wastewater-center",
+              "title": "Управление сточными водами",
+              "x": "35.5",
+              "y": "48.1",
+              "products": [
+                {
+                  "id": "pump-one",
+                  "name": "DPT"
+                },
+                {
+                  "id": "pump-two",
+                  "name": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "wastewater-top",
+              "title": "Управление сточными водами",
+              "x": "51",
+              "y": "21.7",
+              "products": [
+                {
+                  "id": "pump-one",
+                  "name": "DPT"
+                },
+                {
+                  "id": "pump-two",
+                  "name": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "wastewater-right",
+              "title": "Управление сточными водами",
+              "x": "64.2",
+              "y": "38.3",
+              "products": [
+                {
+                  "id": "pump-one",
+                  "name": "DPT"
+                },
+                {
+                  "id": "pump-two",
+                  "name": "DPT-DI"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "snowmaking",
+          "slug": "snowmaking",
+          "categoryId": "special-area",
+          "title": "Оснежение",
+          "heading": {
+            "title": "Специализированные области (Оснежение)",
+            "description": "Developing sustainable solutions and creating integrated systems is our area of expertise."
+          },
+          "hotspots": [
+            {
+              "id": "snowmaking-intake",
+              "title": "Snowmaking Water Supply",
+              "x": "40",
+              "y": "66",
+              "products": [
+                {
+                  "id": "pump-one",
+                  "name": "DPT"
+                },
+                {
+                  "id": "pump-two",
+                  "name": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "snowmaking-station",
+              "title": "Snowmaking Pump Station",
+              "x": "52",
+              "y": "42",
+              "products": [
+                {
+                  "id": "pump-one",
+                  "name": "DPT"
+                },
+                {
+                  "id": "pump-two",
+                  "name": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "snowmaking-distribution",
+              "title": "Snowmaking Distribution",
+              "x": "70",
+              "y": "26",
+              "products": [
+                {
+                  "id": "pump-one",
+                  "name": "DPT"
+                },
+                {
+                  "id": "pump-two",
+                  "name": "DPT-DI"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mining",
+          "slug": "mining",
+          "categoryId": "special-area",
+          "title": "Горная промышленность",
+          "heading": {
+            "title": "Специализированные области (Горная промышленность)",
+            "description": "Developing sustainable solutions and creating integrated systems is our area of expertise."
+          },
+          "hotspots": [
+            {
+              "id": "mining-process",
+              "title": "Mining Process Water",
+              "x": "31",
+              "y": "48",
+              "products": [
+                {
+                  "id": "pump-one",
+                  "name": "DPT"
+                },
+                {
+                  "id": "pump-two",
+                  "name": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "mining-drainage",
+              "title": "Mine Drainage",
+              "x": "45",
+              "y": "75",
+              "products": [
+                {
+                  "id": "pump-one",
+                  "name": "DPT"
+                },
+                {
+                  "id": "pump-two",
+                  "name": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "mining-transfer",
+              "title": "Mining Water Transfer",
+              "x": "69",
+              "y": "43",
+              "products": [
+                {
+                  "id": "pump-one",
+                  "name": "DPT"
+                },
+                {
+                  "id": "pump-two",
+                  "name": "DPT-DI"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "offshore",
+          "slug": "offshore",
+          "categoryId": "special-area",
+          "title": "Морские платформы",
+          "heading": {
+            "title": "Специализированные области (Морские платформы)",
+            "description": "Developing sustainable solutions and creating integrated systems is our area of expertise."
+          },
+          "hotspots": [
+            {
+              "id": "offshore-platform",
+              "title": "Offshore Platform Supply",
+              "x": "85",
+              "y": "62",
+              "products": [
+                {
+                  "id": "pump-one",
+                  "name": "DPT"
+                },
+                {
+                  "id": "pump-two",
+                  "name": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "offshore-circulation",
+              "title": "Offshore Water Circulation",
+              "x": "76",
+              "y": "66",
+              "products": [
+                {
+                  "id": "pump-one",
+                  "name": "DPT"
+                },
+                {
+                  "id": "pump-two",
+                  "name": "DPT-DI"
+                }
+              ]
+            },
+            {
+              "id": "offshore-transfer",
+              "title": "Offshore Fluid Transfer",
+              "x": "77",
+              "y": "55",
+              "products": [
+                {
+                  "id": "pump-one",
+                  "name": "DPT"
+                },
+                {
+                  "id": "pump-two",
+                  "name": "DPT-DI"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "construction-sites",
+          "slug": "construction-sites",
+          "categoryId": "infrastructure",
+          "title": "Строительные площадки",
+          "heading": {
+            "title": "Инфраструктура и надземные сооружения (Строительные площадки)",
+            "description": "Developing sustainable solutions and creating integrated systems is our area of expertise."
+          },
+          "hotspots": []
+        },
+        {
+          "id": "transport",
+          "slug": "transport",
+          "categoryId": "infrastructure",
+          "title": "Транспорт",
+          "heading": {
+            "title": "Инфраструктура и надземные сооружения (Транспорт)",
+            "description": "Developing sustainable solutions and creating integrated systems is our area of expertise."
+          },
+          "hotspots": []
+        },
+        {
+          "id": "civil-construction",
+          "slug": "civil-construction",
+          "categoryId": "infrastructure",
+          "title": "Гражданское строительство",
+          "heading": {
+            "title": "Инфраструктура и надземные сооружения (Гражданское строительство)",
+            "description": "Developing sustainable solutions and creating integrated systems is our area of expertise."
+          },
+          "hotspots": []
+        },
+        {
+          "id": "road-construction-sites",
+          "slug": "road-construction-sites",
+          "categoryId": "infrastructure",
+          "title": "Дорожное строительство",
+          "heading": {
+            "title": "Инфраструктура и надземные сооружения (Дорожное строительство)",
+            "description": "Developing sustainable solutions and creating integrated systems is our area of expertise."
+          },
+          "hotspots": []
+        },
+        {
+          "id": "wastewater",
+          "slug": "wastewater",
+          "categoryId": "wastewater",
+          "title": "Управление сточными водами",
+          "heading": {
+            "title": "Управление сточными водами",
+            "description": "Developing sustainable solutions and creating integrated systems is our area of expertise."
+          },
+          "hotspots": []
+        },
+        {
+          "id": "agriculture",
+          "slug": "agriculture",
+          "categoryId": "agriculture",
+          "title": "Сельское хозяйство",
+          "heading": {
+            "title": "Сельское хозяйство",
+            "description": "Developing sustainable solutions and creating integrated systems is our area of expertise."
+          },
+          "hotspots": []
+        }
+      ],
+      "images": {
+        "industry": {
+          "map": "/solutions-detail/SPECIAL_AREA/industry.png",
+          "points": {
+            "wastewater-left": {
+              "pump-one": "/solutions-detail/02.webp",
+              "pump-two": "/solutions-detail/03.png"
+            },
+            "wastewater-center": {
+              "pump-one": "/solutions-detail/02.webp",
+              "pump-two": "/solutions-detail/03.png"
+            },
+            "wastewater-top": {
+              "pump-one": "/solutions-detail/02.webp",
+              "pump-two": "/solutions-detail/03.png"
+            },
+            "wastewater-right": {
+              "pump-one": "/solutions-detail/02.webp",
+              "pump-two": "/solutions-detail/03.png"
+            }
+          }
+        },
+        "snowmaking": {
+          "map": "/solutions-detail/SPECIAL_AREA/snow%20making.jpeg",
+          "points": {
+            "snowmaking-intake": {
+              "pump-one": "/solutions-detail/02.webp",
+              "pump-two": "/solutions-detail/03.png"
+            },
+            "snowmaking-station": {
+              "pump-one": "/solutions-detail/02.webp",
+              "pump-two": "/solutions-detail/03.png"
+            },
+            "snowmaking-distribution": {
+              "pump-one": "/solutions-detail/02.webp",
+              "pump-two": "/solutions-detail/03.png"
+            }
+          }
+        },
+        "mining": {
+          "map": "/solutions-detail/SPECIAL_AREA/mining.jpeg",
+          "points": {
+            "mining-process": {
+              "pump-one": "/solutions-detail/02.webp",
+              "pump-two": "/solutions-detail/03.png"
+            },
+            "mining-drainage": {
+              "pump-one": "/solutions-detail/02.webp",
+              "pump-two": "/solutions-detail/03.png"
+            },
+            "mining-transfer": {
+              "pump-one": "/solutions-detail/02.webp",
+              "pump-two": "/solutions-detail/03.png"
+            }
+          }
+        },
+        "offshore": {
+          "map": "/solutions-category/solutions-detail-special-area-poster.webp",
+          "points": {
+            "offshore-platform": {
+              "pump-one": "/solutions-detail/02.webp",
+              "pump-two": "/solutions-detail/03.png"
+            },
+            "offshore-circulation": {
+              "pump-one": "/solutions-detail/02.webp",
+              "pump-two": "/solutions-detail/03.png"
+            },
+            "offshore-transfer": {
+              "pump-one": "/solutions-detail/02.webp",
+              "pump-two": "/solutions-detail/03.png"
+            }
+          }
+        },
+        "construction-sites": {
+          "map": "/solutions-detail/INFRASTRUCTURE_SUPERSTRUCTURE/Construction%20Sites.jpeg",
+          "points": {}
+        },
+        "transport": {
+          "map": "/solutions-detail/INFRASTRUCTURE_SUPERSTRUCTURE/Transport.jpeg",
+          "points": {}
+        },
+        "civil-construction": {
+          "map": "/solutions-detail/INFRASTRUCTURE_SUPERSTRUCTURE/Civil%20Construction.jpeg",
+          "points": {}
+        },
+        "road-construction-sites": {
+          "map": "/solutions-detail/INFRASTRUCTURE_SUPERSTRUCTURE/Road%20Construction%20Sites.jpeg",
+          "points": {}
+        },
+        "wastewater": {
+          "map": "/solutions-category/solutions-detail-wastewater-poster.webp",
+          "points": {}
+        },
+        "agriculture": {
+          "map": "/solutions-category/solutions-detail-agriculture-poster.webp",
+          "points": {}
+        }
+      }
+    },
+    "solution_category_related": {
+      "heading": {
+        "title": "Другие сопутствующие продукты",
+        "description": "Discover the most efficient pumping solution in seconds. Simply enter your technical parameters such as flow rate, pressure, and fluid type, and let our advanced configurator select the ideal Sempa pump for your specific industry needs."
+      }
+    },
+    "solution_applications": {
+      "cards": [
+        {
+          "id": "industrial",
+          "title": "Специализированные промышленные процессы",
+          "description": "Бесперебойная перекачка жидкостей для тяжёлой промышленности и сложных производственных процессов. Наши инженерные решения обеспечивают стабильную работу при высоком давлении и температуре."
+        },
+        {
+          "id": "chemical",
+          "title": "Химическая и нефтехимическая промышленность",
+          "description": "Передовые технологии герметизации для перекачки агрессивных и коррозионных жидкостей. Современные сплавы повышают безопасность предприятия и продлевают срок службы оборудования."
+        },
+        {
+          "id": "facility",
+          "title": "Решения для тяжёлых условий эксплуатации",
+          "description": "Износостойкое оборудование для непрерывной работы в режиме 24/7. Обеспечиваем надёжную интеграцию с промышленной инфраструктурой с учётом сложных требований к расходу и давлению."
+        },
+        {
+          "id": "engineering",
+          "title": "Индивидуальное проектирование и интеграция",
+          "description": "Гидравлические системы для отраслей, где стандартных решений недостаточно. Создаём компактное и энергоэффективное оборудование с учётом потребностей вашего предприятия."
+        },
+        {
+          "id": "hygiene",
+          "title": "Пищевая, фармацевтическая и напиточная промышленность",
+          "description": "Специальная обработка поверхностей для процессов с высокими требованиями к гигиене. Предлагаем надёжные решения из нержавеющей стали для стерильной перекачки жидкостей в соответствии с международными санитарными нормами."
+        }
+      ]
+    },
+    "solution_consultation": {
+      "heading": {
+        "title": "Запрос инженерной консультации",
+        "description": "Расскажите о технических требованиях, и наши инженеры свяжутся с вами, чтобы спроектировать оптимальную гидравлическую инфраструктуру для вашей системы."
+      },
+      "images": {
+        "background": "/solutions-detail/solutions-detail-request-engineering.webp"
+      }
+    },
+    "solution_form": {
+      "contactTitle": "Контактная информация",
+      "projectTitle": "Характеристики проекта",
+      "detailsTitle": "Подробности и вложения",
+      "fields": {
+        "fullName": "Имя и фамилия",
+        "company": "Название компании",
+        "email": "Корпоративная почта",
+        "phone": "Номер телефона",
+        "industry": "Отрасль",
+        "fluid": "Тип жидкости",
+        "flow": "Расчётный расход",
+        "pressure": "Расчётное давление",
+        "details": "Подробности и требования проекта",
+        "upload": "Загрузить техническую документацию"
+      },
+      "privacyText": "Я прочитал и принимаю Политику конфиденциальности.",
+      "buttonText": "Отправить"
+    },
+    "solution_other": {
+      "heading": {
+        "title": "Другие решения"
+      }
+    },
+    "solution_detail_related": {
+      "heading": {
+        "title": "Наши насосные решения для инфраструктуры",
+        "description": "Найдите эффективное насосное решение за несколько секунд. Укажите расход, давление и тип жидкости, и наш конфигуратор подберёт насос Sempa с учётом потребностей вашей отрасли."
+      }
+    }
+  }
+}

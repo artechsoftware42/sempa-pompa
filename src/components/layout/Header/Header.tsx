@@ -1,9 +1,16 @@
 "use client";
+import {useSitePathname,useSiteRouting} from "@/components/routing/RoutingProvider";
+import {SiteAnchor} from "@/components/routing/SiteLink";
+
 import Image from "next/image";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { siteNavigation as menuItems, type NavigationSection as MenuKey } from "@/lib/site-navigation";
+import Link from "@/components/routing/SiteLink";
+
+import { LANGUAGE_COOKIE } from "@/lib/site-language";
+import {useChromeContent} from "../ChromeContent";
+type MenuKey=string;
 import {
+  Suspense,
+  
   useEffect,
   useLayoutEffect,
   useRef,
@@ -338,6 +345,7 @@ const HEADER_THEMES: Record<HeaderVariant, HeaderTheme> = {
 const GRAY_LOGO_CANDIDATES = ["/header/sempa-gray.png"] as const;
 
 function GrayHeaderLogo({ className }: { className: string }) {
+  const {headerAsset}=useChromeContent();
   const [sourceIndex, setSourceIndex] = useState(0);
   const useFallback = sourceIndex >= GRAY_LOGO_CANDIDATES.length;
   const src = useFallback
@@ -347,7 +355,7 @@ function GrayHeaderLogo({ className }: { className: string }) {
   return (
     <Image
       key={src}
-      src={src}
+      src={headerAsset(src)}
       alt="Sempa"
       width={155}
       height={40}
@@ -370,7 +378,27 @@ function GrayHeaderLogo({ className }: { className: string }) {
   );
 }
 
+function FoundryScrollIcon() {
+  const {headerAsset}=useChromeContent();
+  const [useImageFallback, setUseImageFallback] = useState(false);
+  const className = "absolute right-[-3%] top-1/2 h-[145%] w-[45%] -translate-y-1/2 object-contain";
+
+  if (useImageFallback) {
+    return <Image src={headerAsset("/header/logo2-clean.webp")} alt="" width={240} height={240} unoptimized className={className} />;
+  }
+
+  return (
+    <video
+      src={headerAsset("/header/logo2-clean.webm")}
+      autoPlay muted loop playsInline preload="metadata" disablePictureInPicture
+      className={className}
+      onError={() => setUseImageFallback(true)}
+    />
+  );
+}
+
 function HeaderLogo({ variant }: { variant: HeaderVariant }) {
+  const {headerAsset}=useChromeContent();
   const [fallback, setFallback] = useState(false);
   const [motionEnabled, setMotionEnabled] = useState(false);
   const rootRef = useRef<HTMLSpanElement>(null);
@@ -423,7 +451,7 @@ function HeaderLogo({ variant }: { variant: HeaderVariant }) {
     }
     return (
       <Image
-        src={fallback ? "/header/sempa-white.png" : theme.logo}
+        src={headerAsset(fallback ? "/header/sempa-white.png" : theme.logo)}
         alt="Sempa"
         width={155}
         height={40}
@@ -462,7 +490,7 @@ function HeaderLogo({ variant }: { variant: HeaderVariant }) {
               <video
                 ref={videoRef}
                 data-header-brand-video
-                src="/header/sempa-red.webm"
+                src={headerAsset("/header/sempa-red.webm")}
                 width={54}
                 height={54}
                 muted
@@ -475,7 +503,7 @@ function HeaderLogo({ variant }: { variant: HeaderVariant }) {
             ) : (
               <Image
                 data-header-brand-green
-                src="/header/sempa-green.webp"
+                src={headerAsset("/header/sempa-green.webp")}
                 alt=""
                 width={54}
                 height={54}
@@ -487,7 +515,7 @@ function HeaderLogo({ variant }: { variant: HeaderVariant }) {
         </>
       ) : (
         <Image
-          src={fallback ? "/header/sempa-white.png" : theme.logo}
+          src={headerAsset(fallback ? "/header/sempa-white.png" : theme.logo)}
           alt="Sempa"
           width={155}
           height={40}
@@ -509,10 +537,11 @@ const menuSocialIcons = [
 ];
 
 function MenuSocialIcons() {
+ const {headerAsset,chrome_footer}=useChromeContent();
   return menuSocialIcons.map(({ label, src }) => (
-    <a key={label} href="#" aria-label={label} className="group/social block size-[26px] shrink-0 cursor-pointer rounded-[5px] transition-transform duration-300 ease-out hover:-translate-y-[3px] focus-visible:-translate-y-[3px] motion-reduce:transition-none">
-      <Image src={src} alt="" width={26} height={26} unoptimized className="size-full object-contain transition-opacity duration-300 group-hover/social:opacity-75 group-focus-visible/social:opacity-75 motion-reduce:transition-none" />
-    </a>
+    <SiteAnchor key={label} href={chrome_footer.socials.find(item=>item.id===label)?.href??"#"} aria-label={label} className="group/social block size-[26px] shrink-0 cursor-pointer rounded-[5px] transition-transform duration-300 ease-out hover:-translate-y-[3px] focus-visible:-translate-y-[3px] motion-reduce:transition-none">
+      <Image src={headerAsset(src)} alt="" width={26} height={26} unoptimized className="size-full object-contain transition-opacity duration-300 group-hover/social:opacity-75 group-focus-visible/social:opacity-75 motion-reduce:transition-none" />
+    </SiteAnchor>
   ));
 }
 
@@ -529,9 +558,10 @@ function LanguageFlag({
   language: LanguageKey;
   size?: number;
 }) {
+  const {headerAsset}=useChromeContent();
   return (
     <Image
-      src={languageFlags[language]}
+      src={headerAsset(languageFlags[language])}
       alt={`${language} flag`}
       width={size}
       height={size}
@@ -540,8 +570,92 @@ function LanguageFlag({
     />
   );
 }
+type LanguageMenuProps = {
+  selectedLanguage:LanguageKey;
+  languageOpen:boolean;
+  setLanguageOpen:(open:boolean)=>void;
+  selectLanguage:(language:LanguageKey)=>void;
+};
+function LanguageMenu({selectedLanguage,languageOpen,setLanguageOpen,selectLanguage}:LanguageMenuProps) {
+  return <>{!languageOpen ? (
+                <button
+                  type="button"
+                  aria-label="Change language"
+                  aria-haspopup="listbox"
+                  aria-expanded={languageOpen}
+                  data-header-action="language"
+                  onClick={() => setLanguageOpen(true)}
+                  className="flex h-[36px] w-[94px] cursor-pointer items-center justify-between rounded-[16px] border border-[var(--header-language-border)] [background:var(--header-language-bg)] pl-[13px] pr-[12px] shadow-[var(--header-language-shadow)] transition-[filter,box-shadow] duration-300 hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--header-language-text)] min-[1024px]:h-[calc(39*var(--header-unit))] min-[1024px]:w-[calc(104*var(--header-unit))] min-[1024px]:rounded-[calc(17*var(--header-unit))] min-[1024px]:pl-[calc(15*var(--header-unit))] min-[1024px]:pr-[calc(14*var(--header-unit))]"
+                >
+                  <span className="text-[var(--header-language-text)] [font-family:var(--font-sf-pro)]! [font-weight:410]! [font-size:13px]! [line-height:1.07]! [letter-spacing:-0.04em] [font-stretch:125%]! [font-variation-settings:'wght'_410,_'wdth'_125]! [font-optical-sizing:auto] min-[1024px]:[font-size:calc(14*var(--header-unit))]!">
+                    {selectedLanguage}
+                  </span>
+                  <span className="flex size-[22px] shrink-0 items-center justify-center min-[1024px]:size-[calc(24*var(--header-unit))]">
+                    <LanguageFlag language={selectedLanguage} />
+                  </span>
+                </button>
+              ) : (
+                <div
+                  role="listbox"
+                  aria-label="Select language"
+                  className="absolute right-0 top-0 z-[80] flex h-[144px] w-[94px] flex-col overflow-hidden rounded-[16px] border border-[rgba(255,255,255,0.55)] bg-[linear-gradient(160deg,rgba(34,37,39,0.96)_0%,rgba(41,44,47,0.92)_42%,rgba(87,101,109,0.78)_76%,rgba(117,137,148,0.74)_100%)] pt-[3px] shadow-[0_14px_35px_rgba(0,0,0,0.32),inset_0_1px_0_rgba(255,255,255,0.18)] backdrop-blur-[18px] min-[1024px]:h-[calc(144*var(--header-unit))] min-[1024px]:w-[calc(104*var(--header-unit))] min-[1024px]:rounded-[calc(16*var(--header-unit))] min-[1024px]:pt-[calc(3*var(--header-unit))]"
+                >
+                  {(["TR", "EN", "ES", "RU"] as LanguageKey[]).map(
+                    (language) => {
+                      const isSelected = selectedLanguage === language;
+                      return (
+                        <button
+                          key={language}
+                          type="button"
+                          role="option"
+                          aria-selected={isSelected}
+                          onClick={() => selectLanguage(language)}
+                          className="group/lang flex h-[33px] w-full shrink-0 cursor-pointer items-center justify-between pl-[15px] pr-[16px] text-left transition-colors duration-250 hover:bg-white/10 focus-visible:bg-white/10 focus-visible:outline-none min-[1024px]:h-[calc(33*var(--header-unit))] min-[1024px]:pl-[calc(15*var(--header-unit))] min-[1024px]:pr-[calc(16*var(--header-unit))]"
+                        >
+                          <span
+                            className={`whitespace-nowrap transition-colors duration-250 group-hover/lang:text-[#F7F7F7] group-focus-visible/lang:text-[#F7F7F7] ${
+                              isSelected ? "text-[#F7F7F7]" : "text-[#20252A]"
+                            } [font-family:var(--font-sf-pro)]! [font-weight:410]! [font-size:14px]! [line-height:1.07]! [letter-spacing:-0.04em] [font-stretch:125%]! [font-variation-settings:'wght'_410,_'wdth'_125]! [font-optical-sizing:auto] min-[1024px]:[font-size:calc(14*var(--header-unit))]!`}
+                          >
+                            {language}
+                          </span>
+                          <span
+                            aria-hidden="true"
+                            className={`flex size-[20px] shrink-0 items-center justify-center rounded-full min-[1024px]:size-[calc(20*var(--header-unit))] ${
+                              isSelected
+                                ? "shadow-[0_0_15px_5px_rgba(255,255,255,0.08)]"
+                                : ""
+                            }`}
+                          >
+                            <LanguageFlag language={language} />
+                          </span>
+                        </button>
+                      );
+                    },
+                  )}
+                </div>
+              )}</>;
+}
+function LanguageControl({languageOpen,setLanguageOpen}:{languageOpen:boolean;setLanguageOpen:(open:boolean)=>void}) {
+  const {locale,href:routeHref}=useSiteRouting();
+  useEffect(()=>{document.documentElement.lang=locale;},[locale]);
+  function selectLanguage(language:LanguageKey) {
+    const nextLocale=language.toLowerCase() as "en"|"tr"|"es"|"ru";
+    document.cookie=LANGUAGE_COOKIE+"="+nextLocale+"; Path=/; Max-Age=31536000; SameSite=Lax"+(location.protocol==="https:"?"; Secure":"");
+    window.dispatchEvent(new Event("sempa:language-change"));
+    setLanguageOpen(false);
+    const next=new URL(window.location.href);
+    next.searchParams.delete("lang");
+    window.location.replace(routeHref(next.pathname+next.search+next.hash,nextLocale));
+  }
+  return <LanguageMenu selectedLanguage={locale.toUpperCase() as LanguageKey} languageOpen={languageOpen} setLanguageOpen={setLanguageOpen} selectLanguage={selectLanguage}/>;
+}
+
 export default function Header(options: HeaderOptions = {}) {
-  const pathname = usePathname();
+  const {chrome_navigation,chrome_header,chrome_footer,headerAsset}=useChromeContent();
+  const menuItems: {id:string;label:string;href?:string;children:{id:string;label:string;href:string}[]}[]=chrome_navigation.columns;
+
+  const pathname = useSitePathname();
   const headerRef = useRef<HTMLElement>(null);
   const [isScrolled, setIsScrolled] = useState(false);
 
@@ -626,6 +740,10 @@ export default function Header(options: HeaderOptions = {}) {
   const isImPumpPage =
     pathname === "/im-pump-technology" ||
     pathname.startsWith("/im-pump-technology/");
+  const usesLightMenuLabel =
+    isHomePage || isAboutUsPage || isGlobalPage || isContactPage ||
+    isImPumpPage || isEmissionPage || isEServicePage || isFoundryPage || isHistoryPage;
+  const menuLabelColor = isGreenPumpPage ? "#27272A" : usesLightMenuLabel ? "#f7f7f7" : "#0D5792";
   const contactMatchesSelection =
     isFoundryPage || isGlobalPage || isHistoryPage || isImPumpPage;
   const useMatchingActionStyles = useMatchingButtonStyles || isContactPage;
@@ -642,7 +760,6 @@ export default function Header(options: HeaderOptions = {}) {
   const [activeMenu, setActiveMenu] = useState<MenuKey | null>(null);
   const [hoveredSubItem, setHoveredSubItem] = useState<string | null>(null);
   const [languageOpen, setLanguageOpen] = useState(false);
-  const [selectedLanguage, setSelectedLanguage] = useState<LanguageKey>("TR");
   const languageRef = useRef<HTMLDivElement>(null);
   const activeMenuData = activeMenu
     ? menuItems.find((item) => item.label === activeMenu)
@@ -703,10 +820,6 @@ export default function Header(options: HeaderOptions = {}) {
     setActiveMenu(null);
     setHoveredSubItem(null);
   };
-  const selectLanguage = (language: LanguageKey) => {
-    setSelectedLanguage(language);
-    setLanguageOpen(false);
-  };
   // Foundry, Global, History and IM Pump Technology share the Pump Selection appearance with Contact Us.
   const selectionButtonClass = `group relative flex h-[36px] w-[162px] items-center overflow-hidden rounded-[16px] ${isCatalogStylePage ? "border-[0.25px]" : "border"} transition-[background-color,border-color,box-shadow] duration-[650ms] ease-[cubic-bezier(0.22,1,0.36,1)] min-[1024px]:h-[calc(39*var(--header-unit))] min-[1024px]:w-[calc(180*var(--header-unit))] min-[1024px]:rounded-[calc(17*var(--header-unit))] ${
     isEmissionPage
@@ -753,6 +866,7 @@ export default function Header(options: HeaderOptions = {}) {
           ...themeTokens({
             "--header-selection-text": appearance.textColors.pumpSelection,
             "--header-contact-text": appearance.textColors.contactUs,
+            "--header-menu-label": menuLabelColor,
             "--header-menu-text": isGreenPumpPage
               ? greenHeaderAccent
               : isScrolled
@@ -765,7 +879,7 @@ export default function Header(options: HeaderOptions = {}) {
         }}
         className={`
           site-header [--header-unit:clamp(0.64px,0.0625vw,1.6px)]
-          z-50
+          z-[10000]
           w-full
           bg-transparent
           ${overlaysHero ? "fixed inset-x-0 top-0" : "sticky top-0"}
@@ -787,11 +901,7 @@ export default function Header(options: HeaderOptions = {}) {
                     <GrayHeaderLogo className="h-auto w-[155px] object-contain" />
                   ) : (
                     <Image
-                      src={
-                        appearance.variant === "blue"
-                          ? "/header/sempa-blue.png"
-                          : "/header/sempa-white.png"
-                      }
+                      src={headerAsset(appearance.variant === "blue"?"/header/sempa-blue.png":"/header/sempa-white.png")}
                       alt="Sempa"
                       width={155}
                       height={40}
@@ -799,8 +909,14 @@ export default function Header(options: HeaderOptions = {}) {
                     />
                   )}
                 </span>
-                <Image
-                  src="/header/sempa-blue.png"
+                {(pathname === "/foundry" || pathname.startsWith("/foundry/")) ? (
+                  <span aria-hidden="true" className="site-header__scrolled-logo pointer-events-none absolute inset-0 h-full w-full object-contain">
+                    <span className="absolute left-0 top-1/2 h-[80%] w-[62%] -translate-y-1/2 bg-[#27272A]" style={{ maskImage: `url("${headerAsset("/header/sempa-white-text.png")}")`, maskSize: "contain", maskPosition: "left center", maskRepeat: "no-repeat" }} />
+                    <FoundryScrollIcon />
+                  </span>
+                ) : (
+                  <Image
+                  src={headerAsset("/header/sempa-blue.png")}
                   alt=""
                   aria-hidden="true"
                   width={155}
@@ -808,6 +924,7 @@ export default function Header(options: HeaderOptions = {}) {
                   priority
                   className="site-header__scrolled-logo pointer-events-none absolute inset-0 h-auto w-full object-contain"
                 />
+                )}
               </span>
               <span className="site-header__desktop-logo relative block">
                 <span className="site-header__original-logo block">
@@ -816,8 +933,14 @@ export default function Header(options: HeaderOptions = {}) {
                     variant={appearance.variant}
                   />
                 </span>
-                <Image
-                  src="/header/sempa-blue.png"
+                {(pathname === "/foundry" || pathname.startsWith("/foundry/")) ? (
+                  <span aria-hidden="true" className="site-header__scrolled-logo pointer-events-none absolute inset-0 h-full w-full object-contain">
+                    <span className="absolute left-0 top-1/2 h-[80%] w-[62%] -translate-y-1/2 bg-[#27272A]" style={{ maskImage: `url("${headerAsset("/header/sempa-white-text.png")}")`, maskSize: "contain", maskPosition: "left center", maskRepeat: "no-repeat" }} />
+                    <FoundryScrollIcon />
+                  </span>
+                ) : (
+                  <Image
+                  src={headerAsset("/header/sempa-blue.png")}
                   alt=""
                   aria-hidden="true"
                   width={155}
@@ -825,6 +948,7 @@ export default function Header(options: HeaderOptions = {}) {
                   priority
                   className="site-header__scrolled-logo pointer-events-none absolute inset-0 h-full w-full object-contain"
                 />
+                )}
               </span>
             </Link>
             {appearance.showImPumpTechnology && (
@@ -834,7 +958,7 @@ export default function Header(options: HeaderOptions = {}) {
                 data-hero-scatter={isHomePage ? "header" : undefined}
               >
                 <Image
-                  src="/header/im-pump-technology.png"
+                  src={headerAsset("/header/im-pump-technology.png")}
                   alt="I'm Pump Technology"
                   width={134}
                   height={29}
@@ -848,7 +972,7 @@ export default function Header(options: HeaderOptions = {}) {
           <div className="site-header__actions hidden items-center gap-[9px] lg:flex min-[1024px]:gap-[calc(10*var(--header-unit))]">
             {/* PUMP SELECTION */}
             <Link
-              href="/pump-series"
+              href={chrome_header.selection.href}
               data-header-action="selection"
               data-header-blast-control={isHomePage ? "selection" : undefined}
               data-hero-scatter={isHomePage ? "header" : undefined}
@@ -857,7 +981,7 @@ export default function Header(options: HeaderOptions = {}) {
               <span
                 className={`relative z-[2] ml-[13px] whitespace-nowrap text-[var(--header-selection-text)] ${selectionHoverTextClass} transition-[transform,color] duration-[650ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-[31px] [font-family:var(--font-sf-pro)]! [font-weight:410]! [font-size:13px]! [line-height:1.07]! [letter-spacing:-0.04em] [font-stretch:125%]! [font-variation-settings:'wght'_410,_'wdth'_125]! [font-optical-sizing:auto] min-[1024px]:ml-[calc(14*var(--header-unit))] min-[1024px]:group-hover:translate-x-[calc(34*var(--header-unit))] min-[1024px]:[font-size:calc(14*var(--header-unit))]!`}
               >
-                Pump Selection
+                {chrome_header.selection.text}
               </span>
               <span
                 className={`absolute left-[calc(100%-32px)] top-1/2 z-[3] flex h-[26px] w-[26px] -translate-y-1/2 items-center justify-center rounded-full [background:var(--header-orb)] transition-[left] duration-[650ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:left-[5px] min-[1024px]:h-[calc(28*var(--header-unit))] min-[1024px]:w-[calc(28*var(--header-unit))] min-[1024px]:left-[calc(100%-34*var(--header-unit))] min-[1024px]:group-hover:left-[calc(5*var(--header-unit))] ${isCatalogStylePage ? "shadow-none" : "shadow-[var(--header-orb-shadow)]"}`}
@@ -871,7 +995,7 @@ export default function Header(options: HeaderOptions = {}) {
             </Link>
             {/* CONTACT */}
             <Link
-              href="/contact"
+              href={chrome_header.contact.href}
               data-header-action="contact"
               data-header-blast-control={isHomePage ? "contact" : undefined}
               data-hero-scatter={isHomePage ? "header" : undefined}
@@ -890,7 +1014,7 @@ export default function Header(options: HeaderOptions = {}) {
               <span
                 className={`relative z-[2] ml-[13px] whitespace-nowrap text-[var(--header-contact-text)] ${contactMatchesSelection ? selectionHoverTextClass : useMatchingActionStyles ? "group-hover:text-[#27272A]" : ""} transition-[transform,color] duration-[650ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-[31px] [font-family:var(--font-sf-pro)]! [font-weight:410]! [font-size:13px]! [line-height:1.07]! [letter-spacing:-0.04em] [font-stretch:125%]! [font-variation-settings:'wght'_410,_'wdth'_125]! [font-optical-sizing:auto] min-[1024px]:ml-[calc(14*var(--header-unit))] min-[1024px]:group-hover:translate-x-[calc(34*var(--header-unit))] min-[1024px]:[font-size:calc(14*var(--header-unit))]!`}
               >
-                Contact Us
+                {chrome_header.contact.text}
               </span>
               <span className="absolute left-[calc(100%-32px)] top-1/2 z-[3] flex h-[26px] w-[26px] -translate-y-1/2 items-center justify-center rounded-full [background:var(--header-orb)] shadow-[var(--header-orb-shadow)] transition-[left] duration-[650ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:left-[5px] min-[1024px]:h-[calc(28*var(--header-unit))] min-[1024px]:w-[calc(28*var(--header-unit))] min-[1024px]:left-[calc(100%-34*var(--header-unit))] min-[1024px]:group-hover:left-[calc(5*var(--header-unit))]">
                 <FiArrowUpRight
@@ -919,22 +1043,22 @@ export default function Header(options: HeaderOptions = {}) {
               }`}
             >
               <span
-                className={`mr-[11px] text-[var(--header-menu-text)] ${isAboutUsPage ? "transition-colors duration-[450ms] group-hover/menu:text-[#0D5792]" : ""} [font-family:var(--font-sf-pro)]! [font-weight:550]! [font-size:13px]! [line-height:1.07]! [letter-spacing:-0.04em] [font-stretch:125%]! [font-variation-settings:'wght'_550,_'wdth'_125]! [font-optical-sizing:auto] min-[1024px]:mr-[calc(12*var(--header-unit))] min-[1024px]:[font-size:calc(14*var(--header-unit))]!`}
+                className={`mr-[11px] text-[var(--header-menu-label)] ${isAboutUsPage ? "transition-colors duration-[450ms] group-hover/menu:text-[#0D5792]" : "group-hover/menu:text-[var(--header-menu-text)]"} [font-family:var(--font-sf-pro)]! [font-weight:550]! [font-size:13px]! [line-height:1.07]! [letter-spacing:-0.04em] [font-stretch:125%]! [font-variation-settings:'wght'_550,_'wdth'_125]! [font-optical-sizing:auto] min-[1024px]:mr-[calc(12*var(--header-unit))] min-[1024px]:[font-size:calc(14*var(--header-unit))]!`}
               >
-                MENU
+                {chrome_header.menuText}
               </span>
               <span
                 aria-hidden="true"
                 className="flex w-[19px] flex-col gap-[3px] min-[1024px]:w-[calc(21*var(--header-unit))] min-[1024px]:gap-[calc(3*var(--header-unit))]"
               >
                 <span
-                  className={`h-[2px] w-full rounded-full bg-[var(--header-menu-text)] ${isAboutUsPage ? "group-hover/menu:bg-[#0D5792]" : ""} transition-[transform,background-color] ${useMatchingButtonStyles ? "duration-[450ms]" : "duration-[1100ms]"} ease-[cubic-bezier(0.45,0,0.55,1)] group-hover/menu:translate-x-[2px] min-[1024px]:h-[calc(2*var(--header-unit))]`}
+                  className={`h-[2px] w-full rounded-full bg-[var(--header-menu-text)] ${isAboutUsPage ? "group-hover/menu:bg-[#0D5792]" : ""} group-hover/menu:translate-x-[2px] min-[1024px]:h-[calc(2*var(--header-unit))]`}
                 />
                 <span
-                  className={`h-[2px] w-full rounded-full bg-[var(--header-menu-text)] ${isAboutUsPage ? "group-hover/menu:bg-[#0D5792]" : ""} transition-[transform,background-color] ${useMatchingButtonStyles ? "duration-[450ms]" : "duration-[1100ms]"} ease-[cubic-bezier(0.45,0,0.55,1)] group-hover/menu:-translate-x-[2px] min-[1024px]:h-[calc(2*var(--header-unit))]`}
+                  className={`h-[2px] w-full rounded-full bg-[var(--header-menu-text)] ${isAboutUsPage ? "group-hover/menu:bg-[#0D5792]" : ""} group-hover/menu:-translate-x-[2px] min-[1024px]:h-[calc(2*var(--header-unit))]`}
                 />
                 <span
-                  className={`h-[2px] w-full rounded-full bg-[var(--header-menu-text)] ${isAboutUsPage ? "group-hover/menu:bg-[#0D5792]" : ""} transition-[transform,background-color] ${useMatchingButtonStyles ? "duration-[450ms]" : "duration-[1100ms]"} ease-[cubic-bezier(0.45,0,0.55,1)] group-hover/menu:translate-x-[2px] min-[1024px]:h-[calc(2*var(--header-unit))]`}
+                  className={`h-[2px] w-full rounded-full bg-[var(--header-menu-text)] ${isAboutUsPage ? "group-hover/menu:bg-[#0D5792]" : ""} group-hover/menu:translate-x-[2px] min-[1024px]:h-[calc(2*var(--header-unit))]`}
                 />
               </span>
             </button>
@@ -945,64 +1069,9 @@ export default function Header(options: HeaderOptions = {}) {
               data-hero-scatter={isHomePage ? "header" : undefined}
               className="relative h-[36px] w-[94px] shrink-0 min-[1024px]:h-[calc(39*var(--header-unit))] min-[1024px]:w-[calc(104*var(--header-unit))]"
             >
-              {!languageOpen ? (
-                <button
-                  type="button"
-                  aria-label="Change language"
-                  aria-haspopup="listbox"
-                  aria-expanded={languageOpen}
-                  data-header-action="language"
-                  onClick={() => setLanguageOpen(true)}
-                  className="flex h-[36px] w-[94px] cursor-pointer items-center justify-between rounded-[16px] border border-[var(--header-language-border)] [background:var(--header-language-bg)] pl-[13px] pr-[12px] shadow-[var(--header-language-shadow)] transition-[filter,box-shadow] duration-300 hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--header-language-text)] min-[1024px]:h-[calc(39*var(--header-unit))] min-[1024px]:w-[calc(104*var(--header-unit))] min-[1024px]:rounded-[calc(17*var(--header-unit))] min-[1024px]:pl-[calc(15*var(--header-unit))] min-[1024px]:pr-[calc(14*var(--header-unit))]"
-                >
-                  <span className="text-[var(--header-language-text)] [font-family:var(--font-sf-pro)]! [font-weight:410]! [font-size:13px]! [line-height:1.07]! [letter-spacing:-0.04em] [font-stretch:125%]! [font-variation-settings:'wght'_410,_'wdth'_125]! [font-optical-sizing:auto] min-[1024px]:[font-size:calc(14*var(--header-unit))]!">
-                    {selectedLanguage}
-                  </span>
-                  <span className="flex size-[22px] shrink-0 items-center justify-center min-[1024px]:size-[calc(24*var(--header-unit))]">
-                    <LanguageFlag language={selectedLanguage} />
-                  </span>
-                </button>
-              ) : (
-                <div
-                  role="listbox"
-                  aria-label="Select language"
-                  className="absolute right-0 top-0 z-[80] flex h-[144px] w-[94px] flex-col overflow-hidden rounded-[16px] border border-[rgba(255,255,255,0.55)] bg-[linear-gradient(160deg,rgba(34,37,39,0.96)_0%,rgba(41,44,47,0.92)_42%,rgba(87,101,109,0.78)_76%,rgba(117,137,148,0.74)_100%)] pt-[3px] shadow-[0_14px_35px_rgba(0,0,0,0.32),inset_0_1px_0_rgba(255,255,255,0.18)] backdrop-blur-[18px] min-[1024px]:h-[calc(144*var(--header-unit))] min-[1024px]:w-[calc(104*var(--header-unit))] min-[1024px]:rounded-[calc(16*var(--header-unit))] min-[1024px]:pt-[calc(3*var(--header-unit))]"
-                >
-                  {(["TR", "EN", "ES", "RU"] as LanguageKey[]).map(
-                    (language) => {
-                      const isSelected = selectedLanguage === language;
-                      return (
-                        <button
-                          key={language}
-                          type="button"
-                          role="option"
-                          aria-selected={isSelected}
-                          onClick={() => selectLanguage(language)}
-                          className="group/lang flex h-[33px] w-full shrink-0 cursor-pointer items-center justify-between pl-[15px] pr-[16px] text-left transition-colors duration-250 hover:bg-white/10 focus-visible:bg-white/10 focus-visible:outline-none min-[1024px]:h-[calc(33*var(--header-unit))] min-[1024px]:pl-[calc(15*var(--header-unit))] min-[1024px]:pr-[calc(16*var(--header-unit))]"
-                        >
-                          <span
-                            className={`whitespace-nowrap transition-colors duration-250 group-hover/lang:text-[#F7F7F7] group-focus-visible/lang:text-[#F7F7F7] ${
-                              isSelected ? "text-[#F7F7F7]" : "text-[#20252A]"
-                            } [font-family:var(--font-sf-pro)]! [font-weight:410]! [font-size:14px]! [line-height:1.07]! [letter-spacing:-0.04em] [font-stretch:125%]! [font-variation-settings:'wght'_410,_'wdth'_125]! [font-optical-sizing:auto] min-[1024px]:[font-size:calc(14*var(--header-unit))]!`}
-                          >
-                            {language}
-                          </span>
-                          <span
-                            aria-hidden="true"
-                            className={`flex size-[20px] shrink-0 items-center justify-center rounded-full min-[1024px]:size-[calc(20*var(--header-unit))] ${
-                              isSelected
-                                ? "shadow-[0_0_15px_5px_rgba(255,255,255,0.08)]"
-                                : ""
-                            }`}
-                          >
-                            <LanguageFlag language={language} />
-                          </span>
-                        </button>
-                      );
-                    },
-                  )}
-                </div>
-              )}
+              <Suspense fallback={<LanguageMenu selectedLanguage="EN" languageOpen={languageOpen} setLanguageOpen={setLanguageOpen} selectLanguage={() => setLanguageOpen(false)} />}>
+                <LanguageControl languageOpen={languageOpen} setLanguageOpen={setLanguageOpen} />
+              </Suspense>
             </div>
           </div>
         </div>
@@ -1088,15 +1157,14 @@ export default function Header(options: HeaderOptions = {}) {
           opacity: 0;
         }
 
-        /* MENU and language labels follow the scroll state on every route.
-           Their CSS variables are updated above; transition the computed colors. */
+        /* Keep color transitions for the menu hover and the language scroll state. */
         .site-header [data-header-action="menu"] > span:first-child,
         .site-header button[aria-label="Change language"] > span:first-child {
           transition: color 1000ms cubic-bezier(0.22, 1, 0.36, 1);
         }
         .site-header [data-header-action="menu"] > span:last-child > span {
           transition:
-            transform 650ms cubic-bezier(0.22, 1, 0.36, 1),
+            translate 360ms cubic-bezier(0.45, 0, 0.55, 1),
             background-color 1000ms cubic-bezier(0.22, 1, 0.36, 1);
         }
         /* The compact mobile hamburger has a legacy !important icon color.
@@ -1131,23 +1199,6 @@ export default function Header(options: HeaderOptions = {}) {
           color: #27272a !important;
         }
 
-        /* Two identical PNGs crossfade: the second is tinted #005EFF.
-           This keeps PNG transparency/edges and does not depend on mask-image. */
-        .site-header-menu__slogan-original,
-        .site-header-menu__slogan-blue {
-          transition: opacity 1000ms cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .site-header-menu__slogan-blue {
-          opacity: 0;
-        }
-        .site-header-menu[data-header-scrolled="true"]
-          .site-header-menu__slogan-original {
-          opacity: 0;
-        }
-        .site-header-menu[data-header-scrolled="true"]
-          .site-header-menu__slogan-blue {
-          opacity: 1;
-        }
         @media (prefers-reduced-motion: reduce) {
           .site-header::before,
           .site-header .site-header__inner,
@@ -1157,9 +1208,7 @@ export default function Header(options: HeaderOptions = {}) {
           .site-header [data-header-action="contact"] > span:first-child,
           .site-header [data-header-action="menu"] > span:first-child,
           .site-header [data-header-action="menu"] > span:last-child > span,
-          .site-header button[aria-label="Change language"] > span:first-child,
-          .site-header-menu__slogan-original,
-          .site-header-menu__slogan-blue {
+          .site-header button[aria-label="Change language"] > span:first-child {
             transition-duration: 0.01ms !important;
           }
         }
@@ -1545,8 +1594,7 @@ export default function Header(options: HeaderOptions = {}) {
         aria-label="Main navigation"
         aria-modal={menuOpen || undefined}
         inert={!menuOpen}
-        data-header-scrolled={isScrolled && menuOpen ? "true" : "false"}
-        className={`site-header-menu fixed inset-0 z-[100] transition-opacity duration-300 ${
+        className={`site-header-menu fixed inset-0 z-[10001] transition-opacity duration-300 ${
           menuOpen
             ? "visible opacity-100"
             : "invisible pointer-events-none opacity-0"
@@ -1566,7 +1614,7 @@ export default function Header(options: HeaderOptions = {}) {
             <div className="size-[160px] shrink-0">
               {showMenuLogo && (
                 <Image
-                  src="/header/logo.gif"
+                  src={headerAsset("/header/logo.gif")}
                   alt="Sempa"
                   width={160}
                   height={160}
@@ -1626,7 +1674,7 @@ export default function Header(options: HeaderOptions = {}) {
                 aria-label="I'm Pump Technology"
               >
                 <Image
-                  src="/header/im-pump-technology.png"
+                  src={headerAsset("/header/im-pump-technology.png")}
                   alt="I'm Pump Technology"
                   width={195}
                   height={42}
@@ -1634,11 +1682,11 @@ export default function Header(options: HeaderOptions = {}) {
                 />
               </Link>
               <Link
-                href="/contact"
+                href={chrome_header.contact.href}
                 onClick={closeMenu}
                 className="relative mt-8 flex h-11 w-[200px] items-center rounded-[19px] border border-[#bfd3e4] bg-linear-to-b from-white to-[#f0f6ff] pl-4 text-[16px]! text-[#27272A] shadow-[0_4px_14px_#005eff12]"
               >
-                Contact Us
+                {chrome_header.contact.text}
                 <span
                   aria-hidden="true"
                   className="absolute right-3 size-[31px] rounded-full bg-linear-to-br from-[#005eff] to-[#001ea2] shadow-[0_0_18px_#005eff80]"
@@ -1648,7 +1696,7 @@ export default function Header(options: HeaderOptions = {}) {
                 <MenuSocialIcons />
               </div>
               <p className="mt-2 text-[10px]! text-[#9EB7D0]">
-                © 2026 SEMPA. All rights reserved.
+                {chrome_footer.copyright}
               </p>
             </div>
           </div>
@@ -1676,7 +1724,7 @@ export default function Header(options: HeaderOptions = {}) {
             <div className="site-header-menu__floating-logo pointer-events-none absolute right-[68px] top-[-62px] z-[6] h-[155px] w-[155px]">
               {showMenuLogo && (
                 <Image
-                  src="/header/logo.gif"
+                  src={headerAsset("/header/logo.gif")}
                   alt=""
                   fill
                   unoptimized
@@ -1687,41 +1735,31 @@ export default function Header(options: HeaderOptions = {}) {
             </div>
             <div className="site-header-menu__grid grid h-full grid-cols-[360px_1fr] gap-[126px] px-[56px] py-[53px]">
               {/* LEFT CARD */}
-              <div className="site-header-menu__brand relative h-full overflow-hidden rounded-[30px] bg-[#245b91] bg-cover bg-center bg-no-repeat [background-image:url('/header/header-menu-bg.jpg')]">
+              <div style={{backgroundImage:`url("${headerAsset("/header/header-menu-bg.jpg")}")`}} className="site-header-menu__brand relative h-full overflow-hidden rounded-[30px] bg-[#245b91] bg-cover bg-center bg-no-repeat [background-image:url('/header/header-menu-bg.jpg')]">
                 <div className="site-header-menu__brand-content flex h-full flex-col px-[30px] pb-[42px] pt-[38px]">
                   <Image
-                    src="/header/sempa-logo.png"
+                    src={headerAsset("/header/sempa-logo.png")}
                     alt="Sempa"
                     width={171}
                     height={45}
                     className="h-auto w-[171px] brightness-0 invert"
                   />
                   <p className="mt-[102px] max-w-[230px] text-[#f7f7f7] [font-family:var(--font-sf-pro)]! [font-weight:410]! [font-size:20px]! [line-height:1.07]! [letter-spacing:-0.04em] [font-variation-settings:'wght'_410,_'wdth'_125]! [font-optical-sizing:auto]">
-                    Smarter fluid
-                    <br />
-                    automation, powered
-                    <br />
-                    by engineering.
+                    {chrome_header.brandMessage}
                   </p>
                   <p className="mt-[78px] text-[#f7f7f7] [font-family:var(--font-sf-pro)]! [font-weight:410]! [font-size:9px]! [line-height:1.12]! [letter-spacing:-0.04em] [font-variation-settings:'wght'_410,_'wdth'_125]! [font-optical-sizing:auto]">
-                    Since 1972 • Konya / Turkey
+                    {chrome_header.heritage}
                   </p>
                   <div className="mt-auto">
                     <p className="h-[52px] w-[301px] text-[#f7f7f7] [font-family:var(--font-sf-pro)]! [font-weight:410]! [font-style:normal] [font-size:12px]! [line-height:109%]! [letter-spacing:0%] [color:#f7f7f7]! [font-stretch:125%]! [font-variation-settings:'wght'_410,_'wdth'_125]! [font-optical-sizing:auto]">
-                      Büyükkayacık Organize Sanayi Bölgesi
-                      <br />
-                      Mahallesi 22. Sokak NO:4 42250 Selçuklu,
-                      <br />
-                      Konya / Türkiye
-                      <br />
-                      info@sempapompa.com
+                      <span className="whitespace-pre-line">{chrome_footer.address}</span><br/>{chrome_footer.email}
                     </p>
-                    <a
-                      href="tel:4446413"
+                    <SiteAnchor
+                      href={"tel:"+chrome_footer.phone.replace(/[^+0-9]/g,"")}
                       className="mt-[22px] block [font-family:var(--font-sf-pro)]! [font-weight:410]! [font-size:30px]! [line-height:1.39]! [letter-spacing:-0.1em] [color:#F7F7F7]! [font-stretch:125%]! [font-variation-settings:'wght'_410,_'wdth'_125]! [font-optical-sizing:auto]"
                     >
-                      444 6 413
-                    </a>
+                      {chrome_footer.phone}
+                    </SiteAnchor>
                   </div>
                 </div>
               </div>
@@ -1817,7 +1855,7 @@ export default function Header(options: HeaderOptions = {}) {
                   className="site-header-menu__green absolute right-0 top-[158px] block h-[92px] w-[185px] select-none"
                 >
                   <Image
-                    src="/header/green-sempa.png"
+                    src={headerAsset("/header/green-sempa.png")}
                     alt="Green Sempa"
                     fill
                     sizes="185px"
@@ -1827,12 +1865,12 @@ export default function Header(options: HeaderOptions = {}) {
                 </Link>
                 {/* MENU CONTACT */}
                 <Link
-                  href="/contact"
+                  href={chrome_header.contact.href}
                   onClick={closeMenu}
                   className="site-header-menu__contact group absolute right-0 top-[348px] flex h-[44px] w-[192px] items-center overflow-hidden rounded-[19px] border border-[#c8d7e5] bg-[linear-gradient(180deg,#ffffff_0%,#f6f9fc_100%)] shadow-[0_4px_12px_rgba(26,80,126,0.06)]"
                 >
                   <span className="relative z-[2] ml-[15px] whitespace-nowrap text-[var(--header-contact-text)] transition-transform duration-[650ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-[37px] [font-family:var(--font-sf-pro)]! [font-weight:410]! [font-size:15px]! [line-height:1.07]! [letter-spacing:-0.04em] [font-stretch:125%]! [font-variation-settings:'wght'_410,_'wdth'_125]! [font-optical-sizing:auto]">
-                    Contact Us
+                    {chrome_header.contact.text}
                   </span>
                   <span className="absolute left-[calc(100%-37px)] top-1/2 z-[3] flex h-[31px] w-[31px] -translate-y-1/2 items-center justify-center rounded-full bg-[linear-gradient(135deg,#005EFF_0%,#001EA2_100%)] shadow-[0_0_12px_rgba(0,94,255,0.38),0_5px_14px_rgba(0,30,162,0.28)] transition-[left] duration-[650ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:left-[6px]">
                     <FiArrowUpRight
@@ -1848,34 +1886,18 @@ export default function Header(options: HeaderOptions = {}) {
                 </div>
                 {/* COPYRIGHT */}
                 <p className="site-header-menu__copyright absolute bottom-[22px] left-0 text-[10px] text-[#a9c3dd]">
-                  © 2026 SEMPA. All rights reserved.
+                  {chrome_footer.copyright}
                 </p>
                 {/* LOGO SLOGAN */}
                 <div className="site-header-menu__slogan pointer-events-none absolute bottom-[27px] right-0 w-[330px] select-none">
                   <Image
-                    src="/header/logo-slogan.png"
+                    src={headerAsset("/header/logo-slogan.png")}
                     alt="I'm Pump Technology"
                     width={330}
                     height={80}
                     quality={100}
                     draggable={false}
-                    className="site-header-menu__slogan-original pointer-events-none h-auto w-full select-none"
-                  />
-                  <Image
-                    src="/header/logo-slogan.png"
-                    alt=""
-                    aria-hidden="true"
-                    width={330}
-                    height={80}
-                    quality={100}
-                    draggable={false}
-                    className="site-header-menu__slogan-blue pointer-events-none absolute inset-0 h-auto w-full select-none"
-                    style={{
-                      // Starts from black; calibrated to RGB(0, 94, 255).
-                      // Works on the real PNG pixels, unlike a CSS mask layer.
-                      filter:
-                        "brightness(0) saturate(100%) invert(58.8%) sepia(97.9%) saturate(5141%) hue-rotate(209.5deg) brightness(90.5%) contrast(166.4%)",
-                    }}
+                    className="pointer-events-none h-auto w-full select-none"
                   />
                 </div>
               </div>

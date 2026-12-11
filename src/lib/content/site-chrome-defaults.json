@@ -1,0 +1,1486 @@
+{
+  "en": {
+    "chrome_navigation": {
+      "columns": [
+        {
+          "id": "corporate",
+          "label": "Corporate",
+          "children": [
+            {
+              "id": "corporate-1",
+              "label": "About Us",
+              "href": "/about-us"
+            },
+            {
+              "id": "corporate-2",
+              "label": "History",
+              "href": "/history"
+            },
+            {
+              "id": "corporate-3",
+              "label": "Sempa Global",
+              "href": "/global"
+            },
+            {
+              "id": "corporate-4",
+              "label": "Sustainability",
+              "href": "/sustainability"
+            },
+            {
+              "id": "corporate-5",
+              "label": "E-Mission",
+              "href": "/e-mission"
+            },
+            {
+              "id": "corporate-6",
+              "label": "I'm Pump Technology",
+              "href": "/im-pump-technology"
+            },
+            {
+              "id": "corporate-7",
+              "label": "Career",
+              "href": "/career"
+            }
+          ]
+        },
+        {
+          "id": "production",
+          "label": "Production",
+          "children": [
+            {
+              "id": "production-1",
+              "label": "Production & R&D",
+              "href": "/production"
+            },
+            {
+              "id": "production-2",
+              "label": "Foundry",
+              "href": "/foundry"
+            },
+            {
+              "id": "production-3",
+              "label": "Quality & Certification",
+              "href": "/quality"
+            }
+          ]
+        },
+        {
+          "id": "product",
+          "label": "Product",
+          "children": [
+            {
+              "id": "product-1",
+              "label": "Pump Series",
+              "href": "/pump-series"
+            },
+            {
+              "id": "product-2",
+              "label": "All Products",
+              "href": "/all-products"
+            },
+            {
+              "id": "product-3",
+              "label": "End Suction Pumps",
+              "href": "/all-products?series=End%20Suction%20Pumps"
+            },
+            {
+              "id": "product-4",
+              "label": "Multi Stage Pumps",
+              "href": "/all-products?series=Multi%20Stage%20Pumps"
+            },
+            {
+              "id": "product-5",
+              "label": "Sewage Pumps",
+              "href": "/all-products?series=Sewage%20Pumps"
+            },
+            {
+              "id": "product-6",
+              "label": "In-Line Pumps",
+              "href": "/all-products?series=In-Line%20Pumps"
+            },
+            {
+              "id": "product-7",
+              "label": "Split Case Pumps",
+              "href": "/all-products?series=Split%20Case%20Pumps"
+            },
+            {
+              "id": "product-8",
+              "label": "Self Priming Pumps",
+              "href": "/all-products?series=Self%20Priming%20Pumps"
+            },
+            {
+              "id": "product-9",
+              "label": "Booster Pumps",
+              "href": "/all-products?series=Booster%20Pumps"
+            },
+            {
+              "id": "product-10",
+              "label": "Fire Fighting Pumps",
+              "href": "/all-products?series=Fire%20Fighting%20Pumps"
+            }
+          ]
+        },
+        {
+          "id": "media",
+          "label": "Media",
+          "children": [
+            {
+              "id": "media-1",
+              "label": "Catalogs",
+              "href": "/media/all-catalog"
+            },
+            {
+              "id": "media-2",
+              "label": "Video Gallery",
+              "href": "/media/video"
+            },
+            {
+              "id": "media-3",
+              "label": "Photo Gallery",
+              "href": "/media/photo"
+            },
+            {
+              "id": "media-4",
+              "label": "User Manuals",
+              "href": "/media/user-manuals"
+            },
+            {
+              "id": "media-5",
+              "label": "Documents & Certificates",
+              "href": "/media/documents-certification"
+            },
+            {
+              "id": "media-6",
+              "label": "Control Panel Manuals",
+              "href": "/media/pump-control-panel"
+            },
+            {
+              "id": "media-7",
+              "label": "News & Announcements",
+              "href": "/news"
+            },
+            {
+              "id": "media-8",
+              "label": "Blog",
+              "href": "/blog"
+            }
+          ]
+        },
+        {
+          "id": "solutions",
+          "label": "Solutions",
+          "children": [
+            {
+              "id": "solutions-1",
+              "label": "All Solutions",
+              "href": "/solutions-category"
+            },
+            {
+              "id": "solutions-2",
+              "label": "Industry",
+              "href": "/solutions-category#solution-special-area"
+            },
+            {
+              "id": "solutions-3",
+              "label": "Special Areas",
+              "href": "/solutions-category#solution-special-area"
+            },
+            {
+              "id": "solutions-4",
+              "label": "Infrastructure",
+              "href": "/solutions-category#solution-infrastructure"
+            },
+            {
+              "id": "solutions-5",
+              "label": "Wastewater Management",
+              "href": "/solutions-category#solution-wastewater"
+            },
+            {
+              "id": "solutions-6",
+              "label": "Agriculture",
+              "href": "/solutions-category#solution-agriculture"
+            },
+            {
+              "id": "solutions-7",
+              "label": "Green Pump",
+              "href": "/green-pump"
+            }
+          ]
+        },
+        {
+          "id": "support",
+          "label": "Support",
+          "children": [
+            {
+              "id": "support-1",
+              "label": "E-Service",
+              "href": "/e-service"
+            },
+            {
+              "id": "support-2",
+              "label": "FAQ",
+              "href": "/faq"
+            },
+            {
+              "id": "support-3",
+              "label": "User Manuals",
+              "href": "/media/user-manuals"
+            },
+            {
+              "id": "support-4",
+              "label": "Contact Us",
+              "href": "/contact"
+            }
+          ]
+        }
+      ]
+    },
+    "chrome_header": {
+      "selection": {
+        "text": "Pump Selection",
+        "href": "/pump-series"
+      },
+      "contact": {
+        "text": "Contact Us",
+        "href": "/contact"
+      },
+      "menuText": "MENU",
+      "brandMessage": "Smarter fluid automation, powered by engineering.",
+      "heritage": "Since 1972 • Konya / Turkey",
+      "images": {
+        "header_facebook_blue_png": "/header/facebook-blue.png",
+        "header_flag_en_png": "/header/flag-en.png",
+        "header_flag_es_png": "/header/flag-es.png",
+        "header_flag_ru_png": "/header/flag-ru.png",
+        "header_flag_tr_png": "/header/flag-tr.png",
+        "header_green_sempa_png": "/header/green-sempa.png",
+        "header_header_menu_bg_jpg": "/header/header-menu-bg.jpg",
+        "header_im_pump_technology_png": "/header/im-pump-technology.png",
+        "header_instagram_blue_png": "/header/instagram-blue.png",
+        "header_linkedin_blue_png": "/header/linkedin-blue.png",
+        "header_logo_slogan_png": "/header/logo-slogan.png",
+        "header_logo_gif": "/header/logo.gif",
+        "header_logo2_clean_webm": "/header/logo2-clean.webm",
+        "header_logo2_clean_webp": "/header/logo2-clean.webp",
+        "header_sempa_black_text_png": "/header/sempa-black-text.png",
+        "header_sempa_blue_png": "/header/sempa-blue.png",
+        "header_sempa_gray_png": "/header/sempa-gray.png",
+        "header_sempa_green_webp": "/header/sempa-green.webp",
+        "header_sempa_logo_png": "/header/sempa-logo.png",
+        "header_sempa_red_webm": "/header/sempa-red.webm",
+        "header_sempa_white_text_png": "/header/sempa-white-text.png",
+        "header_sempa_white_png": "/header/sempa-white.png",
+        "header_youtube_blue_png": "/header/youtube-blue.png"
+      }
+    },
+    "chrome_footer": {
+      "title": "Powering global industries with advanced fluid transfer technologies.",
+      "address": "Büyükkayacık Organize Sanayi Bölgesi\nMahallesi 22. Sokak NO:4 42250\nSelçuklu, Konya / Türkiye",
+      "email": "info@sempapompa.com",
+      "phone": "444 6 413",
+      "copyright": "© 2026 SEMPA. ALL RIGHTS RESERVED.",
+      "socials": [
+        {
+          "id": "Facebook",
+          "label": "Facebook",
+          "href": "#"
+        },
+        {
+          "id": "Instagram",
+          "label": "Instagram",
+          "href": "#"
+        },
+        {
+          "id": "LinkedIn",
+          "label": "LinkedIn",
+          "href": "#"
+        },
+        {
+          "id": "YouTube",
+          "label": "YouTube",
+          "href": "#"
+        }
+      ],
+      "legal": [
+        {
+          "id": "0",
+          "label": "Information Society Services",
+          "href": "#"
+        },
+        {
+          "id": "1",
+          "label": "Law on the Protection of Personal Data",
+          "href": "#"
+        },
+        {
+          "id": "2",
+          "label": "Cookie Notification",
+          "href": "#"
+        }
+      ],
+      "images": {
+        "footer_facebook_webp": "/footer/facebook.webp",
+        "footer_footer_mobile_jpg": "/footer/footer-mobile.jpg",
+        "footer_footer1_png": "/footer/footer1.png",
+        "footer_foundry_background_mp4": "/footer/foundry/background.mp4",
+        "footer_foundry_green_pump_logo_svg": "/footer/foundry/green-pump-logo.svg",
+        "footer_foundry_mobile_footer_red_mp4": "/footer/foundry/mobile-footer-red.mp4",
+        "footer_foundry_red_facebook_webp": "/footer/foundry/red-facebook.webp",
+        "footer_foundry_red_instagram_webp": "/footer/foundry/red-instagram.webp",
+        "footer_foundry_red_linkedin_webp": "/footer/foundry/red-linkedin.webp",
+        "footer_foundry_red_youtube_webp": "/footer/foundry/red-youtube.webp",
+        "footer_foundry_sempa_logo_png": "/footer/foundry/sempa-logo.png",
+        "footer_foundry_slogan_png": "/footer/foundry/slogan.png",
+        "footer_foundry_turkey_pump_industry_png": "/footer/foundry/turkey-pump-industry.png",
+        "footer_green_pump_logo_svg": "/footer/green-pump-logo.svg",
+        "footer_green_pump_background_mp4": "/footer/green-pump/background.mp4",
+        "footer_green_pump_facebook_green_png": "/footer/green-pump/facebook-green.png",
+        "footer_green_pump_green_pump_logo_svg": "/footer/green-pump/green-pump-logo.svg",
+        "footer_green_pump_instagram_green_png": "/footer/green-pump/instagram-green.png",
+        "footer_green_pump_linkedin_green_png": "/footer/green-pump/linkedin-green.png",
+        "footer_green_pump_mobile_footer_green_jpg": "/footer/green-pump/mobile-footer-green.jpg",
+        "footer_green_pump_sempa_blue_png": "/footer/green-pump/sempa-blue.png",
+        "footer_green_pump_sempa_green_png": "/footer/green-pump/sempa-green.png",
+        "footer_green_pump_slogan_png": "/footer/green-pump/slogan.png",
+        "footer_green_pump_turkey_pump_industry_png": "/footer/green-pump/turkey-pump-industry.png",
+        "footer_green_pump_white_facebook_webp": "/footer/green-pump/white-facebook.webp",
+        "footer_green_pump_white_instagram_webp": "/footer/green-pump/white-instagram.webp",
+        "footer_green_pump_white_linkedin_webp": "/footer/green-pump/white-linkedin.webp",
+        "footer_green_pump_white_youtube_webp": "/footer/green-pump/white-youtube.webp",
+        "footer_green_pump_youtube_green_png": "/footer/green-pump/youtube-green.png",
+        "footer_instagram_webp": "/footer/instagram.webp",
+        "footer_linkedin_webp": "/footer/linkedin.webp",
+        "footer_sempa_gray_png": "/footer/sempa-gray.png",
+        "footer_slogan_png": "/footer/slogan.png",
+        "footer_turkey_pump_industry_png": "/footer/turkey-pump-industry.png",
+        "footer_youtube_webp": "/footer/youtube.webp"
+      }
+    },
+    "chrome_newsletter": {
+      "title": "Newsletter\nSubscription",
+      "emailLabel": "Email address",
+      "emailPlaceholder": "E-Mail",
+      "consentText": "I have read and understood the Privacy Notice and the Explicit Consent Notice, and I consent to receive email newsletters.",
+      "success": "Check your email and confirm your subscription using the link. Your subscription stays pending until confirmed.",
+      "error": "Your subscription could not be saved. Please try again.",
+      "email": "Enter an address from a supported provider such as Gmail, Outlook, Yahoo or iCloud.",
+      "consent": "Please accept the newsletter consent notice.",
+      "sending": "Saving…",
+      "verify": "Complete the security verification.",
+      "submit": "Subscribe"
+    }
+  },
+  "tr": {
+    "chrome_navigation": {
+      "columns": [
+        {
+          "id": "corporate",
+          "label": "Kurumsal",
+          "children": [
+            {
+              "id": "corporate-1",
+              "label": "Hakkımızda",
+              "href": "/about-us"
+            },
+            {
+              "id": "corporate-2",
+              "label": "Tarihçe",
+              "href": "/history"
+            },
+            {
+              "id": "corporate-3",
+              "label": "Sempa Global",
+              "href": "/global"
+            },
+            {
+              "id": "corporate-4",
+              "label": "Sürdürülebilirlik",
+              "href": "/sustainability"
+            },
+            {
+              "id": "corporate-5",
+              "label": "E-Mission",
+              "href": "/e-mission"
+            },
+            {
+              "id": "corporate-6",
+              "label": "I’m Pump Technology",
+              "href": "/im-pump-technology"
+            },
+            {
+              "id": "corporate-7",
+              "label": "Kariyer",
+              "href": "/career"
+            }
+          ]
+        },
+        {
+          "id": "production",
+          "label": "Üretim",
+          "children": [
+            {
+              "id": "production-1",
+              "label": "Üretim ve Ar-Ge",
+              "href": "/production"
+            },
+            {
+              "id": "production-2",
+              "label": "Dökümhane",
+              "href": "/foundry"
+            },
+            {
+              "id": "production-3",
+              "label": "Kalite ve Sertifikalar",
+              "href": "/quality"
+            }
+          ]
+        },
+        {
+          "id": "product",
+          "label": "Ürünler",
+          "children": [
+            {
+              "id": "product-1",
+              "label": "Pompa Serileri",
+              "href": "/pump-series"
+            },
+            {
+              "id": "product-2",
+              "label": "Tüm Ürünler",
+              "href": "/all-products"
+            },
+            {
+              "id": "product-3",
+              "label": "Uçtan Emişli Pompalar",
+              "href": "/all-products?series=End%20Suction%20Pumps"
+            },
+            {
+              "id": "product-4",
+              "label": "Çok Kademeli Pompalar",
+              "href": "/all-products?series=Multi%20Stage%20Pumps"
+            },
+            {
+              "id": "product-5",
+              "label": "Atık Su Pompaları",
+              "href": "/all-products?series=Sewage%20Pumps"
+            },
+            {
+              "id": "product-6",
+              "label": "Hat Tipi Pompalar",
+              "href": "/all-products?series=In-Line%20Pumps"
+            },
+            {
+              "id": "product-7",
+              "label": "Çift Emişli Pompalar",
+              "href": "/all-products?series=Split%20Case%20Pumps"
+            },
+            {
+              "id": "product-8",
+              "label": "Kendinden Emişli Pompalar",
+              "href": "/all-products?series=Self%20Priming%20Pumps"
+            },
+            {
+              "id": "product-9",
+              "label": "Hidrofor Pompaları",
+              "href": "/all-products?series=Booster%20Pumps"
+            },
+            {
+              "id": "product-10",
+              "label": "Yangın Pompaları",
+              "href": "/all-products?series=Fire%20Fighting%20Pumps"
+            }
+          ]
+        },
+        {
+          "id": "media",
+          "label": "Medya",
+          "children": [
+            {
+              "id": "media-1",
+              "label": "Kataloglar",
+              "href": "/media/all-catalog"
+            },
+            {
+              "id": "media-2",
+              "label": "Video Galerisi",
+              "href": "/media/video"
+            },
+            {
+              "id": "media-3",
+              "label": "Fotoğraf Galerisi",
+              "href": "/media/photo"
+            },
+            {
+              "id": "media-4",
+              "label": "Kullanım Kılavuzları",
+              "href": "/media/user-manuals"
+            },
+            {
+              "id": "media-5",
+              "label": "Belgeler ve Sertifikalar",
+              "href": "/media/documents-certification"
+            },
+            {
+              "id": "media-6",
+              "label": "Kontrol Paneli Kılavuzları",
+              "href": "/media/pump-control-panel"
+            },
+            {
+              "id": "media-7",
+              "label": "Haberler ve Duyurular",
+              "href": "/news"
+            },
+            {
+              "id": "media-8",
+              "label": "Blog",
+              "href": "/blog"
+            }
+          ]
+        },
+        {
+          "id": "solutions",
+          "label": "Çözümler",
+          "children": [
+            {
+              "id": "solutions-1",
+              "label": "Tüm Çözümler",
+              "href": "/solutions-category"
+            },
+            {
+              "id": "solutions-2",
+              "label": "Endüstri",
+              "href": "/solutions-category#solution-special-area"
+            },
+            {
+              "id": "solutions-3",
+              "label": "Özel Alanlar",
+              "href": "/solutions-category#solution-special-area"
+            },
+            {
+              "id": "solutions-4",
+              "label": "Altyapı",
+              "href": "/solutions-category#solution-infrastructure"
+            },
+            {
+              "id": "solutions-5",
+              "label": "Atık Su Yönetimi",
+              "href": "/solutions-category#solution-wastewater"
+            },
+            {
+              "id": "solutions-6",
+              "label": "Tarım",
+              "href": "/solutions-category#solution-agriculture"
+            },
+            {
+              "id": "solutions-7",
+              "label": "Green Pump",
+              "href": "/green-pump"
+            }
+          ]
+        },
+        {
+          "id": "support",
+          "label": "Destek",
+          "children": [
+            {
+              "id": "support-1",
+              "label": "E-Service",
+              "href": "/e-service"
+            },
+            {
+              "id": "support-2",
+              "label": "Sıkça Sorulan Sorular",
+              "href": "/faq"
+            },
+            {
+              "id": "support-3",
+              "label": "Kullanım Kılavuzları",
+              "href": "/media/user-manuals"
+            },
+            {
+              "id": "support-4",
+              "label": "İletişim",
+              "href": "/contact"
+            }
+          ]
+        }
+      ]
+    },
+    "chrome_header": {
+      "selection": {
+        "text": "Pompa Seçimi",
+        "href": "/pump-series"
+      },
+      "contact": {
+        "text": "İletişim",
+        "href": "/contact"
+      },
+      "menuText": "MENÜ",
+      "brandMessage": "Mühendislik gücüyle akıllı akışkan otomasyonu.",
+      "heritage": "1972’den beri • Konya / Türkiye",
+      "images": {
+        "header_facebook_blue_png": "/header/facebook-blue.png",
+        "header_flag_en_png": "/header/flag-en.png",
+        "header_flag_es_png": "/header/flag-es.png",
+        "header_flag_ru_png": "/header/flag-ru.png",
+        "header_flag_tr_png": "/header/flag-tr.png",
+        "header_green_sempa_png": "/header/green-sempa.png",
+        "header_header_menu_bg_jpg": "/header/header-menu-bg.jpg",
+        "header_im_pump_technology_png": "/header/im-pump-technology.png",
+        "header_instagram_blue_png": "/header/instagram-blue.png",
+        "header_linkedin_blue_png": "/header/linkedin-blue.png",
+        "header_logo_slogan_png": "/header/logo-slogan.png",
+        "header_logo_gif": "/header/logo.gif",
+        "header_logo2_clean_webm": "/header/logo2-clean.webm",
+        "header_logo2_clean_webp": "/header/logo2-clean.webp",
+        "header_sempa_black_text_png": "/header/sempa-black-text.png",
+        "header_sempa_blue_png": "/header/sempa-blue.png",
+        "header_sempa_gray_png": "/header/sempa-gray.png",
+        "header_sempa_green_webp": "/header/sempa-green.webp",
+        "header_sempa_logo_png": "/header/sempa-logo.png",
+        "header_sempa_red_webm": "/header/sempa-red.webm",
+        "header_sempa_white_text_png": "/header/sempa-white-text.png",
+        "header_sempa_white_png": "/header/sempa-white.png",
+        "header_youtube_blue_png": "/header/youtube-blue.png"
+      }
+    },
+    "chrome_footer": {
+      "title": "Gelişmiş akışkan transfer teknolojileriyle küresel endüstrilere güç veriyoruz.",
+      "address": "Büyükkayacık Organize Sanayi Bölgesi\nMahallesi 22. Sokak NO:4 42250\nSelçuklu, Konya / Türkiye",
+      "email": "info@sempapompa.com",
+      "phone": "444 6 413",
+      "copyright": "© 2026 SEMPA. TÜM HAKLARI SAKLIDIR.",
+      "socials": [
+        {
+          "id": "Facebook",
+          "label": "Facebook",
+          "href": "#"
+        },
+        {
+          "id": "Instagram",
+          "label": "Instagram",
+          "href": "#"
+        },
+        {
+          "id": "LinkedIn",
+          "label": "LinkedIn",
+          "href": "#"
+        },
+        {
+          "id": "YouTube",
+          "label": "YouTube",
+          "href": "#"
+        }
+      ],
+      "legal": [
+        {
+          "id": "0",
+          "label": "Bilgi Toplumu Hizmetleri",
+          "href": "#"
+        },
+        {
+          "id": "1",
+          "label": "Kişisel Verilerin Korunması Kanunu",
+          "href": "#"
+        },
+        {
+          "id": "2",
+          "label": "Çerez Bildirimi",
+          "href": "#"
+        }
+      ],
+      "images": {
+        "footer_facebook_webp": "/footer/facebook.webp",
+        "footer_footer_mobile_jpg": "/footer/footer-mobile.jpg",
+        "footer_footer1_png": "/footer/footer1.png",
+        "footer_foundry_background_mp4": "/footer/foundry/background.mp4",
+        "footer_foundry_green_pump_logo_svg": "/footer/foundry/green-pump-logo.svg",
+        "footer_foundry_mobile_footer_red_mp4": "/footer/foundry/mobile-footer-red.mp4",
+        "footer_foundry_red_facebook_webp": "/footer/foundry/red-facebook.webp",
+        "footer_foundry_red_instagram_webp": "/footer/foundry/red-instagram.webp",
+        "footer_foundry_red_linkedin_webp": "/footer/foundry/red-linkedin.webp",
+        "footer_foundry_red_youtube_webp": "/footer/foundry/red-youtube.webp",
+        "footer_foundry_sempa_logo_png": "/footer/foundry/sempa-logo.png",
+        "footer_foundry_slogan_png": "/footer/foundry/slogan.png",
+        "footer_foundry_turkey_pump_industry_png": "/footer/foundry/turkey-pump-industry.png",
+        "footer_green_pump_logo_svg": "/footer/green-pump-logo.svg",
+        "footer_green_pump_background_mp4": "/footer/green-pump/background.mp4",
+        "footer_green_pump_facebook_green_png": "/footer/green-pump/facebook-green.png",
+        "footer_green_pump_green_pump_logo_svg": "/footer/green-pump/green-pump-logo.svg",
+        "footer_green_pump_instagram_green_png": "/footer/green-pump/instagram-green.png",
+        "footer_green_pump_linkedin_green_png": "/footer/green-pump/linkedin-green.png",
+        "footer_green_pump_mobile_footer_green_jpg": "/footer/green-pump/mobile-footer-green.jpg",
+        "footer_green_pump_sempa_blue_png": "/footer/green-pump/sempa-blue.png",
+        "footer_green_pump_sempa_green_png": "/footer/green-pump/sempa-green.png",
+        "footer_green_pump_slogan_png": "/footer/green-pump/slogan.png",
+        "footer_green_pump_turkey_pump_industry_png": "/footer/green-pump/turkey-pump-industry.png",
+        "footer_green_pump_white_facebook_webp": "/footer/green-pump/white-facebook.webp",
+        "footer_green_pump_white_instagram_webp": "/footer/green-pump/white-instagram.webp",
+        "footer_green_pump_white_linkedin_webp": "/footer/green-pump/white-linkedin.webp",
+        "footer_green_pump_white_youtube_webp": "/footer/green-pump/white-youtube.webp",
+        "footer_green_pump_youtube_green_png": "/footer/green-pump/youtube-green.png",
+        "footer_instagram_webp": "/footer/instagram.webp",
+        "footer_linkedin_webp": "/footer/linkedin.webp",
+        "footer_sempa_gray_png": "/footer/sempa-gray.png",
+        "footer_slogan_png": "/footer/slogan.png",
+        "footer_turkey_pump_industry_png": "/footer/turkey-pump-industry.png",
+        "footer_youtube_webp": "/footer/youtube.webp"
+      }
+    },
+    "chrome_newsletter": {
+      "title": "E-posta Bülteni\nAboneliği",
+      "emailLabel": "E-posta adresi",
+      "emailPlaceholder": "E-posta",
+      "consentText": "Aydınlatma Metnini ve Açık Rıza Metni’ni okudum, anladım ve e-posta bültenine abone olarak açık rızamı verdiğimi beyan ederim.",
+      "success": "E-postanıza gelen bağlantıdan aboneliğinizi onaylayın. Onaylayana kadar aboneliğiniz beklemede kalır.",
+      "error": "Aboneliğiniz kaydedilemedi. Lütfen tekrar deneyin.",
+      "email": "Gmail, Outlook, Yahoo veya iCloud gibi desteklenen bir sağlayıcının adresini giriniz.",
+      "consent": "Lütfen bülten aboneliği onayını veriniz.",
+      "sending": "Kaydediliyor…",
+      "verify": "Güvenlik doğrulamasını tamamlayınız.",
+      "submit": "Abone ol"
+    }
+  },
+  "es": {
+    "chrome_navigation": {
+      "columns": [
+        {
+          "id": "corporate",
+          "label": "Corporativo",
+          "children": [
+            {
+              "id": "corporate-1",
+              "label": "Sobre Nosotros",
+              "href": "/about-us"
+            },
+            {
+              "id": "corporate-2",
+              "label": "Historia",
+              "href": "/history"
+            },
+            {
+              "id": "corporate-3",
+              "label": "Sempa Global",
+              "href": "/global"
+            },
+            {
+              "id": "corporate-4",
+              "label": "Sostenibilidad",
+              "href": "/sustainability"
+            },
+            {
+              "id": "corporate-5",
+              "label": "E-Mission",
+              "href": "/e-mission"
+            },
+            {
+              "id": "corporate-6",
+              "label": "I’m Pump Technology",
+              "href": "/im-pump-technology"
+            },
+            {
+              "id": "corporate-7",
+              "label": "Carrera",
+              "href": "/career"
+            }
+          ]
+        },
+        {
+          "id": "production",
+          "label": "Producción",
+          "children": [
+            {
+              "id": "production-1",
+              "label": "Producción e I+D",
+              "href": "/production"
+            },
+            {
+              "id": "production-2",
+              "label": "Fundición",
+              "href": "/foundry"
+            },
+            {
+              "id": "production-3",
+              "label": "Calidad y Certificación",
+              "href": "/quality"
+            }
+          ]
+        },
+        {
+          "id": "product",
+          "label": "Productos",
+          "children": [
+            {
+              "id": "product-1",
+              "label": "Series de Bombas",
+              "href": "/pump-series"
+            },
+            {
+              "id": "product-2",
+              "label": "Todos los Productos",
+              "href": "/all-products"
+            },
+            {
+              "id": "product-3",
+              "label": "Bombas de Aspiración Axial",
+              "href": "/all-products?series=End%20Suction%20Pumps"
+            },
+            {
+              "id": "product-4",
+              "label": "Bombas Multietapa",
+              "href": "/all-products?series=Multi%20Stage%20Pumps"
+            },
+            {
+              "id": "product-5",
+              "label": "Bombas de Aguas Residuales",
+              "href": "/all-products?series=Sewage%20Pumps"
+            },
+            {
+              "id": "product-6",
+              "label": "Bombas en Línea",
+              "href": "/all-products?series=In-Line%20Pumps"
+            },
+            {
+              "id": "product-7",
+              "label": "Bombas de Cámara Partida",
+              "href": "/all-products?series=Split%20Case%20Pumps"
+            },
+            {
+              "id": "product-8",
+              "label": "Bombas Autoaspirantes",
+              "href": "/all-products?series=Self%20Priming%20Pumps"
+            },
+            {
+              "id": "product-9",
+              "label": "Bombas de Presurización",
+              "href": "/all-products?series=Booster%20Pumps"
+            },
+            {
+              "id": "product-10",
+              "label": "Bombas Contra Incendios",
+              "href": "/all-products?series=Fire%20Fighting%20Pumps"
+            }
+          ]
+        },
+        {
+          "id": "media",
+          "label": "Medios",
+          "children": [
+            {
+              "id": "media-1",
+              "label": "Catálogos",
+              "href": "/media/all-catalog"
+            },
+            {
+              "id": "media-2",
+              "label": "Galería de Vídeos",
+              "href": "/media/video"
+            },
+            {
+              "id": "media-3",
+              "label": "Galería de Fotos",
+              "href": "/media/photo"
+            },
+            {
+              "id": "media-4",
+              "label": "Manuales de Usuario",
+              "href": "/media/user-manuals"
+            },
+            {
+              "id": "media-5",
+              "label": "Documentos y Certificados",
+              "href": "/media/documents-certification"
+            },
+            {
+              "id": "media-6",
+              "label": "Manuales del Panel de Control",
+              "href": "/media/pump-control-panel"
+            },
+            {
+              "id": "media-7",
+              "label": "Noticias y Anuncios",
+              "href": "/news"
+            },
+            {
+              "id": "media-8",
+              "label": "Blog",
+              "href": "/blog"
+            }
+          ]
+        },
+        {
+          "id": "solutions",
+          "label": "Soluciones",
+          "children": [
+            {
+              "id": "solutions-1",
+              "label": "Todas las Soluciones",
+              "href": "/solutions-category"
+            },
+            {
+              "id": "solutions-2",
+              "label": "Industria",
+              "href": "/solutions-category#solution-special-area"
+            },
+            {
+              "id": "solutions-3",
+              "label": "Áreas Especiales",
+              "href": "/solutions-category#solution-special-area"
+            },
+            {
+              "id": "solutions-4",
+              "label": "Infraestructura",
+              "href": "/solutions-category#solution-infrastructure"
+            },
+            {
+              "id": "solutions-5",
+              "label": "Gestión de Aguas Residuales",
+              "href": "/solutions-category#solution-wastewater"
+            },
+            {
+              "id": "solutions-6",
+              "label": "Agricultura",
+              "href": "/solutions-category#solution-agriculture"
+            },
+            {
+              "id": "solutions-7",
+              "label": "Green Pump",
+              "href": "/green-pump"
+            }
+          ]
+        },
+        {
+          "id": "support",
+          "label": "Soporte",
+          "children": [
+            {
+              "id": "support-1",
+              "label": "E-Service",
+              "href": "/e-service"
+            },
+            {
+              "id": "support-2",
+              "label": "Preguntas Frecuentes",
+              "href": "/faq"
+            },
+            {
+              "id": "support-3",
+              "label": "Manuales de Usuario",
+              "href": "/media/user-manuals"
+            },
+            {
+              "id": "support-4",
+              "label": "Contacto",
+              "href": "/contact"
+            }
+          ]
+        }
+      ]
+    },
+    "chrome_header": {
+      "selection": {
+        "text": "Selección de Bombas",
+        "href": "/pump-series"
+      },
+      "contact": {
+        "text": "Contacto",
+        "href": "/contact"
+      },
+      "menuText": "MENÚ",
+      "brandMessage": "Automatización de fluidos inteligente, impulsada por la ingeniería.",
+      "heritage": "Desde 1972 • Konya / Turquía",
+      "images": {
+        "header_facebook_blue_png": "/header/facebook-blue.png",
+        "header_flag_en_png": "/header/flag-en.png",
+        "header_flag_es_png": "/header/flag-es.png",
+        "header_flag_ru_png": "/header/flag-ru.png",
+        "header_flag_tr_png": "/header/flag-tr.png",
+        "header_green_sempa_png": "/header/green-sempa.png",
+        "header_header_menu_bg_jpg": "/header/header-menu-bg.jpg",
+        "header_im_pump_technology_png": "/header/im-pump-technology.png",
+        "header_instagram_blue_png": "/header/instagram-blue.png",
+        "header_linkedin_blue_png": "/header/linkedin-blue.png",
+        "header_logo_slogan_png": "/header/logo-slogan.png",
+        "header_logo_gif": "/header/logo.gif",
+        "header_logo2_clean_webm": "/header/logo2-clean.webm",
+        "header_logo2_clean_webp": "/header/logo2-clean.webp",
+        "header_sempa_black_text_png": "/header/sempa-black-text.png",
+        "header_sempa_blue_png": "/header/sempa-blue.png",
+        "header_sempa_gray_png": "/header/sempa-gray.png",
+        "header_sempa_green_webp": "/header/sempa-green.webp",
+        "header_sempa_logo_png": "/header/sempa-logo.png",
+        "header_sempa_red_webm": "/header/sempa-red.webm",
+        "header_sempa_white_text_png": "/header/sempa-white-text.png",
+        "header_sempa_white_png": "/header/sempa-white.png",
+        "header_youtube_blue_png": "/header/youtube-blue.png"
+      }
+    },
+    "chrome_footer": {
+      "title": "Impulsamos las industrias globales con tecnologías avanzadas de transferencia de fluidos.",
+      "address": "Büyükkayacık Organize Sanayi Bölgesi\nMahallesi 22. Sokak NO:4 42250\nSelçuklu, Konya / Türkiye",
+      "email": "info@sempapompa.com",
+      "phone": "444 6 413",
+      "copyright": "© 2026 SEMPA. TODOS LOS DERECHOS RESERVADOS.",
+      "socials": [
+        {
+          "id": "Facebook",
+          "label": "Facebook",
+          "href": "#"
+        },
+        {
+          "id": "Instagram",
+          "label": "Instagram",
+          "href": "#"
+        },
+        {
+          "id": "LinkedIn",
+          "label": "LinkedIn",
+          "href": "#"
+        },
+        {
+          "id": "YouTube",
+          "label": "YouTube",
+          "href": "#"
+        }
+      ],
+      "legal": [
+        {
+          "id": "0",
+          "label": "Servicios de la Sociedad de la Información",
+          "href": "#"
+        },
+        {
+          "id": "1",
+          "label": "Protección de Datos Personales",
+          "href": "#"
+        },
+        {
+          "id": "2",
+          "label": "Aviso de Cookies",
+          "href": "#"
+        }
+      ],
+      "images": {
+        "footer_facebook_webp": "/footer/facebook.webp",
+        "footer_footer_mobile_jpg": "/footer/footer-mobile.jpg",
+        "footer_footer1_png": "/footer/footer1.png",
+        "footer_foundry_background_mp4": "/footer/foundry/background.mp4",
+        "footer_foundry_green_pump_logo_svg": "/footer/foundry/green-pump-logo.svg",
+        "footer_foundry_mobile_footer_red_mp4": "/footer/foundry/mobile-footer-red.mp4",
+        "footer_foundry_red_facebook_webp": "/footer/foundry/red-facebook.webp",
+        "footer_foundry_red_instagram_webp": "/footer/foundry/red-instagram.webp",
+        "footer_foundry_red_linkedin_webp": "/footer/foundry/red-linkedin.webp",
+        "footer_foundry_red_youtube_webp": "/footer/foundry/red-youtube.webp",
+        "footer_foundry_sempa_logo_png": "/footer/foundry/sempa-logo.png",
+        "footer_foundry_slogan_png": "/footer/foundry/slogan.png",
+        "footer_foundry_turkey_pump_industry_png": "/footer/foundry/turkey-pump-industry.png",
+        "footer_green_pump_logo_svg": "/footer/green-pump-logo.svg",
+        "footer_green_pump_background_mp4": "/footer/green-pump/background.mp4",
+        "footer_green_pump_facebook_green_png": "/footer/green-pump/facebook-green.png",
+        "footer_green_pump_green_pump_logo_svg": "/footer/green-pump/green-pump-logo.svg",
+        "footer_green_pump_instagram_green_png": "/footer/green-pump/instagram-green.png",
+        "footer_green_pump_linkedin_green_png": "/footer/green-pump/linkedin-green.png",
+        "footer_green_pump_mobile_footer_green_jpg": "/footer/green-pump/mobile-footer-green.jpg",
+        "footer_green_pump_sempa_blue_png": "/footer/green-pump/sempa-blue.png",
+        "footer_green_pump_sempa_green_png": "/footer/green-pump/sempa-green.png",
+        "footer_green_pump_slogan_png": "/footer/green-pump/slogan.png",
+        "footer_green_pump_turkey_pump_industry_png": "/footer/green-pump/turkey-pump-industry.png",
+        "footer_green_pump_white_facebook_webp": "/footer/green-pump/white-facebook.webp",
+        "footer_green_pump_white_instagram_webp": "/footer/green-pump/white-instagram.webp",
+        "footer_green_pump_white_linkedin_webp": "/footer/green-pump/white-linkedin.webp",
+        "footer_green_pump_white_youtube_webp": "/footer/green-pump/white-youtube.webp",
+        "footer_green_pump_youtube_green_png": "/footer/green-pump/youtube-green.png",
+        "footer_instagram_webp": "/footer/instagram.webp",
+        "footer_linkedin_webp": "/footer/linkedin.webp",
+        "footer_sempa_gray_png": "/footer/sempa-gray.png",
+        "footer_slogan_png": "/footer/slogan.png",
+        "footer_turkey_pump_industry_png": "/footer/turkey-pump-industry.png",
+        "footer_youtube_webp": "/footer/youtube.webp"
+      }
+    },
+    "chrome_newsletter": {
+      "title": "Suscripción al\nboletín",
+      "emailLabel": "Dirección de correo electrónico",
+      "emailPlaceholder": "Correo electrónico",
+      "consentText": "He leído y comprendido el aviso de privacidad y el aviso de consentimiento expreso, y doy mi consentimiento para recibir el boletín por correo electrónico.",
+      "success": "Revisa tu correo y confirma la suscripción mediante el enlace. La suscripción queda pendiente hasta confirmarla.",
+      "error": "No se pudo guardar la suscripción. Inténtalo de nuevo.",
+      "email": "Introduce una dirección de un proveedor compatible, como Gmail, Outlook, Yahoo o iCloud.",
+      "consent": "Acepta el aviso de consentimiento.",
+      "sending": "Guardando…",
+      "verify": "Completa la verificación de seguridad.",
+      "submit": "Suscribirse"
+    }
+  },
+  "ru": {
+    "chrome_navigation": {
+      "columns": [
+        {
+          "id": "corporate",
+          "label": "Компания",
+          "children": [
+            {
+              "id": "corporate-1",
+              "label": "О Нас",
+              "href": "/about-us"
+            },
+            {
+              "id": "corporate-2",
+              "label": "История",
+              "href": "/history"
+            },
+            {
+              "id": "corporate-3",
+              "label": "Sempa Global",
+              "href": "/global"
+            },
+            {
+              "id": "corporate-4",
+              "label": "Устойчивое Развитие",
+              "href": "/sustainability"
+            },
+            {
+              "id": "corporate-5",
+              "label": "E-Mission",
+              "href": "/e-mission"
+            },
+            {
+              "id": "corporate-6",
+              "label": "I’m Pump Technology",
+              "href": "/im-pump-technology"
+            },
+            {
+              "id": "corporate-7",
+              "label": "Карьера",
+              "href": "/career"
+            }
+          ]
+        },
+        {
+          "id": "production",
+          "label": "Производство",
+          "children": [
+            {
+              "id": "production-1",
+              "label": "Производство и НИОКР",
+              "href": "/production"
+            },
+            {
+              "id": "production-2",
+              "label": "Литейное Производство",
+              "href": "/foundry"
+            },
+            {
+              "id": "production-3",
+              "label": "Качество и Сертификация",
+              "href": "/quality"
+            }
+          ]
+        },
+        {
+          "id": "product",
+          "label": "Продукция",
+          "children": [
+            {
+              "id": "product-1",
+              "label": "Серии Насосов",
+              "href": "/pump-series"
+            },
+            {
+              "id": "product-2",
+              "label": "Вся Продукция",
+              "href": "/all-products"
+            },
+            {
+              "id": "product-3",
+              "label": "Консольные Насосы",
+              "href": "/all-products?series=End%20Suction%20Pumps"
+            },
+            {
+              "id": "product-4",
+              "label": "Многоступенчатые Насосы",
+              "href": "/all-products?series=Multi%20Stage%20Pumps"
+            },
+            {
+              "id": "product-5",
+              "label": "Канализационные Насосы",
+              "href": "/all-products?series=Sewage%20Pumps"
+            },
+            {
+              "id": "product-6",
+              "label": "Линейные Насосы",
+              "href": "/all-products?series=In-Line%20Pumps"
+            },
+            {
+              "id": "product-7",
+              "label": "Насосы Двустороннего Входа",
+              "href": "/all-products?series=Split%20Case%20Pumps"
+            },
+            {
+              "id": "product-8",
+              "label": "Самовсасывающие Насосы",
+              "href": "/all-products?series=Self%20Priming%20Pumps"
+            },
+            {
+              "id": "product-9",
+              "label": "Повысительные Насосы",
+              "href": "/all-products?series=Booster%20Pumps"
+            },
+            {
+              "id": "product-10",
+              "label": "Пожарные Насосы",
+              "href": "/all-products?series=Fire%20Fighting%20Pumps"
+            }
+          ]
+        },
+        {
+          "id": "media",
+          "label": "Медиа",
+          "children": [
+            {
+              "id": "media-1",
+              "label": "Каталоги",
+              "href": "/media/all-catalog"
+            },
+            {
+              "id": "media-2",
+              "label": "Видеогалерея",
+              "href": "/media/video"
+            },
+            {
+              "id": "media-3",
+              "label": "Фотогалерея",
+              "href": "/media/photo"
+            },
+            {
+              "id": "media-4",
+              "label": "Руководства",
+              "href": "/media/user-manuals"
+            },
+            {
+              "id": "media-5",
+              "label": "Документы и Сертификаты",
+              "href": "/media/documents-certification"
+            },
+            {
+              "id": "media-6",
+              "label": "Руководства Панелей Управления",
+              "href": "/media/pump-control-panel"
+            },
+            {
+              "id": "media-7",
+              "label": "Новости и Объявления",
+              "href": "/news"
+            },
+            {
+              "id": "media-8",
+              "label": "Блог",
+              "href": "/blog"
+            }
+          ]
+        },
+        {
+          "id": "solutions",
+          "label": "Решения",
+          "children": [
+            {
+              "id": "solutions-1",
+              "label": "Все Решения",
+              "href": "/solutions-category"
+            },
+            {
+              "id": "solutions-2",
+              "label": "Промышленность",
+              "href": "/solutions-category#solution-special-area"
+            },
+            {
+              "id": "solutions-3",
+              "label": "Специальные Области",
+              "href": "/solutions-category#solution-special-area"
+            },
+            {
+              "id": "solutions-4",
+              "label": "Инфраструктура",
+              "href": "/solutions-category#solution-infrastructure"
+            },
+            {
+              "id": "solutions-5",
+              "label": "Управление Сточными Водами",
+              "href": "/solutions-category#solution-wastewater"
+            },
+            {
+              "id": "solutions-6",
+              "label": "Сельское Хозяйство",
+              "href": "/solutions-category#solution-agriculture"
+            },
+            {
+              "id": "solutions-7",
+              "label": "Green Pump",
+              "href": "/green-pump"
+            }
+          ]
+        },
+        {
+          "id": "support",
+          "label": "Поддержка",
+          "children": [
+            {
+              "id": "support-1",
+              "label": "E-Service",
+              "href": "/e-service"
+            },
+            {
+              "id": "support-2",
+              "label": "Частые Вопросы",
+              "href": "/faq"
+            },
+            {
+              "id": "support-3",
+              "label": "Руководства",
+              "href": "/media/user-manuals"
+            },
+            {
+              "id": "support-4",
+              "label": "Контакты",
+              "href": "/contact"
+            }
+          ]
+        }
+      ]
+    },
+    "chrome_header": {
+      "selection": {
+        "text": "Подбор насоса",
+        "href": "/pump-series"
+      },
+      "contact": {
+        "text": "Контакты",
+        "href": "/contact"
+      },
+      "menuText": "МЕНЮ",
+      "brandMessage": "Умная автоматизация потоков на основе инженерных решений.",
+      "heritage": "С 1972 года • Конья / Турция",
+      "images": {
+        "header_facebook_blue_png": "/header/facebook-blue.png",
+        "header_flag_en_png": "/header/flag-en.png",
+        "header_flag_es_png": "/header/flag-es.png",
+        "header_flag_ru_png": "/header/flag-ru.png",
+        "header_flag_tr_png": "/header/flag-tr.png",
+        "header_green_sempa_png": "/header/green-sempa.png",
+        "header_header_menu_bg_jpg": "/header/header-menu-bg.jpg",
+        "header_im_pump_technology_png": "/header/im-pump-technology.png",
+        "header_instagram_blue_png": "/header/instagram-blue.png",
+        "header_linkedin_blue_png": "/header/linkedin-blue.png",
+        "header_logo_slogan_png": "/header/logo-slogan.png",
+        "header_logo_gif": "/header/logo.gif",
+        "header_logo2_clean_webm": "/header/logo2-clean.webm",
+        "header_logo2_clean_webp": "/header/logo2-clean.webp",
+        "header_sempa_black_text_png": "/header/sempa-black-text.png",
+        "header_sempa_blue_png": "/header/sempa-blue.png",
+        "header_sempa_gray_png": "/header/sempa-gray.png",
+        "header_sempa_green_webp": "/header/sempa-green.webp",
+        "header_sempa_logo_png": "/header/sempa-logo.png",
+        "header_sempa_red_webm": "/header/sempa-red.webm",
+        "header_sempa_white_text_png": "/header/sempa-white-text.png",
+        "header_sempa_white_png": "/header/sempa-white.png",
+        "header_youtube_blue_png": "/header/youtube-blue.png"
+      }
+    },
+    "chrome_footer": {
+      "title": "Развиваем мировую промышленность с передовыми технологиями перекачки жидкостей.",
+      "address": "Büyükkayacık Organize Sanayi Bölgesi\nMahallesi 22. Sokak NO:4 42250\nSelçuklu, Konya / Türkiye",
+      "email": "info@sempapompa.com",
+      "phone": "444 6 413",
+      "copyright": "© 2026 SEMPA. ВСЕ ПРАВА ЗАЩИЩЕНЫ.",
+      "socials": [
+        {
+          "id": "Facebook",
+          "label": "Facebook",
+          "href": "#"
+        },
+        {
+          "id": "Instagram",
+          "label": "Instagram",
+          "href": "#"
+        },
+        {
+          "id": "LinkedIn",
+          "label": "LinkedIn",
+          "href": "#"
+        },
+        {
+          "id": "YouTube",
+          "label": "YouTube",
+          "href": "#"
+        }
+      ],
+      "legal": [
+        {
+          "id": "0",
+          "label": "Информационные Услуги",
+          "href": "#"
+        },
+        {
+          "id": "1",
+          "label": "Защита Персональных Данных",
+          "href": "#"
+        },
+        {
+          "id": "2",
+          "label": "Уведомление о Cookies",
+          "href": "#"
+        }
+      ],
+      "images": {
+        "footer_facebook_webp": "/footer/facebook.webp",
+        "footer_footer_mobile_jpg": "/footer/footer-mobile.jpg",
+        "footer_footer1_png": "/footer/footer1.png",
+        "footer_foundry_background_mp4": "/footer/foundry/background.mp4",
+        "footer_foundry_green_pump_logo_svg": "/footer/foundry/green-pump-logo.svg",
+        "footer_foundry_mobile_footer_red_mp4": "/footer/foundry/mobile-footer-red.mp4",
+        "footer_foundry_red_facebook_webp": "/footer/foundry/red-facebook.webp",
+        "footer_foundry_red_instagram_webp": "/footer/foundry/red-instagram.webp",
+        "footer_foundry_red_linkedin_webp": "/footer/foundry/red-linkedin.webp",
+        "footer_foundry_red_youtube_webp": "/footer/foundry/red-youtube.webp",
+        "footer_foundry_sempa_logo_png": "/footer/foundry/sempa-logo.png",
+        "footer_foundry_slogan_png": "/footer/foundry/slogan.png",
+        "footer_foundry_turkey_pump_industry_png": "/footer/foundry/turkey-pump-industry.png",
+        "footer_green_pump_logo_svg": "/footer/green-pump-logo.svg",
+        "footer_green_pump_background_mp4": "/footer/green-pump/background.mp4",
+        "footer_green_pump_facebook_green_png": "/footer/green-pump/facebook-green.png",
+        "footer_green_pump_green_pump_logo_svg": "/footer/green-pump/green-pump-logo.svg",
+        "footer_green_pump_instagram_green_png": "/footer/green-pump/instagram-green.png",
+        "footer_green_pump_linkedin_green_png": "/footer/green-pump/linkedin-green.png",
+        "footer_green_pump_mobile_footer_green_jpg": "/footer/green-pump/mobile-footer-green.jpg",
+        "footer_green_pump_sempa_blue_png": "/footer/green-pump/sempa-blue.png",
+        "footer_green_pump_sempa_green_png": "/footer/green-pump/sempa-green.png",
+        "footer_green_pump_slogan_png": "/footer/green-pump/slogan.png",
+        "footer_green_pump_turkey_pump_industry_png": "/footer/green-pump/turkey-pump-industry.png",
+        "footer_green_pump_white_facebook_webp": "/footer/green-pump/white-facebook.webp",
+        "footer_green_pump_white_instagram_webp": "/footer/green-pump/white-instagram.webp",
+        "footer_green_pump_white_linkedin_webp": "/footer/green-pump/white-linkedin.webp",
+        "footer_green_pump_white_youtube_webp": "/footer/green-pump/white-youtube.webp",
+        "footer_green_pump_youtube_green_png": "/footer/green-pump/youtube-green.png",
+        "footer_instagram_webp": "/footer/instagram.webp",
+        "footer_linkedin_webp": "/footer/linkedin.webp",
+        "footer_sempa_gray_png": "/footer/sempa-gray.png",
+        "footer_slogan_png": "/footer/slogan.png",
+        "footer_turkey_pump_industry_png": "/footer/turkey-pump-industry.png",
+        "footer_youtube_webp": "/footer/youtube.webp"
+      }
+    },
+    "chrome_newsletter": {
+      "title": "Подписка на\nрассылку",
+      "emailLabel": "Адрес электронной почты",
+      "emailPlaceholder": "Электронная почта",
+      "consentText": "Я прочитал(а) и понял(а) уведомление о конфиденциальности и уведомление о явном согласии и соглашаюсь получать рассылку по электронной почте.",
+      "success": "Подтвердите подписку по ссылке в письме. До подтверждения подписка остаётся в ожидании.",
+      "error": "Не удалось сохранить подписку. Повторите попытку.",
+      "email": "Используйте адрес поддерживаемого сервиса: Gmail, Outlook, Yahoo или iCloud.",
+      "consent": "Подтвердите согласие на рассылку.",
+      "sending": "Сохранение…",
+      "verify": "Пройдите проверку безопасности.",
+      "submit": "Подписаться"
+    }
+  }
+}

@@ -1,26 +1,250 @@
 "use client";
 
-import { Suspense, useEffect, useMemo, useRef, useState } from "react";
+
+import { Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
+import type { ProductionContent } from "@/lib/content/digital-pages";
+import type { Locale } from "@/lib/content/about-us";
 import RelatedProducts from "@/components/related-products/RelatedProducts";
 import NewsletterSubscription from "@/components/newsletter/NewsletterSubscription";
-import styles from "./ProductionPage.module.css";
 import HomeVideo from "@/features/home/home-video/HomeVideo";
+import { useHomeCompact } from "@/features/home/HomeMobileSections";
 import { EngineeringLifecycleCarousel } from "@/features/im-pump/ImPumpPage";
 import { FiArrowUpRight } from "react-icons/fi";
 import * as THREE from "three";
 import { Canvas, type ThreeEvent } from "@react-three/fiber";
 import { Environment, Html, OrbitControls, useGLTF } from "@react-three/drei";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
-import {
-  motion,
-  useScroll,
-  useSpring,
-  useReducedMotion,
-  useTransform,
-  type MotionValue,
-} from "framer-motion";
-import { prepareFactoryScene } from "./factoryScene";
+import { motion, useMotionValue, useReducedMotion, useSpring, useTransform, type MotionValue } from "framer-motion";
+
+
+// Reference colors are sRGB; THREE.Color converts them to linear shader values.
+export const FACTORY_PALETTE = {
+  facade: "#6C767C",
+  side: "#B0B6B8",
+  entrance: "#272A2D",
+  bands: "#4A5359",
+  fascia: "#737D82",
+  portal: "#815D49",
+  solarCell: "#2B3748",
+  solarFrame: "#9AA4AC",
+} as const;
+
+export const FACTORY_PATTERN = {
+  corrugationPitch: 0.018,
+  panelWidth: 0.42,
+  panelDepth: 0.4,
+} as const;
+
+type Surface = "body" | "door" | "entrance" | "bands" | "fascia" | "portal";
+const normalizedName = (name: string) => name.replace(/[^a-zA-Z0-9]/g, "");
+
+function belongsTo(object: THREE.Object3D, name: string): boolean {
+  for (
+    let current: THREE.Object3D | null = object;
+    current;
+    current = current.parent
+  ) {
+    if (
+      normalizedName(current.userData.name ?? current.name) ===
+      normalizedName(name)
+    )
+      return true;
+  }
+  return false;
+}
+
+function referenceMaterial(
+  source: THREE.MeshStandardMaterial,
+  surface: Surface,
+) {
+  const material = source.clone();
+  material.roughness = surface === "entrance" ? 0.48 : 0.6;
+  material.metalness = surface === "entrance" ? 0.12 : 0.22;
+  material.envMapIntensity = 0.3;
+  material.onBeforeCompile = (shader) => {
+    for (const [name, color] of Object.entries(FACTORY_PALETTE)) {
+      shader.uniforms[`factory_${name}`] = { value: new THREE.Color(color) };
+    }
+    const varyings =
+      "varying vec3 vFactoryPosition; varying vec3 vFactoryNormal;\n";
+    shader.vertexShader =
+      varyings +
+      shader.vertexShader.replace(
+        "#include <project_vertex>",
+        `#include <project_vertex>
+       vFactoryPosition = (modelMatrix * vec4(transformed, 1.0)).xyz;
+       vFactoryNormal = transformNormalByInverseViewMatrix(transformedNormal, viewMatrix);`,
+      );
+    shader.fragmentShader =
+      varyings +
+      Object.keys(FACTORY_PALETTE)
+        .map((name) => `uniform vec3 factory_${name};`)
+        .join("\n") +
+      "\n" +
+      shader.fragmentShader;
+    shader.fragmentShader = shader.fragmentShader
+      .replace(
+        "#include <color_fragment>",
+        `#include <color_fragment>
+       vec3 factoryP = vFactoryPosition;
+       vec3 factoryN = normalize(vFactoryNormal);
+       bool factoryRoof = ${surface === "body" ? "true" : "false"}
+         && factoryN.y > 0.7 && factoryP.y > 0.625 && factoryP.y < 0.85;
+       bool factoryEntrance = (factoryN.z > 0.7 && factoryP.z > 3.36 && factoryP.x > 1.485)
+         || (factoryN.x > 0.7 && factoryP.x > 3.38 && factoryP.z > 2.44);
+       bool factoryCorrugated = ${
+         surface === "door"
+           ? "true"
+           : surface === "body"
+             ? "!factoryRoof && !factoryEntrance && abs(factoryN.y) < 0.65 && factoryP.y > 0.02 && factoryP.y < 0.65"
+             : "false"
+       };
+       float factoryRows = factoryP.y / ${FACTORY_PATTERN.corrugationPitch};
+       float factoryPhase = fract(factoryRows);
+       float factoryAA = max(fwidth(factoryRows), 0.025);
+       float factorySeam = 1.0 - smoothstep(0.015, 0.015 + factoryAA,
+         min(factoryPhase, 1.0 - factoryPhase));
+       if (factoryRoof) {
+         vec2 panel = (factoryP.xz + vec2(3.5)) / vec2(${FACTORY_PATTERN.panelWidth}, ${FACTORY_PATTERN.panelDepth});
+         vec2 tile = fract(panel);
+         vec2 edge = min(tile, 1.0 - tile);
+         vec2 aa = max(fwidth(panel), vec2(0.001));
+         vec2 frameLines = 1.0 - smoothstep(vec2(0.018) - aa * 0.5,
+           vec2(0.018) + aa * 0.5, edge);
+         frameLines = mix(frameLines, vec2(0.036), smoothstep(vec2(0.2), vec2(1.0), aa));
+         float frame = 1.0 - (1.0 - frameLines.x) * (1.0 - frameLines.y);
+         vec2 cell = fract(tile * vec2(3.0, 6.0));
+         vec2 cellEdge = min(cell, 1.0 - cell);
+         float cellLine = 1.0 - min(smoothstep(0.005, 0.005 + aa.x * 3.0, cellEdge.x),
+           smoothstep(0.005, 0.005 + aa.y * 6.0, cellEdge.y));
+         vec3 panelColor = factory_solarCell * (0.96 + 0.05 * mod(floor(panel.x) + floor(panel.y), 2.0));
+         panelColor = mix(panelColor, factory_solarFrame, cellLine * 0.012);
+         diffuseColor.rgb = mix(panelColor, factory_solarFrame, frame);
+       } else if (factoryCorrugated) {
+         vec3 siding = abs(factoryN.x) > 0.7 ? factory_side : factory_facade;
+         diffuseColor.rgb = siding * (0.98 + 0.14 * cos(factoryPhase * 6.2831853) - 0.28 * factorySeam);
+       } ${
+         surface === "body"
+           ? `else if (factoryEntrance && factoryP.y < 0.65) {
+         diffuseColor.rgb = factory_entrance;
+       }`
+           : surface === "entrance"
+             ? `else {
+         diffuseColor.rgb = factory_entrance * mix(0.94, 1.04, smoothstep(0.0, 0.65, factoryP.y));
+       }`
+             : surface === "bands" ||
+                 surface === "fascia" ||
+                 surface === "portal"
+               ? `else {
+         diffuseColor.rgb = factory_${surface};
+       }`
+               : ""
+       }`,
+      )
+      .replace(
+        "#include <roughnessmap_fragment>",
+        `#include <roughnessmap_fragment>
+       if (factoryRoof) roughnessFactor = 0.48;
+       if (factoryCorrugated) roughnessFactor = 0.62;`,
+      )
+      .replace(
+        "#include <normal_fragment_maps>",
+        `#include <normal_fragment_maps>
+       if (factoryCorrugated) {
+         float fade = 1.0 - smoothstep(0.3, 1.0, fwidth(factoryRows));
+         vec3 ridgeNormal = normalize(factoryN + vec3(0.0, 0.3 * sin(factoryPhase * 6.2831853) * fade, 0.0));
+         normal = normalize(mat3(viewMatrix) * ridgeNormal) * faceDirection;
+       }`,
+      );
+  };
+  material.customProgramCacheKey = () => `factory-reference-v2-${surface}`;
+  return material;
+}
+
+/** Match the Figma reference on clones while retaining all embedded texture maps. */
+export function prepareFactoryScene(source: THREE.Object3D) {
+  const scene = source.clone(true);
+  const materials: THREE.Material[] = [];
+  const geometries: THREE.BufferGeometry[] = [];
+  const cache = new Map<THREE.Material, Map<Surface, THREE.Material>>();
+  scene.traverse((object) => {
+    if (!(object instanceof THREE.Mesh)) return;
+    const body = belongsTo(object, "Cube");
+    const door = ["Cube.023", "Cube.024", "Cube.025"].some((name) =>
+      belongsTo(object, name),
+    );
+    const modify = (original: THREE.Material): THREE.Material => {
+      if (
+        !(original instanceof THREE.MeshStandardMaterial) ||
+        original.map ||
+        original.normalMap
+      )
+        return original;
+      let surface: Surface | null = null;
+      if (body && original.name === "Material.002") surface = "body";
+      else if (door && original.name === "Material.002") surface = "door";
+      else if (body && original.name === "Window Grid Glass - Adjustable Ratio")
+        surface = "entrance";
+      else if (body && original.name === "Material") surface = "bands";
+      else if (
+        belongsTo(object, "Cube.004") &&
+        original.name === "Material.003"
+      )
+        surface = "fascia";
+      else if (original.name === "Material.001") surface = "portal";
+      if (!surface) return original;
+      let bySurface = cache.get(original);
+      if (!bySurface) cache.set(original, (bySurface = new Map()));
+      let material = bySurface.get(surface);
+      if (!material) {
+        material = referenceMaterial(original, surface);
+        bySurface.set(surface, material);
+        materials.push(material);
+      }
+      return material;
+    };
+    object.material = Array.isArray(object.material)
+      ? object.material.map(modify)
+      : modify(object.material);
+  });
+  const louver = new THREE.Group();
+  louver.name = "Factory entry louver";
+  louver.position.set(2.997, 0.54, 3.6);
+  const backingGeometry = new THREE.PlaneGeometry(0.354, 0.56);
+  const slatGeometry = new THREE.BoxGeometry(0.354, 0.006, 0.008);
+  const backingMaterial = new THREE.MeshStandardMaterial({
+    color: "#333B40",
+    roughness: 0.8,
+    metalness: 0,
+    envMapIntensity: 0.3,
+  });
+  const slatMaterial = new THREE.MeshStandardMaterial({
+    color: "#80888C",
+    roughness: 0.65,
+    metalness: 0.2,
+    envMapIntensity: 0.3,
+  });
+  const slats = new THREE.InstancedMesh(slatGeometry, slatMaterial, 43);
+  const matrix = new THREE.Matrix4();
+  for (let index = 0; index < slats.count; index++) {
+    matrix.makeTranslation(
+      0,
+      -0.277 + (index / (slats.count - 1)) * 0.554,
+      0.006,
+    );
+    slats.setMatrixAt(index, matrix);
+  }
+  slats.instanceMatrix.needsUpdate = true;
+  // Release the instance buffer together with its owned geometry.
+  slatGeometry.addEventListener("dispose", () => slats.dispose());
+  louver.add(new THREE.Mesh(backingGeometry, backingMaterial), slats);
+  scene.add(louver);
+  materials.push(backingMaterial, slatMaterial);
+  geometries.push(backingGeometry, slatGeometry);
+  return { scene, materials, geometries };
+}
+
 
 // =====================================================
 // DESIGN / ASSETS
@@ -37,7 +261,6 @@ const CONTENT_VERTICAL_OFFSET = 130;
 const PIN_W = 72;
 const PIN_H = 96;
 
-const SF_PRO_FONT = "var(--font-sf-pro), sans-serif";
 
 // =====================================================
 // INNOVATION — RESPONSIVE SETTINGS
@@ -45,7 +268,7 @@ const SF_PRO_FONT = "var(--font-sf-pro), sans-serif";
 
 const HEADER_HEIGHT = 92;
 
-const INNOVATION_DESIGN_WIDTH = 1440;
+const INNOVATION_DESIGN_WIDTH = 1880;
 const INNOVATION_DESIGN_HEIGHT = 1090;
 
 const INNOVATION_START_Y = 869;
@@ -53,25 +276,11 @@ const INNOVATION_START_Y = 869;
 const INNOVATION_HORIZONTAL_PADDING = 32;
 const INNOVATION_VERTICAL_PADDING = 32;
 
-const INNOVATION_SCROLL_SCREENS = 2.85;
-
 // =====================================================
 // CARD & IMAGE SETTINGS
 // =====================================================
 
-const CARD_SCALE = 1.12;
 
-const PART_IMAGE = {
-  top: 1025,
-  left: 34,
-
-  width: 690,
-  height: 569,
-
-  shadowX: 0,
-  shadowY: 28,
-  shadowBlur: 23.4,
-} as const;
 
 const ARROW_IMAGES = {
   black: "/production/black-arrow.png",
@@ -82,33 +291,6 @@ const ARROW_IMAGES = {
 // CARD STYLE
 // =====================================================
 
-const CARD_STYLE = {
-  width: 468,
-  height: 227,
-  radius: 30,
-
-  paddingTop: 37,
-  paddingRight: 31,
-  paddingBottom: 37,
-  paddingLeft: 31,
-
-  gap: 12,
-
-  titleWidth: 192,
-  titleHeight: 56,
-  titleFontSize: 25,
-  titleFontWeight: 540,
-  titleLineHeight: 1.12,
-
-  paragraphWidth: 202,
-  paragraphHeight: 153,
-  paragraphFontSize: 15,
-  paragraphFontWeight: 410,
-  paragraphLineHeight: 1,
-  paragraphLetterSpacing: "-0.04em",
-
-  arrowSize: 28,
-} as const;
 
 // =====================================================
 // INNOVATION CARDS
@@ -129,12 +311,9 @@ type InnovationCardData = {
   shadow?: string;
 };
 
-const INNOVATION_CARDS: readonly InnovationCardData[] = [
+const INNOVATION_CARDS: readonly Omit<InnovationCardData, "title" | "description">[] = [
   {
     id: "vision",
-    title: "Continuous R&D Vision",
-    description:
-      "We continuously invest in research and development to shape the future of fluid technologies, taking innovative steps that set global standards.",
     top: 869,
     left: 176,
     background: "#F7F7F7",
@@ -143,11 +322,8 @@ const INNOVATION_CARDS: readonly InnovationCardData[] = [
   },
   {
     id: "engineering",
-    title: "Advanced Engineering & Simulation",
-    description:
-      "Utilizing Computational Fluid Dynamics (CFD) and advanced 3D modeling, we optimize and perfect our designs in a virtual environment prior to production.",
     top: 960,
-    left: 541,
+    left: 725,
     background: "#F7F7F7",
     color: "#27272A",
     dark: false,
@@ -155,11 +331,8 @@ const INNOVATION_CARDS: readonly InnovationCardData[] = [
   },
   {
     id: "efficiency",
-    title: "Maximum Energy Efficiency",
-    description:
-      "Driven by a sustainable ecosystem goal, we engineer hydraulic structures using modern approaches to deliver peak performance with minimum energy consumption.",
     top: 1114,
-    left: 814,
+    left: 1320,
     background: "#F7F7F7",
     color: "#27272A",
     dark: false,
@@ -167,11 +340,8 @@ const INNOVATION_CARDS: readonly InnovationCardData[] = [
   },
   {
     id: "materials",
-    title: "Innovative Material Technology",
-    description:
-      "We integrate premium alloys into our manufacturing processes, ensuring minimal friction loss and long-lasting durability to withstand the harshest industrial conditions.",
-    top: 1308,
-    left: 721,
+    top: 1393,
+    left: 1225,
     background: "#4B8FBC",
     color: "#FFFFFF",
     dark: true,
@@ -179,11 +349,8 @@ const INNOVATION_CARDS: readonly InnovationCardData[] = [
   },
   {
     id: "solutions",
-    title: "Custom & Industry-Specific Solutions",
-    description:
-      "Going beyond standard production molds, we develop tailored designs that precisely meet the specialized fluid transfer demands of international industries.",
     top: 1498,
-    left: 541,
+    left: 676,
     background: "#005EFF",
     color: "#FFFFFF",
     dark: true,
@@ -191,11 +358,8 @@ const INNOVATION_CARDS: readonly InnovationCardData[] = [
   },
   {
     id: "performance",
-    title: "Comprehensive Performance Analysis",
-    description:
-      "Every innovative concept we design undergoes rigorous testing and validation processes in our advanced facilities to ensure reliability and performance.",
-    top: 1599,
-    left: 176,
+    top: 1569,
+    left: 127,
     background: "#F7F7F7",
     color: "#27272A",
     dark: false,
@@ -215,8 +379,6 @@ const FULL_VOLUME_BACK_Z = -3.55;
 
 type SectionConfig = {
   id: string;
-  label: string;
-  image: string;
 
   minX: number;
   maxX: number;
@@ -228,8 +390,6 @@ type SectionConfig = {
 const SECTIONS: readonly SectionConfig[] = [
   {
     id: "foundry",
-    label: "Foundry",
-    image: "/production/foundry.jpeg",
     minX: -3.65,
     maxX: -1.97,
     markerX: -2.95,
@@ -237,8 +397,6 @@ const SECTIONS: readonly SectionConfig[] = [
   },
   {
     id: "mold",
-    label: "Mold",
-    image: "/production/mold.jpeg",
     minX: -2,
     maxX: -0.74,
     markerX: -1.4,
@@ -246,8 +404,6 @@ const SECTIONS: readonly SectionConfig[] = [
   },
   {
     id: "design",
-    label: "Innovation & Design",
-    image: "/production/design.jpeg",
     minX: -0.74,
     maxX: 0.5,
     markerX: -0.18,
@@ -255,8 +411,6 @@ const SECTIONS: readonly SectionConfig[] = [
   },
   {
     id: "park",
-    label: "Machine Park",
-    image: "/production/park.jpeg",
     minX: 0.5,
     maxX: 1.5,
     markerX: 1.3,
@@ -264,8 +418,6 @@ const SECTIONS: readonly SectionConfig[] = [
   },
   {
     id: "test",
-    label: "Testing",
-    image: "/production/test.jpeg",
     minX: 1.48,
     maxX: 3.85,
     markerX: 2.5,
@@ -345,7 +497,7 @@ function StudioEnvironment() {
 // FACTORY MARKER
 // =====================================================
 
-function FactoryMarker({ x }: { x: number }) {
+function FactoryMarker({ x, pin }: { x: number; pin: string }) {
   return (
     <Html
       position={[x, 0.805, 2.85]}
@@ -358,27 +510,16 @@ function FactoryMarker({ x }: { x: number }) {
       }}
     >
       <div
-        style={{
-          position: "relative",
-          width: cqw(PIN_W),
-          height: cqw(PIN_H),
-          transform: "translateY(-50%)",
-          pointerEvents: "none",
-          filter: "drop-shadow(0 5px 9px rgba(0,75,210,0.18))",
-        }}
+        className="[position:relative] [transform:translateY(-50%)] [pointer-events:none] [filter:drop-shadow(0_5px_9px_rgba(0,75,210,0.18))]" style={{ width: cqw(PIN_W), height: cqw(PIN_H) }}
       >
         <Image
-          src="/production/pin.png"
+          src={pin}
           alt="Selected factory section"
           fill
           unoptimized
           draggable={false}
           sizes={`${PIN_W}px`}
-          style={{
-            objectFit: "contain",
-            pointerEvents: "none",
-            userSelect: "none",
-          }}
+          className="[object-fit:contain] [pointer-events:none] [user-select:none]" 
         />
       </div>
     </Html>
@@ -472,6 +613,7 @@ function FactoryHighlight({ activeSection }: { activeSection: number }) {
 // =====================================================
 
 type FactoryProps = {
+  pin: string;
   activeSection: number;
   hoveredSection: number | null;
   onSelect: (index: number) => void;
@@ -479,6 +621,7 @@ type FactoryProps = {
 };
 
 function FactoryModel({
+  pin,
   activeSection,
   hoveredSection,
   onSelect,
@@ -520,7 +663,7 @@ function FactoryModel({
 
       <FactoryHighlight activeSection={activeSection} />
 
-      <FactoryMarker x={SECTIONS[activeSection].markerX} />
+      <FactoryMarker pin={pin} x={SECTIONS[activeSection].markerX} />
     </group>
   );
 }
@@ -532,16 +675,8 @@ function FactoryModel({
 function FactoryViewer(props: FactoryProps) {
   return (
     <div
-      className="absolute z-20"
-      style={{
-        top: "60%",
-        left: "56.303%",
-        width: "82%",
-        height: "40%",
-        transform: "translateX(-50%)",
-        touchAction: "pan-y",
-        pointerEvents: "auto",
-      }}
+      className="absolute z-20 [top:60%] [left:56.303%] [width:82%] [height:40%] [transform:translateX(-50%)] [touch-action:pan-y] [pointer-events:auto] max-xl:left-1/2! max-xl:w-full!"
+      
     >
       <Canvas
         camera={{
@@ -618,99 +753,54 @@ function FactoryViewer(props: FactoryProps) {
 // FIRST COMPONENT — FACTORY HERO
 // =====================================================
 
-function ProductionHero(props: FactoryProps) {
+function ProductionHero({ content, ...props }: FactoryProps & { content: ProductionContent["hero"] }) {
   return (
     <section
-      className="pointer-events-none relative mx-auto"
-      style={{
-        width: "100%",
-        maxWidth: DESIGN_W,
-        aspectRatio: `${DESIGN_W} / ${DESIGN_H}`,
-        containerType: "inline-size",
-        isolation: "isolate",
-      }}
+      className="pointer-events-none relative mx-auto [width:100%] [container-type:inline-size] [isolation:isolate] max-xl:aspect-auto! max-xl:px-3 max-xl:pt-10 md:max-xl:px-8 md:max-xl:pt-16"
+      style={{ maxWidth: DESIGN_W, aspectRatio: `${DESIGN_W} / ${DESIGN_H}` }}
     >
       {/* HEADING */}
 
       <h1
-        className="pointer-events-none absolute z-30 m-0 text-center"
-        style={{
-          top: yPercent((200 * DESIGN_H) / 1024 - CONTENT_VERTICAL_OFFSET),
-          left: xPercent((473 * DESIGN_W) / 1440),
-          width: xPercent((494 * DESIGN_W) / 1440),
-          height: yPercent((50 * DESIGN_H) / 1024),
-          fontFamily: SF_PRO_FONT,
-          fontSize: cqw(67),
-          fontWeight: 410,
-          fontStretch: "expanded",
-          lineHeight: 1,
-          letterSpacing: "-0.04em",
-          whiteSpace: "nowrap",
-          overflow: "visible",
-        }}
+        className="pointer-events-none absolute inset-x-0 z-30 m-0 text-center [font-family:var(--font-sf-pro),_sans-serif] [font-weight:410] [font-stretch:expanded] [line-height:1] [letter-spacing:-0.04em] [white-space:nowrap] [overflow:visible] max-xl:relative max-xl:inset-auto! max-xl:mx-auto max-xl:mb-8 max-xl:h-auto! max-xl:w-full! max-xl:whitespace-normal max-xl:text-[clamp(29px,6vw,52px)]! md:max-xl:mb-10"
+        style={{ top: yPercent((200 * DESIGN_H) / 1024 - CONTENT_VERTICAL_OFFSET), height: yPercent((50 * DESIGN_H) / 1024), fontSize: cqw(67) }}
       >
         <span
-          className="inline-block bg-gradient-to-b from-[#005EFF] to-[#001EA2] bg-clip-text text-transparent"
-          style={{
-            lineHeight: 1.1,
-            paddingBottom: "0.12em",
-          }}
+          className="inline-block bg-gradient-to-b from-[#005EFF] to-[#001EA2] bg-clip-text text-transparent [line-height:1.1] [padding-bottom:0.12em]"
+          
         >
-          Innovation &amp; Design
+          {content.title}
         </span>
       </h1>
 
       {/* PRODUCTION IMAGE */}
 
       <section
-        className="pointer-events-none absolute z-0"
+        className="pointer-events-none absolute z-0 [isolation:isolate] max-xl:relative max-xl:inset-auto! max-xl:aspect-[5/4] max-xl:h-auto! max-xl:w-full! max-xl:rounded-[26px]! md:max-xl:aspect-[16/10] md:max-xl:rounded-[32px]!"
         aria-label="Production visual"
-        style={{
-          top: yPercent(
+        style={{ top: yPercent(
             (282 * DESIGN_H) / 1024 + EXTRA_GAP - CONTENT_VERTICAL_OFFSET,
-          ),
-          left: xPercent((203 * DESIGN_W) / 1440),
-          width: xPercent(1371),
-          height: yPercent(585),
-          borderRadius: cqw((30 * DESIGN_W) / 1440),
-          isolation: "isolate",
-        }}
+          ), left: xPercent((203 * DESIGN_W) / 1440), width: xPercent(1371), height: yPercent(585), borderRadius: cqw((30 * DESIGN_W) / 1440) }}
       >
         <div
-          className="absolute inset-0 z-0 overflow-hidden"
-          style={{
-            borderRadius: "inherit",
-            backgroundColor: "#E8EEF7",
-            maskImage:
-              "linear-gradient(to bottom, black 0%, black 77%, transparent 100%)",
-            WebkitMaskImage:
-              "linear-gradient(to bottom, black 0%, black 77%, transparent 100%)",
-          }}
+          className="absolute inset-0 z-0 overflow-hidden [border-radius:inherit] [background-color:#E8EEF7] [mask-image:linear-gradient(to_bottom,_black_0%,_black_77%,_transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,_black_0%,_black_77%,_transparent_100%)]"
+          
         >
           {SECTIONS.map((section, index) => (
             <div
               key={section.id}
-              className="absolute inset-0"
-              style={{
-                opacity: index === props.activeSection ? 1 : 0,
-                transition: "opacity 800ms cubic-bezier(0.22, 1, 0.36, 1)",
-                pointerEvents: "none",
-              }}
+              className="absolute inset-0 [transition:opacity_800ms_cubic-bezier(0.22,_1,_0.36,_1)] [pointer-events:none]"
+              style={{ opacity: index === props.activeSection ? 1 : 0 }}
             >
               <Image
-                src={section.image}
-                alt={section.label}
+                src={content.images[section.id as keyof typeof content.images]}
+                alt={content.cards[index].title}
                 fill
                 priority={index === INITIAL_SECTION}
                 unoptimized
                 draggable={false}
-                sizes="(max-width: 1920px) 71.4vw, 1371px"
-                style={{
-                  objectFit: "cover",
-                  objectPosition: "center 0%",
-                  userSelect: "none",
-                  pointerEvents: "none",
-                }}
+                sizes="(max-width: 1279px) 94vw, (max-width: 1920px) 71.4vw, 1371px"
+                className="[object-fit:cover] [object-position:center_0%] [user-select:none] [pointer-events:none]" 
               />
             </div>
           ))}
@@ -719,30 +809,18 @@ function ProductionHero(props: FactoryProps) {
         {/* BOTTOM ATMOSPHERE */}
 
         <div
-          className="pointer-events-none absolute inset-0 z-10"
-          style={{
-            borderRadius: "inherit",
-            background:
-              "linear-gradient(to bottom, transparent 54%, rgba(222,238,255,0.02) 70%, rgba(220,237,255,0.18) 100%)",
-            maskImage:
-              "linear-gradient(to bottom, black 0%, black 77%, transparent 100%)",
-            WebkitMaskImage:
-              "linear-gradient(to bottom, black 0%, black 77%, transparent 100%)",
-          }}
+          className="pointer-events-none absolute inset-0 z-10 [border-radius:inherit] [background:linear-gradient(to_bottom,_transparent_54%,_rgba(222,238,255,0.02)_70%,_rgba(220,237,255,0.18)_100%)] [mask-image:linear-gradient(to_bottom,_black_0%,_black_77%,_transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,_black_0%,_black_77%,_transparent_100%)]"
+          
         />
       </section>
 
       {/* INTERACTIVE FACTORY */}
 
       <div
-        className="pointer-events-none absolute left-1/2 z-20 -translate-x-1/2"
-        style={{
-          top: yPercent(
+        className="pointer-events-none absolute left-1/2 z-20 -translate-x-1/2 [width:71.64%] max-xl:top-auto! max-xl:-bottom-4 max-xl:h-[69%]! max-xl:w-[88%]! md:max-xl:-bottom-7"
+        style={{ top: yPercent(
             DESIGN_W * 0.1617 + EXTRA_GAP - CONTENT_VERTICAL_OFFSET,
-          ),
-          width: "71.64%",
-          height: yPercent(DESIGN_W * 0.411),
-        }}
+          ), height: yPercent(DESIGN_W * 0.411) }}
       >
         <FactoryViewer {...props} />
       </div>
@@ -751,683 +829,269 @@ function ProductionHero(props: FactoryProps) {
 }
 
 // =====================================================
-// NEW: CLOSED DECK + SMOOTH SHARED ORBIT
+// INNOVATION PART IMAGE
 // =====================================================
 
-// Videodaki kapalı deste görünümü:
-// Arkadaki kartların üst kenarları görünür.
-// X konumları aynıdır ve hiçbir kart döndürülmez.
+function InnovationPartImage({ src }: { src: string }) {
+  return (
+    <div className="pointer-events-none absolute isolate left-[34px] top-[156px] z-[100] h-[569px] w-[690px]">
+      <Image src={src} alt="Industrial engineering component" fill unoptimized draggable={false} sizes="690px" className="pointer-events-none select-none object-contain object-center [filter:drop-shadow(0_28px_23.4px_#00000026)]" />
+    </div>
+  );
+}
 
-const DECK_STEP_Y = 16;
+function InnovationCardArrow({ dark }: { dark: boolean }) {
+  return <span aria-hidden="true" className="pointer-events-none absolute bottom-0 left-0 block size-7 select-none"><Image src={dark ? ARROW_IMAGES.white : ARROW_IMAGES.black} alt="" fill unoptimized draggable={false} sizes="28px" className="pointer-events-none select-none object-contain object-center" /></span>;
+}
 
-// Arkadaki kartların görünen üst kısımlarını
-// merkeze doğru daraltır.
-const DECK_SIDE_INSET = 11;
+function InnovationCardContent({ card }: { card: InnovationCardData }) {
+  return <div className="flex h-full w-full items-start gap-3">
+    <div className="relative h-full w-[47%] min-w-0 shrink-0 pb-9">
+      <h3 className={`m-0 min-h-14 w-full max-w-full font-[540] leading-[1.12] [font-family:var(--font-sf-pro),sans-serif] [font-stretch:expanded] [overflow-wrap:anywhere] ${card.id === "performance" ? "text-[20px] tracking-[-0.02em]" : "text-[25px] tracking-normal"}`}>{card.title}</h3>
+      <InnovationCardArrow dark={card.dark} />
+    </div>
+    <p className="m-0 h-full min-w-0 flex-1 overflow-y-auto overflow-x-hidden text-[15px] font-[410] leading-[1.12] tracking-[-0.04em] [font-family:var(--font-sf-pro),sans-serif] [font-stretch:expanded] [overflow-wrap:anywhere]">{card.description}</p>
+  </div>;
+}
 
-// Destenin üst kenarlarının ekran dışında
-// kalmaması için eklenen tasarım boşluğu.
-const DECK_HEADROOM = 88;
+const innovationCardSurface = "box-border isolate h-[227px] w-[468px] rounded-[30px] border-2 px-[31px] py-[37px]";
+function innovationSurface(card: InnovationCardData) {
+  return card.dark ? "border-white/55 bg-[linear-gradient(145deg,#ffffff2b,transparent_55%,#04205030)] text-white" : "border-[#b1c7db] bg-[linear-gradient(145deg,#ffffff_0%,#f2f7fc_58%,#e2edf7_100%)] text-[#27272a]";
+}
 
-// =====================================================
-// SCROLL REVEAL TIMING
-// =====================================================
+const INNOVATION_SCROLL_SCREENS = 2.85;
+const CARD_SCALE = 1.12;
+const CARD_WIDTH = 468;
+const CARD_HEIGHT = 227;
+const CARD_RADIUS = 30;
 
-// Kart 6 -> Kart 5 -> Kart 4 -> Kart 3
-// -> Kart 2 -> Kart 1 sırasıyla açılır.
+const DECK_HEADROOM = 120;
+const DECK_HOVER_LIFT = 34;
+const DECK_FRONT_HOVER_LIFT = 16;
+const REVEAL_START = 0.035;
+const REVEAL_GAP = 0.17;
+const REVEAL_DURATION = 0.155;
 
-const REVEAL_START = 0.045;
-const REVEAL_GAP = 0.135;
-const REVEAL_DURATION = 0.255;
+const DECK_ANCHOR = {
+  x: INNOVATION_CARDS[0].left,
+  y: INNOVATION_CARDS[0].top - INNOVATION_START_Y,
+};
 
-// =====================================================
-// ORBIT TYPES
-// =====================================================
+const DECK_POSES = [
+  { x: 0, y: 0, rotate: 0, contentOpacity: 1 },
+  { x: -3, y: -1, rotate: -5, contentOpacity: 0 },
+  { x: -6, y: -2, rotate: -10, contentOpacity: 0 },
+  { x: -9, y: -3, rotate: -14, contentOpacity: 0 },
+  { x: -12, y: -5, rotate: -19, contentOpacity: 0 },
+  { x: -15, y: -6, rotate: -23, contentOpacity: 0 },
+] as const;
 
-type OrbitPoint = {
+type CardPose = {
   x: number;
   y: number;
+  rotate: number;
+  contentOpacity: number;
 };
-
-type OrbitSample = OrbitPoint & {
-  distance: number;
-};
-
-// =====================================================
-// ORBIT WAYPOINTS
-// =====================================================
-
-// Kartların son konumları ortak eğrinin
-// geçtiği sabit duraklardır.
-
-const ORBIT_WAYPOINTS: readonly OrbitPoint[] = INNOVATION_CARDS.map((card) => ({
-  x: card.left,
-  y: card.top - INNOVATION_START_Y,
-}));
 
 function clamp01(value: number): number {
   return Math.max(0, Math.min(1, value));
 }
 
-// =====================================================
-// SHAPE-PRESERVING SPLINE
-// =====================================================
+function smoothStep(value: number): number {
+  const t = clamp01(value);
+  return t * t * (3 - 2 * t);
+}
 
-// Önceki sorun:
-// Her segmentte bağımsız Bézier kontrol noktası
-// kullanılması dönüşlerde zikzak üretiyordu.
-//
-// Yeni sistem:
-// X koordinatı Y boyunca shape-preserving
-// cubic Hermite interpolation ile hesaplanır.
-//
-// X sadece bir kez yön değiştirir:
-// SAĞA -> SOLA.
-//
-// Y koordinatı sürekli aşağıya ilerler.
+function lerp(from: number, to: number, t: number): number {
+  return from + (to - from) * t;
+}
 
-function createOrbitTangents(points: readonly OrbitPoint[]): number[] {
-  const n = points.length;
-
-  const h = Array.from(
-    { length: n - 1 },
-    (_, index) => points[index + 1].y - points[index].y,
+function cubicBezier(
+  from: number,
+  control1: number,
+  control2: number,
+  to: number,
+  t: number,
+): number {
+  const u = 1 - t;
+  return (
+    u * u * u * from +
+    3 * u * u * t * control1 +
+    3 * u * t * t * control2 +
+    t * t * t * to
   );
-
-  const d = h.map(
-    (delta, index) => (points[index + 1].x - points[index].x) / delta,
-  );
-
-  const tangents = Array<number>(n).fill(0);
-
-  const endpointSlope = (h0: number, h1: number, d0: number, d1: number) => {
-    let slope = ((2 * h0 + h1) * d0 - h0 * d1) / (h0 + h1);
-
-    if (Math.sign(slope) !== Math.sign(d0)) {
-      slope = 0;
-    } else if (
-      Math.sign(d0) !== Math.sign(d1) &&
-      Math.abs(slope) > 3 * Math.abs(d0)
-    ) {
-      slope = 3 * d0;
-    }
-
-    return slope;
-  };
-
-  // Desteden ayrılırken önce çok hafif dikey,
-  // ardından sağa doğru yumuşak hareket.
-  tangents[0] = 0;
-
-  tangents[n - 1] = endpointSlope(h[n - 2], h[n - 3], d[n - 2], d[n - 3]);
-
-  for (let index = 1; index < n - 1; index++) {
-    const previousSlope = d[index - 1];
-    const nextSlope = d[index];
-
-    if (previousSlope * nextSlope <= 0) {
-      // Sağdan sola dönülen tepe noktası.
-      // Böylece dönüşte geri sekme olmaz.
-      tangents[index] = 0;
-    } else {
-      const w1 = 2 * h[index] + h[index - 1];
-
-      const w2 = h[index] + 2 * h[index - 1];
-
-      tangents[index] = (w1 + w2) / (w1 / previousSlope + w2 / nextSlope);
-    }
-  }
-
-  return tangents;
 }
 
-const ORBIT_TANGENTS = createOrbitTangents(ORBIT_WAYPOINTS);
-
-// =====================================================
-// SAMPLE THE SHARED CURVE BY Y
-// =====================================================
-
-function orbitPointAtY(y: number): OrbitPoint {
-  const first = ORBIT_WAYPOINTS[0];
-
-  const last = ORBIT_WAYPOINTS[ORBIT_WAYPOINTS.length - 1];
-
-  // Kapalı destedeki üst kartlar da aynı
-  // yörüngenin kısa dikey başlangıcındadır.
-  if (y <= first.y) {
-    return {
-      x: first.x,
-      y,
-    };
-  }
-
-  if (y >= last.y) {
-    return {
-      x: last.x,
-      y: last.y,
-    };
-  }
-
-  let segment = 0;
-
-  while (
-    segment < ORBIT_WAYPOINTS.length - 2 &&
-    y > ORBIT_WAYPOINTS[segment + 1].y
-  ) {
-    segment++;
-  }
-
-  const start = ORBIT_WAYPOINTS[segment];
-  const end = ORBIT_WAYPOINTS[segment + 1];
-
-  const height = end.y - start.y;
-
-  const t = (y - start.y) / height;
-  const t2 = t * t;
-  const t3 = t2 * t;
-
-  // Cubic Hermite basis
-  const h00 = 2 * t3 - 3 * t2 + 1;
-  const h10 = t3 - 2 * t2 + t;
-  const h01 = -2 * t3 + 3 * t2;
-  const h11 = t3 - t2;
-
-  const x =
-    h00 * start.x +
-    h10 * height * ORBIT_TANGENTS[segment] +
-    h01 * end.x +
-    h11 * height * ORBIT_TANGENTS[segment + 1];
-
-  return { x, y };
+function getExitStart(order: number): number {
+  return REVEAL_START + order * REVEAL_GAP;
 }
 
-// =====================================================
-// ARC-LENGTH LOOKUP
-// =====================================================
+function getDeckPose(order: number, progress: number): CardPose {
+  let depth = order;
 
-// Aynı eğri 1px aralıklarla örneklenir.
-//
-// Böylece kartlar tüm dönüşleri aynı yolda
-// ve tutarlı hareketle tamamlar.
-
-function buildOrbit(): OrbitSample[] {
-  const minY = -(INNOVATION_CARDS.length - 1) * DECK_STEP_Y;
-
-  const maxY = ORBIT_WAYPOINTS[ORBIT_WAYPOINTS.length - 1].y;
-
-  const samples: OrbitSample[] = [];
-
-  let distance = 0;
-  let previous = orbitPointAtY(minY);
-
-  for (let y = minY; y <= maxY; y += 1) {
-    const next = orbitPointAtY(y);
-
-    if (samples.length > 0) {
-      distance += Math.hypot(next.x - previous.x, next.y - previous.y);
-    }
-
-    samples.push({
-      ...next,
-      distance,
-    });
-
-    previous = next;
+  for (let i = 0; i < order; i++) {
+    const reveal = smoothStep(
+      (progress - getExitStart(i) - REVEAL_DURATION * 0.12) /
+        (REVEAL_DURATION * 0.68),
+    );
+    depth -= reveal;
   }
 
-  return samples;
-}
-
-const SHARED_ORBIT = buildOrbit();
-
-// =====================================================
-// FIND A POINT ON THE SAME ORBIT
-// =====================================================
-
-function findOrbitSample(value: number, key: "distance" | "y"): OrbitSample {
-  const lastIndex = SHARED_ORBIT.length - 1;
-
-  const firstValue = SHARED_ORBIT[0][key];
-
-  const lastValue = SHARED_ORBIT[lastIndex][key];
-
-  if (value <= firstValue) {
-    return SHARED_ORBIT[0];
-  }
-
-  if (value >= lastValue) {
-    return SHARED_ORBIT[lastIndex];
-  }
-
-  // Binary search
-  let low = 0;
-  let high = lastIndex;
-
-  while (high - low > 1) {
-    const mid = Math.floor((low + high) / 2);
-
-    if (SHARED_ORBIT[mid][key] < value) {
-      low = mid;
-    } else {
-      high = mid;
-    }
-  }
-
-  const a = SHARED_ORBIT[low];
-  const b = SHARED_ORBIT[high];
-
-  const range = b[key] - a[key];
-
-  const t = range > 0 ? (value - a[key]) / range : 0;
+  depth = Math.max(0, Math.min(DECK_POSES.length - 1, depth));
+  const lower = Math.floor(depth);
+  const upper = Math.min(lower + 1, DECK_POSES.length - 1);
+  const mix = depth - lower;
+  const a = DECK_POSES[lower];
+  const b = DECK_POSES[upper];
 
   return {
-    x: a.x + (b.x - a.x) * t,
-    y: a.y + (b.y - a.y) * t,
-
-    distance: a.distance + (b.distance - a.distance) * t,
+    x: DECK_ANCHOR.x + lerp(a.x, b.x, mix),
+    y: DECK_ANCHOR.y + lerp(a.y, b.y, mix),
+    rotate: lerp(a.rotate, b.rotate, mix),
+    contentOpacity: lerp(a.contentOpacity, b.contentOpacity, mix),
   };
 }
 
-// =====================================================
-// REVEAL PHASE PER CARD
-// =====================================================
-
-function getRevealPhase(index: number, progress: number): number {
-  // Son kart en önde olduğu için ilk o çıkar.
+function getCardPose(index: number, scrollProgress: number): CardPose {
+  const progress = clamp01(scrollProgress);
   const order = INNOVATION_CARDS.length - 1 - index;
+  const card = INNOVATION_CARDS[index];
+  const targetX = card.left;
+  const targetY = card.top - INNOVATION_START_Y;
+  const start = getExitStart(order);
 
-  const start = REVEAL_START + order * REVEAL_GAP;
-
-  return clamp01((progress - start) / REVEAL_DURATION);
-}
-
-// =====================================================
-// CARD POSITION ON SHARED ORBIT
-// =====================================================
-
-function getCardPosition(index: number, progress: number): OrbitPoint {
-  const depth = INNOVATION_CARDS.length - 1 - index;
-
-  // Kapalı halde birbirini tamamen kapatmazlar.
-  // Her arkadaki kart bir üst basamakta durur.
-  const closedY = -depth * DECK_STEP_Y;
-
-  const finalY = ORBIT_WAYPOINTS[index].y;
-
-  const phase = getRevealPhase(index, progress);
-
-  // Kapalı konum
-  if (phase <= 0) {
-    return orbitPointAtY(closedY);
+  if (index === 0 || progress <= start) {
+    return getDeckPose(order, progress);
   }
 
-  // Son konum
+  const phase = clamp01((progress - start) / REVEAL_DURATION);
+
   if (phase >= 1) {
-    return ORBIT_WAYPOINTS[index];
+    return { x: targetX, y: targetY, rotate: 0, contentOpacity: 1 };
   }
 
-  // Tek easing: Aradaki duraklarda yeniden
-  // hızlanma veya ani dönüş yapılmaz.
-  const eased = phase * phase * (3 - 2 * phase);
+  const t = smoothStep(phase);
+  const dx = targetX - DECK_ANCHOR.x;
+  const dy = targetY - DECK_ANCHOR.y;
 
-  const from = findOrbitSample(closedY, "y").distance;
+  const control1X = DECK_ANCHOR.x + (dx === 0 ? 54 : 14);
+  const control1Y = DECK_ANCHOR.y + Math.min(180, dy * 0.72);
+  const control2X = dx === 0 ? targetX + 80 : targetX - dx * 0.22;
+  const control2Y = DECK_ANCHOR.y + dy * 0.86;
 
-  const to = findOrbitSample(finalY, "y").distance;
+  const rotation = 9 * Math.sin(Math.PI * smoothStep(clamp01(phase / 0.9)));
 
-  const travelledDistance = from + (to - from) * eased;
-
-  return findOrbitSample(travelledDistance, "distance");
+  return {
+    x: cubicBezier(DECK_ANCHOR.x, control1X, control2X, targetX, t),
+    y: cubicBezier(DECK_ANCHOR.y, control1Y, control2Y, targetY, t),
+    rotate: rotation,
+    contentOpacity: 1,
+  };
 }
-
-// =====================================================
-// CLOSED DECK — PERSPECTIVE-LIKE TIER CLIP
-// =====================================================
-
-// Kartın kendisi dönmez, eğilmez,
-// skew veya rotate uygulanmaz.
-//
-// Yalnızca kapalı haldeki arkadaki kartların
-// görünür kenarları simetrik daraltılır.
-//
-// Videodaki üst üste dizilmiş kartların
-// basamaklı ve daralan görünümünü oluşturur.
-
-function getDeckClip(index: number, progress: number): string {
-  const depth = INNOVATION_CARDS.length - 1 - index;
-
-  const phase = getRevealPhase(index, progress);
-
-  const reveal = Math.max(
-    clamp01(phase * 5),
-    getCardContentOpacity(index, progress),
-  );
-
-  const inset = Math.max(0, depth * DECK_SIDE_INSET * (1 - reveal));
-
-  return `inset(0px ${inset}px 0px ${inset}px round ${CARD_STYLE.radius}px)`;
-}
-
-// =====================================================
-// CARD CONTENT REVEAL
-// =====================================================
-
-// Kapalı halde arkadaki kartların başlıkları
-// üst üste yazı oluşturmuyor.
-//
-// Ön kart açıldıkça alttaki kartın
-// metinleri beliriyor.
-
-function getCardContentOpacity(index: number, progress: number): number {
-  if (index === INNOVATION_CARDS.length - 1) {
-    return 1;
-  }
-
-  const nextFrontOrder = INNOVATION_CARDS.length - 2 - index;
-
-  const previousStart = REVEAL_START + nextFrontOrder * REVEAL_GAP;
-
-  const showAt = previousStart + REVEAL_DURATION * 0.36;
-
-  return clamp01((progress - showAt) / 0.045);
-}
-
-// =====================================================
-// INNOVATION PART IMAGE
-// =====================================================
-
-function InnovationPartImage() {
-  return (
-    <div
-      className="pointer-events-none absolute z-[100]"
-      style={{
-        top: PART_IMAGE.top - INNOVATION_START_Y,
-
-        left: PART_IMAGE.left,
-
-        width: PART_IMAGE.width,
-        height: PART_IMAGE.height,
-
-        isolation: "isolate",
-      }}
-    >
-      <Image
-        src="/production/ic-parca.png"
-        alt="Industrial engineering component"
-        fill
-        unoptimized
-        draggable={false}
-        sizes="690px"
-        style={{
-          objectFit: "contain",
-          objectPosition: "center",
-          userSelect: "none",
-          pointerEvents: "none",
-
-          filter: `drop-shadow(
-            ${PART_IMAGE.shadowX}px
-            ${PART_IMAGE.shadowY}px
-            ${PART_IMAGE.shadowBlur}px
-            rgba(0, 0, 0, 0.15)
-          )`,
-        }}
-      />
-    </div>
-  );
-}
-
-// =====================================================
-// INNOVATION CARD ARROW
-// =====================================================
-
-function InnovationCardArrow({ dark }: { dark: boolean }) {
-  const src = dark ? ARROW_IMAGES.white : ARROW_IMAGES.black;
-
-  return (
-    <span
-      aria-hidden="true"
-      className="absolute bottom-0 left-0 block"
-      style={{
-        width: CARD_STYLE.arrowSize,
-        height: CARD_STYLE.arrowSize,
-
-        pointerEvents: "none",
-        userSelect: "none",
-      }}
-    >
-      <Image
-        src={src}
-        alt=""
-        fill
-        unoptimized
-        draggable={false}
-        sizes={`${CARD_STYLE.arrowSize}px`}
-        style={{
-          objectFit: "contain",
-          objectPosition: "center",
-          pointerEvents: "none",
-          userSelect: "none",
-        }}
-      />
-    </span>
-  );
-}
-
-// =====================================================
-// ANIMATED CARD
-// =====================================================
 
 function InnovationCard({
-  card,
-  index,
-  progress,
+  card, index, progress, reducedMotion, isHovered,
 }: {
   card: InnovationCardData;
   index: number;
   progress: MotionValue<number>;
+  reducedMotion: boolean;
+  isHovered: boolean;
 }) {
-  // Her kart aynı düzgün yörüngeyi izler.
-  // Sadece başlangıçtaki basamak ve
-  // yörünge üzerindeki son durak farklıdır.
+  const pose = useTransform(progress, value => getCardPose(index, value));
+  const hoverLift = useSpring(0, { stiffness: 290, damping: 28, mass: 0.65, restDelta: 0.05 });
+  const front = index === INNOVATION_CARDS.length - 1;
+  useEffect(() => {
+    hoverLift.set(isHovered ? (front ? DECK_FRONT_HOVER_LIFT : DECK_HOVER_LIFT) : 0);
+  }, [front, hoverLift, isHovered]);
 
-  const position = useTransform(progress, (value) =>
-    getCardPosition(index, value),
-  );
-
-  const x = useTransform(position, (value) => value.x);
-
-  const y = useTransform(position, (value) => value.y);
-
-  // Kapalı deste görünümündeki
-  // simetrik yan kenar daralması.
-  const clipPath = useTransform(progress, (value) => getDeckClip(index, value));
-
-  const contentOpacity = useTransform(progress, (value) =>
-    getCardContentOpacity(index, value),
-  );
-
-  const finalBlurOpacity = useTransform(progress, [0.72, 0.92], [0, 1]);
-  const isPerformanceCard = card.id === "performance";
-
-  const titleFontSize = isPerformanceCard ? 20 : CARD_STYLE.titleFontSize;
-
-  const content = (
-      <motion.div
-        style={{
-          opacity: contentOpacity,
-
-          display: "flex",
-          flexDirection: "row",
-          alignItems: "flex-start",
-
-          gap: CARD_STYLE.gap,
-
-          width: "100%",
-          height: "100%",
-        }}
-      >
-        {/* LEFT — TITLE AND ARROW */}
-
-        <div
-          className="relative shrink-0"
-          style={{
-            width: CARD_STYLE.titleWidth,
-            height: "100%",
-            minWidth: 0,
-          }}
-        >
-          <h3
-            className="m-0"
-            style={{
-              width: "100%",
-              maxWidth: "100%",
-
-              minHeight: CARD_STYLE.titleHeight,
-
-              fontFamily: SF_PRO_FONT,
-              fontSize: titleFontSize,
-              fontWeight: CARD_STYLE.titleFontWeight,
-
-              fontStretch: "expanded",
-
-              lineHeight: CARD_STYLE.titleLineHeight,
-
-              letterSpacing: isPerformanceCard ? "-0.02em" : "0em",
-
-              color: card.color,
-
-              overflowWrap: isPerformanceCard ? "anywhere" : "normal",
-
-              wordBreak: "normal",
-              whiteSpace: "normal",
-            }}
-          >
-            {card.title}
-          </h3>
-
-          <InnovationCardArrow dark={card.dark} />
-        </div>
-
-        {/* RIGHT — PARAGRAPH */}
-
-        <p
-          className="m-0 shrink-0"
-          style={{
-            width: CARD_STYLE.paragraphWidth,
-
-            height: CARD_STYLE.paragraphHeight,
-
-            fontFamily: SF_PRO_FONT,
-
-            fontSize: CARD_STYLE.paragraphFontSize,
-
-            fontWeight: CARD_STYLE.paragraphFontWeight,
-
-            fontStretch: "expanded",
-
-            lineHeight: CARD_STYLE.paragraphLineHeight,
-
-            letterSpacing: CARD_STYLE.paragraphLetterSpacing,
-
-            color: card.color,
-
-            overflow: "hidden",
-            overflowWrap: "break-word",
-          }}
-        >
-          {card.description}
-        </p>
-      </motion.div>
-  );
+  const offsetX = CARD_WIDTH * (CARD_SCALE - 1) / 2;
+  const offsetY = CARD_HEIGHT * (CARD_SCALE - 1) / 2;
+  const x = useTransform(pose, value => value.x + offsetX);
+  const y = useTransform(() => {
+    const gate = 1 - smoothStep((progress.get() - REVEAL_START) / 0.02);
+    return pose.get().y + offsetY - hoverLift.get() * gate;
+  });
+  const rotate = useTransform(pose, value => value.rotate);
+  const opacity = useTransform(pose, value => value.contentOpacity);
 
   return (
     <motion.article
-      className="absolute flex"
+      data-innovation-card={card.id}
+      tabIndex={0}
+      className={`pointer-events-auto absolute left-0 top-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#005eff] ${innovationCardSurface} ${innovationSurface(card)}`}
       style={{
-        top: 0,
-        left: 0,
-
-        x,
-        y,
-
-        clipPath,
-
-        // Hareket boyunca sabit boyut.
-        // Rotation / skew animasyonu yok.
+        x: reducedMotion ? card.left + offsetX : x,
+        y: reducedMotion ? card.top - INNOVATION_START_Y + offsetY : y,
+        rotate: reducedMotion ? 0 : rotate,
         scale: CARD_SCALE,
-
-        transformOrigin: "top left",
-        willChange: "transform",
-
-        width: CARD_STYLE.width,
-        height: CARD_STYLE.height,
-
-        backgroundColor: card.background,
-        color: card.color,
-
-        borderRadius: CARD_STYLE.radius,
-
-        paddingTop: CARD_STYLE.paddingTop,
-        paddingRight: CARD_STYLE.paddingRight,
-        paddingBottom: CARD_STYLE.paddingBottom,
-        paddingLeft: CARD_STYLE.paddingLeft,
-
-        display: "flex",
-        flexDirection: "row",
-        alignItems: "flex-start",
-        gap: CARD_STYLE.gap,
-
-        boxSizing: "border-box",
-        isolation: "isolate",
-
-        // Son kart destenin en önündedir.
         zIndex: 30 + index,
-
-        boxShadow: card.shadow ?? "none",
+        backgroundColor: card.background,
+        boxShadow: `inset 0 1px 0 rgba(255,255,255,.7), ${card.shadow ?? "0 16px 30px rgba(13,57,92,.20)"}`,
       }}
     >
-      {content}
-      {isPerformanceCard && (
-        <motion.div
-          data-innovation-final-blur
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-10 rounded-[inherit]"
-          style={{ opacity: finalBlurOpacity, maskImage: "linear-gradient(to bottom, transparent 22%, #000 70%)", WebkitMaskImage: "linear-gradient(to bottom, transparent 22%, #000 70%)", willChange: "opacity" }}
-        >
-          <div className="absolute inset-0" style={{
-            backgroundColor: card.background,
-            padding: `${CARD_STYLE.paddingTop}px ${CARD_STYLE.paddingRight}px ${CARD_STYLE.paddingBottom}px ${CARD_STYLE.paddingLeft}px`,
-            filter: "blur(6px)",
-            transform: "translateZ(0)",
-          }}>
-            {content}
-          </div>
-        </motion.div>
-      )}
+      <motion.div className="h-full" style={{ opacity: reducedMotion ? 1 : opacity }}>
+        <InnovationCardContent card={card} />
+      </motion.div>
     </motion.article>
   );
 }
 
-// =====================================================
-// ANIMATED CARD GROUP
-// =====================================================
+function InnovationCards({ progress, reducedMotion, content }: { progress: MotionValue<number>; reducedMotion: boolean; content: ProductionContent["innovation"] }) {
+  const [deckClosed, setDeckClosed] = useState(() => progress.get() <= REVEAL_START);
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  useEffect(() => {
+    const updateDeck = (value: number) => {
+      const closed = value <= REVEAL_START;
+      setDeckClosed(closed);
+      if (!closed) setHoveredIndex(null);
+    };
+    updateDeck(progress.get());
+    return progress.on("change", updateDeck);
+  }, [progress]);
 
-function InnovationCards({ progress }: { progress: MotionValue<number> }) {
   return (
-    <section
-      aria-label="Innovation and engineering capabilities"
-      className="absolute inset-0 z-20"
-      style={{
-        overflow: "visible",
-        isolation: "isolate",
-      }}
-    >
+    <section aria-label="Innovation and engineering capabilities" className="pointer-events-none absolute inset-0 z-20 isolate overflow-visible">
       {INNOVATION_CARDS.map((card, index) => (
-        <InnovationCard
-          key={card.id}
-          card={card}
-          index={index}
-          progress={progress}
-        />
+        <InnovationCard key={card.id} card={{ ...card, ...content.cards[index] }} index={index}
+          progress={progress} reducedMotion={reducedMotion} isHovered={deckClosed && hoveredIndex === index} />
       ))}
+      {deckClosed && !reducedMotion && (
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[200]" onPointerLeave={() => setHoveredIndex(null)}>
+          {INNOVATION_CARDS.map((card, index) => {
+            const { x, y, rotate } = getDeckPose(INNOVATION_CARDS.length - 1 - index, 0);
+            return (
+              <div key={card.id} className="pointer-events-auto absolute"
+                style={{
+                  left: x, top: y, width: CARD_WIDTH * CARD_SCALE, height: CARD_HEIGHT * CARD_SCALE,
+                  borderRadius: CARD_RADIUS * CARD_SCALE, transform: `rotate(${rotate}deg)`, zIndex: index + 1,
+                }}
+                onPointerEnter={event => {
+                  if (event.pointerType === "mouse" || event.pointerType === "pen") setHoveredIndex(index);
+                }}
+              />
+            );
+          })}
+        </div>
+      )}
+    </section>
+  );
+}
+
+function MobileInnovation({ content }: { content: ProductionContent["innovation"] }) {
+  return (
+    <section aria-label="Innovation and design capabilities" className="mx-auto w-full px-3 pb-5 pt-10 md:px-8 md:pt-14 xl:hidden">
+      <div className="grid gap-3 md:grid-cols-2 md:gap-4">
+        {INNOVATION_CARDS.map((layout, index) => ({...layout, ...content.cards[index]})).map(card => (
+          <article key={card.id} className={`grid min-h-48 grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] items-start gap-3 rounded-[26px] border-2 px-4 py-6 shadow-[0_12px_25px_#0d395c20] sm:gap-5 sm:px-6 md:min-h-56 ${innovationSurface(card)}`} style={{ backgroundColor: card.background }}>
+            <div className="relative flex h-full min-w-0 flex-col pb-10">
+              <h3 className="m-0 text-[clamp(17px,5vw,27px)]! font-[540] leading-[1.1]! tracking-[-0.035em] [overflow-wrap:anywhere] md:text-[clamp(20px,2.7vw,28px)]!">{card.title}</h3>
+              <InnovationCardArrow dark={card.dark} />
+            </div>
+            <p className="m-0 min-w-0 text-[clamp(12px,3.3vw,16px)]! leading-[1.23]! [overflow-wrap:anywhere] md:text-[clamp(13px,1.65vw,16px)]!">{card.description}</p>
+          </article>
+        ))}
+      </div>
     </section>
   );
 }
@@ -1436,29 +1100,46 @@ function InnovationCards({ progress }: { progress: MotionValue<number> }) {
 // STICKY INNOVATION SECTION
 // =====================================================
 
-function InnovationSection() {
+function InnovationSection({ content }: { content: ProductionContent["innovation"] }) {
   const sectionRef = useRef<HTMLElement | null>(null);
-
   const viewportRef = useRef<HTMLDivElement | null>(null);
-
+  const progress = useMotionValue(0);
+  const smoothProgress = useSpring(progress, { stiffness: 170, damping: 31, mass: 0.36, restDelta: 0.0005 });
+  const animationProgress = useTransform(() => {
+    const raw = progress.get();
+    return raw <= 0 || raw >= 1 ? raw : clamp01(smoothProgress.get());
+  });
+  const reducedMotion = useReducedMotion() ?? false;
   const [scale, setScale] = useState(0.75);
 
-  // Bölümün başlangıcı = 0
-  // Bölümün sticky bitişi = 1
+  useEffect(() => {
+    const section = sectionRef.current;
+    const viewport = viewportRef.current;
+    if (!section || !viewport || reducedMotion) return;
 
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
+    let frame = 0;
+    const updateProgress = () => {
+      frame = 0;
+      const rect = section.getBoundingClientRect();
+      // The same scroll position has the same pose in either direction.
+      if (!viewport.offsetHeight) return;
+      const travel = Math.max(1, rect.height - viewport.offsetHeight);
+      const travelled = HEADER_HEIGHT - rect.top;
+      progress.set(Math.max(0, Math.min(1, travelled / travel)));
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(updateProgress);
+    };
 
-    offset: [`start ${HEADER_HEIGHT}px`, "end end"],
-  });
-
-  const reducedMotion = useReducedMotion();
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 105,
-    damping: 27,
-    mass: 0.5,
-    restDelta: 0.0005,
-  });
+    updateProgress();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, [progress, reducedMotion]);
 
   // ===================================================
   // RESPONSIVE SCALE
@@ -1508,124 +1189,149 @@ function InnovationSection() {
 
   const scaledHeight = INNOVATION_DESIGN_HEIGHT * scale;
 
-  // ===================================================
-  // STICKY VIEWPORT
-  // ===================================================
-
   return (
     <section
       ref={sectionRef}
       aria-label="Innovation and design capabilities"
-      className="relative w-full"
+      className="relative hidden w-full scroll-mt-[92px] xl:block"
       style={{
-        height: `calc(
-          (100svh - ${HEADER_HEIGHT}px)
-          * ${INNOVATION_SCROLL_SCREENS}
-        )`,
-
-        scrollMarginTop: HEADER_HEIGHT,
+        height: reducedMotion
+          ? `calc(100svh - ${HEADER_HEIGHT}px)`
+          : `calc((100svh - ${HEADER_HEIGHT}px) * ${INNOVATION_SCROLL_SCREENS})`,
       }}
     >
       <div
         ref={viewportRef}
-        className="sticky w-full overflow-hidden"
-        style={{
-          top: HEADER_HEIGHT,
-
-          height: `calc(
-            100svh - ${HEADER_HEIGHT}px
-          )`,
-
-          isolation: "isolate",
-        }}
+        className="sticky w-full overflow-hidden [isolation:isolate]"
+        style={{ top: HEADER_HEIGHT, height: `calc(100svh - ${HEADER_HEIGHT}px)` }}
       >
         {/* DESIGN CANVAS */}
 
         <div
-          className="absolute"
-          style={{
-            left: `calc(
+          className="absolute [transform-origin:top_left] [isolation:isolate]"
+          style={{ left: `calc(
               50% - ${scaledWidth / 2}px
-            )`,
-
-            // Kapalı kartların üst basamaklarının
-            // ekran dışında kalmasını engeller.
-            top: `calc(
-              50% -
-              ${scaledHeight / 2}px +
-              ${DECK_HEADROOM * scale}px
-            )`,
-
-            width: INNOVATION_DESIGN_WIDTH,
-            height: INNOVATION_DESIGN_HEIGHT,
-
-            transform: `scale(${scale})`,
-            transformOrigin: "top left",
-
-            isolation: "isolate",
-          }}
+            )`, top: `calc(50% - ${scaledHeight / 2}px + ${DECK_HEADROOM * scale}px)`, width: INNOVATION_DESIGN_WIDTH, height: INNOVATION_DESIGN_HEIGHT, transform: `scale(${scale})` }}
         >
-          {/* IMAGE — FRONT LAYER */}
+          {/* Pump image above the dealt cards. */}
 
-          <InnovationPartImage />
+          <InnovationPartImage src={content.images.part} />
 
-          {/* CARDS — FAN DECK AND SMOOTH ORBIT */}
-
-          <InnovationCards progress={reducedMotion ? scrollYProgress : smoothProgress} />
+          <InnovationCards content={content} progress={animationProgress} reducedMotion={reducedMotion} />
         </div>
       </div>
     </section>
   );
 }
 
-const ENGINEERING_STAGES = [
-  { id: "strategy", title: "R&D Strategy", description: "An innovative research approach focused on continuous improvement, centering on the hydraulic technologies of the future.", image: null },
-  { id: "validation", title: "Testing & Validation", description: "Verifying every developed model in advanced laboratories according to rigorous global quality guidelines.", image: null },
-  { id: "strategy-focus", title: "R&D Strategy", description: "An innovative research approach focused on continuous improvement, centering on the hydraulic technologies of the future.", image: null },
-  { id: "cfd", title: "CFD Simulations", description: "Analyzing fluid dynamics in a virtual environment to guarantee maximum operational efficiency prior to manufacturing.", image: null },
-  { id: "sustainable", title: "Sustainable Design", description: "Ecological engineering standards shaped by the principles of low energy consumption and high environmental compliance.", image: null },
-];
-
-function ProductionEngineering() {
+function ProductionEngineering({ gallery, stages }: { gallery: ProductionContent["engineering_gallery"]; stages: ProductionContent["engineering_stages"] }) {
+  const steps = stages.cards.map(card => ({ ...card, image: null }));
+  const first = steps[2];
+  const carousel = first ? [...steps.slice(3), ...steps.slice(0, 3)] : steps;
   return (
-    <section aria-labelledby="production-engineering-title" className={`${styles.engineering} im-pump-page py-16 md:py-24 xl:py-32 [--standard-unit:clamp(1px,0.069444vw,1.33333px)]`}>
+    <section aria-labelledby="production-engineering-title" className={"production-engineering im-pump-page py-16 md:py-24 xl:py-32 [--standard-unit:clamp(1px,0.069444vw,1.33333px)] [&_[data-production-carousel]_.lifecycle-step_.lifecycle-step-title]:[font-size:clamp(15px,_1.041667vw,_20px)]! [&_[data-production-carousel]_.lifecycle-step_.lifecycle-step-title]:[line-height:1.12]! [&_[data-production-carousel]_.lifecycle-step_.lifecycle-step-description]:[width:clamp(120px,_8.333333vw,_160px)]! [&_[data-production-carousel]_.lifecycle-step_.lifecycle-step-description]:[font-size:clamp(15px,_1.041667vw,_20px)]! [&_[data-production-carousel]_.lifecycle-step_.lifecycle-step-description]:[line-height:1.12]! [&_[data-production-carousel]_.lifecycle-step.lifecycle-step--active_.lifecycle-step-title]:[font-size:clamp(25px,_1.736111vw,_33.333px)]! [&_[data-production-carousel]_.lifecycle-step.lifecycle-step--active_.lifecycle-step-description]:[width:clamp(160px,_11.111111vw,_213.333px)]! [&_[data-production-carousel]_.lifecycle-step.lifecycle-step--active_.lifecycle-step-description]:[font-size:clamp(20px,_1.388889vw,_26.667px)]! [&_[data-production-carousel]_.lifecycle-step.lifecycle-step--active_.lifecycle-step-description]:[line-height:1.08]! [&_[data-production-carousel]_.lifecycle-viewport]:[min-height:var(--production-card-height,_0px)]! [&_[data-production-carousel]_.lifecycle-viewport]:[padding-block:24px] [&_[data-production-carousel]_.lifecycle-step.lifecycle-step--active_.lifecycle-step-content]:[box-shadow:none]! [&_[data-production-carousel]_.lifecycle-step-content]:[min-height:120px] [&_[data-production-carousel]_.lifecycle-step.lifecycle-step--active_.lifecycle-step-content]:[min-height:clamp(200px,_17.3vw,_249px)]! [&_[data-production-carousel]_.lifecycle-navigation-slot]:[height:64px]! [&_[data-production-carousel]_.lifecycle-step-description]:[margin-top:16px]!"}>
       <div className="mx-auto w-[calc(100%-40px)] max-w-[1440px] md:w-5/6">
         <h2 id="production-engineering-title" className="mx-auto max-w-[1000px] text-center text-[clamp(30px,3.5vw,64px)] leading-none tracking-[-0.05em] text-[#005eff]">
-          Where Advanced Engineering<br className="hidden md:block" /> Meets Innovation
+          {gallery.title}<br className="hidden md:block" /> {gallery.subtitle}
         </h2>
-        <div className="mt-14 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-4 md:mt-20 md:gap-4 xl:mt-28" aria-label="Engineering gallery">
-          {ENGINEERING_STAGES.filter((stage) => stage.id !== "strategy-focus").map((stage) => (
-            <div key={stage.id} className="relative aspect-[0.98] w-[72%] shrink-0 snap-center overflow-hidden rounded-[28px] md:w-[calc((100%-48px)/4)]">
-              <Image src="/production/engineering-lab.jpg" alt={`${stage.title} — SEMPA engineering laboratory`} fill sizes="(min-width: 768px) 22vw, 72vw" className="object-cover" />
+        <div className="mt-10 grid grid-cols-1 gap-3 pb-4 md:mt-16 md:grid-cols-2 md:gap-4 xl:mt-28 xl:grid-cols-4" aria-label="Engineering gallery">
+          {Object.entries(gallery.images).map(([id, src]) => (
+            <div key={id} className="relative aspect-[5/4] min-w-0 overflow-hidden rounded-[26px] md:rounded-[28px] xl:aspect-[0.98]">
+              <Image src={src} alt={gallery.title} fill sizes="(min-width: 1280px) 22vw, (min-width: 768px) 42vw, 94vw" className="object-cover" />
             </div>
           ))}
         </div>
-        <div className="mt-16 md:mt-24 xl:mt-32 [&_.lifecycle-carousel]:m-0! [&_.lifecycle-image-slot]:hidden! [&_.lifecycle-step-content]:mt-0! [&_.lifecycle-pagination]:hidden!">
-          <EngineeringLifecycleCarousel steps={ENGINEERING_STAGES} production />
+        <div className="mx-auto mt-12 w-full md:mt-20 md:w-[95%] xl:mt-32 xl:w-[86%] [&_.lifecycle-carousel]:m-0! [&_.lifecycle-image-slot]:hidden! [&_.lifecycle-step-content]:mt-0! [&_.lifecycle-pagination]:hidden!">
+          <EngineeringLifecycleCarousel steps={carousel} production />
         </div>
       </div>
     </section>
   );
 }
 
-function OtherProductionSections({ onSelect }: { onSelect: (index: number) => void }) {
-  const [active, setActive] = useState(3);
+function OtherProductionSections({ content, onSelect }: { content: ProductionContent["other_sections"]; onSelect: (index: number) => void }) {
+  const compact = useHomeCompact();
+  const [chosen, setActive] = useState<number | null>(null);
+  const active = chosen ?? (compact ? 0 : Math.min(3, content.cards.length - 1));
   const [dragging, setDragging] = useState(false);
   const gesture = useRef<{ x: number; y: number; left: number; moved: boolean } | null>(null);
   const suppressClick = useRef(false);
+  const railRef = useRef<HTMLDivElement>(null);
+  const pendingAlignment = useRef<number | null>(null);
+
+  useEffect(() => {
+    const rail = railRef.current;
+    if (!rail) return;
+    const cards = Array.from(rail.querySelectorAll<HTMLElement>("[data-department-card]"));
+    const first = cards[0];
+    const last = cards.at(-1);
+    if (!first || !last) return;
+
+    const alignRailEnd = () => {
+      const tail = parseFloat(rail.style.getPropertyValue("--department-tail")) || 0;
+      const padding = parseFloat(getComputedStyle(rail).paddingRight) - tail;
+      const end = last.offsetLeft - first.offsetLeft + last.offsetWidth + padding - rail.clientWidth;
+      const nextStart = cards.find(card => card.offsetLeft - first.offsetLeft >= end - 1);
+      const snapEnd = compact ? last : nextStart;
+      const extra = snapEnd && (compact || end > 0)
+        ? Math.max(0, Math.ceil(snapEnd.offsetLeft - first.offsetLeft - end))
+        : 0;
+      const value = `${extra}px`;
+      if (rail.style.getPropertyValue("--department-tail") !== value) rail.style.setProperty("--department-tail", value);
+    };
+    const observer = new ResizeObserver(alignRailEnd);
+    observer.observe(rail);
+    cards.forEach(card => observer.observe(card));
+    alignRailEnd();
+    return () => observer.disconnect();
+  }, [compact, content.cards.length]);
+
+  const alignCard = (index: number) => {
+    const rail = railRef.current;
+    if (!rail) return;
+    const cards = rail.querySelectorAll<HTMLElement>("[data-department-card]");
+    const card = cards[index];
+    if (!card) return;
+    rail.scrollTo({
+      left: card.offsetLeft - cards[0].offsetLeft,
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+    });
+  };
+
+  useLayoutEffect(() => {
+    if (pendingAlignment.current !== active) return;
+    pendingAlignment.current = null;
+    alignCard(active);
+  }, [active]);
+
   const endDrag = () => {
+    const wasDragging = gesture.current?.moved;
+    const rail = railRef.current;
     gesture.current = null;
     setDragging(false);
+    if (!wasDragging || !rail) return;
+
+    const cards = Array.from(rail.querySelectorAll<HTMLElement>("[data-department-card]"));
+    const origin = cards[0]?.offsetLeft ?? 0;
+    const limit = rail.scrollWidth - rail.clientWidth;
+    const current = rail.scrollLeft;
+    const target = cards.reduce((nearest, card) => {
+      const start = card.offsetLeft - origin;
+      return start <= limit + 1 && Math.abs(start - current) < Math.abs(nearest - current) ? start : nearest;
+    }, 0);
+    rail.scrollTo({ left: target, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
   };
-  const sections = Array.from({ length: 8 }, (_, id) => ({ id, title: "Mold Park", image: "/production/mold-park.jpg", index: 1 }));
+  const sections = content.cards;
+  if (!sections.length) return null;
   return (
     <section aria-labelledby="production-other-title" className="relative overflow-hidden py-16 md:py-24 xl:py-32">
-      <h2 id="production-other-title" className="text-center text-[clamp(32px,3.5vw,64px)] leading-none tracking-[-0.05em] text-[#0d5792]">Other Sections</h2>
+      <h2 id="production-other-title" className="text-center text-[clamp(32px,3.5vw,64px)] leading-none tracking-[-0.05em] text-[#0d5792]">{content.title}</h2>
       <div className="relative mt-8 md:mt-14">
       <div
+        ref={railRef}
         data-production-departments
         data-dragging={dragging}
-        className="ml-5 flex w-[calc(100%-20px)] cursor-grab items-start gap-3 overflow-x-auto overscroll-x-contain pt-6 pb-20 pr-5 select-none md:ml-[8.333333%] md:w-[91.666667%] md:gap-4 md:pr-0 data-[dragging=true]:cursor-grabbing [&_*]:[cursor:inherit]! [&_*]:select-none [&_img]:[-webkit-user-drag:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="relative ml-5 flex w-[calc(100%-20px)] cursor-grab snap-x snap-mandatory items-start gap-3 overflow-x-auto overscroll-x-contain pt-3 pr-[calc(1.25rem+var(--department-tail,0px))] pb-10 select-none md:ml-[8.333333%] md:w-[91.666667%] md:gap-4 md:pt-6 md:pr-[var(--department-tail,0px)] md:pb-20 data-[dragging=true]:cursor-grabbing data-[dragging=true]:snap-none [&_*]:select-none [&_img]:[-webkit-user-drag:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         aria-label="Production departments"
         onDragStartCapture={(event) => event.preventDefault()}
         onPointerDownCapture={(event) => {
@@ -1663,21 +1369,47 @@ function OtherProductionSections({ onSelect }: { onSelect: (index: number) => vo
         }}
       >
         {sections.map((section, index) => (
-          <motion.button key={section.id} type="button" onMouseEnter={() => { if (!gesture.current) setActive(index); }} onFocus={() => { if (!gesture.current) setActive(index); }} onClick={() => { setActive(index); onSelect(section.index); }} aria-label={`Explore ${section.title}`} aria-expanded={active === index}
-            layout animate={{ y: active === index ? 24 : 0 }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className={`relative shrink-0 [cursor:inherit]! overflow-hidden rounded-[28px] text-left shadow-[0_18px_44px_#005eff14,0_2px_16px_#005eff06] outline-offset-4 focus-visible:outline-[#005eff] ${active === index ? "w-[250px] bg-[#125b91] text-white md:w-[clamp(250px,21vw,420px)]" : "w-[125px] bg-[#f7f7f7] text-[#27272a] md:w-[clamp(125px,10vw,200px)]"}`}>
-            <div className={`relative w-full ${active === index ? "h-[350px] md:h-[clamp(350px,27vw,520px)]" : "h-[310px] md:h-[clamp(310px,24vw,460px)]"}`}>
-              <Image src={section.image} alt={section.title} fill sizes="300px" draggable={false} className={`pointer-events-none object-cover transition-[filter] duration-500 ${active === index ? "" : "grayscale"}`} />
+          <motion.article key={section.id} data-department-card
+            onMouseEnter={() => { if (!compact && !gesture.current) setActive(index); }}
+            layout={!compact} animate={{ y: active === index ? 24 : 0 }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            className={`relative shrink-0 overflow-hidden rounded-[28px] snap-start snap-always text-left shadow-[0_18px_44px_#005eff14,0_2px_16px_#005eff06] outline-offset-4 focus-visible:outline-[#005eff] ${active === index ? "w-[78vw] bg-[#125b91] text-white md:w-[clamp(250px,21vw,420px)]" : "w-[125px] bg-[#f7f7f7] text-[#27272a] md:w-[clamp(125px,10vw,200px)]"}`}>
+            <button
+              type="button"
+              aria-label={section.title}
+              aria-expanded={active === index}
+              onFocus={() => { if (!compact && !gesture.current) setActive(index); }}
+              onClick={() => {
+                if (compact) {
+                  if (active === index) alignCard(index);
+                  else pendingAlignment.current = index;
+                } else {
+                  onSelect(SECTIONS.findIndex(zone => zone.id === section.target));
+                }
+                setActive(index);
+              }}
+              className="absolute inset-0 z-10 cursor-inherit rounded-[inherit] focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#005eff]"
+            />
+            <div className={`relative w-full ${active === index ? "h-[clamp(250px,77vw,400px)] md:h-[clamp(350px,27vw,520px)]" : "h-[310px] md:h-[clamp(310px,24vw,460px)]"}`}>
+              <Image src={content.images[section.id as keyof typeof content.images]} alt={section.title} fill sizes="300px" draggable={false} className={`pointer-events-none object-cover transition-[filter] duration-500 ${active === index ? "" : "grayscale"}`} />
             </div>
             <div className="flex min-h-28 flex-col justify-end gap-4 p-5 md:p-6">
-              {active === index && <span className="grid size-8 place-items-center rounded-full bg-[#005eff] shadow-[0_0_18px_#83bfff]"><FiArrowUpRight aria-hidden="true" /></span>}
+              {active === index && (
+                <button
+                  type="button"
+                  aria-label={`Explore ${section.title}`}
+                  onClick={() => onSelect(SECTIONS.findIndex(zone => zone.id === section.target))}
+                  className="relative z-20 grid size-8 cursor-pointer place-items-center rounded-full bg-[#005eff] shadow-[0_0_18px_#83bfff] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                >
+                  <FiArrowUpRight aria-hidden="true" />
+                </button>
+              )}
               <span className={`leading-none tracking-[-0.03em] ${active === index ? "text-2xl md:text-3xl" : "text-base md:text-xl"}`}>{section.title}</span>
             </div>
-          </motion.button>
+          </motion.article>
         ))}
       </div>
       <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 hidden w-[24%] md:block">
-        {[2, 6, 12, 22].map((blur, index) => <span key={blur} className="absolute inset-y-0 right-0" style={{ width: `${100 - index * 22}%`, backdropFilter: `blur(${blur}px)`, WebkitBackdropFilter: `blur(${blur}px)`, maskImage: "linear-gradient(to right, transparent, black)", WebkitMaskImage: "linear-gradient(to right, transparent, black)" }} />)}
+        {[2, 6, 12, 22].map((blur, index) => <span key={blur} className="absolute inset-y-0 right-0 [mask-composite:intersect] [mask-image:linear-gradient(to_right,transparent,#000),linear-gradient(to_bottom,transparent,#000_60px,#000_calc(100%_-_56px),transparent)]" style={{ width: `${100 - index * 22}%`, backdropFilter: `blur(${blur}px)`, WebkitBackdropFilter: `blur(${blur}px)` }} />)}
       </div>
       </div>
     </section>
@@ -1688,25 +1420,41 @@ function OtherProductionSections({ onSelect }: { onSelect: (index: number) => vo
 // PRODUCTION PAGE
 // =====================================================
 
-export default function ProductionPage() {
+const PRODUCTION_RELATED_COPY = {
+  "en": {
+    "title": "Related Other Products",
+    "description": "Discover the most efficient pumping solution in seconds. Simply enter your technical parameters such as flow rate, pressure, and fluid type, and let our advanced configurator select the ideal Sempa pump for your specific industry needs."
+  },
+  "tr": {
+    "title": "İlgili Diğer Ürünler",
+    "description": "Debi, basınç ve akışkan türü gibi teknik bilgileri girerek ihtiyacınıza uygun Sempa pompasını bulun."
+  },
+  "es": {
+    "title": "Otros productos relacionados",
+    "description": "Introduce el caudal, la presión y el tipo de fluido para encontrar la bomba Sempa que mejor se adapte a tu aplicación."
+  },
+  "ru": {
+    "title": "Другие связанные продукты",
+    "description": "Укажите расход, давление и тип жидкости, чтобы подобрать насос Sempa для вашей задачи."
+  }
+};
+
+export default function ProductionPage({ content, locale }: { content: ProductionContent; locale: Locale }) {
   const [activeSection, setActiveSection] = useState(INITIAL_SECTION);
 
   const [hoveredSection, setHoveredSection] = useState<number | null>(null);
 
   return (
-    <main
-      className="relative w-full max-w-full"
-      style={{
-        overflowX: "clip",
-
-        background:
-          "radial-gradient(ellipse 95% 22% at 92% 17%, #c0dfff 0%, transparent 76%), radial-gradient(ellipse 95% 24% at 8% 49%, #bddfff 0%, transparent 78%), linear-gradient(180deg, #ffffff 0%, #e9f5ff 20%, #d2e8ff 43%, #eaf5ff 64%, #ffffff 83%, #ffffff 100%)",
-      }}
+    <main data-content-page="production"
+      className="relative w-full max-w-full [overflow-x:clip] [background:radial-gradient(ellipse_95%_22%_at_92%_17%,_#c0dfff_0%,_transparent_76%),_radial-gradient(ellipse_95%_24%_at_8%_49%,_#bddfff_0%,_transparent_78%),_linear-gradient(180deg,_#ffffff_0%,_#e9f5ff_20%,_#d2e8ff_43%,_#eaf5ff_64%,_#ffffff_83%,_#ffffff_100%)] max-xl:[background:linear-gradient(110deg,_#e6f3ff_0%,_#d1e8ff_54%,_#f9fcff_100%)]"
+      
     >
       <div id="production-factory" className="scroll-mt-24" />
       {/* FIRST COMPONENT — FACTORY */}
 
       <ProductionHero
+        content={content.hero}
+        pin={content.hero.images.pin}
         activeSection={activeSection}
         hoveredSection={hoveredSection}
         onSelect={setActiveSection}
@@ -1717,17 +1465,16 @@ export default function ProductionPage() {
 
       <div
         aria-hidden="true"
-        style={{
-          height: "min(1.25vw, 24px)",
-        }}
+        className="[height:min(1.25vw,_24px)]" 
       />
 
       {/* SECOND COMPONENT — STICKY CARDS */}
 
-      <InnovationSection />
-      <ProductionEngineering />
-      <HomeVideo heading="Episode Video" showNewsletter={false} sectionId="production-video" blendBackground />
-      <OtherProductionSections onSelect={(index) => {
+      <InnovationSection content={content.innovation} />
+      <MobileInnovation content={content.innovation} />
+      <ProductionEngineering gallery={content.engineering_gallery} stages={content.engineering_stages} />
+      <HomeVideo productionCopy={content.episode_video} showNewsletter={false} sectionId="production-video" blendBackground productionLayout />
+      <OtherProductionSections content={content.other_sections} onSelect={(index) => {
         setActiveSection(index);
         document.getElementById("production-factory")?.scrollIntoView({ behavior: "smooth" });
       }} />
@@ -1735,17 +1482,13 @@ export default function ProductionPage() {
         <div
           aria-hidden="true"
           data-production-related-gradient
-          className="pointer-events-none absolute inset-x-0 -top-32 bottom-0 -z-10"
-          style={{
-            background: "linear-gradient(135deg, #ffffff00 0%, #eaf4ff40 24%, #dcecff99 58%, #d6e9ffb3 76%, #ffffff 100%)",
-            maskImage: "linear-gradient(to bottom, transparent 0%, #000 25%, #000 68%, transparent 100%)",
-            WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, #000 25%, #000 68%, transparent 100%)",
-          }}
+          className="pointer-events-none absolute inset-x-0 -top-32 bottom-0 -z-10 [background:linear-gradient(135deg,_#ffffff00_0%,_#eaf4ff40_24%,_#dcecff99_58%,_#d6e9ffb3_76%,_#ffffff_100%)] [mask-image:linear-gradient(to_bottom,_transparent_0%,_#000_25%,_#000_68%,_transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,_transparent_0%,_#000_25%,_#000_68%,_transparent_100%)]"
+          
         />
-        <RelatedProducts title="Related Other Products" />
+        <RelatedProducts {...PRODUCTION_RELATED_COPY[locale]} />
       </div>
       <div className="pb-20 md:pb-28">
-        <NewsletterSubscription />
+        <NewsletterSubscription className="max-md:[&_button[type=submit]]:w-fit max-md:[&_button[type=submit]]:justify-self-center max-md:[&_button[type=submit]]:px-7" />
       </div>
     </main>
   );

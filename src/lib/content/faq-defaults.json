@@ -1,0 +1,222 @@
+{
+  "en": {
+    "hero": {
+      "heading": {
+        "title": "Frequently Asked Questions"
+      }
+    },
+    "categories": {
+      "heading": {
+        "title": "Table of Contents"
+      },
+      "categories": [
+        {
+          "id": "category-1",
+          "title": "Digital Tools & Software Usage"
+        },
+        {
+          "id": "category-2",
+          "title": "Technical Terms & Basic Parameters"
+        },
+        {
+          "id": "category-3",
+          "title": "Pump Types, Components & Control Panels"
+        },
+        {
+          "id": "category-4",
+          "title": "Corrosion-Resistant Pump Materials and Applications"
+        },
+        {
+          "id": "category-5",
+          "title": "Installation, Maintenance & Warranty Policies"
+        },
+        {
+          "id": "category-6",
+          "title": "Installation, Maintenance & Warranty Policies"
+        }
+      ]
+    },
+    "questions": {
+      "emptyText": "No questions have been added to this category yet.",
+      "questions": [
+        {
+          "id": "pump-selection",
+          "title": "How Should I Use the Pump Selection Assistant?",
+          "categoryId": "category-1",
+          "answers": [
+            "You can log in using a username and password.",
+            "After logging in, you can proceed to the next step by entering the details of the pump you request, such as the type of fluid, flow rate, discharge head, static head, and rpm.",
+            "After entering the necessary information, click the \"select pump\" button and pump series are listed based on efficiency, either individually or in multiples.",
+            "By accessing the data sheet of the requested pump, you can manually select the pump material, motor, mechanical seal, flange pressure classes, and their locations. If you want the standard material combination and information, there's no need to select manually.",
+            "After completing the steps, you can obtain a printout of the data sheet by clicking the \"print\" button."
+          ]
+        }
+      ]
+    }
+  },
+  "tr": {
+    "hero": {
+      "heading": {
+        "title": "Sıkça Sorulan Sorular"
+      }
+    },
+    "categories": {
+      "heading": {
+        "title": "İçindekiler"
+      },
+      "categories": [
+        {
+          "id": "category-1",
+          "title": "Dijital Araçlar ve Yazılım Kullanımı"
+        },
+        {
+          "id": "category-2",
+          "title": "Teknik Terimler ve Temel Parametreler"
+        },
+        {
+          "id": "category-3",
+          "title": "Pompa Türleri, Bileşenleri ve Kontrol Panoları"
+        },
+        {
+          "id": "category-4",
+          "title": "Korozyona Dayanıklı Pompa Malzemeleri ve Uygulamaları"
+        },
+        {
+          "id": "category-5",
+          "title": "Kurulum, Bakım ve Garanti Politikaları"
+        },
+        {
+          "id": "category-6",
+          "title": "Kurulum, Bakım ve Garanti Politikaları"
+        }
+      ]
+    },
+    "questions": {
+      "emptyText": "Bu kategoriye henüz soru eklenmedi.",
+      "questions": [
+        {
+          "id": "pump-selection",
+          "title": "Pompa Seçim Asistanını Nasıl Kullanmalıyım?",
+          "categoryId": "category-1",
+          "answers": [
+            "Kullanıcı adı ve şifreyle giriş yapabilirsiniz.",
+            "Giriş yaptıktan sonra talep ettiğiniz pompanın akışkan türü, debi, basma yüksekliği, statik yükseklik ve devir sayısı gibi bilgilerini girerek bir sonraki adıma geçebilirsiniz.",
+            "Gerekli bilgileri girdikten sonra \"pompa seç\" butonuna tıklayın. Pompa serileri verimliliğe göre tekli veya çoklu olarak listelenir.",
+            "Talep edilen pompanın veri sayfasına girerek pompa malzemesini, motoru, mekanik salmastrayı, flanş basınç sınıflarını ve konumlarını elle seçebilirsiniz. Standart malzeme kombinasyonu ve bilgilerini istiyorsanız elle seçim yapmanız gerekmez.",
+            "Adımları tamamladıktan sonra \"yazdır\" butonuna tıklayarak veri sayfasının çıktısını alabilirsiniz."
+          ]
+        }
+      ]
+    }
+  },
+  "es": {
+    "hero": {
+      "heading": {
+        "title": "Preguntas Frecuentes"
+      }
+    },
+    "categories": {
+      "heading": {
+        "title": "Índice"
+      },
+      "categories": [
+        {
+          "id": "category-1",
+          "title": "Herramientas Digitales y Uso del Software"
+        },
+        {
+          "id": "category-2",
+          "title": "Términos Técnicos y Parámetros Básicos"
+        },
+        {
+          "id": "category-3",
+          "title": "Tipos de Bombas, Componentes y Paneles de Control"
+        },
+        {
+          "id": "category-4",
+          "title": "Materiales de Bombas Resistentes a la Corrosión y Aplicaciones"
+        },
+        {
+          "id": "category-5",
+          "title": "Políticas de Instalación, Mantenimiento y Garantía"
+        },
+        {
+          "id": "category-6",
+          "title": "Políticas de Instalación, Mantenimiento y Garantía"
+        }
+      ]
+    },
+    "questions": {
+      "emptyText": "Todavía no se han añadido preguntas a esta categoría.",
+      "questions": [
+        {
+          "id": "pump-selection",
+          "title": "¿Cómo Debo Utilizar el Asistente de Selección de Bombas?",
+          "categoryId": "category-1",
+          "answers": [
+            "Puede iniciar sesión con un nombre de usuario y una contraseña.",
+            "Después de iniciar sesión, introduzca los detalles de la bomba solicitada, como el tipo de fluido, caudal, altura de impulsión, altura estática y rpm, para continuar al siguiente paso.",
+            "Tras introducir la información necesaria, haga clic en \"seleccionar bomba\". Las series se muestran según su eficiencia, de forma individual o múltiple.",
+            "En la ficha técnica de la bomba solicitada puede seleccionar manualmente el material, motor, cierre mecánico, clases de presión de las bridas y sus posiciones. Si desea la combinación de materiales e información estándar, no es necesario seleccionarlos manualmente.",
+            "Una vez completados los pasos, haga clic en \"imprimir\" para obtener una copia de la ficha técnica."
+          ]
+        }
+      ]
+    }
+  },
+  "ru": {
+    "hero": {
+      "heading": {
+        "title": "Часто Задаваемые Вопросы"
+      }
+    },
+    "categories": {
+      "heading": {
+        "title": "Содержание"
+      },
+      "categories": [
+        {
+          "id": "category-1",
+          "title": "Цифровые Инструменты и Использование ПО"
+        },
+        {
+          "id": "category-2",
+          "title": "Технические Термины и Основные Параметры"
+        },
+        {
+          "id": "category-3",
+          "title": "Типы Насосов, Компоненты и Панели Управления"
+        },
+        {
+          "id": "category-4",
+          "title": "Коррозионностойкие Материалы Насосов и Их Применение"
+        },
+        {
+          "id": "category-5",
+          "title": "Правила Монтажа, Обслуживания и Гарантии"
+        },
+        {
+          "id": "category-6",
+          "title": "Правила Монтажа, Обслуживания и Гарантии"
+        }
+      ]
+    },
+    "questions": {
+      "emptyText": "В эту категорию пока не добавлены вопросы.",
+      "questions": [
+        {
+          "id": "pump-selection",
+          "title": "Как Пользоваться Помощником по Подбору Насосов?",
+          "categoryId": "category-1",
+          "answers": [
+            "Вы можете войти с помощью имени пользователя и пароля.",
+            "После входа укажите параметры требуемого насоса: тип жидкости, расход, напор, статическую высоту и частоту вращения, чтобы перейти к следующему шагу.",
+            "После ввода необходимых данных нажмите \"выбрать насос\". Серии насосов будут перечислены по эффективности, по отдельности или группами.",
+            "Открыв технический паспорт требуемого насоса, вы можете вручную выбрать материал насоса, двигатель, механическое уплотнение, классы давления фланцев и их расположение. Для стандартного сочетания материалов и параметров ручной выбор не требуется.",
+            "После завершения всех шагов нажмите \"печать\", чтобы распечатать технический паспорт."
+          ]
+        }
+      ]
+    }
+  }
+}

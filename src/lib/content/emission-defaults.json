@@ -1,0 +1,166 @@
+{
+  "en": {
+    "hero": {
+      "heading": {
+        "label": "E-Mission",
+        "homeText": "Home",
+        "title": "What is e-mission?",
+        "description": "Discover our commitment to a sustainable future by reducing carbon footprints through innovative electric solutions."
+      },
+      "images": {
+        "background": "/e-mission/e-mission%20hero.webp"
+      }
+    },
+    "cards": {
+      "cards": [
+        {
+          "id": "emission-performance",
+          "title": "Performance & Savings Together!",
+          "subtitle": "Uncompromising",
+          "description": "Our products with the E-mission identity have a provable high performance feature while simultaneously providing savings. The E-mission series we have developed for you and tomorrow can combat in any climate and conditions. E-mission eliminates user concerns about energy, time, and performance, and it can be preferred in all types of pumps we offer. Regardless of your country's climate conditions, work, life, or comfort area requirements, you can put an end to your worries with a pump featuring the E-mission feature. High energy bills, unbalanced consumption, uncontrolled operation, disruptions that waste your time, fears of unknown maintenance costs, and the irresponsibility towards nature caused by all of these are eradicated with E-mission. Now, owning a pump with the E-mission feature not only advances you in production but also preserves your living space comfort and contributes to your economy. Sempa's \"Uncompromising\" mission in efficiency will make your choice your gain. We want to introduce you to E-mission, our developers are ready to answer you. Contact us now."
+        },
+        {
+          "id": "emission-environment",
+          "title": "While We Produce, You Use!",
+          "subtitle": "Environment & Human",
+          "description": "Now is the time to use the E-mission series pump. Pumps with the E-mission feature operate without harming the environment and while preserving the common right of all living beings, providing savings without compromising on high performance. Thanks to the E-mission feature, the pump's high energy consumption, uncontrolled fluid movement, noise, and negative environmental impacts have been minimized. Sempa's data center is a 50-year global resource. This data center closely examines events that continuously affect climate, life, and transformation occurring in different parts of the world. This determines the adaptation of production to humans, nature, and future generations. We are aware of the significance of nature for the future and, along with our production responsibilities, we use our 50-year data resources to fight to preserve this awareness. Our preferences determine the rating for the supply of production. So, are we making the right choices? The most crucial aspect of pump selection is questioning its eco-friendly structure. Guiding choices with the awareness that it is a tool that touches nature and the future of all living beings, increasing awareness of consumer responsibilities, and contributing is our responsibility that comes before production."
+        },
+        {
+          "id": "emission-technology",
+          "title": "Next Generation Pump Technology!",
+          "subtitle": "What is e-mission?",
+          "description": "Sustainability is crucial for generations, the environment, and ourselves. E-mission's mission revolves around precisely this. Developed by our SempaX Technology Development Center, E-mission makes future pump technologies sustainable. The 'e' form represents the entirety of our production policy and product development approach, symbolizing the \"eco-friendly\" attribute. This form, embracing conservation and environmental responsibility, has transformed into a mission. The 'mission' form is integrated with environmentalism, evolving, enhancing, examining all assumptions and approaches, acting meticulously to adopt an ever-changing perspective as a responsibility, and transforming data into products by observing the world. The mission form, to fulfill its responsibility for our future, determines the direction of production and the quality of supply in all regions. Now, E-mission guides the choices of pump users. Our products with the E-mission identity have a provable high performance feature while simultaneously providing savings. The E-mission series we have developed for you and tomorrow can combat in any climate and conditions. E-mission eliminates user concerns about energy, time, and performance, and it can be preferred in all types of pumps we offer. Regardless of your country's climate conditions, work, life, or comfort area requirements, you can put an end to your worries with a pump featuring the E-mission feature. High energy bills, unbalanced consumption, uncontrolled operation, disruptions that waste your time, fears of unknown maintenance costs, and the irresponsibility towards nature caused by all of these are eradicated with E-mission. Now, owning a pump with the E-mission feature not only advances you in production but also preserves your living space comfort and contributes to your economy. Sempa's \"Uncompromising\" mission in efficiency will make your choice your gain. We want to introduce you to E-mission, our developers are ready to answer you. Contact us now."
+        }
+      ]
+    },
+    "performance": {
+      "heading": {
+        "title": "uncompromising performance!",
+        "description": "Engineered to deliver maximum power and flawless operation even in the most demanding industrial environments."
+      }
+    }
+  },
+  "tr": {
+    "hero": {
+      "heading": {
+        "label": "E-Mission",
+        "homeText": "Ana Sayfa",
+        "title": "E-mission nedir?",
+        "description": "Yenilikçi elektrikli çözümlerle karbon ayak izini azaltarak sürdürülebilir bir geleceğe olan bağlılığımızı keşfedin."
+      },
+      "images": {
+        "background": "/e-mission/e-mission%20hero.webp"
+      }
+    },
+    "cards": {
+      "cards": [
+        {
+          "id": "emission-performance",
+          "title": "Performans ve Tasarruf Bir Arada!",
+          "subtitle": "Tavizsiz",
+          "description": "E-mission kimliğine sahip ürünlerimiz, tasarruf sağlarken kanıtlanabilir yüksek performans sunar. Sizin ve yarının ihtiyaçları için geliştirdiğimiz E-mission serisi her iklim ve koşulla mücadele edebilir. E-mission; enerji, zaman ve performans konusundaki kaygıları ortadan kaldırır ve sunduğumuz tüm pompa türlerinde tercih edilebilir. Ülkenizin iklimi, işiniz, yaşamınız veya konfor alanınızın gereksinimleri ne olursa olsun, E-mission özellikli bir pompayla endişelerinize son verebilirsiniz. Yüksek enerji faturaları, dengesiz tüketim, kontrolsüz çalışma, zaman kaybettiren kesintiler, bilinmeyen bakım maliyetleri ve bunların doğaya karşı yarattığı sorumsuzluk E-mission ile geride kalır. E-mission özellikli bir pompa üretimde ilerlemenizi sağlarken yaşam alanınızın konforunu korur ve ekonominize katkıda bulunur. Sempa'nın verimlilikteki tavizsiz misyonu, seçiminizi kazanca dönüştürür. Sizi E-mission ile tanıştırmak istiyoruz; geliştirme ekibimiz sorularınızı yanıtlamaya hazır. Hemen bizimle iletişime geçin."
+        },
+        {
+          "id": "emission-environment",
+          "title": "Biz Üretirken Siz Kullanın!",
+          "subtitle": "Çevre ve İnsan",
+          "description": "E-mission serisi pompa kullanmanın şimdi tam zamanı. E-mission özellikli pompalar, çevreye zarar vermeden ve tüm canlıların ortak hakkını koruyarak yüksek performanstan ödün vermeden tasarruf sağlar. Bu özellik sayesinde yüksek enerji tüketimi, kontrolsüz akışkan hareketi, gürültü ve çevresel etkiler en aza indirilmiştir. Sempa'nın veri merkezi, 50 yıllık küresel bir kaynaktır. Dünyanın farklı bölgelerinde iklimi, yaşamı ve dönüşümü sürekli etkileyen olayları yakından inceler. Böylece üretimin insana, doğaya ve gelecek nesillere uyumu belirlenir. Doğanın gelecek için öneminin bilincindeyiz; üretim sorumluluklarımızın yanında bu bilinci korumak için 50 yıllık veri kaynaklarımızdan yararlanırız. Tercihlerimiz üretim arzının niteliğini belirler. Peki doğru seçimleri yapıyor muyuz? Pompa seçimindeki en önemli konu, çevre dostu yapısını sorgulamaktır. Doğaya ve tüm canlıların geleceğine dokunan bir araç olduğu bilinciyle seçimlere yön vermek, tüketici sorumluluğu farkındalığını artırmak ve katkıda bulunmak, üretimden önce gelen sorumluluğumuzdur."
+        },
+        {
+          "id": "emission-technology",
+          "title": "Yeni Nesil Pompa Teknolojisi!",
+          "subtitle": "E-mission nedir?",
+          "description": "Sürdürülebilirlik; nesiller, çevre ve kendimiz için hayati önem taşır. E-mission'ın misyonu tam da bunun etrafında şekillenir. SempaX Teknoloji Geliştirme Merkezimiz tarafından geliştirilen E-mission, geleceğin pompa teknolojilerini sürdürülebilir kılar. 'e' biçimi, tüm üretim politikamızı ve ürün geliştirme yaklaşımımızı temsil eder; çevre dostu niteliğini simgeler. Korumayı ve çevresel sorumluluğu benimseyen bu biçim bir misyona dönüşmüştür. 'mission' biçimi çevrecilikle bütünleşir; gelişir, iyileştirir, tüm varsayım ve yaklaşımları inceler, değişen bakış açısını bir sorumluluk olarak benimsemek için titizlikle hareket eder ve dünyayı gözlemleyerek veriyi ürüne dönüştürür. Geleceğimize karşı sorumluluğunu yerine getirmek üzere tüm bölgelerde üretimin yönünü ve arzın kalitesini belirler. Artık E-mission, pompa kullanıcılarının seçimlerine rehberlik ediyor.\n\nE-mission kimliğine sahip ürünlerimiz, tasarruf sağlarken kanıtlanabilir yüksek performans sunar. Sizin ve yarının ihtiyaçları için geliştirdiğimiz E-mission serisi her iklim ve koşulla mücadele edebilir. E-mission; enerji, zaman ve performans konusundaki kaygıları ortadan kaldırır ve sunduğumuz tüm pompa türlerinde tercih edilebilir. Ülkenizin iklimi, işiniz, yaşamınız veya konfor alanınızın gereksinimleri ne olursa olsun, E-mission özellikli bir pompayla endişelerinize son verebilirsiniz. Yüksek enerji faturaları, dengesiz tüketim, kontrolsüz çalışma, zaman kaybettiren kesintiler, bilinmeyen bakım maliyetleri ve bunların doğaya karşı yarattığı sorumsuzluk E-mission ile geride kalır. E-mission özellikli bir pompa üretimde ilerlemenizi sağlarken yaşam alanınızın konforunu korur ve ekonominize katkıda bulunur. Sempa'nın verimlilikteki tavizsiz misyonu, seçiminizi kazanca dönüştürür. Sizi E-mission ile tanıştırmak istiyoruz; geliştirme ekibimiz sorularınızı yanıtlamaya hazır. Hemen bizimle iletişime geçin."
+        }
+      ]
+    },
+    "performance": {
+      "heading": {
+        "title": "tavizsiz performans!",
+        "description": "En zorlu endüstriyel ortamlarda bile maksimum güç ve kusursuz çalışma sunmak için tasarlandı."
+      }
+    }
+  },
+  "es": {
+    "hero": {
+      "heading": {
+        "label": "E-Mission",
+        "homeText": "Inicio",
+        "title": "¿Qué es e-mission?",
+        "description": "Descubra nuestro compromiso con un futuro sostenible reduciendo la huella de carbono mediante soluciones eléctricas innovadoras."
+      },
+      "images": {
+        "background": "/e-mission/e-mission%20hero.webp"
+      }
+    },
+    "cards": {
+      "cards": [
+        {
+          "id": "emission-performance",
+          "title": "¡Rendimiento y Ahorro Juntos!",
+          "subtitle": "Sin concesiones",
+          "description": "Nuestros productos con identidad E-mission ofrecen un alto rendimiento demostrable y ahorro al mismo tiempo. La serie E-mission, desarrollada para usted y para el mañana, responde a cualquier clima y condición. Elimina las preocupaciones sobre energía, tiempo y rendimiento y está disponible en todos nuestros tipos de bombas. Sean cuales sean el clima de su país y las necesidades de su trabajo, vida o confort, una bomba E-mission puede poner fin a sus preocupaciones. Las altas facturas energéticas, el consumo desequilibrado, el funcionamiento incontrolado, las interrupciones que hacen perder tiempo, la incertidumbre de los costes de mantenimiento y la irresponsabilidad ambiental que todo ello genera quedan atrás con E-mission. Tener una bomba E-mission impulsa su producción, preserva el confort de su entorno y contribuye a su economía. La misión de Sempa de no hacer concesiones en eficiencia convierte su elección en beneficio. Queremos presentarle E-mission; nuestros desarrolladores están preparados para responder a sus preguntas. Contáctenos ahora."
+        },
+        {
+          "id": "emission-environment",
+          "title": "¡Mientras Producimos, Usted Utiliza!",
+          "subtitle": "Medio Ambiente y Personas",
+          "description": "Ahora es el momento de utilizar una bomba de la serie E-mission. Estas bombas ahorran sin renunciar al alto rendimiento, respetan el medio ambiente y protegen el derecho común de todos los seres vivos. E-mission minimiza el alto consumo energético, el movimiento incontrolado de fluidos, el ruido y los impactos ambientales negativos. El centro de datos de Sempa es un recurso global con 50 años de experiencia. Estudia de cerca los acontecimientos que afectan continuamente al clima, la vida y la transformación en distintas regiones del mundo. Esto orienta la adaptación de la producción a las personas, la naturaleza y las generaciones futuras. Somos conscientes de la importancia de la naturaleza para el futuro y, además de nuestras responsabilidades productivas, utilizamos nuestros 50 años de datos para preservar esta conciencia. Nuestras preferencias determinan la calidad de la oferta productiva. ¿Estamos eligiendo correctamente? Lo más importante al seleccionar una bomba es cuestionar su carácter ecológico. Guiar las decisiones sabiendo que es una herramienta que afecta a la naturaleza y al futuro de todos los seres vivos, aumentar la conciencia sobre las responsabilidades del consumidor y contribuir a ella es nuestra responsabilidad anterior a la producción."
+        },
+        {
+          "id": "emission-technology",
+          "title": "¡Tecnología de Bombas de Nueva Generación!",
+          "subtitle": "¿Qué es e-mission?",
+          "description": "La sostenibilidad es crucial para las generaciones futuras, el medio ambiente y nosotros mismos. La misión de E-mission gira precisamente en torno a ello. Desarrollada por nuestro Centro de Desarrollo Tecnológico SempaX, hace sostenibles las tecnologías de bombeo del futuro. La forma 'e' representa toda nuestra política de producción y nuestro enfoque de desarrollo de productos y simboliza su carácter ecológico. Al abrazar la conservación y la responsabilidad ambiental, esta forma se ha convertido en una misión. La forma 'mission' se integra con el ecologismo: evoluciona, mejora, examina todas las hipótesis y enfoques, actúa con rigor para asumir una perspectiva en constante cambio como responsabilidad y convierte los datos en productos mediante la observación del mundo. Para cumplir su responsabilidad con nuestro futuro, determina la dirección de la producción y la calidad de la oferta en todas las regiones. Ahora E-mission guía las decisiones de los usuarios de bombas.\n\nNuestros productos con identidad E-mission ofrecen un alto rendimiento demostrable y ahorro al mismo tiempo. La serie E-mission, desarrollada para usted y para el mañana, responde a cualquier clima y condición. Elimina las preocupaciones sobre energía, tiempo y rendimiento y está disponible en todos nuestros tipos de bombas. Sean cuales sean el clima de su país y las necesidades de su trabajo, vida o confort, una bomba E-mission puede poner fin a sus preocupaciones. Las altas facturas energéticas, el consumo desequilibrado, el funcionamiento incontrolado, las interrupciones que hacen perder tiempo, la incertidumbre de los costes de mantenimiento y la irresponsabilidad ambiental que todo ello genera quedan atrás con E-mission. Tener una bomba E-mission impulsa su producción, preserva el confort de su entorno y contribuye a su economía. La misión de Sempa de no hacer concesiones en eficiencia convierte su elección en beneficio. Queremos presentarle E-mission; nuestros desarrolladores están preparados para responder a sus preguntas. Contáctenos ahora."
+        }
+      ]
+    },
+    "performance": {
+      "heading": {
+        "title": "¡rendimiento sin concesiones!",
+        "description": "Diseñado para ofrecer máxima potencia y un funcionamiento impecable incluso en los entornos industriales más exigentes."
+      }
+    }
+  },
+  "ru": {
+    "hero": {
+      "heading": {
+        "label": "E-Mission",
+        "homeText": "Главная",
+        "title": "Что такое e-mission?",
+        "description": "Узнайте о нашей приверженности устойчивому будущему: мы сокращаем углеродный след с помощью инновационных электрических решений."
+      },
+      "images": {
+        "background": "/e-mission/e-mission%20hero.webp"
+      }
+    },
+    "cards": {
+      "cards": [
+        {
+          "id": "emission-performance",
+          "title": "Производительность и Экономия Вместе!",
+          "subtitle": "Без компромиссов",
+          "description": "Продукция E-mission сочетает доказуемую высокую производительность с экономией. Серия, разработанная для вас и для будущего, справляется с любым климатом и условиями. E-mission устраняет беспокойство об энергии, времени и производительности и доступна во всех предлагаемых нами типах насосов. Какими бы ни были климат вашей страны и требования работы, жизни или комфорта, насос E-mission избавит вас от тревог. Высокие счета за электроэнергию, несбалансированное потребление, неконтролируемая работа, отнимающие время перебои, неизвестные расходы на обслуживание и связанная с ними безответственность перед природой остаются в прошлом. Насос E-mission помогает развивать производство, сохраняет комфорт вашего пространства и способствует экономии. Бескомпромиссный подход Sempa к эффективности превращает ваш выбор в выгоду. Мы хотим познакомить вас с E-mission; наши разработчики готовы ответить на ваши вопросы. Свяжитесь с нами прямо сейчас."
+        },
+        {
+          "id": "emission-environment",
+          "title": "Мы Производим — Вы Используете!",
+          "subtitle": "Окружающая Среда и Человек",
+          "description": "Сейчас самое время использовать насос серии E-mission. Такие насосы экономят без ущерба для высокой производительности, не вредят окружающей среде и сохраняют общее право всех живых существ. E-mission сводит к минимуму высокое энергопотребление, неконтролируемое движение жидкости, шум и отрицательное воздействие на природу. Центр данных Sempa — глобальный ресурс с 50-летним опытом. Он внимательно изучает события, постоянно влияющие на климат, жизнь и преобразования в разных регионах мира. Это определяет адаптацию производства к человеку, природе и будущим поколениям. Мы понимаем значение природы для будущего и наряду с производственными обязанностями используем накопленные за 50 лет данные для сохранения этого понимания. Наши предпочтения определяют качество производственного предложения. Но делаем ли мы правильный выбор? Главный вопрос при выборе насоса — насколько экологична его конструкция. Направлять выбор с пониманием того, что этот инструмент касается природы и будущего всех живых существ, повышать осведомлённость об ответственности потребителей и вносить свой вклад — наша обязанность, предшествующая производству."
+        },
+        {
+          "id": "emission-technology",
+          "title": "Насосные Технологии Нового Поколения!",
+          "subtitle": "Что такое e-mission?",
+          "description": "Устойчивость жизненно важна для поколений, окружающей среды и нас самих. Именно на этом основана миссия E-mission. Разработанная нашим Центром технологического развития SempaX, она делает насосные технологии будущего устойчивыми. Форма 'e' представляет всю нашу производственную политику и подход к разработке продукции, символизируя экологичность. Объединяя бережное отношение и экологическую ответственность, эта форма превратилась в миссию. Форма 'mission' соединяется с экологическим подходом: развивается, совершенствуется, исследует все предположения и методы, тщательно действует, принимая постоянно меняющийся взгляд как ответственность, и превращает данные в продукцию через наблюдение за миром. Выполняя свою ответственность перед будущим, она определяет направление производства и качество предложения во всех регионах. Теперь E-mission помогает пользователям насосов делать выбор.\n\nПродукция E-mission сочетает доказуемую высокую производительность с экономией. Серия, разработанная для вас и для будущего, справляется с любым климатом и условиями. E-mission устраняет беспокойство об энергии, времени и производительности и доступна во всех предлагаемых нами типах насосов. Какими бы ни были климат вашей страны и требования работы, жизни или комфорта, насос E-mission избавит вас от тревог. Высокие счета за электроэнергию, несбалансированное потребление, неконтролируемая работа, отнимающие время перебои, неизвестные расходы на обслуживание и связанная с ними безответственность перед природой остаются в прошлом. Насос E-mission помогает развивать производство, сохраняет комфорт вашего пространства и способствует экономии. Бескомпромиссный подход Sempa к эффективности превращает ваш выбор в выгоду. Мы хотим познакомить вас с E-mission; наши разработчики готовы ответить на ваши вопросы. Свяжитесь с нами прямо сейчас."
+        }
+      ]
+    },
+    "performance": {
+      "heading": {
+        "title": "бескомпромиссная производительность!",
+        "description": "Разработано для максимальной мощности и безупречной работы даже в самых сложных промышленных условиях."
+      }
+    }
+  }
+}

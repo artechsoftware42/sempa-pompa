@@ -1,13 +1,18 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
-import { usePathname } from "next/navigation";
+import { useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
+import { usePathname,useSearchParams } from "next/navigation";
 import Lenis from "lenis";
+import {useSitePathname} from "@/components/routing/RoutingProvider";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 export default function SmoothScrollProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  const canonical=useSitePathname();
+  const searchParams=useSearchParams();
+  const slug=searchParams.get("slug");
+  const historyYear=canonical==="/history"?searchParams.get("year"):null;
   const instance = useRef<Lenis | null>(null);
 
   useEffect(() => {
@@ -139,17 +144,27 @@ export default function SmoothScrollProvider({ children }: { children: ReactNode
     };
   }, []);
 
-  useEffect(() => {
-    // Next.js owns the actual reset/restoration position. Only cancel inertia
-    // and refresh measurements after the newly committed route is laid out.
-    instance.current?.stop();
-    instance.current?.start();
-    const frame = requestAnimationFrame(() => {
+  useLayoutEffect(() => {
+    history.scrollRestoration = "manual";
+    const top = () => {
+      // Explicit section links still navigate to their chosen anchor.
+      if (location.hash) return;
+      instance.current?.stop();
+      instance.current?.start();
+      window.scrollTo({top:0,left:0,behavior:"instant"});
+      instance.current?.scrollTo(0,{immediate:true,force:true});
+    };
+    top();
+    let second=0;
+    const frame=requestAnimationFrame(()=>{
       instance.current?.resize();
       ScrollTrigger.refresh();
+      top();
+      second=requestAnimationFrame(top);
     });
-    return () => cancelAnimationFrame(frame);
-  }, [pathname]);
+    window.addEventListener("pageshow",top);
+    return()=>{cancelAnimationFrame(frame);cancelAnimationFrame(second);window.removeEventListener("pageshow",top);};
+  }, [pathname,slug,historyYear]);
 
   return children;
 }

@@ -1,0 +1,4 @@
+"use client";
+import {useRouter} from 'next/navigation';
+import {useState} from 'react';
+export default function RetryContactMail({id,kind="contact"}:{id:string;kind?:"contact"|"career"}){const router=useRouter(),[busy,setBusy]=useState(false),[error,setError]=useState('');return <div className="space-y-2"><button disabled={busy} onClick={async()=>{setBusy(true);setError('');try{const response=await fetch((kind==='career'?'/api/admin/career/applications/':'/api/admin/contact/messages/')+id+'/email',{method:'POST'}),body=await response.json();if(!response.ok)throw Error(body.error);router.refresh();}catch(error){setError(error instanceof Error?error.message:'Bildirim gönderilemedi.');}finally{setBusy(false);}}} className="rounded-lg border border-blue-200 px-3 py-2 text-xs text-blue-600 disabled:opacity-50">{busy?'Gönderiliyor…':'E-postayı tekrar dene'}</button>{error&&<p role="status" className="max-w-lg text-xs text-red-600">{error}</p>}</div>;}

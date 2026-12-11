@@ -1,0 +1,510 @@
+{
+  "en": {
+    "news_hero": {
+      "heading": {
+        "title": "Discover Sempa’s journey from yesterday to today"
+      },
+      "latest": {
+        "title": "Latest News",
+        "description": "Global exhibitions, new launches, industry seminars... We go beyond manufacturing and help shape the industry."
+      }
+    },
+    "news_buttons": {
+      "view": {
+        "text": "View",
+        "icon": "/news-detail/eye.png"
+      }
+    },
+    "news_related": {
+      "heading": {
+        "title": "RELATED NEWS"
+      }
+    },
+    "news_categories": {
+      "categories": [
+        {
+          "id": "exhibition",
+          "title": "Exhibition",
+          "filters": [
+            {
+              "id": "exhibition-1",
+              "title": "Scheduled"
+            },
+            {
+              "id": "exhibition-2",
+              "title": "In Progress"
+            },
+            {
+              "id": "exhibition-3",
+              "title": "Completed"
+            }
+          ]
+        },
+        {
+          "id": "company",
+          "title": "Company",
+          "filters": [
+            {
+              "id": "company-1",
+              "title": "Announcements"
+            },
+            {
+              "id": "company-2",
+              "title": "Corporate"
+            },
+            {
+              "id": "company-3",
+              "title": "Investments"
+            }
+          ]
+        },
+        {
+          "id": "event",
+          "title": "Event",
+          "filters": []
+        },
+        {
+          "id": "product",
+          "title": "Product",
+          "filters": []
+        },
+        {
+          "id": "press",
+          "title": "Press",
+          "filters": []
+        },
+        {
+          "id": "awards",
+          "title": "Awards",
+          "filters": []
+        },
+        {
+          "id": "career",
+          "title": "Career",
+          "filters": []
+        }
+      ]
+    },
+    "news_articles": {
+      "articles": [
+        {
+          "id": "ifat-saudi-arabia",
+          "slug": "ifat-saudi-arabia",
+          "title": "We are Participating in IFAT Saudi Arabia (January 26–28, 2026)",
+          "date": "2025-06-10",
+          "createdAt": "2025-06-10T12:00:00.000Z",
+          "categoryId": "exhibition",
+          "filterId": "exhibition-1",
+          "introduction": {
+            "title": "Sempa Pompa at IFAT Saudi Arabia",
+            "description": "We are preparing to showcase the quality of Sempa Pompa at the IFAT Saudi Arabia exhibition, which will take place between January 26–28, 2026."
+          },
+          "album": {
+            "title": "2023 Sodex Photo Album",
+            "description": "We were at the ISK-SODEX 2023 Istanbul exhibition.",
+            "updatedDate": "2024-04-01"
+          },
+          "body": "We are preparing to showcase the quality of Sempa Pompa at the IFAT Saudi Arabia exhibition, which will take place between January 26–28, 2026.\n\nReview the installation’s operating conditions alongside the equipment documentation. A suitable system combines correctly selected pumps, compatible components and a maintenance plan suited to the application.\n\nRegular inspections and performance checks help identify changes in operating conditions and support reliable service.",
+          "caption": "Engineering preview article",
+          "slogan": "A força da água é a nossa força!"
+        }
+      ],
+      "images": {
+        "ifat-saudi-arabia": {
+          "color": "/news-detail/news1.jpg",
+          "grayscale": "/news-detail/haber.webp",
+          "album": "/news-detail/files5.png"
+        }
+      }
+    },
+    "news_common": {
+      "viewAll": {
+        "text": "View All"
+      }
+    },
+    "news_general": {
+      "updateLabel": "Latest Update"
+    }
+  },
+  "tr": {
+    "news_hero": {
+      "heading": {
+        "title": "İşte dünden bugüne Sempa’nın köklü yolculuğu"
+      },
+      "latest": {
+        "title": "Son Yüklenen Haberler",
+        "description": "Küresel fuarlar, yeni lansmanlar, sektörel seminerler... Üretimin ötesine geçiyor, sektöre yön veriyoruz."
+      }
+    },
+    "news_buttons": {
+      "view": {
+        "text": "Görüntüle",
+        "icon": "/news-detail/eye.png"
+      }
+    },
+    "news_related": {
+      "heading": {
+        "title": "İLGİLİ HABERLER"
+      }
+    },
+    "news_categories": {
+      "categories": [
+        {
+          "id": "exhibition",
+          "title": "Fuar",
+          "filters": [
+            {
+              "id": "exhibition-1",
+              "title": "Planlandı"
+            },
+            {
+              "id": "exhibition-2",
+              "title": "Devam Ediyor"
+            },
+            {
+              "id": "exhibition-3",
+              "title": "Tamamlandı"
+            }
+          ]
+        },
+        {
+          "id": "company",
+          "title": "Şirket",
+          "filters": [
+            {
+              "id": "company-1",
+              "title": "Duyurular"
+            },
+            {
+              "id": "company-2",
+              "title": "Kurumsal"
+            },
+            {
+              "id": "company-3",
+              "title": "Yatırımlar"
+            }
+          ]
+        },
+        {
+          "id": "event",
+          "title": "Etkinlik",
+          "filters": []
+        },
+        {
+          "id": "product",
+          "title": "Ürün",
+          "filters": []
+        },
+        {
+          "id": "press",
+          "title": "Basın",
+          "filters": []
+        },
+        {
+          "id": "awards",
+          "title": "Ödüller",
+          "filters": []
+        },
+        {
+          "id": "career",
+          "title": "Kariyer",
+          "filters": []
+        }
+      ]
+    },
+    "news_articles": {
+      "articles": [
+        {
+          "id": "ifat-saudi-arabia",
+          "slug": "ifat-saudi-arabia",
+          "title": "IFAT Suudi Arabistan Fuarı’na Katılıyoruz (26–28 Ocak 2026)",
+          "date": "2025-06-10",
+          "createdAt": "2025-06-10T12:00:00.000Z",
+          "categoryId": "exhibition",
+          "filterId": "exhibition-1",
+          "introduction": {
+            "title": "Sempa Pompa IFAT Suudi Arabistan’da",
+            "description": "26–28 Ocak 2026 tarihlerinde gerçekleşecek IFAT Suudi Arabistan fuarında Sempa Pompa kalitesini sergilemeye hazırlanıyoruz."
+          },
+          "album": {
+            "title": "2023 Sodex Fotoğraf Albümü",
+            "description": "ISK-SODEX 2023 İstanbul fuarındaydık.",
+            "updatedDate": "2024-04-01"
+          },
+          "body": "26–28 Ocak 2026 tarihlerinde gerçekleşecek IFAT Suudi Arabistan fuarında Sempa Pompa kalitesini sergilemeye hazırlanıyoruz.\n\nTesisatın çalışma koşullarını ekipman belgeleriyle birlikte inceleyin. Uygun bir sistem; doğru seçilmiş pompaları, uyumlu bileşenleri ve uygulamaya uygun bir bakım planını bir araya getirir.\n\nDüzenli incelemeler ve performans kontrolleri, çalışma koşullarındaki değişiklikleri belirlemeye yardımcı olur ve güvenilir hizmeti destekler.",
+          "caption": "Mühendislik ön inceleme yazısı",
+          "slogan": "A força da água é a nossa força!"
+        }
+      ],
+      "images": {
+        "ifat-saudi-arabia": {
+          "color": "/news-detail/news1.jpg",
+          "grayscale": "/news-detail/haber.webp",
+          "album": "/news-detail/files5.png"
+        }
+      }
+    },
+    "news_common": {
+      "viewAll": {
+        "text": "Tümünü Görüntüle"
+      }
+    },
+    "news_general": {
+      "updateLabel": "Son Güncelleme"
+    }
+  },
+  "es": {
+    "news_hero": {
+      "heading": {
+        "title": "Descubra la trayectoria de Sempa, de ayer a hoy"
+      },
+      "latest": {
+        "title": "Últimas Noticias",
+        "description": "Ferias internacionales, nuevos lanzamientos y seminarios del sector... Vamos más allá de la fabricación y ayudamos a dar forma al sector."
+      }
+    },
+    "news_buttons": {
+      "view": {
+        "text": "Ver",
+        "icon": "/news-detail/eye.png"
+      }
+    },
+    "news_related": {
+      "heading": {
+        "title": "NOTICIAS RELACIONADAS"
+      }
+    },
+    "news_categories": {
+      "categories": [
+        {
+          "id": "exhibition",
+          "title": "Exposición",
+          "filters": [
+            {
+              "id": "exhibition-1",
+              "title": "Programada"
+            },
+            {
+              "id": "exhibition-2",
+              "title": "En curso"
+            },
+            {
+              "id": "exhibition-3",
+              "title": "Finalizada"
+            }
+          ]
+        },
+        {
+          "id": "company",
+          "title": "Empresa",
+          "filters": [
+            {
+              "id": "company-1",
+              "title": "Anuncios"
+            },
+            {
+              "id": "company-2",
+              "title": "Corporativo"
+            },
+            {
+              "id": "company-3",
+              "title": "Inversiones"
+            }
+          ]
+        },
+        {
+          "id": "event",
+          "title": "Evento",
+          "filters": []
+        },
+        {
+          "id": "product",
+          "title": "Producto",
+          "filters": []
+        },
+        {
+          "id": "press",
+          "title": "Prensa",
+          "filters": []
+        },
+        {
+          "id": "awards",
+          "title": "Premios",
+          "filters": []
+        },
+        {
+          "id": "career",
+          "title": "Carrera",
+          "filters": []
+        }
+      ]
+    },
+    "news_articles": {
+      "articles": [
+        {
+          "id": "ifat-saudi-arabia",
+          "slug": "ifat-saudi-arabia",
+          "title": "Participamos en IFAT Arabia Saudita (26–28 de enero de 2026)",
+          "date": "2025-06-10",
+          "createdAt": "2025-06-10T12:00:00.000Z",
+          "categoryId": "exhibition",
+          "filterId": "exhibition-1",
+          "introduction": {
+            "title": "Sempa Pompa en IFAT Arabia Saudita",
+            "description": "Nos preparamos para mostrar la calidad de Sempa Pompa en la feria IFAT Arabia Saudita, que tendrá lugar del 26 al 28 de enero de 2026."
+          },
+          "album": {
+            "title": "Álbum de fotos de Sodex 2023",
+            "description": "Estuvimos en la feria ISK-SODEX 2023 de Estambul.",
+            "updatedDate": "2024-04-01"
+          },
+          "body": "Nos preparamos para mostrar la calidad de Sempa Pompa en la feria IFAT Arabia Saudita, que tendrá lugar del 26 al 28 de enero de 2026.\n\nRevise las condiciones de funcionamiento de la instalación junto con la documentación del equipo. Un sistema adecuado combina bombas correctamente seleccionadas, componentes compatibles y un plan de mantenimiento adaptado a la aplicación.\n\nLas inspecciones periódicas y las comprobaciones de rendimiento ayudan a identificar cambios en las condiciones de funcionamiento y garantizan un servicio fiable.",
+          "caption": "Artículo de análisis de ingeniería",
+          "slogan": "A força da água é a nossa força!"
+        }
+      ],
+      "images": {
+        "ifat-saudi-arabia": {
+          "color": "/news-detail/news1.jpg",
+          "grayscale": "/news-detail/haber.webp",
+          "album": "/news-detail/files5.png"
+        }
+      }
+    },
+    "news_common": {
+      "viewAll": {
+        "text": "Ver Todo"
+      }
+    },
+    "news_general": {
+      "updateLabel": "Última Actualización"
+    }
+  },
+  "ru": {
+    "news_hero": {
+      "heading": {
+        "title": "Познакомьтесь с историей Sempa от прошлого до наших дней"
+      },
+      "latest": {
+        "title": "Последние Новости",
+        "description": "Международные выставки, новые продукты, отраслевые семинары... Мы выходим за рамки производства и формируем будущее отрасли."
+      }
+    },
+    "news_buttons": {
+      "view": {
+        "text": "Смотреть",
+        "icon": "/news-detail/eye.png"
+      }
+    },
+    "news_related": {
+      "heading": {
+        "title": "ПОХОЖИЕ НОВОСТИ"
+      }
+    },
+    "news_categories": {
+      "categories": [
+        {
+          "id": "exhibition",
+          "title": "Выставка",
+          "filters": [
+            {
+              "id": "exhibition-1",
+              "title": "Запланировано"
+            },
+            {
+              "id": "exhibition-2",
+              "title": "В процессе"
+            },
+            {
+              "id": "exhibition-3",
+              "title": "Завершено"
+            }
+          ]
+        },
+        {
+          "id": "company",
+          "title": "Компания",
+          "filters": [
+            {
+              "id": "company-1",
+              "title": "Объявления"
+            },
+            {
+              "id": "company-2",
+              "title": "Корпоративные"
+            },
+            {
+              "id": "company-3",
+              "title": "Инвестиции"
+            }
+          ]
+        },
+        {
+          "id": "event",
+          "title": "Событие",
+          "filters": []
+        },
+        {
+          "id": "product",
+          "title": "Продукт",
+          "filters": []
+        },
+        {
+          "id": "press",
+          "title": "Пресса",
+          "filters": []
+        },
+        {
+          "id": "awards",
+          "title": "Награды",
+          "filters": []
+        },
+        {
+          "id": "career",
+          "title": "Карьера",
+          "filters": []
+        }
+      ]
+    },
+    "news_articles": {
+      "articles": [
+        {
+          "id": "ifat-saudi-arabia",
+          "slug": "ifat-saudi-arabia",
+          "title": "Участвуем в IFAT Saudi Arabia (26–28 января 2026 года)",
+          "date": "2025-06-10",
+          "createdAt": "2025-06-10T12:00:00.000Z",
+          "categoryId": "exhibition",
+          "filterId": "exhibition-1",
+          "introduction": {
+            "title": "Sempa Pompa на IFAT Saudi Arabia",
+            "description": "Мы готовимся представить качество Sempa Pompa на выставке IFAT Saudi Arabia, которая пройдёт 26–28 января 2026 года."
+          },
+          "album": {
+            "title": "Фотоальбом Sodex 2023",
+            "description": "Мы участвовали в выставке ISK-SODEX 2023 в Стамбуле.",
+            "updatedDate": "2024-04-01"
+          },
+          "body": "Мы готовимся представить качество Sempa Pompa на выставке IFAT Saudi Arabia, которая пройдёт 26–28 января 2026 года.\n\nПроверьте условия эксплуатации установки вместе с документацией оборудования. Подходящая система сочетает правильно подобранные насосы, совместимые компоненты и план обслуживания с учётом области применения.\n\nРегулярные осмотры и проверки производительности помогают выявлять изменения условий эксплуатации и обеспечивать надёжную работу.",
+          "caption": "Инженерный обзор",
+          "slogan": "A força da água é a nossa força!"
+        }
+      ],
+      "images": {
+        "ifat-saudi-arabia": {
+          "color": "/news-detail/news1.jpg",
+          "grayscale": "/news-detail/haber.webp",
+          "album": "/news-detail/files5.png"
+        }
+      }
+    },
+    "news_common": {
+      "viewAll": {
+        "text": "Смотреть Все"
+      }
+    },
+    "news_general": {
+      "updateLabel": "Последнее обновление"
+    }
+  }
+}

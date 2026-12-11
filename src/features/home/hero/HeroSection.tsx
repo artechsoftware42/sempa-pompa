@@ -1,4 +1,7 @@
 "use client";
+import {useHomeContent} from "@/features/home/HomeData";
+import {SiteAnchor} from "@/components/routing/SiteLink";
+
 import { useHomeCompact } from "../HomeMobileSections";
 
 import {
@@ -274,7 +277,7 @@ function AnimatedHeroLink({ label, href }: AnimatedHeroLinkProps) {
   const stopHover = () => timelineRef.current?.reverse();
 
   return (
-    <a
+    <SiteAnchor
       ref={rootRef}
       href={href}
       aria-label={label}
@@ -343,7 +346,7 @@ function AnimatedHeroLink({ label, href }: AnimatedHeroLinkProps) {
         className="pointer-events-none absolute bottom-0 left-0 block h-px w-full bg-[#f7f7f7]"
         style={{ backgroundColor: "#f7f7f7", transform: "scaleX(0)" }}
       />
-    </a>
+    </SiteAnchor>
   );
 }
 
@@ -356,6 +359,7 @@ export function HeroSection({
 
   canvasShakeRef,
 }: HeroSectionProps) {
+  const copy=useHomeContent().home_hero;
   const compact = useHomeCompact();
   const sectionRef = useRef<HTMLElement | null>(null);
 
@@ -401,10 +405,10 @@ export function HeroSection({
     if (chargeLabelRef.current) {
       chargeLabelRef.current.textContent =
         value >= 1
-          ? "READY"
+          ? copy.hold.readyText
           : value > 0
             ? `${Math.round(value * 100)}%`
-            : "HOLD";
+            : copy.hold.waitingText;
     }
   };
 
@@ -432,17 +436,8 @@ export function HeroSection({
 
       const info = gsap.utils.toArray<HTMLElement>(".hero-info");
 
-      const wordEls = ["engineering", "experience", "innovation", "precision"]
-
-        .map((name) =>
-          sectionRef.current?.querySelector<HTMLElement>(
-            `[data-trionn-word="${name}"]`,
-          ),
-        )
-
-        .filter((word): word is HTMLElement => Boolean(word));
-
-      if (wordEls.length !== 4) return;
+      const wordEls=Array.from(sectionRef.current?.querySelectorAll<HTMLElement>('[data-trionn-word]')??[]);
+      if(!wordEls.length)return;
 
       const letters = wordEls.map((word) =>
         word
@@ -552,10 +547,11 @@ export function HeroSection({
         [2, 7, 0, 5, 8, 1, 6, 3, 4],
       ];
 
+      const orderFor=(orders:number[][],index:number)=>{const chosen=orders[index]??[];return [...chosen.filter(i=>i<letters[index].length),...letters[index].map((_,i)=>i).filter(i=>!chosen.includes(i))];};
       const reveal = (index: number, at: number) => {
         wordTl.set(wordEls[index], { autoAlpha: 1 }, at);
 
-        revealOrders[index].forEach((charIndex, order) => {
+        orderFor(revealOrders,index).forEach((charIndex, order) => {
           wordTl.fromTo(
             letters[index][charIndex],
 
@@ -589,7 +585,7 @@ export function HeroSection({
       };
 
       const hide = (index: number, at: number) => {
-        hideOrders[index].forEach((charIndex, order) => {
+        orderFor(hideOrders,index).forEach((charIndex, order) => {
           wordTl.to(
             letters[index][charIndex],
 
@@ -616,14 +612,10 @@ export function HeroSection({
 
       wordTl.set(wordEls[0], { autoAlpha: 1 }, 0);
       wordTl.set(letters[0], { autoAlpha: 1, x: 0, y: 0, filter: "none" }, 0);
-      hide(0, 3.05);
-      reveal(1, 4.1);
-      hide(1, 6.3);
-      reveal(2, 7.06);
-      hide(2, 10.2);
-      reveal(3, 10.96);
-      hide(3, 14.1);
-      wordTl.addLabel("cycleEnd", 15.0);
+      const revealAt=[0,4.1,7.06,10.96];
+      const hideAt=[3.05,6.3,10.2,14.1];
+      wordEls.forEach((_,index)=>{if(index>0)reveal(index,revealAt[index]??index*3.9);hide(index,hideAt[index]??index*3.9+3.1);});
+      wordTl.addLabel('cycleEnd',Math.max(3.9,wordEls.length*3.9-.6));
 
       const section = sectionRef.current;
       if (!section) return;
@@ -641,7 +633,7 @@ export function HeroSection({
       };
     },
 
-    { scope: sectionRef, dependencies: [compact], revertOnUpdate: true },
+    { scope: sectionRef, dependencies: [compact,copy], revertOnUpdate: true },
   );
 
   const handleMouseMove = (event: ReactMouseEvent<HTMLElement>) => {
@@ -867,14 +859,15 @@ export function HeroSection({
         muted
         loop
         playsInline
-        preload="metadata"
+        playDuringReveal
+        poster={copy.videos.background === "/home/hero/hero-vid.mp4" ? "/home/hero/home-bg-poster.webp" : undefined}
         disablePictureInPicture
         disableRemotePlayback
         aria-hidden="true"
         tabIndex={-1}
         className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover object-[center_30%]"
       >
-        <source src="/home/hero/hero-vid.mp4" type="video/mp4" />
+        <source src={copy.videos.background} type="video/mp4" />
       </HomeMediaVideo>
 
       {/* The last part of the Hero blends toward the shared seam color. */}
@@ -979,14 +972,14 @@ export function HeroSection({
           {/* Trionn-inspired hero heading and animated inline links. */}
 
           <div data-home-desktop-title className="pointer-events-none absolute left-[4.25%] top-[19%] z-30 w-[min(54vw,1040px)] max-lg:left-[7%] max-lg:top-[140px] max-lg:w-[86%] max-lg:text-left">
-            <h1
+            <h1 data-home-fit="2" data-home-fit-mode="width"
               data-hero-scatter="heading"
-              aria-label="It all starts with engineering, experience, innovation, precision."
-              className="m-0 font-normal text-[clamp(52px,5.15vw,104px)] leading-[0.97] tracking-[-0.065em] text-[#D1D1D1] max-lg:text-[clamp(36px,7.8vw,64px)]"
+              aria-label={copy.title+" "+copy.words.map(w=>w.text).join(", ")}
+              className="m-0 font-normal text-[clamp(52px,5.15vw,104px)] leading-[0.97] tracking-[-0.065em] text-[#f7f7f7] max-lg:text-[clamp(36px,7.8vw,64px)]"
               style={{ fontFamily: "var(--font-sf-pro), Arial, sans-serif" }}
             >
               <span aria-hidden="true" className="block whitespace-nowrap">
-                {Array.from("It all starts with").map((char, index) => (
+                {Array.from(copy.title).map((char, index) => (
                   <span
                     key={index}
                     className="trionn-static-char inline-block"
@@ -999,19 +992,12 @@ export function HeroSection({
 
               <span aria-hidden="true" className="block whitespace-nowrap">
                 <span className="relative inline-grid align-baseline">
-                  {(
-                    [
-                      "engineering",
-                      "experience",
-                      "innovation",
-                      "precision",
-                    ] as const
-                  ).map((word) => (
+                  {copy.words.map(({id,text:word},wordIndex) => (
                     <span
-                      key={word}
-                      data-trionn-word={word}
+                      key={id}
+                      data-trionn-word={id}
                       className="col-start-1 row-start-1 inline-block whitespace-nowrap"
-                      style={{ visibility: word === "engineering" ? "visible" : "hidden" }}
+                      style={{ visibility: wordIndex === 0 ? "visible" : "hidden" }}
                     >
                       {Array.from(word).map((char, index) => (
                         <span
@@ -1034,11 +1020,7 @@ export function HeroSection({
               className="pointer-events-auto relative z-10 isolate mt-[clamp(29px,2.9vw,52px)] flex flex-wrap items-center gap-x-[44px] gap-y-5 max-lg:flex-col max-lg:items-start max-lg:gap-x-0 max-lg:gap-y-2 max-lg:mt-6"
             >
               {(
-                [
-                  { label: "EXPLORE THE PRODUCTS", href: "/products" },
-
-                  { label: "CONTACT YOUR SUPERVISOR", href: "/contact" },
-                ] as const
+                copy.buttons.map(button=>({label:button.text,href:button.href}))
               ).map((link) => (
                 <AnimatedHeroLink
                   key={link.label}
@@ -1093,7 +1075,7 @@ export function HeroSection({
                 className="relative text-[9px] font-medium tracking-[0.06em] tabular-nums max-md:text-[8px]"
                 style={{ fontFamily: "var(--font-sf-pro), Arial, sans-serif" }}
               >
-                HOLD
+                {copy.hold.waitingText}
               </span>
             </div>
 
@@ -1102,11 +1084,11 @@ export function HeroSection({
               style={{ fontFamily: "var(--font-sf-pro), Arial, sans-serif" }}
             >
               <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#f7f7f7] max-md:text-[10px]">
-                HOLD TO BLAST
+                {copy.hold.title}
               </span>
 
               <span className="text-[clamp(12px,0.88vw,15px)] font-normal leading-[1.3] tracking-[-0.01em] text-[#f7f7f7]/80">
-                Break it apart. Discover what drives it.
+                {copy.hold.description}
               </span>
             </div>
           </div>
@@ -1205,11 +1187,7 @@ export function HeroSection({
                     textShadow: "0 0 20px #6DB7E0",
                   }}
                 >
-                  Centrifugal
-                  <br />
-                  Pump
-                  <br />
-                  Manufacturing
+                  {copy.caption}
                 </p>
               </div>
             </div>
@@ -1278,12 +1256,7 @@ export function HeroSection({
                   fontOpticalSizing: "auto",
                 }}
               >
-                A city&apos;s drinking water, a factory&apos;s
-                <br />
-                cooling system, the irrigation of a field.
-                <br />
-                We&apos;ve been working wherever there&apos;s
-                <br />a fluid since 1972.
+                {copy.description}
               </p>
             </div>
           </div>
@@ -1368,9 +1341,7 @@ export function HeroSection({
                     fontOpticalSizing: "auto",
                   }}
                 >
-                  A city&apos;s drinking water, a factory&apos;s cooling system, the
-                  irrigation of a field. We&apos;ve been working wherever there&apos;s a
-                  fluid since 1972.
+                  {copy.description}
                 </p>
               </div>
 
@@ -1411,7 +1382,7 @@ export function HeroSection({
                     textShadow: "0 0 20px #6DB7E0",
                   }}
                 >
-                  Centrifugal Pump Manufacturing
+                  {copy.caption}
                 </p>
               </div>
             </div>

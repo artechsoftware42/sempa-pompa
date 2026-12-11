@@ -1,0 +1,602 @@
+{
+  "en": {
+    "hero": {
+      "heading": {
+        "title": "Media",
+        "description": "Discover the world of Sempa through videos, photos, and news."
+      }
+    },
+    "catalogs": {
+      "heading": {
+        "title": "All Catalog"
+      },
+      "cards": [
+        {
+          "id": "catalogs-1",
+          "title": "Sempa Product Catalog",
+          "description": "2023 Sempa General Product Catalog",
+          "updateLabel": "Latest Update",
+          "updateDate": "25.09.2025",
+          "href": ""
+        }
+      ],
+      "images": {
+        "catalogs-1": "/media/catalog01.png"
+      },
+      "files": {
+        "catalogs-1": ""
+      }
+    },
+    "video": {
+      "heading": {
+        "title": "Video"
+      },
+      "cards": [
+        {
+          "id": "video-1",
+          "title": "Watch the Promotional Video",
+          "description": "Sempa Pump Manufacturing Plant Promotional Video",
+          "href": "https://www.youtube.com/watch?v=1_9TgKu6hpk"
+        }
+      ],
+      "images": {
+        "video-1": "/media/video-picture.webp",
+        "brandIcon": "/media/sempa-icon.png"
+      },
+      "videos": {
+        "video-1": "/media/media-video.mp4"
+      }
+    },
+    "photo": {
+      "heading": {
+        "title": "Photo"
+      },
+      "cards": [
+        {
+          "id": "album-1",
+          "title": "2023 Sodex Photo Album",
+          "description": "We were at the ISK-SODEX 2023 Istanbul exhibition.",
+          "updateLabel": "Latest Update",
+          "updateDate": "1.04.2024"
+        }
+      ],
+      "images": {
+        "album-1": [
+          {
+            "id": "photo-1",
+            "src": "/media/media-photo01.jpg"
+          },
+          {
+            "id": "photo-2",
+            "src": "/media/media-photo02.jpg"
+          },
+          {
+            "id": "photo-3",
+            "src": "/media/media-photo03.jpg"
+          }
+        ]
+      }
+    },
+    "user_manuals": {
+      "heading": {
+        "title": "User Manuals"
+      },
+      "cards": [
+        {
+          "id": "user_manuals-1",
+          "title": "TKF-M Series User Manual",
+          "description": "",
+          "updateLabel": "Latest Update",
+          "updateDate": "25.09.2025",
+          "href": ""
+        }
+      ],
+      "images": {
+        "user_manuals-1": "/media/catalog01.png"
+      },
+      "files": {
+        "user_manuals-1": ""
+      }
+    },
+    "documents": {
+      "heading": {
+        "title": "Document & Certification"
+      },
+      "cards": [
+        {
+          "id": "documents-1",
+          "title": "Certificate of Conformity 475",
+          "description": "",
+          "updateLabel": "Latest Update",
+          "updateDate": "25.09.2025",
+          "href": ""
+        }
+      ],
+      "images": {
+        "documents-1": "/media/sertifika.webp"
+      },
+      "files": {
+        "documents-1": ""
+      }
+    },
+    "control_manuals": {
+      "heading": {
+        "title": "Pump Control Panel User Manuals"
+      },
+      "cards": [
+        {
+          "id": "control_manuals-1",
+          "title": "TKF-M Series User Manual",
+          "description": "",
+          "updateLabel": "Latest Update",
+          "updateDate": "25.09.2025",
+          "href": ""
+        }
+      ],
+      "images": {
+        "control_manuals-1": "/media/catalog01.png"
+      },
+      "files": {
+        "control_manuals-1": ""
+      }
+    },
+    "buttons": {
+      "viewText": "View",
+      "downloadText": "Download",
+      "images": {
+        "viewIcon": "/media/eye.png",
+        "downloadIcon": "/media/download.png"
+      }
+    }
+  },
+  "tr": {
+    "hero": {
+      "heading": {
+        "title": "Medya",
+        "description": "Sempa dünyasını videolar, fotoğraflar ve haberlerle keşfedin."
+      }
+    },
+    "catalogs": {
+      "heading": {
+        "title": "Tüm Kataloglar"
+      },
+      "cards": [
+        {
+          "id": "catalogs-1",
+          "title": "Sempa Ürün Kataloğu",
+          "description": "2023 Sempa Genel Ürün Kataloğu",
+          "updateLabel": "Son Güncelleme",
+          "updateDate": "25.09.2025",
+          "href": ""
+        }
+      ],
+      "images": {
+        "catalogs-1": "/media/catalog01.png"
+      },
+      "files": {
+        "catalogs-1": ""
+      }
+    },
+    "video": {
+      "heading": {
+        "title": "Video"
+      },
+      "cards": [
+        {
+          "id": "video-1",
+          "title": "Tanıtım Videosunu İzleyin",
+          "description": "Sempa Pompa Üretim Tesisi Tanıtım Videosu",
+          "href": "https://www.youtube.com/watch?v=1_9TgKu6hpk"
+        }
+      ],
+      "images": {
+        "video-1": "/media/video-picture.webp",
+        "brandIcon": "/media/sempa-icon.png"
+      },
+      "videos": {
+        "video-1": "/media/media-video.mp4"
+      }
+    },
+    "photo": {
+      "heading": {
+        "title": "Fotoğraf"
+      },
+      "cards": [
+        {
+          "id": "album-1",
+          "title": "2023 Sodex Fotoğraf Albümü",
+          "description": "ISK-SODEX 2023 İstanbul fuarındaydık.",
+          "updateLabel": "Son Güncelleme",
+          "updateDate": "1.04.2024"
+        }
+      ],
+      "images": {
+        "album-1": [
+          {
+            "id": "photo-1",
+            "src": "/media/media-photo01.jpg"
+          },
+          {
+            "id": "photo-2",
+            "src": "/media/media-photo02.jpg"
+          },
+          {
+            "id": "photo-3",
+            "src": "/media/media-photo03.jpg"
+          }
+        ]
+      }
+    },
+    "user_manuals": {
+      "heading": {
+        "title": "Kullanım Kılavuzları"
+      },
+      "cards": [
+        {
+          "id": "user_manuals-1",
+          "title": "TKF-M Serisi Kullanım Kılavuzu",
+          "description": "",
+          "updateLabel": "Son Güncelleme",
+          "updateDate": "25.09.2025",
+          "href": ""
+        }
+      ],
+      "images": {
+        "user_manuals-1": "/media/catalog01.png"
+      },
+      "files": {
+        "user_manuals-1": ""
+      }
+    },
+    "documents": {
+      "heading": {
+        "title": "Doküman ve Sertifikalar"
+      },
+      "cards": [
+        {
+          "id": "documents-1",
+          "title": "475 Uygunluk Sertifikası",
+          "description": "",
+          "updateLabel": "Son Güncelleme",
+          "updateDate": "25.09.2025",
+          "href": ""
+        }
+      ],
+      "images": {
+        "documents-1": "/media/sertifika.webp"
+      },
+      "files": {
+        "documents-1": ""
+      }
+    },
+    "control_manuals": {
+      "heading": {
+        "title": "Pompa Kontrol Paneli Kullanım Kılavuzları"
+      },
+      "cards": [
+        {
+          "id": "control_manuals-1",
+          "title": "TKF-M Serisi Kullanım Kılavuzu",
+          "description": "",
+          "updateLabel": "Son Güncelleme",
+          "updateDate": "25.09.2025",
+          "href": ""
+        }
+      ],
+      "images": {
+        "control_manuals-1": "/media/catalog01.png"
+      },
+      "files": {
+        "control_manuals-1": ""
+      }
+    },
+    "buttons": {
+      "viewText": "Görüntüle",
+      "downloadText": "İndir",
+      "images": {
+        "viewIcon": "/media/eye.png",
+        "downloadIcon": "/media/download.png"
+      }
+    }
+  },
+  "es": {
+    "hero": {
+      "heading": {
+        "title": "Medios",
+        "description": "Descubra el mundo de Sempa a través de videos, fotos y noticias."
+      }
+    },
+    "catalogs": {
+      "heading": {
+        "title": "Todos los catálogos"
+      },
+      "cards": [
+        {
+          "id": "catalogs-1",
+          "title": "Catálogo de productos Sempa",
+          "description": "Catálogo general de productos Sempa 2023",
+          "updateLabel": "Última actualización",
+          "updateDate": "25.09.2025",
+          "href": ""
+        }
+      ],
+      "images": {
+        "catalogs-1": "/media/catalog01.png"
+      },
+      "files": {
+        "catalogs-1": ""
+      }
+    },
+    "video": {
+      "heading": {
+        "title": "Video"
+      },
+      "cards": [
+        {
+          "id": "video-1",
+          "title": "Ver el video promocional",
+          "description": "Video promocional de la planta de fabricación Sempa",
+          "href": "https://www.youtube.com/watch?v=1_9TgKu6hpk"
+        }
+      ],
+      "images": {
+        "video-1": "/media/video-picture.webp",
+        "brandIcon": "/media/sempa-icon.png"
+      },
+      "videos": {
+        "video-1": "/media/media-video.mp4"
+      }
+    },
+    "photo": {
+      "heading": {
+        "title": "Fotos"
+      },
+      "cards": [
+        {
+          "id": "album-1",
+          "title": "Álbum de fotos Sodex 2023",
+          "description": "Estuvimos en la exposición ISK-SODEX 2023 de Estambul.",
+          "updateLabel": "Última actualización",
+          "updateDate": "1.04.2024"
+        }
+      ],
+      "images": {
+        "album-1": [
+          {
+            "id": "photo-1",
+            "src": "/media/media-photo01.jpg"
+          },
+          {
+            "id": "photo-2",
+            "src": "/media/media-photo02.jpg"
+          },
+          {
+            "id": "photo-3",
+            "src": "/media/media-photo03.jpg"
+          }
+        ]
+      }
+    },
+    "user_manuals": {
+      "heading": {
+        "title": "Manuales de usuario"
+      },
+      "cards": [
+        {
+          "id": "user_manuals-1",
+          "title": "Manual de usuario de la serie TKF-M",
+          "description": "",
+          "updateLabel": "Última actualización",
+          "updateDate": "25.09.2025",
+          "href": ""
+        }
+      ],
+      "images": {
+        "user_manuals-1": "/media/catalog01.png"
+      },
+      "files": {
+        "user_manuals-1": ""
+      }
+    },
+    "documents": {
+      "heading": {
+        "title": "Documentos y certificados"
+      },
+      "cards": [
+        {
+          "id": "documents-1",
+          "title": "Certificado de conformidad 475",
+          "description": "",
+          "updateLabel": "Última actualización",
+          "updateDate": "25.09.2025",
+          "href": ""
+        }
+      ],
+      "images": {
+        "documents-1": "/media/sertifika.webp"
+      },
+      "files": {
+        "documents-1": ""
+      }
+    },
+    "control_manuals": {
+      "heading": {
+        "title": "Manuales del panel de control de bombas"
+      },
+      "cards": [
+        {
+          "id": "control_manuals-1",
+          "title": "Manual de usuario de la serie TKF-M",
+          "description": "",
+          "updateLabel": "Última actualización",
+          "updateDate": "25.09.2025",
+          "href": ""
+        }
+      ],
+      "images": {
+        "control_manuals-1": "/media/catalog01.png"
+      },
+      "files": {
+        "control_manuals-1": ""
+      }
+    },
+    "buttons": {
+      "viewText": "Ver",
+      "downloadText": "Descargar",
+      "images": {
+        "viewIcon": "/media/eye.png",
+        "downloadIcon": "/media/download.png"
+      }
+    }
+  },
+  "ru": {
+    "hero": {
+      "heading": {
+        "title": "Медиа",
+        "description": "Откройте мир Sempa через видео, фотографии и новости."
+      }
+    },
+    "catalogs": {
+      "heading": {
+        "title": "Все каталоги"
+      },
+      "cards": [
+        {
+          "id": "catalogs-1",
+          "title": "Каталог продукции Sempa",
+          "description": "Общий каталог продукции Sempa 2023",
+          "updateLabel": "Обновлено",
+          "updateDate": "25.09.2025",
+          "href": ""
+        }
+      ],
+      "images": {
+        "catalogs-1": "/media/catalog01.png"
+      },
+      "files": {
+        "catalogs-1": ""
+      }
+    },
+    "video": {
+      "heading": {
+        "title": "Видео"
+      },
+      "cards": [
+        {
+          "id": "video-1",
+          "title": "Смотреть презентационное видео",
+          "description": "Презентационное видео завода Sempa",
+          "href": "https://www.youtube.com/watch?v=1_9TgKu6hpk"
+        }
+      ],
+      "images": {
+        "video-1": "/media/video-picture.webp",
+        "brandIcon": "/media/sempa-icon.png"
+      },
+      "videos": {
+        "video-1": "/media/media-video.mp4"
+      }
+    },
+    "photo": {
+      "heading": {
+        "title": "Фото"
+      },
+      "cards": [
+        {
+          "id": "album-1",
+          "title": "Фотоальбом Sodex 2023",
+          "description": "Мы на выставке ISK-SODEX 2023 в Стамбуле.",
+          "updateLabel": "Обновлено",
+          "updateDate": "1.04.2024"
+        }
+      ],
+      "images": {
+        "album-1": [
+          {
+            "id": "photo-1",
+            "src": "/media/media-photo01.jpg"
+          },
+          {
+            "id": "photo-2",
+            "src": "/media/media-photo02.jpg"
+          },
+          {
+            "id": "photo-3",
+            "src": "/media/media-photo03.jpg"
+          }
+        ]
+      }
+    },
+    "user_manuals": {
+      "heading": {
+        "title": "Руководства пользователя"
+      },
+      "cards": [
+        {
+          "id": "user_manuals-1",
+          "title": "Руководство серии TKF-M",
+          "description": "",
+          "updateLabel": "Обновлено",
+          "updateDate": "25.09.2025",
+          "href": ""
+        }
+      ],
+      "images": {
+        "user_manuals-1": "/media/catalog01.png"
+      },
+      "files": {
+        "user_manuals-1": ""
+      }
+    },
+    "documents": {
+      "heading": {
+        "title": "Документы и сертификаты"
+      },
+      "cards": [
+        {
+          "id": "documents-1",
+          "title": "Сертификат соответствия 475",
+          "description": "",
+          "updateLabel": "Обновлено",
+          "updateDate": "25.09.2025",
+          "href": ""
+        }
+      ],
+      "images": {
+        "documents-1": "/media/sertifika.webp"
+      },
+      "files": {
+        "documents-1": ""
+      }
+    },
+    "control_manuals": {
+      "heading": {
+        "title": "Руководства панели управления насосами"
+      },
+      "cards": [
+        {
+          "id": "control_manuals-1",
+          "title": "Руководство серии TKF-M",
+          "description": "",
+          "updateLabel": "Обновлено",
+          "updateDate": "25.09.2025",
+          "href": ""
+        }
+      ],
+      "images": {
+        "control_manuals-1": "/media/catalog01.png"
+      },
+      "files": {
+        "control_manuals-1": ""
+      }
+    },
+    "buttons": {
+      "viewText": "Просмотр",
+      "downloadText": "Скачать",
+      "images": {
+        "viewIcon": "/media/eye.png",
+        "downloadIcon": "/media/download.png"
+      }
+    }
+  }
+}

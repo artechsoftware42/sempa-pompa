@@ -1,10 +1,12 @@
 "use client";
+import {useHomeContent,homeLines} from "@/features/home/HomeData";
 
 import { useHomeCompact, MobileSmartPump } from "../HomeMobileSections";
 
 import HomeMediaVideo from "@/features/home/HomeMediaVideo";
 
 import Image from "next/image";
+import {SiteMotionAnchor} from "@/components/routing/SiteLink";
 
 import {
   useLayoutEffect,
@@ -373,6 +375,7 @@ function SmartPumpCloud() {
 }
 
 function SmartPumpRobotHand({ reducedMotion }: { reducedMotion: boolean }) {
+ const copy=useHomeContent().home_smart_pump;
   const sharpMask = `linear-gradient(90deg, black 0%, black ${ROBOT_BLUR.sharpUntil}%, transparent ${ROBOT_BLUR.blurFullAt}%, transparent 100%)`;
 
   const softBlurMask = `linear-gradient(90deg, transparent 0%, transparent ${ROBOT_BLUR.sharpUntil}%, black ${ROBOT_BLUR.blurFullAt}%, black 100%)`;
@@ -381,7 +384,7 @@ function SmartPumpRobotHand({ reducedMotion }: { reducedMotion: boolean }) {
 
   const robotImage = (
     <Image
-      src="/home/smart-pump/robot-el.webp"
+      src={copy.images.hand}
       alt=""
       fill
       priority
@@ -444,6 +447,7 @@ function SmartPumpRobotHand({ reducedMotion }: { reducedMotion: boolean }) {
 }
 
 function SmartPumpCurveLine() {
+  const copy=useHomeContent().home_smart_pump;
   return (
     <div
       aria-hidden="true"
@@ -494,7 +498,7 @@ function SmartPumpCurveLine() {
           className="block h-full w-full object-fill"
         >
           <source
-            src="/home/smart-pump/curve-line-transparent.webm"
+            src={copy.videos.curve}
             type="video/webm"
           />
         </HomeMediaVideo>
@@ -504,8 +508,9 @@ function SmartPumpCurveLine() {
 }
 
 function SmartPumpHeading({ reducedMotion }: { reducedMotion: boolean }) {
+  const copy=useHomeContent().home_smart_pump;
   return (
-    <motion.h1
+    <motion.h1 data-home-fit="2"
       {...reveal("left", 0, reducedMotion)}
       className="absolute z-10 m-0 bg-clip-text text-transparent"
       style={{
@@ -532,16 +537,15 @@ function SmartPumpHeading({ reducedMotion }: { reducedMotion: boolean }) {
         WebkitTextFillColor: "transparent",
       }}
     >
-      <span className="block whitespace-nowrap">Smart Pump</span>
-
-      <span className="block whitespace-nowrap">Selection Assistant</span>
+      {homeLines(copy.heading.title,['Smart Pump','Selection Assistant']).map((line,i)=><span key={i} className="block">{line}</span>)}
     </motion.h1>
   );
 }
 
 function SmartPumpDescription({ reducedMotion }: { reducedMotion: boolean }) {
+  const copy=useHomeContent().home_smart_pump;
   return (
-    <motion.p
+    <motion.p data-home-fit="7"
       {...reveal("right", 0.16, reducedMotion)}
       className="absolute z-10 m-0"
       style={{
@@ -564,10 +568,7 @@ function SmartPumpDescription({ reducedMotion }: { reducedMotion: boolean }) {
         color: DESCRIPTION.color,
       }}
     >
-      Discover the most efficient pumping solution in seconds. Simply enter your
-      technical parameters such as flow rate, pressure, and fluid type, and let
-      our advanced configurator select the ideal Sempa pump for your specific
-      industry needs.
+      {copy.heading.description}
     </motion.p>
   );
 }
@@ -577,8 +578,9 @@ function SmartPumpSecondaryHeading({
 }: {
   reducedMotion: boolean;
 }) {
+  const copy=useHomeContent().home_smart_pump;
   return (
-    <motion.h2
+    <motion.h2 data-home-fit="3"
       {...reveal("left", 0.24, reducedMotion)}
       className="absolute z-10 m-0"
       style={{
@@ -601,7 +603,7 @@ function SmartPumpSecondaryHeading({
         color: SECONDARY_HEADING.color,
       }}
     >
-      Find the Perfect Match for Your Project
+      {copy.cardTitle}
     </motion.h2>
   );
 }
@@ -611,11 +613,12 @@ function SmartPumpSelectionButton({
 }: {
   reducedMotion: boolean;
 }) {
+  const copy=useHomeContent().home_smart_pump;
   return (
-    <motion.button
+    <SiteMotionAnchor
+      href={copy.button.href}
       {...reveal("right", 0.32, reducedMotion)}
-      type="button"
-      aria-label="Pump Selection"
+      aria-label={copy.button.text}
       className="group pointer-events-auto absolute z-20 flex shrink-0 items-center overflow-hidden bg-[rgba(255,255,255,0.20)] text-left transition-[background-color] duration-[350ms] hover:bg-[#F7F7F7]"
       style={{
         left: PUMP_BUTTON.left,
@@ -637,7 +640,7 @@ function SmartPumpSelectionButton({
         cursor: "pointer",
       }}
     >
-      <span
+      <span data-home-fit="1" data-home-button-label
         className="absolute top-1/2 z-[2] -translate-y-1/2 whitespace-nowrap text-[#252525] transition-transform duration-[650ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-[var(--text-move)]"
         style={
           {
@@ -659,7 +662,7 @@ function SmartPumpSelectionButton({
           } as CSSProperties
         }
       >
-        Pump Selection
+        {copy.button.text}
       </span>
 
       <span
@@ -687,7 +690,7 @@ function SmartPumpSelectionButton({
           className="scale-[0.8] text-white opacity-0 transition-[opacity,transform] duration-[350ms] group-hover:scale-100 group-hover:opacity-100"
         />
       </span>
-    </motion.button>
+    </SiteMotionAnchor>
   );
 }
 
@@ -698,9 +701,10 @@ function SmartPumpProcessCards({
 }: {
   cardRefs: RefObject<(HTMLDivElement | null)[]>;
 }) {
+  const copy=useHomeContent().home_smart_pump;
   return (
     <div className="absolute inset-0 pointer-events-none z-10">
-      {PROCESS_CARDS.map((card, index) => (
+      {PROCESS_CARDS.map((geometry, index) => ({...geometry,label:copy.cards[index].title})).map((card,index) => (
         <div
           key={card.label}
           ref={(element) => {
@@ -708,7 +712,7 @@ function SmartPumpProcessCards({
           }}
           tabIndex={0}
           aria-label={card.label}
-          className="group pointer-events-auto absolute box-border flex cursor-pointer items-center overflow-hidden transition-[background,box-shadow,border-color] duration-500 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#005EFF]"
+          className="group pointer-events-auto absolute box-border flex cursor-pointer items-center justify-center overflow-hidden transition-[background,box-shadow,border-color] duration-500 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#005EFF]"
           style={{
             left: card.left,
 
@@ -718,7 +722,8 @@ function SmartPumpProcessCards({
 
             height: PROCESS_CARD.height,
 
-            paddingLeft: PROCESS_CARD.paddingLeft,
+            paddingInline: 24,
+            paddingBlock: 20,
 
             borderRadius: PROCESS_CARD.radius,
 
@@ -746,22 +751,23 @@ function SmartPumpProcessCards({
           />
 
           <span
-            className="relative z-[1] block text-[#0D5792] transition-colors duration-500 group-hover:text-white group-focus-visible:text-white"
+            className="relative z-[1] block w-full min-w-0 text-center text-[#0D5792] transition-colors duration-500 group-hover:text-white group-focus-visible:text-white"
             style={{
               ...headingFont,
 
               fontSize: PROCESS_CARD.fontSize,
 
-              lineHeight: 1,
+              lineHeight: 1.15,
+              whiteSpace: "pre-line",
+              overflowWrap: "anywhere",
+              wordBreak: "normal",
+              hyphens: "auto",
+              WebkitHyphens: "auto",
 
               letterSpacing: 0,
             }}
           >
-            {card.lines.map((line) => (
-              <span key={line} className="block whitespace-nowrap">
-                {line}
-              </span>
-            ))}
+            {card.label}
           </span>
         </div>
       ))}

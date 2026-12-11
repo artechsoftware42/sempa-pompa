@@ -6,13 +6,16 @@ import {
   useRef,
   type ComponentPropsWithRef,
 } from "react";
+import { useSitePathname } from "@/components/routing/RoutingProvider";
 
 /** Keep media prepared ahead of entry, without decoding it outside the viewport. */
 export default function HomeMediaVideo({
   autoPlay = false,
+  playDuringReveal = false,
   ref: externalRef,
   ...props
-}: ComponentPropsWithRef<"video">) {
+}: ComponentPropsWithRef<"video"> & { playDuringReveal?: boolean }) {
+  const isHome = useSitePathname() === "/";
   const localRef = useRef<HTMLVideoElement>(null);
   const setRef = useCallback(
     (video: HTMLVideoElement | null) => {
@@ -32,7 +35,9 @@ export default function HomeMediaVideo({
     let internalPause = false;
     let pending = false;
     let disposed = false;
-    let startupReady = location.pathname !== "/" || document.documentElement.dataset.startupReady === "true";
+    const startupEvent = playDuringReveal ? "sempa:startup-reveal" : "sempa:startup-complete";
+    const readyMarker = playDuringReveal ? "startupReady" : "startupComplete";
+    let startupReady = !isHome || document.documentElement.dataset[readyMarker] === "true";
     const suspend = () => {
       if (!video.paused) {
         internalPause = true;
@@ -96,7 +101,7 @@ export default function HomeMediaVideo({
       if (bounds.bottom > -800 && bounds.top < innerHeight + 800) video.preload = "auto";
       sync();
     };
-    window.addEventListener("sempa:startup-reveal", reveal, { once: true });
+    window.addEventListener(startupEvent, reveal, { once: true });
     near.observe(video);
     visibility.observe(video);
     video.addEventListener("loadeddata", sync);
@@ -108,7 +113,7 @@ export default function HomeMediaVideo({
     sync();
     return () => {
       disposed = true;
-      window.removeEventListener("sempa:startup-reveal", reveal);
+      window.removeEventListener(startupEvent, reveal);
       near.disconnect();
       visibility.disconnect();
       video.removeEventListener("loadeddata", sync);
@@ -119,8 +124,8 @@ export default function HomeMediaVideo({
       preference.removeEventListener("change", sync);
       video.pause();
     };
-  }, [autoPlay]);
+  }, [autoPlay, isHome, playDuringReveal]);
 
   // Native sources retain metadata/first-frame preparation; never reset currentTime.
-  return <video {...props} autoPlay={false} preload="none" ref={setRef} />;
+  return <video {...props} autoPlay={false} preload={playDuringReveal ? "auto" : "none"} ref={setRef} />;
 }

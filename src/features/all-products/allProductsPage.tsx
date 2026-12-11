@@ -1,7 +1,11 @@
 "use client";
+import {usePageContentLayout} from "@/hooks/usePageContentLayout";
+
+import {useProductData,useCatalogProducts} from "@/features/products/ProductData";
+import {catalogProductHref,PRODUCT_DEFAULTS} from "@/lib/content/products";
 import Image from "next/image";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
-import Link from "next/link";
+import Link from "@/components/routing/SiteLink";
 import {
   useId,
   useMemo,
@@ -16,7 +20,7 @@ import {
 } from "@/components/catalog/CatalogSections";
 import NewsletterSubscription from "@/components/newsletter/NewsletterSubscription";
 import RobotHand from "@/components/robot-hand/RobotHand";
-import { PRODUCT_ASSETS as ASSETS, PRODUCT_SERIES as SERIES, PRODUCT_APPLICATIONS as APPLICATIONS, PRODUCTS, productHref } from "@/features/product-detail/products";
+const ASSETS="/all-products";
 // Matches the scroll reveal behaviour of AboutUsPage.
 // Each element has its own viewport observer so animations do not finish early.
 type RevealDirection = "up" | "left" | "right";
@@ -69,7 +73,7 @@ function FilterGroup({
   onToggle,
 }: {
   title: string;
-  values: string[];
+  values: {id:string;title:string}[];
   selected: string[];
   onToggle: (value: string) => void;
 }) {
@@ -88,7 +92,7 @@ function FilterGroup({
       <div className="space-y-3">
         {values.map((value) => (
           <label
-            key={value}
+            key={value.id}
             className="
               flex cursor-pointer
               items-start gap-2.5
@@ -100,8 +104,8 @@ function FilterGroup({
             <span className="relative mt-px size-[19px] shrink-0">
               <input
                 type="checkbox"
-                checked={selected.includes(value)}
-                onChange={() => onToggle(value)}
+                checked={selected.includes(value.id)}
+                onChange={() => onToggle(value.id)}
                 className="
                   peer size-full cursor-pointer
                   appearance-none rounded-[3px]
@@ -125,7 +129,7 @@ function FilterGroup({
                 "
               />
             </span>
-            <span className="pt-0.5">{value}</span>
+            <span className="pt-0.5">{value.title}</span>
           </label>
         ))}
       </div>
@@ -139,11 +143,14 @@ export default function AllProductsPage({
   initialSeries?: string;
   initialApplication?: string;
 } = {}) {
+ usePageContentLayout("all-products");
+
+  const {value,locale}=useProductData(),PRODUCTS=useCatalogProducts(),SERIES=value.product_series.series,APPLICATIONS=value.product_applications.applications,copy=value.catalog_hero;
   const [series, setSeries] = useState<string[]>(() =>
-    SERIES.filter((value) => value === initialSeries),
+    SERIES.filter(item=>item.id===initialSeries||item.title===initialSeries||PRODUCT_DEFAULTS.en.product_series.series.find(peer=>peer.id===item.id)?.title===initialSeries).map(item=>item.id),
   );
   const [applications, setApplications] = useState<string[]>(() =>
-    APPLICATIONS.filter((value) => value === initialApplication),
+    APPLICATIONS.filter(item=>item.id===initialApplication||item.title===initialApplication||PRODUCT_DEFAULTS.en.product_applications.applications.find(peer=>peer.id===item.id)?.title===initialApplication||item.id==="agricultural-irrigation"&&initialApplication==="Agricultural Irrigation Drainage"||item.id==="fire-extinguishing"&&initialApplication==="Fire extinguishing").map(item=>item.id),
   );
   const [query, setQuery] = useState("");
   const [filtersOpen, setFiltersOpen] = useState(false);
@@ -151,20 +158,20 @@ export default function AllProductsPage({
   const filterId = useId();
   const searchId = useId();
   const filtered = useMemo(() => {
-    const search = query.trim().toLocaleLowerCase("en");
+    const search = query.trim().toLocaleLowerCase(locale);
     return PRODUCTS.filter((product) => {
-      const matchesSeries = !series.length || series.includes(product.series);
+      const matchesSeries = !series.length || series.includes(product.seriesId);
       const matchesApplication =
         !applications.length ||
         applications.some((value) => product.applications.includes(value));
       const matchesSearch =
         !search ||
         `${product.name} ${product.description}`
-          .toLocaleLowerCase("en")
+          .toLocaleLowerCase(locale)
           .includes(search);
       return matchesSeries && matchesApplication && matchesSearch;
     });
-  }, [series, applications, query]);
+  }, [series, applications, query, PRODUCTS,locale]);
   const toggle = (
     value: string,
     setter: Dispatch<SetStateAction<string[]>>,
@@ -183,7 +190,7 @@ export default function AllProductsPage({
   const activeFilters = series.length + applications.length;
   const hasActiveFilters = activeFilters > 0 || query.trim().length > 0;
   return (
-    <main
+    <main data-content-page="all-products"
       data-header-underlay
       data-all-products-page
       className="
@@ -214,12 +221,6 @@ export default function AllProductsPage({
           border-top-right-radius: 0 !important;
         }
         [data-solutions-corner-fix] > * {
-          border-top-left-radius: 0 !important;
-          border-top-right-radius: 0 !important;
-        }
-        /* Popup corners, not only the outer Solutions section. */
-        [data-all-products-page] .solution-detail-panel,
-        [data-all-products-page] .solution-detail-panel > :first-child {
           border-top-left-radius: 0 !important;
           border-top-right-radius: 0 !important;
         }
@@ -271,7 +272,7 @@ export default function AllProductsPage({
                 [font-variation-settings:'wdth'_125,'wght'_650]
               "
             >
-              Type Series
+              {copy.heading.title}
             </h1>
             <nav
               aria-label="Breadcrumb"
@@ -285,7 +286,7 @@ export default function AllProductsPage({
                 Home
               </Link>
               <span aria-hidden="true"> &gt; </span>
-              <span>Type Series</span>
+              <span>{copy.heading.title}</span>
             </nav>
           </motion.div>
           {/* RESULTS */}
@@ -301,7 +302,7 @@ export default function AllProductsPage({
               max-md:text-center
             "
           >
-            {filtered.length} Results
+            {filtered.length} {copy.resultsLabel}
           </motion.output>
           {/* MOBILE FILTER TOGGLE */}
           <motion.button
@@ -393,7 +394,7 @@ export default function AllProductsPage({
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="SEARCH PRODUCT"
+              placeholder={copy.searchPlaceholder}
               style={{
                 // The root layout installs SF Pro through --font-sf-pro.
                 // Match this page's 125-width SF Pro instead of the
@@ -419,7 +420,7 @@ export default function AllProductsPage({
                   focus:border-[#005eff]/60 focus:ring-2 focus:ring-[#005eff]/15
                 "
             />
-            <Image
+            <Image unoptimized
               src={`${ASSETS}/search-icon.png`}
               alt=""
               aria-hidden="true"
@@ -465,13 +466,13 @@ export default function AllProductsPage({
               `}
             >
               <FilterGroup
-                title="Series"
+                title={copy.seriesLabel}
                 values={SERIES}
                 selected={series}
                 onToggle={(value) => toggle(value, setSeries)}
               />
               <FilterGroup
-                title="Application"
+                title={copy.applicationLabel}
                 values={APPLICATIONS}
                 selected={applications}
                 onToggle={(value) => toggle(value, setApplications)}
@@ -507,7 +508,7 @@ export default function AllProductsPage({
                         reduced,
                         0.28,
                       ))}
-                  key={product.id}
+                  key={product.id} data-product-id={product.id}
                   data-product-card={product.id}
                   className="
                     group relative
@@ -546,7 +547,7 @@ export default function AllProductsPage({
                     <h2
                       className="
                         mr-9 mb-5
-                        min-h-[45px]
+                        min-h-[45px] [overflow-wrap:anywhere]
                         text-[15px]
                         font-[540]
                         leading-[1.03]
@@ -554,8 +555,6 @@ export default function AllProductsPage({
                       "
                     >
                       {product.name}
-                      <br />
-                      {product.description}
                     </h2>
                     {/* PRODUCT ARROW — 900MS */}
                     <span
@@ -592,8 +591,8 @@ export default function AllProductsPage({
                         bg-[linear-gradient(180deg,#f5fcff,#e0fbff)]
                       "
                     >
-                      <Image
-                        src={`${ASSETS}/${product.image}`}
+                      <Image unoptimized
+                        src={product.image}
                         alt={product.description}
                         fill
                         sizes="
@@ -612,7 +611,7 @@ export default function AllProductsPage({
                     </div>
                     {/* CARD INTERACTION */}
                     <Link
-                      href={productHref(product.id)}
+                      href={catalogProductHref(product)}
                       aria-label={`View ${product.name} — ${product.description}`}
                       className="
                         absolute inset-0

@@ -1,5 +1,7 @@
 "use client";
 
+import {useRelatedProductImages} from "./RelatedProductsData";
+import {RELATED_PRODUCT_IMAGES} from "@/lib/content/related-products";
 import type { ReactNode } from "react";
 import ShowcaseCarousel, { type ShowcaseCarouselItem } from "@/components/ui/ShowcaseCarousel";
 
@@ -33,11 +35,13 @@ export default function RelatedProducts({
   previousLabel = "Previous related products",
   nextLabel = "Next related products",
 }: RelatedProductsProps) {
+  const images=useRelatedProductImages();
+  const items=images.map(image=>{const copy=relatedProducts[RELATED_PRODUCT_IMAGES.findIndex(item=>item.id===image.id)];return {name:copy?.name??"",description:copy?.description??"",alt:copy?.alt??"",image:image.src};});
   return (
     <ShowcaseCarousel
       title={title}
       description={description}
-      items={relatedProducts}
+      items={items}
       previousLabel={previousLabel}
       nextLabel={nextLabel}
     />

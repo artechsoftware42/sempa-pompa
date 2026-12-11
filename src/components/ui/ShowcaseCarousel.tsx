@@ -68,18 +68,18 @@ export default function ShowcaseCarousel({ title, description, items, className 
     setDragging(false);
   }
 
-  return <section ref={scope} data-showcase-carousel data-related-products aria-labelledby={titleId} className={`relative left-1/2 w-screen max-w-none -translate-x-1/2 pt-16 pb-16 font-sans [font-stretch:125%] [font-variation-settings:'wght'_410,'wdth'_125] [--related-size:136px] md:py-20 xl:py-[clamp(100px,7.638889vw,195.555px)] md:[--related-size:clamp(136px,9.444444vw,241.778px)] ${className}`}>
+  return <section ref={scope} data-showcase-carousel data-related-products aria-labelledby={titleId} className={`relative left-1/2 w-screen max-w-none -translate-x-1/2 pt-16 pb-[11.2px] font-sans [font-stretch:125%] [font-variation-settings:'wght'_410,'wdth'_125] [--related-size:136px] md:pt-20 md:pb-5 xl:pt-[clamp(100px,7.638889vw,195.555px)] xl:pb-[clamp(10px,1.25vw,20px)] md:[--related-size:clamp(136px,9.444444vw,241.778px)] ${className}`}>
     <div data-showcase-heading className="mx-auto grid w-[calc(100%-48px)] max-w-[2133px] grid-cols-1 items-center gap-6 md:w-5/6 md:grid-cols-[1fr_1.2fr] xl:grid-cols-[minmax(0,539fr)_minmax(0,601fr)_auto] xl:gap-[clamp(35px,2.430556vw,62.222px)]">
       <h2 id={titleId} className="m-0 text-[30px]! font-[410]! leading-none! tracking-[-0.04em] text-[#0d5792] md:text-[clamp(32px,3.472222vw,50px)]! xl:text-[clamp(50px,3.472222vw,88.889px)]!">{title}</h2>
       <p className="m-0 text-[15px]! leading-[1.12]! text-[#1D2049] xl:text-[clamp(15px,1.041667vw,26.667px)]!">{description}</p>
       <div className="flex justify-center gap-4 md:col-span-2 xl:col-span-1">
-        <button type="button" aria-label={previousLabel} disabled={edges.start} onClick={() => move(-1)} className="grid size-11 place-items-center rounded-full text-[#0d5792] transition-colors hover:bg-white/60 disabled:opacity-30"><FiArrowLeft className="size-8 md:size-7" /></button>
-        <button type="button" aria-label={nextLabel} disabled={edges.end} onClick={() => move(1)} className="grid size-11 place-items-center rounded-full text-[#0d5792] transition-colors hover:bg-white/60 disabled:opacity-30"><FiArrowRight className="size-8 md:size-7" /></button>
+        <button type="button" aria-label={previousLabel} disabled={edges.start} onClick={() => move(-1)} className="grid size-11 cursor-pointer place-items-center rounded-full text-[#0d5792] transition-colors hover:bg-white/60 disabled:cursor-default disabled:opacity-30"><FiArrowLeft className="size-8 md:size-7" /></button>
+        <button type="button" aria-label={nextLabel} disabled={edges.end} onClick={() => move(1)} className="grid size-11 cursor-pointer place-items-center rounded-full text-[#0d5792] transition-colors hover:bg-white/60 disabled:cursor-default disabled:opacity-30"><FiArrowRight className="size-8 md:size-7" /></button>
       </div>
     </div>
     <div data-related-reveal className="relative isolate mt-9 overflow-x-clip md:mt-[clamp(45px,3.125vw,80px)]">
       <div ref={rail} data-related-rail data-dragging={dragging}
-        className="relative z-0 flex w-full cursor-grab touch-auto items-start gap-4 overflow-x-auto overflow-y-hidden overscroll-x-contain pt-5 pb-[calc(var(--related-size)*1.95+48px)] select-none [scrollbar-width:none] data-[dragging=true]:cursor-grabbing [&_*]:[cursor:inherit]! [&_*]:select-none [&_img]:[-webkit-user-drag:none] [&::-webkit-scrollbar]:hidden"
+        className="relative z-0 flex w-full cursor-grab touch-auto items-start gap-4 overflow-x-auto overflow-y-hidden overscroll-x-contain pt-5 pb-[calc(var(--related-size)*1.95+10.5px)] md:pb-[calc(var(--related-size)*1.95+15px)] xl:pb-[calc(var(--related-size)*1.95+8px)] select-none [scrollbar-width:none] data-[dragging=true]:cursor-grabbing [&_*]:[cursor:inherit]! [&_*]:select-none [&_img]:[-webkit-user-drag:none] [&::-webkit-scrollbar]:hidden"
         onDragStartCapture={event => event.preventDefault()}
         onPointerDownCapture={event => {
           if (event.pointerType === "touch" || event.button !== 0 || !event.isPrimary) return;

@@ -1,0 +1,770 @@
+{
+  "en": {
+    "blog_hero": {
+      "labels": {
+        "totalPosts": "Total Text",
+        "categories": "Category",
+        "page": "Page"
+      },
+      "heading": {
+        "title": "Discover Everything About Flow",
+        "description": "From engineering tips to technical guides, check out our blogs to read the latest content shaping the world of pumps."
+      }
+    },
+    "blog_general": {
+      "viewsLabel": "Views",
+      "contentsTitle": "Table of Contents",
+      "relatedTitle": "Related Articles"
+    },
+    "blog_articles": {
+      "articles": [
+        {
+          "id": "corrosion-materials",
+          "slug": "corrosion-resistant-pump-materials-and-applications",
+          "title": "Corrosion-Resistant Pump Materials and Applications: A Comprehensive Guide",
+          "date": "2024-11-19",
+          "createdAt": "2026-12-02T15:50:20.689Z",
+          "categoryIds": [
+            "pump-technologies"
+          ],
+          "sections": [
+            {
+              "id": "comprehensive-guide",
+              "title": "Corrosion-Resistant Pump Materials and Applications:",
+              "blocks": [
+                {
+                  "id": "comprehensive-guide-block-1",
+                  "blockType": "paragraph",
+                  "text": "A Comprehensive Guide In this blog post, we will thoroughly examine corrosion-resistant pump materials and the different applications where these materials are used.",
+                  "items": []
+                }
+              ]
+            },
+            {
+              "id": "understanding-corrosion",
+              "title": "What is Corrosion and Why is it Important?",
+              "blocks": [
+                {
+                  "id": "understanding-corrosion-block-1",
+                  "blockType": "paragraph",
+                  "text": "Corrosion is a common issue in industrial processes that can significantly reduce the lifespan of equipment. Pumps, particularly those used in liquid transport processes, are among the most susceptible equipment to corrosion. For this reason, pumps made from corrosion-resistant materials are preferred.",
+                  "items": []
+                },
+                {
+                  "id": "understanding-corrosion-block-2",
+                  "blockType": "paragraph",
+                  "text": "Corrosion is the deterioration of a material by interacting with its environment. On metal surfaces, it usually manifests as rusting or wear by reacting with oxygen and water. Corrosion not only shortens the lifespan of equipment but can also lead to inefficiency in production processes and even safety risks.",
+                  "items": []
+                }
+              ]
+            },
+            {
+              "id": "pump-materials",
+              "title": "Corrosion-Resistant Pump Materials",
+              "blocks": [
+                {
+                  "id": "pump-materials-block-1",
+                  "blockType": "paragraph",
+                  "text": "Various materials with different properties are used in the manufacturing of corrosion-resistant pumps. The most commonly used materials are:",
+                  "items": []
+                },
+                {
+                  "id": "pump-materials-block-2",
+                  "blockType": "list",
+                  "text": "",
+                  "items": [
+                    {
+                      "id": "pump-materials-item-1",
+                      "text": "Stainless Steel: It is one of the most frequently used materials due to its high resistance to corrosion. Its different alloys make it suitable for various corrosive environments."
+                    },
+                    {
+                      "id": "pump-materials-item-2",
+                      "text": "Cast Iron: An economical material that performs well in acidic environments."
+                    },
+                    {
+                      "id": "pump-materials-item-3",
+                      "text": "Bronze: Ideal for use in environments such as seawater and saltwater."
+                    },
+                    {
+                      "id": "pump-materials-item-4",
+                      "text": "Plastics: Plastics such as PTFE and PVC show high resistance against abrasive chemicals."
+                    },
+                    {
+                      "id": "pump-materials-item-5",
+                      "text": "Ceramics: A special material used in high-temperature and abrasive environments."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "industrial-applications",
+              "title": "Corrosion-Resistant Pump Applications in Different Sectors",
+              "blocks": [
+                {
+                  "id": "industrial-applications-block-1",
+                  "blockType": "list",
+                  "text": "",
+                  "items": [
+                    {
+                      "id": "industrial-applications-item-1",
+                      "text": "Energy Sector: Stainless steel and special alloy pumps are used in harsh conditions such as seawater cooling systems and acid rain."
+                    },
+                    {
+                      "id": "industrial-applications-item-2",
+                      "text": "Paper and Cellulose Industry: Stainless steel and special alloy pumps are used for transporting acidic and hot liquids."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "corrosion-resistance-methods",
+              "title": "Methods to Increase Corrosion Resistance",
+              "blocks": [
+                {
+                  "id": "corrosion-resistance-methods-block-1",
+                  "blockType": "list",
+                  "text": "",
+                  "items": [
+                    {
+                      "id": "corrosion-resistance-methods-item-1",
+                      "text": "Protection Anodes: Corrosion can be prevented by electrically connecting the pump to an anode."
+                    },
+                    {
+                      "id": "corrosion-resistance-methods-item-2",
+                      "text": "Material Selection: Choosing the appropriate material based on the characteristics of the operating environment is of great importance."
+                    },
+                    {
+                      "id": "corrosion-resistance-methods-item-3",
+                      "text": "Regular Maintenance: Regular cleaning and lubrication of the pumps extend their lifespan."
+                    }
+                  ]
+                },
+                {
+                  "id": "corrosion-resistance-methods-block-2",
+                  "blockType": "paragraph",
+                  "text": "Proper material selection and regular maintenance extend the lifespan of pumps and reduce operating costs. In this blog post, we have tried to provide general information about corrosion and corrosion-resistant pump materials. It is recommended to consult an expert for more detailed information.",
+                  "items": []
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "images": {
+        "corrosion-materials": {
+          "cover": "/blog/news1.jpg",
+          "sections": {
+            "comprehensive-guide": [],
+            "understanding-corrosion": [],
+            "pump-materials": [],
+            "industrial-applications": [],
+            "corrosion-resistance-methods": []
+          }
+        }
+      }
+    },
+    "blog_common": {
+      "viewAll": {
+        "text": "View All"
+      }
+    },
+    "blog_categories": {
+      "categories": [
+        {
+          "id": "pump-technologies",
+          "title": "#PumpTechnologies"
+        },
+        {
+          "id": "engineering-notes",
+          "title": "#EngineeringNotes"
+        },
+        {
+          "id": "research-innovation",
+          "title": "#ResearchAndInnovation"
+        },
+        {
+          "id": "technical-guide",
+          "title": "#TechnicalGuide"
+        }
+      ]
+    }
+  },
+  "tr": {
+    "blog_hero": {
+      "labels": {
+        "totalPosts": "Toplam Yazı",
+        "categories": "Kategori",
+        "page": "Sayfa"
+      },
+      "heading": {
+        "title": "Akış Hakkında Her Şeyi Keşfedin",
+        "description": "Mühendislik ipuçlarından teknik rehberlere, pompa dünyasına yön veren en güncel içerikleri okumak için bloglarımıza göz atın."
+      }
+    },
+    "blog_general": {
+      "viewsLabel": "Görüntüleme",
+      "contentsTitle": "İçindekiler",
+      "relatedTitle": "İlgili Yazılar"
+    },
+    "blog_articles": {
+      "articles": [
+        {
+          "id": "corrosion-materials",
+          "slug": "corrosion-resistant-pump-materials-and-applications",
+          "title": "Korozyona Dayanıklı Pompa Malzemeleri ve Uygulamaları: Kapsamlı Bir Rehber",
+          "date": "2024-11-19",
+          "createdAt": "2026-12-02T15:50:20.689Z",
+          "categoryIds": [
+            "pump-technologies"
+          ],
+          "sections": [
+            {
+              "id": "comprehensive-guide",
+              "title": "Korozyona Dayanıklı Pompa Malzemeleri ve Uygulamaları:",
+              "blocks": [
+                {
+                  "id": "comprehensive-guide-block-1",
+                  "blockType": "paragraph",
+                  "text": "Kapsamlı Bir Rehber: Bu blog yazısında korozyona dayanıklı pompa malzemelerini ve bu malzemelerin kullanıldığı farklı uygulamaları ayrıntılı olarak inceleyeceğiz.",
+                  "items": []
+                }
+              ]
+            },
+            {
+              "id": "understanding-corrosion",
+              "title": "Korozyon Nedir ve Neden Önemlidir?",
+              "blocks": [
+                {
+                  "id": "understanding-corrosion-block-1",
+                  "blockType": "paragraph",
+                  "text": "Korozyon, endüstriyel süreçlerde ekipmanın ömrünü önemli ölçüde azaltabilen yaygın bir sorundur. Özellikle sıvı taşıma süreçlerinde kullanılan pompalar, korozyona en duyarlı ekipmanlar arasındadır. Bu nedenle korozyona dayanıklı malzemelerden üretilen pompalar tercih edilir.",
+                  "items": []
+                },
+                {
+                  "id": "understanding-corrosion-block-2",
+                  "blockType": "paragraph",
+                  "text": "Korozyon, bir malzemenin çevresiyle etkileşime girerek bozulmasıdır. Metal yüzeylerde genellikle oksijen ve suyla tepkime sonucu paslanma veya aşınma şeklinde görülür. Korozyon yalnızca ekipmanın ömrünü kısaltmakla kalmaz; üretim süreçlerinde verimsizliğe ve hatta güvenlik risklerine yol açabilir.",
+                  "items": []
+                }
+              ]
+            },
+            {
+              "id": "pump-materials",
+              "title": "Korozyona Dayanıklı Pompa Malzemeleri",
+              "blocks": [
+                {
+                  "id": "pump-materials-block-1",
+                  "blockType": "paragraph",
+                  "text": "Korozyona dayanıklı pompa üretiminde farklı özelliklere sahip çeşitli malzemeler kullanılır. En yaygın malzemeler şunlardır:",
+                  "items": []
+                },
+                {
+                  "id": "pump-materials-block-2",
+                  "blockType": "list",
+                  "text": "",
+                  "items": [
+                    {
+                      "id": "pump-materials-item-1",
+                      "text": "Paslanmaz Çelik: Korozyona yüksek dayanımı nedeniyle en sık kullanılan malzemelerden biridir. Farklı alaşımları, çeşitli korozif ortamlar için uygundur."
+                    },
+                    {
+                      "id": "pump-materials-item-2",
+                      "text": "Dökme Demir: Asidik ortamlarda iyi performans gösteren ekonomik bir malzemedir."
+                    },
+                    {
+                      "id": "pump-materials-item-3",
+                      "text": "Bronz: Deniz suyu ve tuzlu su gibi ortamlarda kullanım için idealdir."
+                    },
+                    {
+                      "id": "pump-materials-item-4",
+                      "text": "Plastikler: PTFE ve PVC gibi plastikler aşındırıcı kimyasallara karşı yüksek direnç gösterir."
+                    },
+                    {
+                      "id": "pump-materials-item-5",
+                      "text": "Seramikler: Yüksek sıcaklık ve aşındırıcı ortamlarda kullanılan özel bir malzemedir."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "industrial-applications",
+              "title": "Farklı Sektörlerde Korozyona Dayanıklı Pompa Uygulamaları",
+              "blocks": [
+                {
+                  "id": "industrial-applications-block-1",
+                  "blockType": "list",
+                  "text": "",
+                  "items": [
+                    {
+                      "id": "industrial-applications-item-1",
+                      "text": "Enerji Sektörü: Deniz suyu soğutma sistemleri ve asit yağmuru gibi zorlu koşullarda paslanmaz çelik ve özel alaşımlı pompalar kullanılır."
+                    },
+                    {
+                      "id": "industrial-applications-item-2",
+                      "text": "Kâğıt ve Selüloz Endüstrisi: Asidik ve sıcak sıvıların taşınmasında paslanmaz çelik ve özel alaşımlı pompalar kullanılır."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "corrosion-resistance-methods",
+              "title": "Korozyon Dayanımını Artırma Yöntemleri",
+              "blocks": [
+                {
+                  "id": "corrosion-resistance-methods-block-1",
+                  "blockType": "list",
+                  "text": "",
+                  "items": [
+                    {
+                      "id": "corrosion-resistance-methods-item-1",
+                      "text": "Koruma Anotları: Pompanın bir anoda elektriksel olarak bağlanmasıyla korozyon önlenebilir."
+                    },
+                    {
+                      "id": "corrosion-resistance-methods-item-2",
+                      "text": "Malzeme Seçimi: Çalışma ortamının özelliklerine göre uygun malzemeyi seçmek büyük önem taşır."
+                    },
+                    {
+                      "id": "corrosion-resistance-methods-item-3",
+                      "text": "Düzenli Bakım: Pompaların düzenli temizlenmesi ve yağlanması kullanım ömrünü uzatır."
+                    }
+                  ]
+                },
+                {
+                  "id": "corrosion-resistance-methods-block-2",
+                  "blockType": "paragraph",
+                  "text": "Doğru malzeme seçimi ve düzenli bakım, pompaların ömrünü uzatır ve işletme maliyetlerini azaltır. Bu blog yazısında korozyon ve korozyona dayanıklı pompa malzemeleri hakkında genel bilgiler verdik. Daha ayrıntılı bilgi için bir uzmana danışılması önerilir.",
+                  "items": []
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "images": {
+        "corrosion-materials": {
+          "cover": "/blog/news1.jpg",
+          "sections": {
+            "comprehensive-guide": [],
+            "understanding-corrosion": [],
+            "pump-materials": [],
+            "industrial-applications": [],
+            "corrosion-resistance-methods": []
+          }
+        }
+      }
+    },
+    "blog_common": {
+      "viewAll": {
+        "text": "Tümünü Görüntüle"
+      }
+    },
+    "blog_categories": {
+      "categories": [
+        {
+          "id": "pump-technologies",
+          "title": "#PompaTeknolojileri"
+        },
+        {
+          "id": "engineering-notes",
+          "title": "#MühendislikNotları"
+        },
+        {
+          "id": "research-innovation",
+          "title": "#ArGeVeİnovasyon"
+        },
+        {
+          "id": "technical-guide",
+          "title": "#TeknikRehber"
+        }
+      ]
+    }
+  },
+  "es": {
+    "blog_hero": {
+      "labels": {
+        "totalPosts": "Total de Artículos",
+        "categories": "Categoría",
+        "page": "Página"
+      },
+      "heading": {
+        "title": "Descubra Todo Sobre el Flujo",
+        "description": "Desde consejos de ingeniería hasta guías técnicas, consulte nuestros artículos para descubrir el contenido más reciente del mundo de las bombas."
+      }
+    },
+    "blog_general": {
+      "viewsLabel": "Visualizaciones",
+      "contentsTitle": "Índice",
+      "relatedTitle": "Artículos Relacionados"
+    },
+    "blog_articles": {
+      "articles": [
+        {
+          "id": "corrosion-materials",
+          "slug": "corrosion-resistant-pump-materials-and-applications",
+          "title": "Materiales y Aplicaciones de Bombas Resistentes a la Corrosión: Una Guía Completa",
+          "date": "2024-11-19",
+          "createdAt": "2026-12-02T15:50:20.689Z",
+          "categoryIds": [
+            "pump-technologies"
+          ],
+          "sections": [
+            {
+              "id": "comprehensive-guide",
+              "title": "Materiales y Aplicaciones de Bombas Resistentes a la Corrosión:",
+              "blocks": [
+                {
+                  "id": "comprehensive-guide-block-1",
+                  "blockType": "paragraph",
+                  "text": "Una Guía Completa: En este artículo examinaremos en detalle los materiales de bombas resistentes a la corrosión y las distintas aplicaciones en las que se utilizan.",
+                  "items": []
+                }
+              ]
+            },
+            {
+              "id": "understanding-corrosion",
+              "title": "¿Qué es la Corrosión y por qué es Importante?",
+              "blocks": [
+                {
+                  "id": "understanding-corrosion-block-1",
+                  "blockType": "paragraph",
+                  "text": "La corrosión es un problema habitual en los procesos industriales que puede reducir considerablemente la vida útil del equipo. Las bombas, especialmente las empleadas en el transporte de líquidos, están entre los equipos más susceptibles a la corrosión. Por ello se prefieren bombas fabricadas con materiales resistentes a la corrosión.",
+                  "items": []
+                },
+                {
+                  "id": "understanding-corrosion-block-2",
+                  "blockType": "paragraph",
+                  "text": "La corrosión es el deterioro de un material al interactuar con su entorno. En las superficies metálicas suele aparecer como oxidación o desgaste al reaccionar con el oxígeno y el agua. La corrosión no solo acorta la vida útil del equipo, sino que también puede causar ineficiencias en la producción e incluso riesgos de seguridad.",
+                  "items": []
+                }
+              ]
+            },
+            {
+              "id": "pump-materials",
+              "title": "Materiales de Bombas Resistentes a la Corrosión",
+              "blocks": [
+                {
+                  "id": "pump-materials-block-1",
+                  "blockType": "paragraph",
+                  "text": "En la fabricación de bombas resistentes a la corrosión se utilizan materiales con diferentes propiedades. Los más habituales son:",
+                  "items": []
+                },
+                {
+                  "id": "pump-materials-block-2",
+                  "blockType": "list",
+                  "text": "",
+                  "items": [
+                    {
+                      "id": "pump-materials-item-1",
+                      "text": "Acero Inoxidable: Es uno de los materiales más utilizados por su alta resistencia a la corrosión. Sus distintas aleaciones permiten su uso en diversos entornos corrosivos."
+                    },
+                    {
+                      "id": "pump-materials-item-2",
+                      "text": "Hierro Fundido: Un material económico con buen rendimiento en entornos ácidos."
+                    },
+                    {
+                      "id": "pump-materials-item-3",
+                      "text": "Bronce: Ideal para entornos como el agua de mar y el agua salada."
+                    },
+                    {
+                      "id": "pump-materials-item-4",
+                      "text": "Plásticos: Los plásticos como PTFE y PVC presentan una elevada resistencia frente a productos químicos abrasivos."
+                    },
+                    {
+                      "id": "pump-materials-item-5",
+                      "text": "Cerámicas: Un material especial utilizado en entornos abrasivos y de alta temperatura."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "industrial-applications",
+              "title": "Aplicaciones de Bombas Resistentes a la Corrosión en Diferentes Sectores",
+              "blocks": [
+                {
+                  "id": "industrial-applications-block-1",
+                  "blockType": "list",
+                  "text": "",
+                  "items": [
+                    {
+                      "id": "industrial-applications-item-1",
+                      "text": "Sector Energético: Se utilizan bombas de acero inoxidable y aleaciones especiales en condiciones exigentes, como sistemas de refrigeración con agua de mar y lluvia ácida."
+                    },
+                    {
+                      "id": "industrial-applications-item-2",
+                      "text": "Industria del Papel y la Celulosa: Se utilizan bombas de acero inoxidable y aleaciones especiales para transportar líquidos ácidos y calientes."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "corrosion-resistance-methods",
+              "title": "Métodos para Aumentar la Resistencia a la Corrosión",
+              "blocks": [
+                {
+                  "id": "corrosion-resistance-methods-block-1",
+                  "blockType": "list",
+                  "text": "",
+                  "items": [
+                    {
+                      "id": "corrosion-resistance-methods-item-1",
+                      "text": "Ánodos de Protección: La corrosión puede evitarse conectando eléctricamente la bomba a un ánodo."
+                    },
+                    {
+                      "id": "corrosion-resistance-methods-item-2",
+                      "text": "Selección del Material: Es fundamental elegir el material adecuado según las características del entorno de funcionamiento."
+                    },
+                    {
+                      "id": "corrosion-resistance-methods-item-3",
+                      "text": "Mantenimiento Periódico: La limpieza y lubricación periódicas prolongan la vida útil de las bombas."
+                    }
+                  ]
+                },
+                {
+                  "id": "corrosion-resistance-methods-block-2",
+                  "blockType": "paragraph",
+                  "text": "La selección adecuada de materiales y el mantenimiento periódico prolongan la vida útil de las bombas y reducen los costes operativos. En este artículo hemos presentado información general sobre la corrosión y los materiales resistentes a ella. Se recomienda consultar a un especialista para obtener información más detallada.",
+                  "items": []
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "images": {
+        "corrosion-materials": {
+          "cover": "/blog/news1.jpg",
+          "sections": {
+            "comprehensive-guide": [],
+            "understanding-corrosion": [],
+            "pump-materials": [],
+            "industrial-applications": [],
+            "corrosion-resistance-methods": []
+          }
+        }
+      }
+    },
+    "blog_common": {
+      "viewAll": {
+        "text": "Ver Todo"
+      }
+    },
+    "blog_categories": {
+      "categories": [
+        {
+          "id": "pump-technologies",
+          "title": "#TecnologíaDeBombas"
+        },
+        {
+          "id": "engineering-notes",
+          "title": "#NotasDeIngeniería"
+        },
+        {
+          "id": "research-innovation",
+          "title": "#InvestigaciónEInnovación"
+        },
+        {
+          "id": "technical-guide",
+          "title": "#GuíaTécnica"
+        }
+      ]
+    }
+  },
+  "ru": {
+    "blog_hero": {
+      "labels": {
+        "totalPosts": "Всего Статей",
+        "categories": "Категория",
+        "page": "Страница"
+      },
+      "heading": {
+        "title": "Узнайте Всё о Потоке",
+        "description": "От инженерных советов до технических руководств — читайте наши статьи о новейших разработках в мире насосов."
+      }
+    },
+    "blog_general": {
+      "viewsLabel": "Просмотры",
+      "contentsTitle": "Содержание",
+      "relatedTitle": "Похожие Статьи"
+    },
+    "blog_articles": {
+      "articles": [
+        {
+          "id": "corrosion-materials",
+          "slug": "corrosion-resistant-pump-materials-and-applications",
+          "title": "Коррозионностойкие Материалы Насосов и Области Применения: Полное Руководство",
+          "date": "2024-11-19",
+          "createdAt": "2026-12-02T15:50:20.689Z",
+          "categoryIds": [
+            "pump-technologies"
+          ],
+          "sections": [
+            {
+              "id": "comprehensive-guide",
+              "title": "Коррозионностойкие Материалы Насосов и Области Применения:",
+              "blocks": [
+                {
+                  "id": "comprehensive-guide-block-1",
+                  "blockType": "paragraph",
+                  "text": "Полное Руководство: В этой статье мы подробно рассмотрим коррозионностойкие материалы насосов и различные области их применения.",
+                  "items": []
+                }
+              ]
+            },
+            {
+              "id": "understanding-corrosion",
+              "title": "Что такое Коррозия и почему она Важна?",
+              "blocks": [
+                {
+                  "id": "understanding-corrosion-block-1",
+                  "blockType": "paragraph",
+                  "text": "Коррозия — распространённая проблема промышленных процессов, которая может значительно сократить срок службы оборудования. Насосы, особенно используемые для транспортировки жидкостей, относятся к оборудованию, наиболее подверженному коррозии. Поэтому предпочтение отдаётся насосам из коррозионностойких материалов.",
+                  "items": []
+                },
+                {
+                  "id": "understanding-corrosion-block-2",
+                  "blockType": "paragraph",
+                  "text": "Коррозия — это разрушение материала при взаимодействии с окружающей средой. На металлических поверхностях она обычно проявляется в виде ржавчины или износа в результате реакции с кислородом и водой. Коррозия не только сокращает срок службы оборудования, но и снижает эффективность производства и даже создаёт угрозы безопасности.",
+                  "items": []
+                }
+              ]
+            },
+            {
+              "id": "pump-materials",
+              "title": "Коррозионностойкие Материалы Насосов",
+              "blocks": [
+                {
+                  "id": "pump-materials-block-1",
+                  "blockType": "paragraph",
+                  "text": "При изготовлении коррозионностойких насосов используются материалы с различными свойствами. Наиболее распространены следующие:",
+                  "items": []
+                },
+                {
+                  "id": "pump-materials-block-2",
+                  "blockType": "list",
+                  "text": "",
+                  "items": [
+                    {
+                      "id": "pump-materials-item-1",
+                      "text": "Нержавеющая Сталь: Один из наиболее часто используемых материалов благодаря высокой коррозионной стойкости. Различные сплавы подходят для разных агрессивных сред."
+                    },
+                    {
+                      "id": "pump-materials-item-2",
+                      "text": "Чугун: Экономичный материал, хорошо работающий в кислых средах."
+                    },
+                    {
+                      "id": "pump-materials-item-3",
+                      "text": "Бронза: Идеально подходит для морской и солёной воды."
+                    },
+                    {
+                      "id": "pump-materials-item-4",
+                      "text": "Пластмассы: Пластмассы, такие как PTFE и PVC, обладают высокой стойкостью к абразивным химическим веществам."
+                    },
+                    {
+                      "id": "pump-materials-item-5",
+                      "text": "Керамика: Специальный материал для высокотемпературных и абразивных сред."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "industrial-applications",
+              "title": "Применение Коррозионностойких Насосов в Различных Отраслях",
+              "blocks": [
+                {
+                  "id": "industrial-applications-block-1",
+                  "blockType": "list",
+                  "text": "",
+                  "items": [
+                    {
+                      "id": "industrial-applications-item-1",
+                      "text": "Энергетика: Насосы из нержавеющей стали и специальных сплавов используются в сложных условиях, например в системах охлаждения морской водой и при воздействии кислотных дождей."
+                    },
+                    {
+                      "id": "industrial-applications-item-2",
+                      "text": "Целлюлозно-бумажная Промышленность: Насосы из нержавеющей стали и специальных сплавов используются для транспортировки кислых и горячих жидкостей."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "corrosion-resistance-methods",
+              "title": "Способы Повышения Коррозионной Стойкости",
+              "blocks": [
+                {
+                  "id": "corrosion-resistance-methods-block-1",
+                  "blockType": "list",
+                  "text": "",
+                  "items": [
+                    {
+                      "id": "corrosion-resistance-methods-item-1",
+                      "text": "Защитные Аноды: Коррозию можно предотвратить электрическим соединением насоса с анодом."
+                    },
+                    {
+                      "id": "corrosion-resistance-methods-item-2",
+                      "text": "Выбор Материала: Важно подбирать материал с учётом особенностей рабочей среды."
+                    },
+                    {
+                      "id": "corrosion-resistance-methods-item-3",
+                      "text": "Регулярное Обслуживание: Регулярная очистка и смазка насосов продлевают срок их службы."
+                    }
+                  ]
+                },
+                {
+                  "id": "corrosion-resistance-methods-block-2",
+                  "blockType": "paragraph",
+                  "text": "Правильный выбор материалов и регулярное обслуживание продлевают срок службы насосов и снижают эксплуатационные расходы. В этой статье приведена общая информация о коррозии и коррозионностойких материалах насосов. Для получения более подробной информации рекомендуется обратиться к специалисту.",
+                  "items": []
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "images": {
+        "corrosion-materials": {
+          "cover": "/blog/news1.jpg",
+          "sections": {
+            "comprehensive-guide": [],
+            "understanding-corrosion": [],
+            "pump-materials": [],
+            "industrial-applications": [],
+            "corrosion-resistance-methods": []
+          }
+        }
+      }
+    },
+    "blog_common": {
+      "viewAll": {
+        "text": "Смотреть Все"
+      }
+    },
+    "blog_categories": {
+      "categories": [
+        {
+          "id": "pump-technologies",
+          "title": "#НасосныеТехнологии"
+        },
+        {
+          "id": "engineering-notes",
+          "title": "#ИнженерныеЗаметки"
+        },
+        {
+          "id": "research-innovation",
+          "title": "#ИсследованияИИнновации"
+        },
+        {
+          "id": "technical-guide",
+          "title": "#ТехническоеРуководство"
+        }
+      ]
+    }
+  }
+}

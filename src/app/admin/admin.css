@@ -1,0 +1,9 @@
+/* Scoped to admin so public interactions retain their own visual styles. */
+[data-admin-ui] :where(button:not(:disabled):not([aria-keyshortcuts]), a[href], summary, [role="button"]:not([aria-disabled="true"]), [role="tab"]:not([aria-disabled="true"]), select:not(:disabled), input[type="checkbox"]:not(:disabled), input[type="radio"]:not(:disabled), input[type="file"]:not(:disabled)) { cursor: pointer; }
+[data-admin-ui] :where(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="button"]):not([type="submit"]):not(:disabled), textarea:not(:disabled), [contenteditable="true"]) { cursor: text; }
+[data-admin-ui] :where(label:has(input[type="checkbox"]:not(:disabled)), label:has(input[type="radio"]:not(:disabled)), label:has(input[type="file"]:not(:disabled))) { cursor: pointer; }
+[data-admin-ui] :where(button:disabled, select:disabled, input:disabled, textarea:disabled, [aria-disabled="true"]) { cursor: not-allowed; }
+[data-admin-ui] :where(input[type="file"])::file-selector-button { cursor: pointer; }
+[data-admin-ui] :where(button:not(:disabled), a[href], summary) { transition-property: background-color, color, border-color, box-shadow, filter; transition-duration: 150ms; }
+[data-admin-ui] :where(button:not(:disabled), a[href], summary):hover { filter: brightness(.97); }
+@media (prefers-reduced-motion: reduce) { [data-admin-ui] :where(button, a, summary) { transition-duration: 0ms; } }

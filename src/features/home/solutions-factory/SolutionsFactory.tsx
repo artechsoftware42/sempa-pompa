@@ -1,10 +1,11 @@
 "use client";
+import {useHomeContent,homeLines} from "@/features/home/HomeData";
 
 import { useHomeCompact, MobileFactory } from "../HomeMobileSections";
 
 import HomeMediaVideo from "@/features/home/HomeMediaVideo";
 
-import Link from "next/link";
+import Link from "@/components/routing/SiteLink";
 import { useEffect, useRef, type CSSProperties } from "react";
 import { FiArrowUpRight } from "react-icons/fi";
 import { motion, useInView, useReducedMotion } from "framer-motion";
@@ -160,7 +161,7 @@ function FactoryStatCard({
             lineHeight: 1,
           }}
         >
-          <span
+          <span data-home-fit="1"
             style={{
               fontSize: "45.04px",
               lineHeight: 1,
@@ -182,7 +183,7 @@ function FactoryStatCard({
         </div>
 
         {/* LABEL */}
-        <p
+        <p data-home-fit="2"
           className="absolute left-[24px] top-[137px] m-0 text-[#F7F7F7]"
           style={{
             ...sfExpanded,
@@ -202,7 +203,7 @@ function FactoryStatCard({
       {/* RIGHT CONTENT */}
       <div className="absolute bottom-0 left-[168px] right-0 top-0 z-20">
         {description && (
-          <p
+          <p data-home-fit="3"
             className="pointer-events-none absolute left-[24px] top-[50px] m-0 w-[226px] text-[#27272A]"
             style={{
               ...sfExpanded,
@@ -227,8 +228,8 @@ function FactoryStatCard({
             />
 
             {/* BUTTON TEXT */}
-            <span
-              className="absolute left-[18px] top-1/2 z-[2] -translate-y-1/2 whitespace-nowrap text-[#F7F7F7] transition-[transform,color] duration-[650ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-[29px] group-hover:text-[#27272A]"
+            <span data-home-fit="1"
+              className="max-w-[calc(100%-60px)] absolute left-[18px] top-1/2 z-[2] -translate-y-1/2 whitespace-nowrap text-[#F7F7F7] transition-[transform,color] duration-[650ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-[29px] group-hover:text-[#27272A]"
               style={{
                 ...sfExpanded,
                 fontSize: "15px",
@@ -262,6 +263,7 @@ function FactoryStatCard({
 ========================================================= */
 
 function DesktopSectionsFactory() {
+ const copy=useHomeContent().home_factory;
   const sectionRef = useRef<HTMLElement | null>(null);
   const reducedMotion = useReducedMotion() ?? false;
   const headingVisible = useInView(sectionRef, { once: true, amount: 0.08 });
@@ -272,12 +274,12 @@ function DesktopSectionsFactory() {
     if (!coordinate) return;
     const observer = new IntersectionObserver((entries) => {
       if (!entries.some((entry) => entry.isIntersecting)) return;
-      coordinate.style.setProperty("--factory-coordinate-mask", "url('/home/solution-factory/koordinat.webp')");
+      coordinate.style.setProperty("--factory-coordinate-mask", `url("${copy.images.coordinates}")`);
       observer.disconnect();
     }, { rootMargin: "100% 0px" });
     observer.observe(coordinate);
     return () => observer.disconnect();
-  }, []);
+  }, [copy.images.coordinates]);
 
   const firstCardRef = useRef<HTMLDivElement | null>(null);
   const secondCardRef = useRef<HTMLDivElement | null>(null);
@@ -498,7 +500,7 @@ function DesktopSectionsFactory() {
               maskComposite: "intersect",
             }}
           >
-            <source src="/home/solution-factory/factory.webm" type="video/webm" />
+            <source src={copy.videos.background} type="video/webm" />
           </HomeMediaVideo>
         </div>
 
@@ -539,7 +541,7 @@ function DesktopSectionsFactory() {
           {/* MAIN HEADING */}
 
           <div className="pointer-events-none absolute left-1/2 top-[14.9%] w-[792px] max-w-[calc(100%-48px)] -translate-x-1/2">
-            <motion.h1
+            <motion.h1 data-home-fit="2"
               className="m-0 bg-[linear-gradient(180deg,#005EFF_0%,#001EA2_100%)] bg-clip-text text-center text-[50px] leading-[1] tracking-[-0.04em] text-transparent"
               style={{
                 ...sfExpanded,
@@ -553,19 +555,14 @@ function DesktopSectionsFactory() {
                 ease: [0.25, 0.85, 0.3, 1],
               }}
             >
-              <span className="block whitespace-nowrap">
-                High-Performance Pumping
-              </span>
-              <span className="block whitespace-nowrap">
-                Solutions for Global Industries
-              </span>
+              {homeLines(copy.heading.title,['High-Performance Pumping','Solutions for Global Industries']).map((line,i)=><span key={i} className="block">{line}</span>)}
             </motion.h1>
           </div>
 
           {/* DESCRIPTION */}
 
           <div className="pointer-events-none absolute left-1/2 top-[calc(14.9%+115px)] w-[727px] max-w-[calc(100%-48px)] -translate-x-1/2">
-            <motion.p
+            <motion.p data-home-fit="4"
               className="m-0 text-center text-[15px] leading-[1.07] tracking-[-0.02em] text-[#27272A]"
               style={{
                 fontFamily: "var(--font-sf-pro), sans-serif",
@@ -582,9 +579,7 @@ function DesktopSectionsFactory() {
                 ease: [0.25, 0.85, 0.3, 1],
               }}
             >
-              Sempa Pompa delivers advanced engineering and innovative fluid
-              transfer technologies tailored to the unique demands of diverse
-              sectors.
+              {copy.heading.description}
             </motion.p>
           </div>
 
@@ -605,13 +600,12 @@ function DesktopSectionsFactory() {
             "
           >
             <FactoryStatCard
-              icon="/home/solution-factory/icon01.webm"
-              value="330"
-              suffix="+"
-              label={["Employee", "Recruitment"]}
-              description="A strong workforce driving our manufacturing excellence."
-              buttonText="Join Our Team"
-              href="/career"
+              icon={copy.videos.employees}
+              value={copy.cards[0].value.replace(/\+$/,"")} suffix={copy.cards[0].value.endsWith("+")?"+":undefined}
+              label={homeLines(copy.cards[0].title,["Employee", "Recruitment"])}
+              description={copy.cards[0].description}
+              buttonText={copy.cards[0].button.text}
+              href={copy.cards[0].button.href}
             />
           </div>
 
@@ -632,12 +626,12 @@ function DesktopSectionsFactory() {
             "
           >
             <FactoryStatCard
-              icon="/home/solution-factory/icon02.webm"
-              value="132K"
-              label={["Production", "Facility"]}
-              description="Advanced engineering powered by a massive scale of manufacturing."
-              buttonText="Factory Tour"
-              href="/production"
+              icon={copy.videos.facility}
+              value={copy.cards[1].value.replace(/\+$/,"")} suffix={copy.cards[1].value.endsWith("+")?"+":undefined}
+              label={homeLines(copy.cards[1].title,["Production", "Facility"])}
+              description={copy.cards[1].description}
+              buttonText={copy.cards[1].button.text}
+              href={copy.cards[1].button.href}
             />
           </div>
 
@@ -658,13 +652,12 @@ function DesktopSectionsFactory() {
             "
           >
             <FactoryStatCard
-              icon="/home/solution-factory/icon03.webm"
-              value="100"
-              suffix="+"
-              label={["Export", "Country"]}
-              description="Bringing Sempa reliability to more than 100 countries globally."
-              buttonText="Export"
-              href="/global"
+              icon={copy.videos.export}
+              value={copy.cards[2].value.replace(/\+$/,"")} suffix={copy.cards[2].value.endsWith("+")?"+":undefined}
+              label={homeLines(copy.cards[2].title,["Export", "Country"])}
+              description={copy.cards[2].description}
+              buttonText={copy.cards[2].button.text}
+              href={copy.cards[2].button.href}
             />
           </div>
 
@@ -680,7 +673,7 @@ function DesktopSectionsFactory() {
                 letterSpacing: "-0.04em",
               }}
             >
-              Scroll Down to Learn more
+              {copy.scrollText}
             </p>
 
             {/* SCROLL VIDEO — BLUE BOX, NO BORDER */}
@@ -707,7 +700,7 @@ function DesktopSectionsFactory() {
                   boxShadow: "none",
                 }}
               >
-                <source src="/home/solution/scroll-down.mp4" type="video/mp4" />
+                <source src={copy.videos.scroll} type="video/mp4" />
               </HomeMediaVideo>
             </div>
           </div>

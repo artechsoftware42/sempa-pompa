@@ -1,0 +1,3374 @@
+{
+  "en": {
+    "hero": {
+      "heading": {
+        "title": "Engineered Castings. Single-Source Accountability."
+      },
+      "routes": [
+        {
+          "id": "in-house",
+          "title": "In-House Foundry Route",
+          "text": "Grey iron, ductile iron (nodular), and bronze melted and cast directly in Sempa’s own induction furnaces."
+        },
+        {
+          "id": "special-alloy",
+          "title": "Special-Alloy Route",
+          "text": "Stainless steel, duplex & superalloys sourced via pre-approved partners and fully inspected & machined by Sempa."
+        }
+      ],
+      "piece": {
+        "value": "4T",
+        "title": "Max Casting Piece",
+        "description": "4,000 kg / 8,820 lb"
+      },
+      "facility": {
+        "title": "SEMPA FOUNDRY BAY 1",
+        "label": "132,000 m² FACILITY",
+        "furnaces": "2 × 2,000 kg + 1 × 500 kg Induction Furnaces",
+        "cycle": "45 min Melt Cycle"
+      },
+      "description": "Sempa operates its own modern foundry in Konya, producing grey cast iron, ductile iron, and selected bronze castings with complete single-interface coordination. From 3D CAD drawing review, additive 3D sand printing, to CNC precision machining and full documented release.",
+      "capacityCards": [
+        {
+          "id": "capacity-1",
+          "value": "4,000 kg",
+          "label": "MAX SINGLE PIECE",
+          "description": "Project-specific envelope & pit casting"
+        },
+        {
+          "id": "capacity-2",
+          "value": "3",
+          "label": "MOLDING ROUTES",
+          "description": "Automatic green sand, resin line & hand"
+        },
+        {
+          "id": "capacity-3",
+          "value": "95%",
+          "label": "SAND RECLAMATION",
+          "description": "Automatic green sand, resin line & hand"
+        },
+        {
+          "id": "capacity-4",
+          "value": "100+",
+          "label": "CNC MACHINES",
+          "description": "5-Axis vertical, horizontal & CMM inspection"
+        }
+      ],
+      "images": {
+        "background": "/foundry/dokumhane-hero.webp",
+        "hero": "/foundry/DSC05461.webp",
+        "routeIcons": {
+          "in-house": "/foundry/icons/factory.svg",
+          "special-alloy": "/foundry/icons/shield.svg"
+        },
+        "pieceIcon": "/foundry/icons/scale.svg"
+      },
+      "videos": {
+        "background": "/foundry/fire_bp1.webm"
+      }
+    },
+    "production_capacity": {
+      "heading": {
+        "label": "A clear operating envelope for faster sourcing decisions.",
+        "title": "Published Sempa production data provides the initial routing envelope. Final feasibility depends on geometry, alloy grade, annual demand profile, and inspection scope."
+      },
+      "columns": [
+        "MOLDING PROCESS",
+        "CAST WEIGHT",
+        "MOLD / FLASK ENVELOPE",
+        "NOMINAL RATE",
+        "BEST FIT APPLICATION"
+      ],
+      "rows": [
+        {
+          "id": "process-1",
+          "process": "Automatic Green Sand",
+          "machine": "Flaskless automated",
+          "weight": "1–60 kg",
+          "envelope": "800 × 800 × 500 mm",
+          "rate": "90 molds / hour",
+          "fit": "Repeatable small and medium parts",
+          "detail": "High-speed automated flaskless green sand molding for serial impellers, flanges, and compact volute production with tight dimensional tolerances."
+        },
+        {
+          "id": "process-2",
+          "process": "Resin Molding Line",
+          "machine": "No-bake furan resin",
+          "weight": "30–600 kg",
+          "envelope": "2,000 × 2,500 × 2,000 mm",
+          "rate": "30 molds / day",
+          "fit": "Medium batches and complex geometry",
+          "detail": "Chemically bonded no-bake resin sand line optimized for intricate core packages, multi-stage pump diffusers, and medium-size pump bodies."
+        },
+        {
+          "id": "process-3",
+          "process": "Resin Hand Molding",
+          "machine": "Heavy section",
+          "weight": "200–4,000 kg",
+          "envelope": "Project-specific envelope",
+          "rate": "Project-based schedule",
+          "fit": "Large, low-volume heavy castings",
+          "detail": "Heavy floor and pit molding for double-suction split-case volute casings, large municipal pump housings, and custom heavy industrial rotating equipment."
+        }
+      ],
+      "note": "* Project-specific feasibility confirmed upon 3D CAD and batch analysis review.",
+      "accreditation": "ISO 9001:2015 ACCREDITED FOUNDRY"
+    },
+    "printing": {
+      "heading": {
+        "title": "3D Sand Printing & Optical 3D Scanning.",
+        "description": "Eliminating conventional wooden pattern tooling delays. Directly converting 3D digital CAD into functional silica sand molds and verifying cast geometries with sub-millimeter laser metrology."
+      },
+      "cards": [
+        {
+          "id": "printing-1",
+          "eyebrow": "KOCEL AJS 2500 SYSTEM",
+          "badge": "NO PATTERN TOOLING",
+          "title": "Additive 3D Sand Printing",
+          "text": "Complex hydraulic cores, runner systems, and low-volume prototypes produced directly from CAD data. Drastically compresses lead times from months down to days while enabling undercut geometry impossible with conventional draft angles.",
+          "points": [
+            "Build Envelope: 2,500 × 1,500 × 1,000 mm",
+            "Shortens prototype cycle by 70% vs wooden tooling",
+            "Zero core shifts in intricate double-curvature pump impellers"
+          ]
+        },
+        {
+          "id": "printing-2",
+          "eyebrow": "SCANTECH KSCAN-MAGIC II",
+          "badge": "METROLOGY GRADE",
+          "title": "Optical 3D Scanning & Inspection",
+          "text": "Reverse engineering and dimensional inspection of patterns, as-cast surfaces, and fully machined components. CAD-to-part color deviation analysis provides immediate visual verification of casting stock allowances and critical wall thicknesses.",
+          "points": [
+            "Accuracy down to 0.020 mm with photogrammetry grid",
+            "Shortens prototype cycle by 70% vs wooden tooling",
+            "Zero core shifts in intricate double-curvature pump impellers"
+          ]
+        }
+      ],
+      "images": {
+        "cardImages": {
+          "printing-1": "/foundry/image.webp",
+          "printing-2": "/foundry/image.webp"
+        }
+      }
+    },
+    "materials": {
+      "heading": {
+        "title": "Two material routes. One Sempa release.",
+        "description": "We state clearly what is cast in-house and what is supplied through Sempa’s approved-partner network. Both routes pass through Sempa’s inspection, machining, and documented acceptance."
+      },
+      "gradeLabel": "GRADE FAMILY",
+      "inHouse": {
+        "label": "In-House Route (Grey, Ductile, Bronze)",
+        "badge": "MELTED & CAST IN SEMPA KONYA FOUNDRY",
+        "items": [
+          {
+            "id": "in-house-1",
+            "name": "Grey Cast Iron",
+            "standard": "EN-GJL-200 / 250 / 300 (GG20–GG30) | ASTM A48 Class 30 / 35 / 40",
+            "description": "Excellent vibration damping, high machinability, and superior dimensional stability for standard industrial pump volutes and bearing brackets.",
+            "points": [
+              "Tensile: 200–300 MPa",
+              "Brinell Hardness: 160–240 HB",
+              "Thermal stability"
+            ]
+          },
+          {
+            "id": "in-house-2",
+            "name": "Ductile Cast Iron",
+            "standard": "EN-GJS-400-15 / 500-7 / 600-3 (GGG40–GGG60) | ASTM A536",
+            "description": "Spheroidal graphite microstructure delivering exceptional tensile strength, impact resistance, and elongation for high-pressure multi-stage casings.",
+            "points": [
+              "Tensile: up to 600 MPa",
+              "Elongation: up to 15%",
+              "High impact resilience"
+            ]
+          },
+          {
+            "id": "in-house-3",
+            "name": "Bronze & Copper Alloys",
+            "standard": "CuSn10, CuSn12 (RG10), CuAl10Fe5Ni5 (Nickel Aluminum Bronze)",
+            "description": "Superior corrosion and cavitation resistance for seawater intake pumps, marine propulsion, and aggressive industrial fluids.",
+            "points": [
+              "Seawater resistant",
+              "Anti-cavitation",
+              "Self-lubricating qualities"
+            ]
+          }
+        ]
+      },
+      "partner": {
+        "label": "Special-Alloy Route (Stainless, Duplex, Superalloys)",
+        "mobileLabel": "Special-Alloy Route",
+        "badge": "APPROVED-PARTNER CASTING · SEMPA INSPECTION & MACHINING",
+        "items": [
+          {
+            "id": "partner-1",
+            "name": "Stainless Steel",
+            "standard": "Stainless steel · approved-partner route",
+            "description": "Sourced through Sempa’s approved-partner network and fully inspected and machined by Sempa.",
+            "points": [
+              "Approved-partner sourcing",
+              "Sempa inspection",
+              "Documented acceptance"
+            ]
+          },
+          {
+            "id": "partner-2",
+            "name": "Duplex Alloys",
+            "standard": "Duplex · approved-partner route",
+            "description": "Project requirements, grade selection, inspection scope and documentation are agreed before production release.",
+            "points": [
+              "Project-specific grade selection",
+              "Inspection and machining",
+              "Single-interface coordination"
+            ]
+          },
+          {
+            "id": "partner-3",
+            "name": "Superalloys",
+            "standard": "Special alloys · approved-partner route",
+            "description": "Special-alloy castings follow the same coordinated inspection, machining and documented release process.",
+            "points": [
+              "Approved-partner sourcing",
+              "Coordinated machining",
+              "Documented release"
+            ]
+          }
+        ]
+      }
+    },
+    "machining": {
+      "heading": {
+        "title": "Cast. Machine. Inspect. Deliver.",
+        "description": "Sempa’s in-house machining infrastructure converts castings into finished, assembly-ready components according to approved customer drawings. Horizontal and vertical turning and milling support both serial production and customized components."
+      },
+      "stages": [
+        {
+          "id": "machining-1",
+          "title": "AS-CAST",
+          "text": "Visual & receipt check"
+        },
+        {
+          "id": "machining-2",
+          "title": "DATUM",
+          "text": "Rough alignment"
+        },
+        {
+          "id": "machining-3",
+          "title": "FULL CNC",
+          "text": "Critical tolerances"
+        },
+        {
+          "id": "machining-4",
+          "title": "CMM METRO",
+          "text": "Documented release"
+        }
+      ],
+      "images": {
+        "hero": "/foundry/dokumhane.webp"
+      },
+      "videos": {
+        "background": "/foundry/fire_bp2.webm"
+      }
+    },
+    "casting_examples": {
+      "heading": {
+        "title": "Examples of Casting Parts.",
+        "description": "Precision-engineered cast components manufactured for demanding hydraulic, municipal, and industrial rotating machinery applications."
+      },
+      "allText": "All Castings",
+      "filters": [
+        {
+          "id": "filter-1",
+          "label": "Casing"
+        },
+        {
+          "id": "filter-2",
+          "label": "Impeller"
+        },
+        {
+          "id": "filter-3",
+          "label": "Bracket"
+        },
+        {
+          "id": "filter-4",
+          "label": "Special"
+        }
+      ],
+      "parts": [
+        {
+          "id": "casting-1",
+          "title": "End-Suction Volute Pump Casing",
+          "filterId": "filter-1",
+          "weight": "85 Kg",
+          "inspection": "INSPECTION: 100% CMM",
+          "material": "Ductile Iron EN-GJS-500-7",
+          "dimensions": "DN 150 × DN 100 · 650 mm outer dia",
+          "description": "Single-stage volute pump casing per ISO 2858. Molded on the resin line with core assembly for optimized hydraulic flow and minimum wall friction."
+        },
+        {
+          "id": "casting-2",
+          "title": "End-Suction Volute Pump Casing",
+          "filterId": "filter-1",
+          "weight": "85 Kg",
+          "inspection": "INSPECTION: 100% CMM",
+          "material": "Ductile Iron EN-GJS-500-7",
+          "dimensions": "DN 150 × DN 100 · 650 mm outer dia",
+          "description": "Single-stage volute pump casing per ISO 2858. Molded on the resin line with core assembly for optimized hydraulic flow and minimum wall friction."
+        },
+        {
+          "id": "casting-3",
+          "title": "End-Suction Volute Pump Casing",
+          "filterId": "filter-1",
+          "weight": "85 Kg",
+          "inspection": "INSPECTION: 100% CMM",
+          "material": "Ductile Iron EN-GJS-500-7",
+          "dimensions": "DN 150 × DN 100 · 650 mm outer dia",
+          "description": "Single-stage volute pump casing per ISO 2858. Molded on the resin line with core assembly for optimized hydraulic flow and minimum wall friction."
+        },
+        {
+          "id": "casting-4",
+          "title": "End-Suction Volute Pump Casing",
+          "filterId": "filter-1",
+          "weight": "85 Kg",
+          "inspection": "INSPECTION: 100% CMM",
+          "material": "Ductile Iron EN-GJS-500-7",
+          "dimensions": "DN 150 × DN 100 · 650 mm outer dia",
+          "description": "Single-stage volute pump casing per ISO 2858. Molded on the resin line with core assembly for optimized hydraulic flow and minimum wall friction."
+        },
+        {
+          "id": "casting-5",
+          "title": "End-Suction Volute Pump Casing",
+          "filterId": "filter-1",
+          "weight": "85 Kg",
+          "inspection": "INSPECTION: 100% CMM",
+          "material": "Ductile Iron EN-GJS-500-7",
+          "dimensions": "DN 150 × DN 100 · 650 mm outer dia",
+          "description": "Single-stage volute pump casing per ISO 2858. Molded on the resin line with core assembly for optimized hydraulic flow and minimum wall friction."
+        },
+        {
+          "id": "casting-6",
+          "title": "End-Suction Volute Pump Casing",
+          "filterId": "filter-1",
+          "weight": "85 Kg",
+          "inspection": "INSPECTION: 100% CMM",
+          "material": "Ductile Iron EN-GJS-500-7",
+          "dimensions": "DN 150 × DN 100 · 650 mm outer dia",
+          "description": "Single-stage volute pump casing per ISO 2858. Molded on the resin line with core assembly for optimized hydraulic flow and minimum wall friction."
+        }
+      ],
+      "empty": {
+        "text": "Contact our engineering team for {category} casting examples and project requirements.",
+        "contactText": "Contact Sempa",
+        "href": "/contact",
+        "resetText": "Show all castings"
+      },
+      "images": {
+        "partImages": {
+          "casting-1": "/foundry/image.webp",
+          "casting-2": "/foundry/image.webp",
+          "casting-3": "/foundry/image.webp",
+          "casting-4": "/foundry/image.webp",
+          "casting-5": "/foundry/image.webp",
+          "casting-6": "/foundry/image.webp"
+        }
+      }
+    },
+    "engineering_analytics": {
+      "heading": {
+        "title": "Foundry Engineering & Process Analytics.",
+        "description": "Comparative mechanical properties, additive tooling breakeven economics, induction furnace thermal control, and laser metrology tolerance curves."
+      },
+      "alloyComparison": {
+        "label": "Alloys Comparison",
+        "parameterLabel": "Parameter:",
+        "unavailableText": "N/A",
+        "referenceNote": "Grade-level reference data for comparison only. Actual results vary by casting process and inspection scope; confirm against the applicable material standard and test certificate. N/A means no directly comparable grade value is specified.",
+        "parameters": [
+          {
+            "id": "tensile",
+            "label": "Tensile (Rm)",
+            "title": "Tensile Strength Rm",
+            "description": "Reference ultimate tensile strength by casting grade.",
+            "unit": "MPa",
+            "axisMinimum": 0,
+            "axisMaximum": 800,
+            "ticks": [
+              {
+                "id": "tick-0",
+                "value": 0.0
+              },
+              {
+                "id": "tick-1",
+                "value": 200.0
+              },
+              {
+                "id": "tick-2",
+                "value": 400.0
+              },
+              {
+                "id": "tick-3",
+                "value": 600.0
+              },
+              {
+                "id": "tick-4",
+                "value": 800.0
+              }
+            ],
+            "rangeNote": "Solid bar: published lower bound · Orange extension: reported range."
+          },
+          {
+            "id": "yield",
+            "label": "Yield (Rp0.2)",
+            "title": "Yield Strength Rp0.2",
+            "description": "0.2% proof stress; unavailable where the grade has no defined Rp0.2 value.",
+            "unit": "MPa",
+            "axisMinimum": 0,
+            "axisMaximum": 500,
+            "ticks": [
+              {
+                "id": "tick-0",
+                "value": 0.0
+              },
+              {
+                "id": "tick-1",
+                "value": 125.0
+              },
+              {
+                "id": "tick-2",
+                "value": 250.0
+              },
+              {
+                "id": "tick-3",
+                "value": 375.0
+              },
+              {
+                "id": "tick-4",
+                "value": 500.0
+              }
+            ],
+            "rangeNote": "Solid bar: published lower bound · Orange extension: reported range."
+          },
+          {
+            "id": "elongation",
+            "label": "Elongation (A5)",
+            "title": "Elongation A5",
+            "description": "Reference minimum elongation at fracture, expressed as a percentage.",
+            "unit": "%",
+            "axisMinimum": 0,
+            "axisMaximum": 40,
+            "ticks": [
+              {
+                "id": "tick-0",
+                "value": 0.0
+              },
+              {
+                "id": "tick-1",
+                "value": 10.0
+              },
+              {
+                "id": "tick-2",
+                "value": 20.0
+              },
+              {
+                "id": "tick-3",
+                "value": 30.0
+              },
+              {
+                "id": "tick-4",
+                "value": 40.0
+              }
+            ],
+            "rangeNote": "Solid bar: published lower bound · Orange extension: reported range."
+          },
+          {
+            "id": "hardness",
+            "label": "Hardness (HB)",
+            "title": "Brinell Hardness HB",
+            "description": "Published Brinell hardness bands, where available, by alloy grade.",
+            "unit": "HB",
+            "axisMinimum": 0,
+            "axisMaximum": 320,
+            "ticks": [
+              {
+                "id": "tick-0",
+                "value": 0.0
+              },
+              {
+                "id": "tick-1",
+                "value": 80.0
+              },
+              {
+                "id": "tick-2",
+                "value": 160.0
+              },
+              {
+                "id": "tick-3",
+                "value": 240.0
+              },
+              {
+                "id": "tick-4",
+                "value": 320.0
+              }
+            ],
+            "rangeNote": "Solid bar: published lower bound · Orange extension: reported range."
+          }
+        ],
+        "alloys": [
+          {
+            "id": "alloy-1",
+            "name": "EN-GJL-250",
+            "values": {
+              "tensile": {
+                "first": "250",
+                "second": ""
+              },
+              "yield": {
+                "first": "",
+                "second": ""
+              },
+              "elongation": {
+                "first": "",
+                "second": ""
+              },
+              "hardness": {
+                "first": "180",
+                "second": "255"
+              }
+            }
+          },
+          {
+            "id": "alloy-2",
+            "name": "EN-GJS-400-15",
+            "values": {
+              "tensile": {
+                "first": "400",
+                "second": ""
+              },
+              "yield": {
+                "first": "250",
+                "second": ""
+              },
+              "elongation": {
+                "first": "15",
+                "second": ""
+              },
+              "hardness": {
+                "first": "135",
+                "second": "180"
+              }
+            }
+          },
+          {
+            "id": "alloy-3",
+            "name": "EN-GJS-500-7",
+            "values": {
+              "tensile": {
+                "first": "500",
+                "second": ""
+              },
+              "yield": {
+                "first": "320",
+                "second": ""
+              },
+              "elongation": {
+                "first": "7",
+                "second": ""
+              },
+              "hardness": {
+                "first": "150",
+                "second": "220"
+              }
+            }
+          },
+          {
+            "id": "alloy-4",
+            "name": "EN-GJS-600-3",
+            "values": {
+              "tensile": {
+                "first": "600",
+                "second": ""
+              },
+              "yield": {
+                "first": "370",
+                "second": ""
+              },
+              "elongation": {
+                "first": "3",
+                "second": ""
+              },
+              "hardness": {
+                "first": "190",
+                "second": "270"
+              }
+            }
+          },
+          {
+            "id": "alloy-5",
+            "name": "CuAl10Fe5Ni5",
+            "values": {
+              "tensile": {
+                "first": "650",
+                "second": ""
+              },
+              "yield": {
+                "first": "280",
+                "second": ""
+              },
+              "elongation": {
+                "first": "13",
+                "second": ""
+              },
+              "hardness": {
+                "first": "150",
+                "second": ""
+              }
+            }
+          },
+          {
+            "id": "alloy-6",
+            "name": "AISI 316 (CF8M)",
+            "values": {
+              "tensile": {
+                "first": "485",
+                "second": ""
+              },
+              "yield": {
+                "first": "205",
+                "second": ""
+              },
+              "elongation": {
+                "first": "30",
+                "second": ""
+              },
+              "hardness": {
+                "first": "146",
+                "second": "212"
+              }
+            }
+          },
+          {
+            "id": "alloy-7",
+            "name": "Duplex 2205",
+            "values": {
+              "tensile": {
+                "first": "620",
+                "second": ""
+              },
+              "yield": {
+                "first": "415",
+                "second": ""
+              },
+              "elongation": {
+                "first": "25",
+                "second": ""
+              },
+              "hardness": {
+                "first": "200",
+                "second": "260"
+              }
+            }
+          }
+        ],
+        "notes": [
+          {
+            "id": "note-1",
+            "title": "EN-GJL-250 (GG25):",
+            "description": "Superior vibration damping and low resonant transmission for standard volute bodies."
+          },
+          {
+            "id": "note-2",
+            "title": "EN-GJS-400/500/600:",
+            "description": "Spheroidal graphite iron reaching up to 600 MPa tensile and 15% elongation for pressure casings."
+          },
+          {
+            "id": "note-3",
+            "title": "CuAl10 & Duplex 2205:",
+            "description": "Corrosion, cavitation, and brine resistance for reverse osmosis and marine systems."
+          }
+        ]
+      },
+      "meltingThermalCycle": {
+        "label": "Melting Thermal Cycle",
+        "title": "Melting Thermal Cycle",
+        "description": "Sempa Foundry Bay 1 · induction melting",
+        "duration": "45",
+        "unit": "min",
+        "caption": "Published melt cycle",
+        "furnaceLabel": "INDUCTION FURNACES",
+        "furnaceCapacity": "2 × 2,000 kg\n+ 1 × 500 kg",
+        "note": "Thermal records and heat-lot documentation are included in the agreed inspection and release package."
+      },
+      "sandEcology": {
+        "label": "Sand & Ecology",
+        "title": "Sand & Ecology",
+        "percentage": 95,
+        "caption": "Sand reclamation"
+      },
+      "printBreakeven": {
+        "label": "3D Print Breakeven",
+        "title": "3D Print Breakeven",
+        "description": "Compare conventional pattern tooling with printed sand molds using your project costs in the same currency.",
+        "formula": "Breakeven quantity = tooling cost ÷ (printed cost per casting − conventional cost per casting).",
+        "toolingLabel": "Conventional tooling cost",
+        "conventionalLabel": "Conventional cost per casting",
+        "printedLabel": "Printed cost per casting",
+        "resultText": "{count} castings",
+        "emptyText": "Enter your project costs to compare.",
+        "noCrossoverText": "At these inputs, printing has no higher per-casting cost; there is no finite crossover quantity."
+      },
+      "metrologyDeviation": {
+        "label": "Metrology Deviation",
+        "title": "Metrology Deviation",
+        "description": "CAD-to-part color deviation analysis and dimensional verification of casting stock allowances and critical wall thicknesses.",
+        "accuracy": "0.020",
+        "unit": "mm",
+        "caption": "Optical scanning accuracy with photogrammetry grid"
+      },
+      "images": {
+        "metrology": "/foundry/image.webp"
+      }
+    },
+    "quality_documentation": {
+      "heading": {
+        "title": "Quality designed into the quotation.",
+        "description": "The governing standard, critical dimensions, test methods, acceptance criteria, witness points, and documentation package are aligned and agreed before production release."
+      },
+      "columns": [
+        "CATEGORY",
+        "METHOD / EVIDENCE",
+        "APPLICATION SCOPE",
+        "DELIVERABLE DOCUMENT"
+      ],
+      "rows": [
+        {
+          "id": "quality-1",
+          "category": "Chemical Composition",
+          "method": "Spectrometric analysis, Optical Emission Spectroscopy (OES), PMI",
+          "scope": "Every melt ladle and heat lot against EN/ASTM chemical limits",
+          "deliverable": "Spectro analysis report & Melt heat log"
+        },
+        {
+          "id": "quality-2",
+          "category": "Mechanical Properties",
+          "method": "Tensile test, yield strength, elongation, Brinell hardness (HBW), Charpy impact",
+          "scope": "Test bars poured in the same heat lot as the castings",
+          "deliverable": "Mechanical test certificate per EN 10204 3.1"
+        },
+        {
+          "id": "quality-3",
+          "category": "Microstructure Review",
+          "method": "Metallographic microscope inspection, nodularity percent, pearlite/ferrite ratio",
+          "scope": "Critical ductile iron grades to ensure spheroidal graphite nodularity",
+          "deliverable": "Microstructure micrographs & evaluation"
+        },
+        {
+          "id": "quality-4",
+          "category": "Non-Destructive Testing (NDT)",
+          "method": "Visual (VT), Liquid Penetrant (PT), Magnetic Particle (MT), Ultrasonic (UT), Radiographic (RT)",
+          "scope": "Pressure-retaining walls, impeller vanes, and critical hydraulic zones",
+          "deliverable": "Level I/II certified NDT inspection sheets"
+        },
+        {
+          "id": "quality-5",
+          "category": "Dimensional Metrology",
+          "method": "Precision CMM, 3D blue laser optical scanning",
+          "scope": "Critical machining datums, wall thickness, flange bolt circles, runner profiles",
+          "deliverable": "Full CMM dimensional report & CAD deviation color map"
+        },
+        {
+          "id": "quality-6",
+          "category": "Pressure & Hydrostatic",
+          "method": "Hydrostatic pressure testing up to 100 bar, helium leak testing",
+          "scope": "100% of pressure-bearing casings and hydraulic assemblies",
+          "deliverable": "Calibrated hydrostatic pressure test certificate"
+        }
+      ],
+      "packageLabel": "DOCUMENT PACKAGE OPTIONS:",
+      "packageOptions": [
+        "SEMPA CoC",
+        "EN 10204 3.1 / 3.2",
+        "CMM DIMENSIONAL",
+        "NDT REPORTS",
+        "PPAP / FAI"
+      ]
+    },
+    "finishing_catalog": {
+      "heading": {
+        "title": "From shakeout to the level of completion you need.",
+        "description": "Finishing, external processing and delivery condition are defined in the quotation so the customer knows exactly what arrives."
+      },
+      "stages": [
+        {
+          "id": "finishing-1",
+          "title": "SHAKE OUT",
+          "description": "Mold removal and initial separation."
+        },
+        {
+          "id": "finishing-2",
+          "title": "SHOT BLASTING",
+          "description": "Mold removal and initial separation."
+        },
+        {
+          "id": "finishing-3",
+          "title": "FETTLING",
+          "description": "Mold removal and initial separation."
+        },
+        {
+          "id": "finishing-4",
+          "title": "GRINDING",
+          "description": "Mold removal and initial separation."
+        },
+        {
+          "id": "finishing-5",
+          "title": "EXTERNAL PROCESSING",
+          "description": "Mold removal and initial separation."
+        },
+        {
+          "id": "finishing-6",
+          "title": "SURFACE FINISHING",
+          "description": "Mold removal and initial separation."
+        }
+      ],
+      "catalog": {
+        "label": "Foundry Capabilities Catalog · 2026 Edition",
+        "title": "Download the Complete 20-Page PDF Document.",
+        "description": "Includes full metallurgical tables, furnace power logs, machine park coordinates, and quality procedures.",
+        "buttonText": "DOWNLOAD PDF (2026 v1)"
+      },
+      "files": {
+        "catalog": "/foundry/foundry-capabilities-2026-v1.pdf"
+      }
+    }
+  },
+  "tr": {
+    "hero": {
+      "heading": {
+        "title": "Mühendislikle Şekillenen Dökümler. Tek Noktadan Sorumluluk."
+      },
+      "routes": [
+        {
+          "id": "in-house",
+          "title": "Kendi Dökümhanemizde Üretim",
+          "text": "Pik döküm, sfero döküm ve bronz, doğrudan Sempa’nın kendi indüksiyon ocaklarında ergitilir ve dökülür."
+        },
+        {
+          "id": "special-alloy",
+          "title": "Özel Alaşım Üretim Rotası",
+          "text": "Paslanmaz çelik, dubleks ve süper alaşımlar, ön onaylı iş ortaklarından tedarik edilir; tüm kontrol ve işleme süreçleri Sempa tarafından gerçekleştirilir."
+        }
+      ],
+      "piece": {
+        "value": "4T",
+        "title": "Maksimum Döküm Parçası",
+        "description": "4,000 kg / 8,820 lb"
+      },
+      "facility": {
+        "title": "SEMPA DÖKÜMHANE HOLÜ 1",
+        "label": "132,000 m² TESİS",
+        "furnaces": "2 × 2,000 kg + 1 × 500 kg İndüksiyon Ocağı",
+        "cycle": "45 Dakikalık Ergitme Çevrimi"
+      },
+      "description": "Sempa, Konya’daki modern dökümhanesinde pik döküm, sfero döküm ve belirli bronz dökümleri tek noktadan tam koordinasyonla üretir. Süreç; 3D CAD çizim incelemesinden eklemeli 3D kum baskıya, hassas CNC işlemeye ve eksiksiz belgeli teslim onayına kadar uzanır.",
+      "capacityCards": [
+        {
+          "id": "capacity-1",
+          "value": "4,000 kg",
+          "label": "MAKSİMUM TEK PARÇA AĞIRLIĞI",
+          "description": "Projeye özel ölçüler ve çukurda kalıplama"
+        },
+        {
+          "id": "capacity-2",
+          "value": "3",
+          "label": "KALIPLAMA YÖNTEMLERİ",
+          "description": "Otomatik yaş kum, reçineli hat ve el kalıplama"
+        },
+        {
+          "id": "capacity-3",
+          "value": "95%",
+          "label": "KUM GERİ KAZANIMI",
+          "description": "Otomatik yaş kum, reçineli hat ve el kalıplama"
+        },
+        {
+          "id": "capacity-4",
+          "value": "100+",
+          "label": "CNC TEZGÂHLARI",
+          "description": "5 eksenli dikey, yatay işleme ve CMM kontrolü"
+        }
+      ],
+      "images": {
+        "background": "/foundry/dokumhane-hero.webp",
+        "hero": "/foundry/DSC05461.webp",
+        "routeIcons": {
+          "in-house": "/foundry/icons/factory.svg",
+          "special-alloy": "/foundry/icons/shield.svg"
+        },
+        "pieceIcon": "/foundry/icons/scale.svg"
+      },
+      "videos": {
+        "background": "/foundry/fire_bp1.webm"
+      }
+    },
+    "production_capacity": {
+      "heading": {
+        "label": "Daha hızlı tedarik kararları için net üretim sınırları.",
+        "title": "Yayımlanan Sempa üretim verileri, ilk üretim rotasının belirlenmesini sağlar. Nihai yapılabilirlik; geometriye, alaşım sınıfına, yıllık talep profiline ve kontrol kapsamına bağlıdır."
+      },
+      "columns": [
+        "KALIPLAMA YÖNTEMİ",
+        "DÖKÜM AĞIRLIĞI",
+        "KALIP / DERECE ÖLÇÜLERİ",
+        "NOMİNAL ÜRETİM HIZI",
+        "EN UYGUN UYGULAMA"
+      ],
+      "rows": [
+        {
+          "id": "process-1",
+          "process": "Otomatik Yaş Kum Kalıplama",
+          "machine": "Derecesiz otomatik kalıplama",
+          "weight": "1–60 kg",
+          "envelope": "800 × 800 × 500 mm",
+          "rate": "90 kalıp / saat",
+          "fit": "Tekrarlanabilir küçük ve orta boy parçalar",
+          "detail": "Dar boyutsal toleranslarla seri çark, flanş ve kompakt salyangoz üretimi için yüksek hızlı, otomatik derecesiz yaş kum kalıplama."
+        },
+        {
+          "id": "process-2",
+          "process": "Reçineli Kalıplama Hattı",
+          "machine": "Kendiliğinden sertleşen furan reçinesi",
+          "weight": "30–600 kg",
+          "envelope": "2,000 × 2,500 × 2,000 mm",
+          "rate": "30 kalıp / gün",
+          "fit": "Orta ölçekli partiler ve karmaşık geometri",
+          "detail": "Karmaşık maça grupları, çok kademeli pompa difüzörleri ve orta boy pompa gövdeleri için optimize edilmiş, kimyasal bağlı ve kendiliğinden sertleşen reçineli kum hattı."
+        },
+        {
+          "id": "process-3",
+          "process": "Reçineli El Kalıplama",
+          "machine": "Ağır kesitli parçalar",
+          "weight": "200–4,000 kg",
+          "envelope": "Projeye özel ölçüler",
+          "rate": "Projeye göre planlama",
+          "fit": "Büyük boy, düşük adetli ağır dökümler",
+          "detail": "Çift emişli ayrılabilir salyangoz gövdeleri, büyük belediye tipi pompa gövdeleri ve özel ağır endüstriyel döner ekipmanlar için zeminde ve çukurda ağır parça kalıplama."
+        }
+      ],
+      "note": "* Projeye özel yapılabilirlik, 3D CAD ve parti analizi incelemesinden sonra doğrulanır.",
+      "accreditation": "ISO 9001:2015 AKREDİTE DÖKÜMHANE"
+    },
+    "printing": {
+      "heading": {
+        "title": "3D Kum Baskı ve Optik 3D Tarama.",
+        "description": "Geleneksel ahşap model imalatından kaynaklanan gecikmeleri ortadan kaldırır. 3D CAD verilerini doğrudan işlevsel silis kumu kalıplara dönüştürür ve döküm geometrisini milimetre altı lazer metrolojisiyle doğrular."
+      },
+      "cards": [
+        {
+          "id": "printing-1",
+          "eyebrow": "KOCEL AJS 2500 SİSTEMİ",
+          "badge": "MODEL TAKIMI GEREKTİRMEZ",
+          "title": "Eklemeli 3D Kum Baskı",
+          "text": "Karmaşık hidrolik maçalar, yolluk sistemleri ve düşük adetli prototipler doğrudan CAD verisinden üretilir. Geleneksel model çıkma açılarıyla mümkün olmayan ters açılı geometrileri mümkün kılarken teslim sürelerini aylardan günlere indirir.",
+          "points": [
+            "Baskı Hacmi: 2,500 × 1,500 × 1,000 mm",
+            "Ahşap modellemeye göre prototip çevrimini %70 kısaltır",
+            "Karmaşık çift eğrilikli pompa çarklarında maça kayması olmaz"
+          ]
+        },
+        {
+          "id": "printing-2",
+          "eyebrow": "SCANTECH KSCAN-MAGIC II",
+          "badge": "METROLOJİ HASSASİYETİNDE",
+          "title": "Optik 3D Tarama ve Kontrol",
+          "text": "Modellerin, döküm yüzeylerinin ve tamamen işlenmiş parçaların tersine mühendisliği ve boyutsal kontrolü. CAD ile parça arasındaki renkli sapma analizi, işleme paylarını ve kritik et kalınlıklarını anında görsel olarak doğrular.",
+          "points": [
+            "Fotogrametri ağıyla 0.020 mm’ye kadar doğruluk",
+            "Ahşap modellemeye göre prototip çevrimini %70 kısaltır",
+            "Karmaşık çift eğrilikli pompa çarklarında maça kayması olmaz"
+          ]
+        }
+      ],
+      "images": {
+        "cardImages": {
+          "printing-1": "/foundry/image.webp",
+          "printing-2": "/foundry/image.webp"
+        }
+      }
+    },
+    "materials": {
+      "heading": {
+        "title": "İki Malzeme Rotası. Tek Sempa Onayı.",
+        "description": "Hangi malzemelerin kendi dökümhanemizde döküldüğünü ve hangilerinin Sempa’nın onaylı iş ortağı ağı üzerinden sağlandığını açıkça belirtiyoruz. Her iki rota da Sempa’nın kontrol, işleme ve belgeli kabul süreçlerinden geçer."
+      },
+      "gradeLabel": "MALZEME AİLESİ",
+      "inHouse": {
+        "label": "Kendi Üretimimiz (Pik, Sfero, Bronz)",
+        "badge": "SEMPA KONYA DÖKÜMHANESİNDE ERGİTİLİR VE DÖKÜLÜR",
+        "items": [
+          {
+            "id": "in-house-1",
+            "name": "Pik Dökme Demir",
+            "standard": "EN-GJL-200 / 250 / 300 (GG20–GG30) | ASTM A48 Class 30 / 35 / 40",
+            "description": "Standart endüstriyel pompa salyangozları ve yatak braketleri için üstün titreşim sönümleme, yüksek işlenebilirlik ve boyutsal kararlılık.",
+            "points": [
+              "Çekme Dayanımı: 200–300 MPa",
+              "Brinell Sertliği: 160–240 HB",
+              "Isıl kararlılık"
+            ]
+          },
+          {
+            "id": "in-house-2",
+            "name": "Sfero Dökme Demir",
+            "standard": "EN-GJS-400-15 / 500-7 / 600-3 (GGG40–GGG60) | ASTM A536",
+            "description": "Yüksek basınçlı çok kademeli gövdeler için yüksek çekme dayanımı, darbe direnci ve uzama sağlayan küresel grafitli mikroyapı.",
+            "points": [
+              "Çekme Dayanımı: 600 MPa’ya kadar",
+              "Uzama: %15’e kadar",
+              "Yüksek darbe dayanımı"
+            ]
+          },
+          {
+            "id": "in-house-3",
+            "name": "Bronz ve Bakır Alaşımları",
+            "standard": "CuSn10, CuSn12 (RG10), CuAl10Fe5Ni5 (Nikel Alüminyum Bronz)",
+            "description": "Deniz suyu emiş pompaları, deniz tahrik sistemleri ve aşındırıcı endüstriyel akışkanlar için üstün korozyon ve kavitasyon direnci.",
+            "points": [
+              "Deniz suyuna dayanıklı",
+              "Kavitasyona dayanıklı",
+              "Kendinden yağlama özellikleri"
+            ]
+          }
+        ]
+      },
+      "partner": {
+        "label": "Özel Alaşımlar (Paslanmaz, Dubleks, Süper Alaşımlar)",
+        "mobileLabel": "Özel Alaşım Üretim Rotası",
+        "badge": "ONAYLI İŞ ORTAĞI DÖKÜMÜ · SEMPA KONTROLÜ VE İŞLEMESİ",
+        "items": [
+          {
+            "id": "partner-1",
+            "name": "Paslanmaz Çelik",
+            "standard": "Paslanmaz çelik · onaylı iş ortağı rotası",
+            "description": "Sempa’nın onaylı iş ortağı ağı üzerinden tedarik edilir; tüm kontrol ve işleme süreçleri Sempa tarafından gerçekleştirilir.",
+            "points": [
+              "Onaylı iş ortağından tedarik",
+              "Sempa kontrolü",
+              "Belgeli kabul"
+            ]
+          },
+          {
+            "id": "partner-2",
+            "name": "Dubleks Alaşımlar",
+            "standard": "Dubleks · onaylı iş ortağı rotası",
+            "description": "Proje gereklilikleri, malzeme sınıfı, kontrol kapsamı ve dokümantasyon, üretim onayından önce kararlaştırılır.",
+            "points": [
+              "Projeye özel malzeme sınıfı seçimi",
+              "Kontrol ve işleme",
+              "Tek noktadan koordinasyon"
+            ]
+          },
+          {
+            "id": "partner-3",
+            "name": "Süper Alaşımlar",
+            "standard": "Özel alaşımlar · onaylı iş ortağı rotası",
+            "description": "Özel alaşımlı dökümler aynı koordineli kontrol, işleme ve belgeli teslim onayı sürecini izler.",
+            "points": [
+              "Onaylı iş ortağından tedarik",
+              "Koordineli işleme",
+              "Belgeli teslim onayı"
+            ]
+          }
+        ]
+      }
+    },
+    "machining": {
+      "heading": {
+        "title": "Dök. İşle. Kontrol Et. Teslim Et.",
+        "description": "Sempa’nın kendi işleme altyapısı, onaylı müşteri çizimlerine göre dökümleri bitmiş ve montaja hazır bileşenlere dönüştürür. Yatay ve dikey tornalama ile frezeleme, hem seri üretimi hem de özel bileşenleri destekler."
+      },
+      "stages": [
+        {
+          "id": "machining-1",
+          "title": "HAM DÖKÜM",
+          "text": "Görsel ve giriş kontrolü"
+        },
+        {
+          "id": "machining-2",
+          "title": "REFERANS",
+          "text": "Kaba hizalama"
+        },
+        {
+          "id": "machining-3",
+          "title": "TAM CNC İŞLEME",
+          "text": "Kritik toleranslar"
+        },
+        {
+          "id": "machining-4",
+          "title": "CMM ÖLÇÜMÜ",
+          "text": "Belgeli teslim onayı"
+        }
+      ],
+      "images": {
+        "hero": "/foundry/dokumhane.webp"
+      },
+      "videos": {
+        "background": "/foundry/fire_bp2.webm"
+      }
+    },
+    "casting_examples": {
+      "heading": {
+        "title": "Döküm Parça Örnekleri.",
+        "description": "Zorlu hidrolik uygulamalar, belediye hizmetleri ve endüstriyel döner ekipmanlar için hassas mühendislikle üretilmiş döküm bileşenler."
+      },
+      "allText": "Tüm Dökümler",
+      "filters": [
+        {
+          "id": "filter-1",
+          "label": "Gövde"
+        },
+        {
+          "id": "filter-2",
+          "label": "Çark"
+        },
+        {
+          "id": "filter-3",
+          "label": "Braket"
+        },
+        {
+          "id": "filter-4",
+          "label": "Özel"
+        }
+      ],
+      "parts": [
+        {
+          "id": "casting-1",
+          "title": "Uçtan Emişli Salyangoz Pompa Gövdesi",
+          "filterId": "filter-1",
+          "weight": "85 Kg",
+          "inspection": "KONTROL: %100 CMM",
+          "material": "Sfero Dökme Demir EN-GJS-500-7",
+          "dimensions": "DN 150 × DN 100 · 650 mm dış çap",
+          "description": "ISO 2858’e uygun tek kademeli salyangoz pompa gövdesi. Optimize edilmiş hidrolik akış ve minimum cidar sürtünmesi için maça grubu kullanılarak reçineli hatta kalıplanır."
+        },
+        {
+          "id": "casting-2",
+          "title": "Uçtan Emişli Salyangoz Pompa Gövdesi",
+          "filterId": "filter-1",
+          "weight": "85 Kg",
+          "inspection": "KONTROL: %100 CMM",
+          "material": "Sfero Dökme Demir EN-GJS-500-7",
+          "dimensions": "DN 150 × DN 100 · 650 mm dış çap",
+          "description": "ISO 2858’e uygun tek kademeli salyangoz pompa gövdesi. Optimize edilmiş hidrolik akış ve minimum cidar sürtünmesi için maça grubu kullanılarak reçineli hatta kalıplanır."
+        },
+        {
+          "id": "casting-3",
+          "title": "Uçtan Emişli Salyangoz Pompa Gövdesi",
+          "filterId": "filter-1",
+          "weight": "85 Kg",
+          "inspection": "KONTROL: %100 CMM",
+          "material": "Sfero Dökme Demir EN-GJS-500-7",
+          "dimensions": "DN 150 × DN 100 · 650 mm dış çap",
+          "description": "ISO 2858’e uygun tek kademeli salyangoz pompa gövdesi. Optimize edilmiş hidrolik akış ve minimum cidar sürtünmesi için maça grubu kullanılarak reçineli hatta kalıplanır."
+        },
+        {
+          "id": "casting-4",
+          "title": "Uçtan Emişli Salyangoz Pompa Gövdesi",
+          "filterId": "filter-1",
+          "weight": "85 Kg",
+          "inspection": "KONTROL: %100 CMM",
+          "material": "Sfero Dökme Demir EN-GJS-500-7",
+          "dimensions": "DN 150 × DN 100 · 650 mm dış çap",
+          "description": "ISO 2858’e uygun tek kademeli salyangoz pompa gövdesi. Optimize edilmiş hidrolik akış ve minimum cidar sürtünmesi için maça grubu kullanılarak reçineli hatta kalıplanır."
+        },
+        {
+          "id": "casting-5",
+          "title": "Uçtan Emişli Salyangoz Pompa Gövdesi",
+          "filterId": "filter-1",
+          "weight": "85 Kg",
+          "inspection": "KONTROL: %100 CMM",
+          "material": "Sfero Dökme Demir EN-GJS-500-7",
+          "dimensions": "DN 150 × DN 100 · 650 mm dış çap",
+          "description": "ISO 2858’e uygun tek kademeli salyangoz pompa gövdesi. Optimize edilmiş hidrolik akış ve minimum cidar sürtünmesi için maça grubu kullanılarak reçineli hatta kalıplanır."
+        },
+        {
+          "id": "casting-6",
+          "title": "Uçtan Emişli Salyangoz Pompa Gövdesi",
+          "filterId": "filter-1",
+          "weight": "85 Kg",
+          "inspection": "KONTROL: %100 CMM",
+          "material": "Sfero Dökme Demir EN-GJS-500-7",
+          "dimensions": "DN 150 × DN 100 · 650 mm dış çap",
+          "description": "ISO 2858’e uygun tek kademeli salyangoz pompa gövdesi. Optimize edilmiş hidrolik akış ve minimum cidar sürtünmesi için maça grubu kullanılarak reçineli hatta kalıplanır."
+        }
+      ],
+      "empty": {
+        "text": "{category} döküm örnekleri ve proje gereksinimleri için mühendislik ekibimizle iletişime geçin.",
+        "contactText": "Sempa ile İletişime Geç",
+        "href": "/contact",
+        "resetText": "Tüm dökümleri göster"
+      },
+      "images": {
+        "partImages": {
+          "casting-1": "/foundry/image.webp",
+          "casting-2": "/foundry/image.webp",
+          "casting-3": "/foundry/image.webp",
+          "casting-4": "/foundry/image.webp",
+          "casting-5": "/foundry/image.webp",
+          "casting-6": "/foundry/image.webp"
+        }
+      }
+    },
+    "engineering_analytics": {
+      "heading": {
+        "title": "Dökümhane Mühendisliği ve İşlem Analizleri.",
+        "description": "Karşılaştırmalı mekanik özellikler, eklemeli kalıp üretiminin başabaş maliyetleri, indüksiyon ocağı termal kontrolü ve lazer metroloji toleransları."
+      },
+      "alloyComparison": {
+        "label": "Alaşım Karşılaştırması",
+        "parameterLabel": "Parametre:",
+        "unavailableText": "Yok",
+        "referenceNote": "Yalnızca sınıflar arasında karşılaştırma için referans verilerdir. Sonuçlar döküm sürecine ve muayene kapsamına göre değişir; ilgili malzeme standardı ve test sertifikasıyla doğrulayın.",
+        "parameters": [
+          {
+            "id": "tensile",
+            "label": "Çekme (Rm)",
+            "title": "Çekme Dayanımı Rm",
+            "description": "Döküm sınıfına göre referans çekme dayanımı.",
+            "unit": "MPa",
+            "axisMinimum": 0,
+            "axisMaximum": 800,
+            "ticks": [
+              {
+                "id": "tick-0",
+                "value": 0.0
+              },
+              {
+                "id": "tick-1",
+                "value": 200.0
+              },
+              {
+                "id": "tick-2",
+                "value": 400.0
+              },
+              {
+                "id": "tick-3",
+                "value": 600.0
+              },
+              {
+                "id": "tick-4",
+                "value": 800.0
+              }
+            ],
+            "rangeNote": "Dolu sütun: alt değer · Turuncu uzantı: belirtilen değer aralığı."
+          },
+          {
+            "id": "yield",
+            "label": "Akma (Rp0.2)",
+            "title": "Akma Dayanımı Rp0.2",
+            "description": "%0,2 kalıcı uzamadaki gerilme; tanımlanmayan sınıflar için değer gösterilmez.",
+            "unit": "MPa",
+            "axisMinimum": 0,
+            "axisMaximum": 500,
+            "ticks": [
+              {
+                "id": "tick-0",
+                "value": 0.0
+              },
+              {
+                "id": "tick-1",
+                "value": 125.0
+              },
+              {
+                "id": "tick-2",
+                "value": 250.0
+              },
+              {
+                "id": "tick-3",
+                "value": 375.0
+              },
+              {
+                "id": "tick-4",
+                "value": 500.0
+              }
+            ],
+            "rangeNote": "Dolu sütun: alt değer · Turuncu uzantı: belirtilen değer aralığı."
+          },
+          {
+            "id": "elongation",
+            "label": "Uzama (A5)",
+            "title": "Kopma Uzaması A5",
+            "description": "Yüzde olarak referans minimum kopma uzaması.",
+            "unit": "%",
+            "axisMinimum": 0,
+            "axisMaximum": 40,
+            "ticks": [
+              {
+                "id": "tick-0",
+                "value": 0.0
+              },
+              {
+                "id": "tick-1",
+                "value": 10.0
+              },
+              {
+                "id": "tick-2",
+                "value": 20.0
+              },
+              {
+                "id": "tick-3",
+                "value": 30.0
+              },
+              {
+                "id": "tick-4",
+                "value": 40.0
+              }
+            ],
+            "rangeNote": "Dolu sütun: alt değer · Turuncu uzantı: belirtilen değer aralığı."
+          },
+          {
+            "id": "hardness",
+            "label": "Sertlik (HB)",
+            "title": "Brinell Sertliği HB",
+            "description": "Alaşım sınıflarına göre yayımlanmış Brinell sertlik aralıkları.",
+            "unit": "HB",
+            "axisMinimum": 0,
+            "axisMaximum": 320,
+            "ticks": [
+              {
+                "id": "tick-0",
+                "value": 0.0
+              },
+              {
+                "id": "tick-1",
+                "value": 80.0
+              },
+              {
+                "id": "tick-2",
+                "value": 160.0
+              },
+              {
+                "id": "tick-3",
+                "value": 240.0
+              },
+              {
+                "id": "tick-4",
+                "value": 320.0
+              }
+            ],
+            "rangeNote": "Dolu sütun: alt değer · Turuncu uzantı: belirtilen değer aralığı."
+          }
+        ],
+        "alloys": [
+          {
+            "id": "alloy-1",
+            "name": "EN-GJL-250",
+            "values": {
+              "tensile": {
+                "first": "250",
+                "second": ""
+              },
+              "yield": {
+                "first": "",
+                "second": ""
+              },
+              "elongation": {
+                "first": "",
+                "second": ""
+              },
+              "hardness": {
+                "first": "180",
+                "second": "255"
+              }
+            }
+          },
+          {
+            "id": "alloy-2",
+            "name": "EN-GJS-400-15",
+            "values": {
+              "tensile": {
+                "first": "400",
+                "second": ""
+              },
+              "yield": {
+                "first": "250",
+                "second": ""
+              },
+              "elongation": {
+                "first": "15",
+                "second": ""
+              },
+              "hardness": {
+                "first": "135",
+                "second": "180"
+              }
+            }
+          },
+          {
+            "id": "alloy-3",
+            "name": "EN-GJS-500-7",
+            "values": {
+              "tensile": {
+                "first": "500",
+                "second": ""
+              },
+              "yield": {
+                "first": "320",
+                "second": ""
+              },
+              "elongation": {
+                "first": "7",
+                "second": ""
+              },
+              "hardness": {
+                "first": "150",
+                "second": "220"
+              }
+            }
+          },
+          {
+            "id": "alloy-4",
+            "name": "EN-GJS-600-3",
+            "values": {
+              "tensile": {
+                "first": "600",
+                "second": ""
+              },
+              "yield": {
+                "first": "370",
+                "second": ""
+              },
+              "elongation": {
+                "first": "3",
+                "second": ""
+              },
+              "hardness": {
+                "first": "190",
+                "second": "270"
+              }
+            }
+          },
+          {
+            "id": "alloy-5",
+            "name": "CuAl10Fe5Ni5",
+            "values": {
+              "tensile": {
+                "first": "650",
+                "second": ""
+              },
+              "yield": {
+                "first": "280",
+                "second": ""
+              },
+              "elongation": {
+                "first": "13",
+                "second": ""
+              },
+              "hardness": {
+                "first": "150",
+                "second": ""
+              }
+            }
+          },
+          {
+            "id": "alloy-6",
+            "name": "AISI 316 (CF8M)",
+            "values": {
+              "tensile": {
+                "first": "485",
+                "second": ""
+              },
+              "yield": {
+                "first": "205",
+                "second": ""
+              },
+              "elongation": {
+                "first": "30",
+                "second": ""
+              },
+              "hardness": {
+                "first": "146",
+                "second": "212"
+              }
+            }
+          },
+          {
+            "id": "alloy-7",
+            "name": "Duplex 2205",
+            "values": {
+              "tensile": {
+                "first": "620",
+                "second": ""
+              },
+              "yield": {
+                "first": "415",
+                "second": ""
+              },
+              "elongation": {
+                "first": "25",
+                "second": ""
+              },
+              "hardness": {
+                "first": "200",
+                "second": "260"
+              }
+            }
+          }
+        ],
+        "notes": [
+          {
+            "id": "note-1",
+            "title": "EN-GJL-250 (GG25):",
+            "description": "Standart salyangoz gövdeler için üstün titreşim sönümleme ve düşük rezonans iletimi."
+          },
+          {
+            "id": "note-2",
+            "title": "EN-GJS-400/500/600:",
+            "description": "Basınç gövdeleri için 600 MPa çekme dayanımına ve %15 uzamaya ulaşan sfero döküm."
+          },
+          {
+            "id": "note-3",
+            "title": "CuAl10 & Duplex 2205:",
+            "description": "Ters ozmoz ve deniz sistemleri için korozyon, kavitasyon ve tuzlu su dayanımı."
+          }
+        ]
+      },
+      "meltingThermalCycle": {
+        "label": "Ergitme Termal Döngüsü",
+        "title": "Ergitme Termal Döngüsü",
+        "description": "Sempa Dökümhane Bölümü 1 · indüksiyonla ergitme",
+        "duration": "45",
+        "unit": "dk",
+        "caption": "Yayımlanan ergitme döngüsü",
+        "furnaceLabel": "İNDÜKSİYON OCAKLARI",
+        "furnaceCapacity": "2 × 2,000 kg\n+ 1 × 500 kg",
+        "note": "Termal kayıtlar ve ergitme parti belgeleri, mutabık kalınan muayene ve teslim paketine dahildir."
+      },
+      "sandEcology": {
+        "label": "Kum ve Ekoloji",
+        "title": "Kum ve Ekoloji",
+        "percentage": 95,
+        "caption": "Kum geri kazanımı"
+      },
+      "printBreakeven": {
+        "label": "3D Baskı Başabaş Noktası",
+        "title": "3D Baskı Başabaş Noktası",
+        "description": "Proje maliyetlerinizi aynı para biriminde girerek geleneksel model kalıbını baskılı kum kalıplarıyla karşılaştırın.",
+        "formula": "Başabaş miktarı = kalıp maliyeti ÷ (baskılı parça maliyeti − geleneksel parça maliyeti).",
+        "toolingLabel": "Geleneksel kalıp maliyeti",
+        "conventionalLabel": "Geleneksel döküm başına maliyet",
+        "printedLabel": "Baskılı döküm başına maliyet",
+        "resultText": "{count} döküm",
+        "emptyText": "Karşılaştırmak için proje maliyetlerinizi girin.",
+        "noCrossoverText": "Bu değerlerde baskının parça maliyeti daha yüksek değildir; sonlu bir başabaş miktarı yoktur."
+      },
+      "metrologyDeviation": {
+        "label": "Metroloji Sapması",
+        "title": "Metroloji Sapması",
+        "description": "Döküm işleme payları ve kritik et kalınlıklarının CAD ile parça arasındaki renkli sapma analizi ve boyutsal doğrulaması.",
+        "accuracy": "0.020",
+        "unit": "mm",
+        "caption": "Fotogrametri ağı ile optik tarama doğruluğu"
+      },
+      "images": {
+        "metrology": "/foundry/image.webp"
+      }
+    },
+    "quality_documentation": {
+      "heading": {
+        "title": "Teklif Aşamasından Başlayan Kalite.",
+        "description": "İlgili standart, kritik ölçüler, test yöntemleri, kabul kriterleri, gözetim noktaları ve dokümantasyon paketi üretim onayından önce birlikte netleştirilir ve kararlaştırılır."
+      },
+      "columns": [
+        "KATEGORİ",
+        "YÖNTEM / KANIT",
+        "UYGULAMA KAPSAMI",
+        "TESLİM EDİLECEK DOKÜMAN"
+      ],
+      "rows": [
+        {
+          "id": "quality-1",
+          "category": "Kimyasal Bileşim",
+          "method": "Spektrometrik analiz, Optik Emisyon Spektroskopisi (OES), PMI",
+          "scope": "Her ergitme potası ve döküm partisi için EN/ASTM kimyasal sınırlarına göre kontrol",
+          "deliverable": "Spektro analiz raporu ve ergitme parti kaydı"
+        },
+        {
+          "id": "quality-2",
+          "category": "Mekanik Özellikler",
+          "method": "Çekme testi, akma dayanımı, uzama, Brinell sertliği (HBW), Charpy darbe testi",
+          "scope": "Döküm parçalarıyla aynı ergitme partisinde dökülen test çubukları",
+          "deliverable": "EN 10204 3.1’e göre mekanik test sertifikası"
+        },
+        {
+          "id": "quality-3",
+          "category": "Mikroyapı İncelemesi",
+          "method": "Metalografik mikroskop incelemesi, küresellik yüzdesi, perlit/ferrit oranı",
+          "scope": "Küresel grafit yapısını doğrulamak için kritik sfero döküm sınıfları",
+          "deliverable": "Mikroyapı görüntüleri ve değerlendirme"
+        },
+        {
+          "id": "quality-4",
+          "category": "Tahribatsız Muayene (NDT)",
+          "method": "Görsel (VT), Sıvı Penetrant (PT), Manyetik Parçacık (MT), Ultrasonik (UT), Radyografik (RT)",
+          "scope": "Basınca dayanımlı cidarlar, çark kanatları ve kritik hidrolik bölgeler",
+          "deliverable": "Seviye I/II sertifikalı NDT kontrol formları"
+        },
+        {
+          "id": "quality-5",
+          "category": "Boyutsal Metroloji",
+          "method": "Hassas CMM, 3D mavi lazer optik tarama",
+          "scope": "Kritik işleme referansları, et kalınlığı, flanş cıvata daireleri, yolluk profilleri",
+          "deliverable": "Tam CMM boyutsal raporu ve CAD renkli sapma haritası"
+        },
+        {
+          "id": "quality-6",
+          "category": "Basınç ve Hidrostatik Test",
+          "method": "100 bar’a kadar hidrostatik basınç testi, helyum sızdırmazlık testi",
+          "scope": "Basınca maruz kalan gövdelerin ve hidrolik grupların tamamı",
+          "deliverable": "Kalibre edilmiş hidrostatik basınç testi sertifikası"
+        }
+      ],
+      "packageLabel": "DOKÜMAN PAKETİ SEÇENEKLERİ:",
+      "packageOptions": [
+        "SEMPA Uygunluk Beyanı (CoC)",
+        "EN 10204 3.1 / 3.2",
+        "CMM BOYUTSAL RAPORU",
+        "NDT RAPORLARI",
+        "PPAP / FAI"
+      ]
+    },
+    "finishing_catalog": {
+      "heading": {
+        "title": "Kalıp Bozumundan İhtiyacınız Olan Tamamlanma Seviyesine.",
+        "description": "Son işlemler, dış işlemler ve teslimat durumu teklifte tanımlanır; böylece müşteri ne teslim alacağını tam olarak bilir."
+      },
+      "stages": [
+        {
+          "id": "finishing-1",
+          "title": "KALIP BOZUMU",
+          "description": "Kalıbın uzaklaştırılması ve ilk ayırma işlemi."
+        },
+        {
+          "id": "finishing-2",
+          "title": "KUMLAMA",
+          "description": "Kalıbın uzaklaştırılması ve ilk ayırma işlemi."
+        },
+        {
+          "id": "finishing-3",
+          "title": "ÇAPAK ALMA",
+          "description": "Kalıbın uzaklaştırılması ve ilk ayırma işlemi."
+        },
+        {
+          "id": "finishing-4",
+          "title": "TAŞLAMA",
+          "description": "Kalıbın uzaklaştırılması ve ilk ayırma işlemi."
+        },
+        {
+          "id": "finishing-5",
+          "title": "DIŞ İŞLEMLER",
+          "description": "Kalıbın uzaklaştırılması ve ilk ayırma işlemi."
+        },
+        {
+          "id": "finishing-6",
+          "title": "YÜZEY İŞLEMLERİ",
+          "description": "Kalıbın uzaklaştırılması ve ilk ayırma işlemi."
+        }
+      ],
+      "catalog": {
+        "label": "Dökümhane Yetkinlik Kataloğu · 2026 Baskısı",
+        "title": "20 Sayfalık PDF Dokümanının Tamamını İndirin.",
+        "description": "Tüm metalürji tablolarını, ocak güç kayıtlarını, makine parkı koordinatlarını ve kalite prosedürlerini içerir.",
+        "buttonText": "PDF İNDİR (2026 v1)"
+      },
+      "files": {
+        "catalog": "/foundry/foundry-capabilities-2026-v1.pdf"
+      }
+    }
+  },
+  "es": {
+    "hero": {
+      "heading": {
+        "title": "Fundición de precisión. Responsabilidad integral."
+      },
+      "routes": [
+        {
+          "id": "in-house",
+          "title": "Producción en nuestra fundición",
+          "text": "Hierro gris, hierro dúctil y bronce fundidos y colados directamente en los hornos de inducción propios de Sempa."
+        },
+        {
+          "id": "special-alloy",
+          "title": "Producción de aleaciones especiales",
+          "text": "Acero inoxidable, dúplex y superaleaciones suministrados por socios previamente homologados, con inspección y mecanizado completos a cargo de Sempa."
+        }
+      ],
+      "piece": {
+        "value": "4T",
+        "title": "Pieza de fundición máxima",
+        "description": "4,000 kg / 8,820 lb"
+      },
+      "facility": {
+        "title": "NAVE DE FUNDICIÓN SEMPA 1",
+        "label": "INSTALACIONES DE 132,000 m²",
+        "furnaces": "Hornos de inducción: 2 × 2,000 kg + 1 × 500 kg",
+        "cycle": "Ciclo de fusión de 45 minutos"
+      },
+      "description": "Sempa cuenta con una moderna fundición propia en Konya, donde produce piezas de hierro gris, hierro dúctil y determinados bronces con una coordinación integral a través de un único interlocutor. El proceso abarca la revisión de planos CAD 3D, la impresión 3D de arena, el mecanizado CNC de precisión y la liberación con documentación completa.",
+      "capacityCards": [
+        {
+          "id": "capacity-1",
+          "value": "4,000 kg",
+          "label": "PESO MÁXIMO POR PIEZA",
+          "description": "Dimensiones específicas del proyecto y moldeo en fosa"
+        },
+        {
+          "id": "capacity-2",
+          "value": "3",
+          "label": "MÉTODOS DE MOLDEO",
+          "description": "Arena verde automática, línea de resina y moldeo manual"
+        },
+        {
+          "id": "capacity-3",
+          "value": "95%",
+          "label": "RECUPERACIÓN DE ARENA",
+          "description": "Arena verde automática, línea de resina y moldeo manual"
+        },
+        {
+          "id": "capacity-4",
+          "value": "100+",
+          "label": "MÁQUINAS CNC",
+          "description": "Mecanizado vertical y horizontal de 5 ejes e inspección CMM"
+        }
+      ],
+      "images": {
+        "background": "/foundry/dokumhane-hero.webp",
+        "hero": "/foundry/DSC05461.webp",
+        "routeIcons": {
+          "in-house": "/foundry/icons/factory.svg",
+          "special-alloy": "/foundry/icons/shield.svg"
+        },
+        "pieceIcon": "/foundry/icons/scale.svg"
+      },
+      "videos": {
+        "background": "/foundry/fire_bp1.webm"
+      }
+    },
+    "production_capacity": {
+      "heading": {
+        "label": "Un marco operativo claro para agilizar las decisiones de suministro.",
+        "title": "Los datos de producción publicados por Sempa permiten definir la ruta inicial de fabricación. La viabilidad final depende de la geometría, la calidad de la aleación, la demanda anual y el alcance de la inspección."
+      },
+      "columns": [
+        "PROCESO DE MOLDEO",
+        "PESO DE LA PIEZA",
+        "DIMENSIONES DEL MOLDE / CAJA",
+        "RITMO NOMINAL",
+        "APLICACIÓN MÁS ADECUADA"
+      ],
+      "rows": [
+        {
+          "id": "process-1",
+          "process": "Moldeo automático en arena verde",
+          "machine": "Moldeo automático sin caja",
+          "weight": "1–60 kg",
+          "envelope": "800 × 800 × 500 mm",
+          "rate": "90 moldes / hora",
+          "fit": "Piezas pequeñas y medianas repetitivas",
+          "detail": "Moldeo automático de alta velocidad en arena verde sin caja para la producción en serie de impulsores, bridas y volutas compactas con tolerancias dimensionales ajustadas."
+        },
+        {
+          "id": "process-2",
+          "process": "Línea de moldeo con resina",
+          "machine": "Resina furánica de fraguado en frío",
+          "weight": "30–600 kg",
+          "envelope": "2,000 × 2,500 × 2,000 mm",
+          "rate": "30 moldes / día",
+          "fit": "Lotes medianos y geometrías complejas",
+          "detail": "Línea de arena con resina de fraguado en frío y enlace químico, optimizada para conjuntos de machos complejos, difusores de bombas multietapa y cuerpos de bomba de tamaño medio."
+        },
+        {
+          "id": "process-3",
+          "process": "Moldeo manual con resina",
+          "machine": "Piezas de gran sección",
+          "weight": "200–4,000 kg",
+          "envelope": "Dimensiones específicas del proyecto",
+          "rate": "Programación según el proyecto",
+          "fit": "Piezas grandes y pesadas en series cortas",
+          "detail": "Moldeo pesado en suelo y en fosa para carcasas de voluta de doble aspiración y cámara partida, grandes cuerpos de bombas municipales y equipos rotativos industriales pesados a medida."
+        }
+      ],
+      "note": "* La viabilidad específica se confirma tras revisar el CAD 3D y el análisis del lote.",
+      "accreditation": "FUNDICIÓN ACREDITADA ISO 9001:2015"
+    },
+    "printing": {
+      "heading": {
+        "title": "Impresión 3D de arena y escaneado óptico 3D.",
+        "description": "Elimina las demoras de la fabricación de modelos de madera convencionales. Convierte directamente el CAD 3D en moldes funcionales de arena de sílice y verifica la geometría de las piezas mediante metrología láser submilimétrica."
+      },
+      "cards": [
+        {
+          "id": "printing-1",
+          "eyebrow": "SISTEMA KOCEL AJS 2500",
+          "badge": "SIN MODELOS DE FUNDICIÓN",
+          "title": "Impresión 3D aditiva de arena",
+          "text": "Machos hidráulicos complejos, sistemas de alimentación y prototipos de bajo volumen fabricados directamente a partir de datos CAD. Reduce los plazos de meses a días y permite geometrías con contrasalidas imposibles con los ángulos de desmoldeo convencionales.",
+          "points": [
+            "Volumen de fabricación: 2,500 × 1,500 × 1,000 mm",
+            "Reduce un 70% el ciclo de prototipado frente a los modelos de madera",
+            "Sin desplazamiento de machos en impulsores complejos de doble curvatura"
+          ]
+        },
+        {
+          "id": "printing-2",
+          "eyebrow": "SCANTECH KSCAN-MAGIC II",
+          "badge": "CALIDAD METROLÓGICA",
+          "title": "Escaneado óptico 3D e inspección",
+          "text": "Ingeniería inversa e inspección dimensional de modelos, superficies en bruto y componentes completamente mecanizados. El análisis cromático de desviaciones entre CAD y pieza verifica visualmente los sobremetales de mecanizado y los espesores críticos de pared.",
+          "points": [
+            "Precisión de hasta 0.020 mm con red de fotogrametría",
+            "Reduce un 70% el ciclo de prototipado frente a los modelos de madera",
+            "Sin desplazamiento de machos en impulsores complejos de doble curvatura"
+          ]
+        }
+      ],
+      "images": {
+        "cardImages": {
+          "printing-1": "/foundry/image.webp",
+          "printing-2": "/foundry/image.webp"
+        }
+      }
+    },
+    "materials": {
+      "heading": {
+        "title": "Dos rutas de materiales. Una liberación Sempa.",
+        "description": "Indicamos claramente qué materiales se funden internamente y cuáles se suministran mediante la red de socios homologados de Sempa. Ambas rutas pasan por la inspección, el mecanizado y la aceptación documentada de Sempa."
+      },
+      "gradeLabel": "FAMILIA DE MATERIAL",
+      "inHouse": {
+        "label": "Producción propia (hierro gris, dúctil y bronce)",
+        "badge": "FUNDIDO Y COLADO EN LA FUNDICIÓN SEMPA DE KONYA",
+        "items": [
+          {
+            "id": "in-house-1",
+            "name": "Hierro fundido gris",
+            "standard": "EN-GJL-200 / 250 / 300 (GG20–GG30) | ASTM A48 Class 30 / 35 / 40",
+            "description": "Excelente amortiguación de vibraciones, alta mecanizabilidad y gran estabilidad dimensional para volutas de bombas industriales y soportes de rodamientos estándar.",
+            "points": [
+              "Resistencia a la tracción: 200–300 MPa",
+              "Dureza Brinell: 160–240 HB",
+              "Estabilidad térmica"
+            ]
+          },
+          {
+            "id": "in-house-2",
+            "name": "Hierro fundido dúctil",
+            "standard": "EN-GJS-400-15 / 500-7 / 600-3 (GGG40–GGG60) | ASTM A536",
+            "description": "Microestructura de grafito esferoidal que ofrece elevada resistencia a la tracción, al impacto y alargamiento para carcasas multietapa de alta presión.",
+            "points": [
+              "Resistencia a la tracción: hasta 600 MPa",
+              "Alargamiento: hasta el 15%",
+              "Alta resistencia al impacto"
+            ]
+          },
+          {
+            "id": "in-house-3",
+            "name": "Bronce y aleaciones de cobre",
+            "standard": "CuSn10, CuSn12 (RG10), CuAl10Fe5Ni5 (bronce de níquel-aluminio)",
+            "description": "Excelente resistencia a la corrosión y la cavitación para bombas de captación de agua de mar, propulsión marina y fluidos industriales agresivos.",
+            "points": [
+              "Resistente al agua de mar",
+              "Resistente a la cavitación",
+              "Propiedades autolubricantes"
+            ]
+          }
+        ]
+      },
+      "partner": {
+        "label": "Aleaciones especiales (inoxidable, dúplex y superaleaciones)",
+        "mobileLabel": "Producción de aleaciones especiales",
+        "badge": "FUNDICIÓN POR SOCIOS HOMOLOGADOS · INSPECCIÓN Y MECANIZADO SEMPA",
+        "items": [
+          {
+            "id": "partner-1",
+            "name": "Acero inoxidable",
+            "standard": "Acero inoxidable · producción por socios homologados",
+            "description": "Suministrado a través de la red de socios homologados de Sempa, con inspección y mecanizado completos a cargo de Sempa.",
+            "points": [
+              "Suministro por socios homologados",
+              "Inspección Sempa",
+              "Aceptación documentada"
+            ]
+          },
+          {
+            "id": "partner-2",
+            "name": "Aleaciones dúplex",
+            "standard": "Dúplex · producción por socios homologados",
+            "description": "Los requisitos del proyecto, la selección del material, el alcance de la inspección y la documentación se acuerdan antes de autorizar la producción.",
+            "points": [
+              "Selección del material según el proyecto",
+              "Inspección y mecanizado",
+              "Coordinación con un único interlocutor"
+            ]
+          },
+          {
+            "id": "partner-3",
+            "name": "Superaleaciones",
+            "standard": "Aleaciones especiales · producción por socios homologados",
+            "description": "Las piezas de aleaciones especiales siguen el mismo proceso coordinado de inspección, mecanizado y liberación documentada.",
+            "points": [
+              "Suministro por socios homologados",
+              "Mecanizado coordinado",
+              "Liberación documentada"
+            ]
+          }
+        ]
+      }
+    },
+    "machining": {
+      "heading": {
+        "title": "Fundir. Mecanizar. Inspeccionar. Entregar.",
+        "description": "La infraestructura de mecanizado propia de Sempa transforma las piezas fundidas en componentes terminados y listos para el montaje según los planos aprobados del cliente. El torneado y fresado horizontal y vertical permiten tanto la producción en serie como los componentes a medida."
+      },
+      "stages": [
+        {
+          "id": "machining-1",
+          "title": "EN BRUTO DE FUNDICIÓN",
+          "text": "Inspección visual y de recepción"
+        },
+        {
+          "id": "machining-2",
+          "title": "REFERENCIA",
+          "text": "Alineación inicial"
+        },
+        {
+          "id": "machining-3",
+          "title": "MECANIZADO CNC COMPLETO",
+          "text": "Tolerancias críticas"
+        },
+        {
+          "id": "machining-4",
+          "title": "METROLOGÍA CMM",
+          "text": "Liberación documentada"
+        }
+      ],
+      "images": {
+        "hero": "/foundry/dokumhane.webp"
+      },
+      "videos": {
+        "background": "/foundry/fire_bp2.webm"
+      }
+    },
+    "casting_examples": {
+      "heading": {
+        "title": "Ejemplos de piezas fundidas.",
+        "description": "Componentes fundidos de precisión para aplicaciones hidráulicas exigentes, servicios municipales y maquinaria rotativa industrial."
+      },
+      "allText": "Todas las piezas",
+      "filters": [
+        {
+          "id": "filter-1",
+          "label": "Carcasa"
+        },
+        {
+          "id": "filter-2",
+          "label": "Impulsor"
+        },
+        {
+          "id": "filter-3",
+          "label": "Soporte"
+        },
+        {
+          "id": "filter-4",
+          "label": "Especial"
+        }
+      ],
+      "parts": [
+        {
+          "id": "casting-1",
+          "title": "Carcasa de voluta de bomba de aspiración axial",
+          "filterId": "filter-1",
+          "weight": "85 Kg",
+          "inspection": "INSPECCIÓN: 100% CMM",
+          "material": "Hierro dúctil EN-GJS-500-7",
+          "dimensions": "DN 150 × DN 100 · diámetro exterior de 650 mm",
+          "description": "Carcasa de voluta de una etapa conforme con ISO 2858. Moldeada en la línea de resina con un conjunto de machos para optimizar el flujo hidráulico y minimizar la fricción en las paredes."
+        },
+        {
+          "id": "casting-2",
+          "title": "Carcasa de voluta de bomba de aspiración axial",
+          "filterId": "filter-1",
+          "weight": "85 Kg",
+          "inspection": "INSPECCIÓN: 100% CMM",
+          "material": "Hierro dúctil EN-GJS-500-7",
+          "dimensions": "DN 150 × DN 100 · diámetro exterior de 650 mm",
+          "description": "Carcasa de voluta de una etapa conforme con ISO 2858. Moldeada en la línea de resina con un conjunto de machos para optimizar el flujo hidráulico y minimizar la fricción en las paredes."
+        },
+        {
+          "id": "casting-3",
+          "title": "Carcasa de voluta de bomba de aspiración axial",
+          "filterId": "filter-1",
+          "weight": "85 Kg",
+          "inspection": "INSPECCIÓN: 100% CMM",
+          "material": "Hierro dúctil EN-GJS-500-7",
+          "dimensions": "DN 150 × DN 100 · diámetro exterior de 650 mm",
+          "description": "Carcasa de voluta de una etapa conforme con ISO 2858. Moldeada en la línea de resina con un conjunto de machos para optimizar el flujo hidráulico y minimizar la fricción en las paredes."
+        },
+        {
+          "id": "casting-4",
+          "title": "Carcasa de voluta de bomba de aspiración axial",
+          "filterId": "filter-1",
+          "weight": "85 Kg",
+          "inspection": "INSPECCIÓN: 100% CMM",
+          "material": "Hierro dúctil EN-GJS-500-7",
+          "dimensions": "DN 150 × DN 100 · diámetro exterior de 650 mm",
+          "description": "Carcasa de voluta de una etapa conforme con ISO 2858. Moldeada en la línea de resina con un conjunto de machos para optimizar el flujo hidráulico y minimizar la fricción en las paredes."
+        },
+        {
+          "id": "casting-5",
+          "title": "Carcasa de voluta de bomba de aspiración axial",
+          "filterId": "filter-1",
+          "weight": "85 Kg",
+          "inspection": "INSPECCIÓN: 100% CMM",
+          "material": "Hierro dúctil EN-GJS-500-7",
+          "dimensions": "DN 150 × DN 100 · diámetro exterior de 650 mm",
+          "description": "Carcasa de voluta de una etapa conforme con ISO 2858. Moldeada en la línea de resina con un conjunto de machos para optimizar el flujo hidráulico y minimizar la fricción en las paredes."
+        },
+        {
+          "id": "casting-6",
+          "title": "Carcasa de voluta de bomba de aspiración axial",
+          "filterId": "filter-1",
+          "weight": "85 Kg",
+          "inspection": "INSPECCIÓN: 100% CMM",
+          "material": "Hierro dúctil EN-GJS-500-7",
+          "dimensions": "DN 150 × DN 100 · diámetro exterior de 650 mm",
+          "description": "Carcasa de voluta de una etapa conforme con ISO 2858. Moldeada en la línea de resina con un conjunto de machos para optimizar el flujo hidráulico y minimizar la fricción en las paredes."
+        }
+      ],
+      "empty": {
+        "text": "Contacte con nuestro equipo de ingeniería para conocer ejemplos de piezas de {category} y los requisitos de su proyecto.",
+        "contactText": "Contactar con Sempa",
+        "href": "/contact",
+        "resetText": "Mostrar todas las piezas"
+      },
+      "images": {
+        "partImages": {
+          "casting-1": "/foundry/image.webp",
+          "casting-2": "/foundry/image.webp",
+          "casting-3": "/foundry/image.webp",
+          "casting-4": "/foundry/image.webp",
+          "casting-5": "/foundry/image.webp",
+          "casting-6": "/foundry/image.webp"
+        }
+      }
+    },
+    "engineering_analytics": {
+      "heading": {
+        "title": "Ingeniería de Fundición y Análisis de Procesos.",
+        "description": "Propiedades mecánicas comparativas, economía de moldes aditivos, control térmico de hornos de inducción y tolerancias de metrología láser."
+      },
+      "alloyComparison": {
+        "label": "Comparación de Aleaciones",
+        "parameterLabel": "Parámetro:",
+        "unavailableText": "N/D",
+        "referenceNote": "Datos de referencia para comparar grados. Los resultados varían según el proceso y la inspección; confirme la norma y el certificado de ensayo.",
+        "parameters": [
+          {
+            "id": "tensile",
+            "label": "Tracción (Rm)",
+            "title": "Resistencia a la Tracción Rm",
+            "description": "Resistencia de referencia por grado de fundición.",
+            "unit": "MPa",
+            "axisMinimum": 0,
+            "axisMaximum": 800,
+            "ticks": [
+              {
+                "id": "tick-0",
+                "value": 0.0
+              },
+              {
+                "id": "tick-1",
+                "value": 200.0
+              },
+              {
+                "id": "tick-2",
+                "value": 400.0
+              },
+              {
+                "id": "tick-3",
+                "value": 600.0
+              },
+              {
+                "id": "tick-4",
+                "value": 800.0
+              }
+            ],
+            "rangeNote": "Barra sólida: valor inferior · Extensión naranja: intervalo indicado."
+          },
+          {
+            "id": "yield",
+            "label": "Límite elástico (Rp0.2)",
+            "title": "Límite Elástico Rp0.2",
+            "description": "Tensión al 0,2 %; sin valor cuando el grado no define Rp0.2.",
+            "unit": "MPa",
+            "axisMinimum": 0,
+            "axisMaximum": 500,
+            "ticks": [
+              {
+                "id": "tick-0",
+                "value": 0.0
+              },
+              {
+                "id": "tick-1",
+                "value": 125.0
+              },
+              {
+                "id": "tick-2",
+                "value": 250.0
+              },
+              {
+                "id": "tick-3",
+                "value": 375.0
+              },
+              {
+                "id": "tick-4",
+                "value": 500.0
+              }
+            ],
+            "rangeNote": "Barra sólida: valor inferior · Extensión naranja: intervalo indicado."
+          },
+          {
+            "id": "elongation",
+            "label": "Alargamiento (A5)",
+            "title": "Alargamiento A5",
+            "description": "Alargamiento mínimo de referencia a la rotura, en porcentaje.",
+            "unit": "%",
+            "axisMinimum": 0,
+            "axisMaximum": 40,
+            "ticks": [
+              {
+                "id": "tick-0",
+                "value": 0.0
+              },
+              {
+                "id": "tick-1",
+                "value": 10.0
+              },
+              {
+                "id": "tick-2",
+                "value": 20.0
+              },
+              {
+                "id": "tick-3",
+                "value": 30.0
+              },
+              {
+                "id": "tick-4",
+                "value": 40.0
+              }
+            ],
+            "rangeNote": "Barra sólida: valor inferior · Extensión naranja: intervalo indicado."
+          },
+          {
+            "id": "hardness",
+            "label": "Dureza (HB)",
+            "title": "Dureza Brinell HB",
+            "description": "Intervalos publicados de dureza Brinell por grado de aleación.",
+            "unit": "HB",
+            "axisMinimum": 0,
+            "axisMaximum": 320,
+            "ticks": [
+              {
+                "id": "tick-0",
+                "value": 0.0
+              },
+              {
+                "id": "tick-1",
+                "value": 80.0
+              },
+              {
+                "id": "tick-2",
+                "value": 160.0
+              },
+              {
+                "id": "tick-3",
+                "value": 240.0
+              },
+              {
+                "id": "tick-4",
+                "value": 320.0
+              }
+            ],
+            "rangeNote": "Barra sólida: valor inferior · Extensión naranja: intervalo indicado."
+          }
+        ],
+        "alloys": [
+          {
+            "id": "alloy-1",
+            "name": "EN-GJL-250",
+            "values": {
+              "tensile": {
+                "first": "250",
+                "second": ""
+              },
+              "yield": {
+                "first": "",
+                "second": ""
+              },
+              "elongation": {
+                "first": "",
+                "second": ""
+              },
+              "hardness": {
+                "first": "180",
+                "second": "255"
+              }
+            }
+          },
+          {
+            "id": "alloy-2",
+            "name": "EN-GJS-400-15",
+            "values": {
+              "tensile": {
+                "first": "400",
+                "second": ""
+              },
+              "yield": {
+                "first": "250",
+                "second": ""
+              },
+              "elongation": {
+                "first": "15",
+                "second": ""
+              },
+              "hardness": {
+                "first": "135",
+                "second": "180"
+              }
+            }
+          },
+          {
+            "id": "alloy-3",
+            "name": "EN-GJS-500-7",
+            "values": {
+              "tensile": {
+                "first": "500",
+                "second": ""
+              },
+              "yield": {
+                "first": "320",
+                "second": ""
+              },
+              "elongation": {
+                "first": "7",
+                "second": ""
+              },
+              "hardness": {
+                "first": "150",
+                "second": "220"
+              }
+            }
+          },
+          {
+            "id": "alloy-4",
+            "name": "EN-GJS-600-3",
+            "values": {
+              "tensile": {
+                "first": "600",
+                "second": ""
+              },
+              "yield": {
+                "first": "370",
+                "second": ""
+              },
+              "elongation": {
+                "first": "3",
+                "second": ""
+              },
+              "hardness": {
+                "first": "190",
+                "second": "270"
+              }
+            }
+          },
+          {
+            "id": "alloy-5",
+            "name": "CuAl10Fe5Ni5",
+            "values": {
+              "tensile": {
+                "first": "650",
+                "second": ""
+              },
+              "yield": {
+                "first": "280",
+                "second": ""
+              },
+              "elongation": {
+                "first": "13",
+                "second": ""
+              },
+              "hardness": {
+                "first": "150",
+                "second": ""
+              }
+            }
+          },
+          {
+            "id": "alloy-6",
+            "name": "AISI 316 (CF8M)",
+            "values": {
+              "tensile": {
+                "first": "485",
+                "second": ""
+              },
+              "yield": {
+                "first": "205",
+                "second": ""
+              },
+              "elongation": {
+                "first": "30",
+                "second": ""
+              },
+              "hardness": {
+                "first": "146",
+                "second": "212"
+              }
+            }
+          },
+          {
+            "id": "alloy-7",
+            "name": "Duplex 2205",
+            "values": {
+              "tensile": {
+                "first": "620",
+                "second": ""
+              },
+              "yield": {
+                "first": "415",
+                "second": ""
+              },
+              "elongation": {
+                "first": "25",
+                "second": ""
+              },
+              "hardness": {
+                "first": "200",
+                "second": "260"
+              }
+            }
+          }
+        ],
+        "notes": [
+          {
+            "id": "note-1",
+            "title": "EN-GJL-250 (GG25):",
+            "description": "Amortiguación superior de vibraciones para cuerpos de voluta estándar."
+          },
+          {
+            "id": "note-2",
+            "title": "EN-GJS-400/500/600:",
+            "description": "Fundición nodular de hasta 600 MPa y 15 % de alargamiento para cuerpos a presión."
+          },
+          {
+            "id": "note-3",
+            "title": "CuAl10 & Duplex 2205:",
+            "description": "Resistencia a corrosión, cavitación y salmuera en ósmosis inversa y sistemas marinos."
+          }
+        ]
+      },
+      "meltingThermalCycle": {
+        "label": "Ciclo Térmico de Fusión",
+        "title": "Ciclo Térmico de Fusión",
+        "description": "Sempa Fundición 1 · fusión por inducción",
+        "duration": "45",
+        "unit": "min",
+        "caption": "Ciclo de fusión publicado",
+        "furnaceLabel": "HORNOS DE INDUCCIÓN",
+        "furnaceCapacity": "2 × 2,000 kg\n+ 1 × 500 kg",
+        "note": "Los registros térmicos y de lote se incluyen en el paquete de inspección y entrega acordado."
+      },
+      "sandEcology": {
+        "label": "Arena y Ecología",
+        "title": "Arena y Ecología",
+        "percentage": 95,
+        "caption": "Recuperación de arena"
+      },
+      "printBreakeven": {
+        "label": "Punto de Equilibrio de Impresión 3D",
+        "title": "Punto de Equilibrio de Impresión 3D",
+        "description": "Compare modelos convencionales con moldes de arena impresos usando costes en la misma moneda.",
+        "formula": "Cantidad de equilibrio = coste del modelo ÷ (coste impreso por pieza − coste convencional por pieza).",
+        "toolingLabel": "Coste del modelo convencional",
+        "conventionalLabel": "Coste convencional por pieza",
+        "printedLabel": "Coste impreso por pieza",
+        "resultText": "{count} piezas",
+        "emptyText": "Introduzca los costes del proyecto para comparar.",
+        "noCrossoverText": "Con estos datos, la impresión no tiene un coste unitario mayor; no existe un punto de cruce finito."
+      },
+      "metrologyDeviation": {
+        "label": "Desviación Metrológica",
+        "title": "Desviación Metrológica",
+        "description": "Análisis de desviación de color CAD-pieza y verificación dimensional de sobremateriales y espesores críticos.",
+        "accuracy": "0.020",
+        "unit": "mm",
+        "caption": "Precisión de escaneo óptico con red de fotogrametría"
+      },
+      "images": {
+        "metrology": "/foundry/image.webp"
+      }
+    },
+    "quality_documentation": {
+      "heading": {
+        "title": "La calidad se define en la oferta.",
+        "description": "La norma aplicable, las dimensiones críticas, los métodos de ensayo, los criterios de aceptación, los puntos de presencia y el paquete documental se definen y acuerdan antes de autorizar la producción."
+      },
+      "columns": [
+        "CATEGORÍA",
+        "MÉTODO / EVIDENCIA",
+        "ÁMBITO DE APLICACIÓN",
+        "DOCUMENTO ENTREGABLE"
+      ],
+      "rows": [
+        {
+          "id": "quality-1",
+          "category": "Composición química",
+          "method": "Análisis espectrométrico, espectroscopia de emisión óptica (OES), PMI",
+          "scope": "Cada cuchara y lote de colada, según los límites químicos EN/ASTM",
+          "deliverable": "Informe de análisis espectrométrico y registro de colada"
+        },
+        {
+          "id": "quality-2",
+          "category": "Propiedades mecánicas",
+          "method": "Ensayo de tracción, límite elástico, alargamiento, dureza Brinell (HBW), impacto Charpy",
+          "scope": "Probetas coladas en el mismo lote que las piezas",
+          "deliverable": "Certificado de ensayos mecánicos según EN 10204 3.1"
+        },
+        {
+          "id": "quality-3",
+          "category": "Análisis de microestructura",
+          "method": "Inspección con microscopio metalográfico, porcentaje de nodularidad y relación perlita/ferrita",
+          "scope": "Calidades críticas de hierro dúctil para verificar la nodularidad del grafito",
+          "deliverable": "Micrografías y evaluación de la microestructura"
+        },
+        {
+          "id": "quality-4",
+          "category": "Ensayos no destructivos (NDT)",
+          "method": "Visual (VT), líquidos penetrantes (PT), partículas magnéticas (MT), ultrasonidos (UT), radiografía (RT)",
+          "scope": "Paredes sometidas a presión, álabes de impulsores y zonas hidráulicas críticas",
+          "deliverable": "Registros de inspección NDT certificados de nivel I/II"
+        },
+        {
+          "id": "quality-5",
+          "category": "Metrología dimensional",
+          "method": "CMM de precisión y escaneado óptico 3D con láser azul",
+          "scope": "Referencias críticas de mecanizado, espesores de pared, círculos de pernos de bridas y perfiles de canales",
+          "deliverable": "Informe dimensional CMM completo y mapa cromático de desviaciones respecto al CAD"
+        },
+        {
+          "id": "quality-6",
+          "category": "Ensayos de presión e hidrostáticos",
+          "method": "Ensayo hidrostático hasta 100 bar y prueba de fugas con helio",
+          "scope": "El 100% de las carcasas y conjuntos hidráulicos sometidos a presión",
+          "deliverable": "Certificado de ensayo hidrostático con equipos calibrados"
+        }
+      ],
+      "packageLabel": "OPCIONES DEL PAQUETE DOCUMENTAL:",
+      "packageOptions": [
+        "Certificado de conformidad SEMPA (CoC)",
+        "EN 10204 3.1 / 3.2",
+        "INFORME DIMENSIONAL CMM",
+        "INFORMES NDT",
+        "PPAP / FAI"
+      ]
+    },
+    "finishing_catalog": {
+      "heading": {
+        "title": "Del desmoldeo al nivel de acabado que necesita.",
+        "description": "El acabado, los procesos externos y el estado de entrega se definen en la oferta para que el cliente sepa exactamente qué recibirá."
+      },
+      "stages": [
+        {
+          "id": "finishing-1",
+          "title": "DESMOLDEO",
+          "description": "Retirada del molde y separación inicial."
+        },
+        {
+          "id": "finishing-2",
+          "title": "GRANALLADO",
+          "description": "Retirada del molde y separación inicial."
+        },
+        {
+          "id": "finishing-3",
+          "title": "DESBARBADO",
+          "description": "Retirada del molde y separación inicial."
+        },
+        {
+          "id": "finishing-4",
+          "title": "RECTIFICADO",
+          "description": "Retirada del molde y separación inicial."
+        },
+        {
+          "id": "finishing-5",
+          "title": "PROCESOS EXTERNOS",
+          "description": "Retirada del molde y separación inicial."
+        },
+        {
+          "id": "finishing-6",
+          "title": "ACABADO SUPERFICIAL",
+          "description": "Retirada del molde y separación inicial."
+        }
+      ],
+      "catalog": {
+        "label": "Catálogo de capacidades de fundición · Edición 2026",
+        "title": "Descargue el documento PDF completo de 20 páginas.",
+        "description": "Incluye tablas metalúrgicas completas, registros de potencia de los hornos, coordenadas del parque de maquinaria y procedimientos de calidad.",
+        "buttonText": "DESCARGAR PDF (2026 v1)"
+      },
+      "files": {
+        "catalog": "/foundry/foundry-capabilities-2026-v1.pdf"
+      }
+    }
+  },
+  "ru": {
+    "hero": {
+      "heading": {
+        "title": "Инженерное литьё. Единая ответственность."
+      },
+      "routes": [
+        {
+          "id": "in-house",
+          "title": "Собственное литейное производство",
+          "text": "Серый чугун, высокопрочный чугун с шаровидным графитом и бронза плавятся и отливаются непосредственно в собственных индукционных печах Sempa."
+        },
+        {
+          "id": "special-alloy",
+          "title": "Производство специальных сплавов",
+          "text": "Нержавеющая сталь, дуплексные и суперсплавы поставляются предварительно одобренными партнёрами и проходят полный контроль и механическую обработку в Sempa."
+        }
+      ],
+      "piece": {
+        "value": "4T",
+        "title": "Максимальная масса отливки",
+        "description": "4,000 kg / 8,820 lb"
+      },
+      "facility": {
+        "title": "ЛИТЕЙНЫЙ ЦЕХ SEMPA 1",
+        "label": "ПРОИЗВОДСТВЕННЫЙ КОМПЛЕКС 132,000 м²",
+        "furnaces": "Индукционные печи: 2 × 2,000 kg + 1 × 500 kg",
+        "cycle": "Цикл плавки — 45 минут"
+      },
+      "description": "Sempa управляет собственным современным литейным производством в Конье, выпуская отливки из серого и высокопрочного чугуна, а также отдельных марок бронзы с полной координацией через единого исполнителя. Процесс охватывает проверку 3D-чертежей CAD, аддитивную печать песчаных форм, прецизионную обработку на станках с ЧПУ и выпуск с полным комплектом документации.",
+      "capacityCards": [
+        {
+          "id": "capacity-1",
+          "value": "4,000 kg",
+          "label": "МАКСИМАЛЬНАЯ МАССА ОДНОЙ ДЕТАЛИ",
+          "description": "Габариты под проект и формовка в кессоне"
+        },
+        {
+          "id": "capacity-2",
+          "value": "3",
+          "label": "СПОСОБЫ ФОРМОВКИ",
+          "description": "Автоматическая формовка в сырые смеси, линия со смоляным связующим и ручная формовка"
+        },
+        {
+          "id": "capacity-3",
+          "value": "95%",
+          "label": "РЕГЕНЕРАЦИЯ ПЕСКА",
+          "description": "Автоматическая формовка в сырые смеси, линия со смоляным связующим и ручная формовка"
+        },
+        {
+          "id": "capacity-4",
+          "value": "100+",
+          "label": "СТАНКИ С ЧПУ",
+          "description": "Пятиосевая вертикальная и горизонтальная обработка, контроль на КИМ"
+        }
+      ],
+      "images": {
+        "background": "/foundry/dokumhane-hero.webp",
+        "hero": "/foundry/DSC05461.webp",
+        "routeIcons": {
+          "in-house": "/foundry/icons/factory.svg",
+          "special-alloy": "/foundry/icons/shield.svg"
+        },
+        "pieceIcon": "/foundry/icons/scale.svg"
+      },
+      "videos": {
+        "background": "/foundry/fire_bp1.webm"
+      }
+    },
+    "production_capacity": {
+      "heading": {
+        "label": "Чёткие производственные возможности для ускорения решений о закупках.",
+        "title": "Опубликованные производственные данные Sempa позволяют определить предварительный маршрут изготовления. Окончательная реализуемость зависит от геометрии, марки сплава, годового объёма спроса и объёма контроля."
+      },
+      "columns": [
+        "ПРОЦЕСС ФОРМОВКИ",
+        "МАССА ОТЛИВКИ",
+        "ГАБАРИТЫ ФОРМЫ / ОПОКИ",
+        "НОМИНАЛЬНАЯ ПРОИЗВОДИТЕЛЬНОСТЬ",
+        "ОПТИМАЛЬНОЕ ПРИМЕНЕНИЕ"
+      ],
+      "rows": [
+        {
+          "id": "process-1",
+          "process": "Автоматическая формовка в сырые смеси",
+          "machine": "Автоматическая безопочная формовка",
+          "weight": "1–60 kg",
+          "envelope": "800 × 800 × 500 mm",
+          "rate": "90 форм / час",
+          "fit": "Серийные детали малого и среднего размера",
+          "detail": "Высокоскоростная автоматическая безопочная формовка в сырые смеси для серийного выпуска рабочих колёс, фланцев и компактных спиральных корпусов с жёсткими допусками размеров."
+        },
+        {
+          "id": "process-2",
+          "process": "Линия формовки со смоляным связующим",
+          "machine": "Холоднотвердеющая фурановая смола",
+          "weight": "30–600 kg",
+          "envelope": "2,000 × 2,500 × 2,000 mm",
+          "rate": "30 форм / день",
+          "fit": "Средние партии и сложная геометрия",
+          "detail": "Линия формовки в химически связанные холоднотвердеющие песчаные смеси, оптимизированная для сложных комплектов стержней, диффузоров многоступенчатых насосов и насосных корпусов среднего размера."
+        },
+        {
+          "id": "process-3",
+          "process": "Ручная формовка со смоляным связующим",
+          "machine": "Массивные сечения",
+          "weight": "200–4,000 kg",
+          "envelope": "Габариты по требованиям проекта",
+          "rate": "График по проекту",
+          "fit": "Крупные тяжёлые отливки малых серий",
+          "detail": "Крупногабаритная формовка на плацу и в кессоне для разъёмных спиральных корпусов насосов двустороннего входа, крупных коммунальных насосов и специального тяжёлого промышленного вращающегося оборудования."
+        }
+      ],
+      "note": "* Реализуемость конкретного проекта подтверждается после проверки 3D-модели CAD и анализа партии.",
+      "accreditation": "ЛИТЕЙНОЕ ПРОИЗВОДСТВО С АККРЕДИТАЦИЕЙ ISO 9001:2015"
+    },
+    "printing": {
+      "heading": {
+        "title": "3D-печать песчаных форм и оптическое 3D-сканирование.",
+        "description": "Исключает задержки, связанные с изготовлением традиционной деревянной оснастки. Напрямую преобразует 3D-модели CAD в рабочие формы из кварцевого песка и проверяет геометрию отливок с помощью лазерной метрологии с субмиллиметровой точностью."
+      },
+      "cards": [
+        {
+          "id": "printing-1",
+          "eyebrow": "СИСТЕМА KOCEL AJS 2500",
+          "badge": "БЕЗ МОДЕЛЬНОЙ ОСНАСТКИ",
+          "title": "Аддитивная 3D-печать песчаных форм",
+          "text": "Сложные гидравлические стержни, литниковые системы и мелкосерийные прототипы изготавливаются непосредственно по данным CAD. Сроки сокращаются с месяцев до дней, а поднутрения, недоступные при традиционных формовочных уклонах, становятся возможными.",
+          "points": [
+            "Рабочая область: 2,500 × 1,500 × 1,000 mm",
+            "Сокращает цикл прототипирования на 70% по сравнению с деревянной оснасткой",
+            "Отсутствие смещения стержней в сложных рабочих колёсах с двойной кривизной"
+          ]
+        },
+        {
+          "id": "printing-2",
+          "eyebrow": "SCANTECH KSCAN-MAGIC II",
+          "badge": "МЕТРОЛОГИЧЕСКИЙ КЛАСС",
+          "title": "Оптическое 3D-сканирование и контроль",
+          "text": "Обратное проектирование и размерный контроль моделей, необработанных поверхностей отливок и полностью обработанных деталей. Цветовой анализ отклонений детали от CAD-модели позволяет сразу проверить припуски на обработку и критические толщины стенок.",
+          "points": [
+            "Точность до 0.020 mm с фотограмметрической сетью",
+            "Сокращает цикл прототипирования на 70% по сравнению с деревянной оснасткой",
+            "Отсутствие смещения стержней в сложных рабочих колёсах с двойной кривизной"
+          ]
+        }
+      ],
+      "images": {
+        "cardImages": {
+          "printing-1": "/foundry/image.webp",
+          "printing-2": "/foundry/image.webp"
+        }
+      }
+    },
+    "materials": {
+      "heading": {
+        "title": "Два маршрута материалов. Единый выпуск Sempa.",
+        "description": "Мы чётко указываем, какие материалы отливаются на собственном производстве, а какие поставляются через сеть одобренных партнёров Sempa. Оба маршрута включают контроль, механическую обработку и документированную приёмку Sempa."
+      },
+      "gradeLabel": "ГРУППА МАТЕРИАЛОВ",
+      "inHouse": {
+        "label": "Собственное производство (серый чугун, высокопрочный чугун, бронза)",
+        "badge": "ПЛАВКА И ЛИТЬЁ НА ПРОИЗВОДСТВЕ SEMPA В КОНЬЕ",
+        "items": [
+          {
+            "id": "in-house-1",
+            "name": "Серый чугун",
+            "standard": "EN-GJL-200 / 250 / 300 (GG20–GG30) | ASTM A48 Class 30 / 35 / 40",
+            "description": "Отличное гашение вибраций, высокая обрабатываемость и размерная стабильность для стандартных спиральных корпусов промышленных насосов и опор подшипников.",
+            "points": [
+              "Прочность на растяжение: 200–300 MPa",
+              "Твёрдость по Бринеллю: 160–240 HB",
+              "Термическая стабильность"
+            ]
+          },
+          {
+            "id": "in-house-2",
+            "name": "Высокопрочный чугун",
+            "standard": "EN-GJS-400-15 / 500-7 / 600-3 (GGG40–GGG60) | ASTM A536",
+            "description": "Микроструктура с шаровидным графитом обеспечивает высокую прочность на растяжение, ударную стойкость и относительное удлинение для корпусов многоступенчатых насосов высокого давления.",
+            "points": [
+              "Прочность на растяжение: до 600 MPa",
+              "Относительное удлинение: до 15%",
+              "Высокая ударная стойкость"
+            ]
+          },
+          {
+            "id": "in-house-3",
+            "name": "Бронза и медные сплавы",
+            "standard": "CuSn10, CuSn12 (RG10), CuAl10Fe5Ni5 (никель-алюминиевая бронза)",
+            "description": "Высокая стойкость к коррозии и кавитации для насосов забора морской воды, судовых движительных систем и агрессивных промышленных жидкостей.",
+            "points": [
+              "Стойкость к морской воде",
+              "Кавитационная стойкость",
+              "Самосмазывающиеся свойства"
+            ]
+          }
+        ]
+      },
+      "partner": {
+        "label": "Специальные сплавы (нержавеющие, дуплексные, суперсплавы)",
+        "mobileLabel": "Производство специальных сплавов",
+        "badge": "ЛИТЬЁ У ОДОБРЕННЫХ ПАРТНЁРОВ · КОНТРОЛЬ И ОБРАБОТКА SEMPA",
+        "items": [
+          {
+            "id": "partner-1",
+            "name": "Нержавеющая сталь",
+            "standard": "Нержавеющая сталь · маршрут одобренных партнёров",
+            "description": "Поставляется через сеть одобренных партнёров Sempa и проходит полный контроль и механическую обработку в Sempa.",
+            "points": [
+              "Поставка одобренными партнёрами",
+              "Контроль Sempa",
+              "Документированная приёмка"
+            ]
+          },
+          {
+            "id": "partner-2",
+            "name": "Дуплексные сплавы",
+            "standard": "Дуплекс · маршрут одобренных партнёров",
+            "description": "Требования проекта, выбор марки материала, объём контроля и документация согласовываются до разрешения на производство.",
+            "points": [
+              "Выбор марки материала под проект",
+              "Контроль и механическая обработка",
+              "Координация через единого исполнителя"
+            ]
+          },
+          {
+            "id": "partner-3",
+            "name": "Суперсплавы",
+            "standard": "Специальные сплавы · маршрут одобренных партнёров",
+            "description": "Отливки из специальных сплавов проходят тот же согласованный процесс контроля, механической обработки и документированного выпуска.",
+            "points": [
+              "Поставка одобренными партнёрами",
+              "Согласованная механическая обработка",
+              "Документированный выпуск"
+            ]
+          }
+        ]
+      }
+    },
+    "machining": {
+      "heading": {
+        "title": "Отливаем. Обрабатываем. Проверяем. Поставляем.",
+        "description": "Собственная инфраструктура механической обработки Sempa превращает отливки в готовые к сборке детали по утверждённым чертежам заказчика. Горизонтальная и вертикальная токарная и фрезерная обработка обеспечивают как серийное производство, так и изготовление специальных компонентов."
+      },
+      "stages": [
+        {
+          "id": "machining-1",
+          "title": "НЕОБРАБОТАННАЯ ОТЛИВКА",
+          "text": "Визуальный и входной контроль"
+        },
+        {
+          "id": "machining-2",
+          "title": "БАЗИРОВАНИЕ",
+          "text": "Предварительное выравнивание"
+        },
+        {
+          "id": "machining-3",
+          "title": "ПОЛНАЯ ОБРАБОТКА НА ЧПУ",
+          "text": "Критические допуски"
+        },
+        {
+          "id": "machining-4",
+          "title": "МЕТРОЛОГИЯ НА КИМ",
+          "text": "Документированный выпуск"
+        }
+      ],
+      "images": {
+        "hero": "/foundry/dokumhane.webp"
+      },
+      "videos": {
+        "background": "/foundry/fire_bp2.webm"
+      }
+    },
+    "casting_examples": {
+      "heading": {
+        "title": "Примеры литых деталей.",
+        "description": "Прецизионные литые компоненты для сложных гидравлических систем, коммунального хозяйства и промышленного вращающегося оборудования."
+      },
+      "allText": "Все отливки",
+      "filters": [
+        {
+          "id": "filter-1",
+          "label": "Корпус"
+        },
+        {
+          "id": "filter-2",
+          "label": "Рабочее колесо"
+        },
+        {
+          "id": "filter-3",
+          "label": "Кронштейн"
+        },
+        {
+          "id": "filter-4",
+          "label": "Специальные"
+        }
+      ],
+      "parts": [
+        {
+          "id": "casting-1",
+          "title": "Спиральный корпус насоса с осевым входом",
+          "filterId": "filter-1",
+          "weight": "85 Kg",
+          "inspection": "КОНТРОЛЬ: 100% НА КИМ",
+          "material": "Высокопрочный чугун EN-GJS-500-7",
+          "dimensions": "DN 150 × DN 100 · наружный диаметр 650 mm",
+          "description": "Одноступенчатый спиральный корпус насоса по ISO 2858. Изготавливается на линии со смоляным связующим с комплектом стержней для оптимального гидравлического потока и минимального трения о стенки."
+        },
+        {
+          "id": "casting-2",
+          "title": "Спиральный корпус насоса с осевым входом",
+          "filterId": "filter-1",
+          "weight": "85 Kg",
+          "inspection": "КОНТРОЛЬ: 100% НА КИМ",
+          "material": "Высокопрочный чугун EN-GJS-500-7",
+          "dimensions": "DN 150 × DN 100 · наружный диаметр 650 mm",
+          "description": "Одноступенчатый спиральный корпус насоса по ISO 2858. Изготавливается на линии со смоляным связующим с комплектом стержней для оптимального гидравлического потока и минимального трения о стенки."
+        },
+        {
+          "id": "casting-3",
+          "title": "Спиральный корпус насоса с осевым входом",
+          "filterId": "filter-1",
+          "weight": "85 Kg",
+          "inspection": "КОНТРОЛЬ: 100% НА КИМ",
+          "material": "Высокопрочный чугун EN-GJS-500-7",
+          "dimensions": "DN 150 × DN 100 · наружный диаметр 650 mm",
+          "description": "Одноступенчатый спиральный корпус насоса по ISO 2858. Изготавливается на линии со смоляным связующим с комплектом стержней для оптимального гидравлического потока и минимального трения о стенки."
+        },
+        {
+          "id": "casting-4",
+          "title": "Спиральный корпус насоса с осевым входом",
+          "filterId": "filter-1",
+          "weight": "85 Kg",
+          "inspection": "КОНТРОЛЬ: 100% НА КИМ",
+          "material": "Высокопрочный чугун EN-GJS-500-7",
+          "dimensions": "DN 150 × DN 100 · наружный диаметр 650 mm",
+          "description": "Одноступенчатый спиральный корпус насоса по ISO 2858. Изготавливается на линии со смоляным связующим с комплектом стержней для оптимального гидравлического потока и минимального трения о стенки."
+        },
+        {
+          "id": "casting-5",
+          "title": "Спиральный корпус насоса с осевым входом",
+          "filterId": "filter-1",
+          "weight": "85 Kg",
+          "inspection": "КОНТРОЛЬ: 100% НА КИМ",
+          "material": "Высокопрочный чугун EN-GJS-500-7",
+          "dimensions": "DN 150 × DN 100 · наружный диаметр 650 mm",
+          "description": "Одноступенчатый спиральный корпус насоса по ISO 2858. Изготавливается на линии со смоляным связующим с комплектом стержней для оптимального гидравлического потока и минимального трения о стенки."
+        },
+        {
+          "id": "casting-6",
+          "title": "Спиральный корпус насоса с осевым входом",
+          "filterId": "filter-1",
+          "weight": "85 Kg",
+          "inspection": "КОНТРОЛЬ: 100% НА КИМ",
+          "material": "Высокопрочный чугун EN-GJS-500-7",
+          "dimensions": "DN 150 × DN 100 · наружный диаметр 650 mm",
+          "description": "Одноступенчатый спиральный корпус насоса по ISO 2858. Изготавливается на линии со смоляным связующим с комплектом стержней для оптимального гидравлического потока и минимального трения о стенки."
+        }
+      ],
+      "empty": {
+        "text": "Свяжитесь с нашей инженерной командой, чтобы узнать о примерах отливок категории «{category}» и требованиях к проекту.",
+        "contactText": "Связаться с Sempa",
+        "href": "/contact",
+        "resetText": "Показать все отливки"
+      },
+      "images": {
+        "partImages": {
+          "casting-1": "/foundry/image.webp",
+          "casting-2": "/foundry/image.webp",
+          "casting-3": "/foundry/image.webp",
+          "casting-4": "/foundry/image.webp",
+          "casting-5": "/foundry/image.webp",
+          "casting-6": "/foundry/image.webp"
+        }
+      }
+    },
+    "engineering_analytics": {
+      "heading": {
+        "title": "Инженерия Литья и Аналитика Процессов.",
+        "description": "Сравнение механических свойств, окупаемость аддитивных форм, тепловой контроль индукционных печей и допуски лазерной метрологии."
+      },
+      "alloyComparison": {
+        "label": "Сравнение Сплавов",
+        "parameterLabel": "Параметр:",
+        "unavailableText": "Нет данных",
+        "referenceNote": "Справочные данные для сравнения марок. Результаты зависят от литья и контроля; сверьте стандарт материала и сертификат испытаний.",
+        "parameters": [
+          {
+            "id": "tensile",
+            "label": "Прочность (Rm)",
+            "title": "Прочность на Растяжение Rm",
+            "description": "Справочная прочность на растяжение по марке литья.",
+            "unit": "MPa",
+            "axisMinimum": 0,
+            "axisMaximum": 800,
+            "ticks": [
+              {
+                "id": "tick-0",
+                "value": 0.0
+              },
+              {
+                "id": "tick-1",
+                "value": 200.0
+              },
+              {
+                "id": "tick-2",
+                "value": 400.0
+              },
+              {
+                "id": "tick-3",
+                "value": 600.0
+              },
+              {
+                "id": "tick-4",
+                "value": 800.0
+              }
+            ],
+            "rangeNote": "Сплошной столбец: нижнее значение · Оранжевое продолжение: диапазон."
+          },
+          {
+            "id": "yield",
+            "label": "Текучесть (Rp0.2)",
+            "title": "Предел Текучести Rp0.2",
+            "description": "Условный предел текучести 0,2 %; не указывается, если не определён стандартом.",
+            "unit": "MPa",
+            "axisMinimum": 0,
+            "axisMaximum": 500,
+            "ticks": [
+              {
+                "id": "tick-0",
+                "value": 0.0
+              },
+              {
+                "id": "tick-1",
+                "value": 125.0
+              },
+              {
+                "id": "tick-2",
+                "value": 250.0
+              },
+              {
+                "id": "tick-3",
+                "value": 375.0
+              },
+              {
+                "id": "tick-4",
+                "value": 500.0
+              }
+            ],
+            "rangeNote": "Сплошной столбец: нижнее значение · Оранжевое продолжение: диапазон."
+          },
+          {
+            "id": "elongation",
+            "label": "Удлинение (A5)",
+            "title": "Удлинение A5",
+            "description": "Справочное минимальное удлинение при разрыве, в процентах.",
+            "unit": "%",
+            "axisMinimum": 0,
+            "axisMaximum": 40,
+            "ticks": [
+              {
+                "id": "tick-0",
+                "value": 0.0
+              },
+              {
+                "id": "tick-1",
+                "value": 10.0
+              },
+              {
+                "id": "tick-2",
+                "value": 20.0
+              },
+              {
+                "id": "tick-3",
+                "value": 30.0
+              },
+              {
+                "id": "tick-4",
+                "value": 40.0
+              }
+            ],
+            "rangeNote": "Сплошной столбец: нижнее значение · Оранжевое продолжение: диапазон."
+          },
+          {
+            "id": "hardness",
+            "label": "Твёрдость (HB)",
+            "title": "Твёрдость по Бринеллю HB",
+            "description": "Опубликованные диапазоны твёрдости по Бринеллю по маркам сплавов.",
+            "unit": "HB",
+            "axisMinimum": 0,
+            "axisMaximum": 320,
+            "ticks": [
+              {
+                "id": "tick-0",
+                "value": 0.0
+              },
+              {
+                "id": "tick-1",
+                "value": 80.0
+              },
+              {
+                "id": "tick-2",
+                "value": 160.0
+              },
+              {
+                "id": "tick-3",
+                "value": 240.0
+              },
+              {
+                "id": "tick-4",
+                "value": 320.0
+              }
+            ],
+            "rangeNote": "Сплошной столбец: нижнее значение · Оранжевое продолжение: диапазон."
+          }
+        ],
+        "alloys": [
+          {
+            "id": "alloy-1",
+            "name": "EN-GJL-250",
+            "values": {
+              "tensile": {
+                "first": "250",
+                "second": ""
+              },
+              "yield": {
+                "first": "",
+                "second": ""
+              },
+              "elongation": {
+                "first": "",
+                "second": ""
+              },
+              "hardness": {
+                "first": "180",
+                "second": "255"
+              }
+            }
+          },
+          {
+            "id": "alloy-2",
+            "name": "EN-GJS-400-15",
+            "values": {
+              "tensile": {
+                "first": "400",
+                "second": ""
+              },
+              "yield": {
+                "first": "250",
+                "second": ""
+              },
+              "elongation": {
+                "first": "15",
+                "second": ""
+              },
+              "hardness": {
+                "first": "135",
+                "second": "180"
+              }
+            }
+          },
+          {
+            "id": "alloy-3",
+            "name": "EN-GJS-500-7",
+            "values": {
+              "tensile": {
+                "first": "500",
+                "second": ""
+              },
+              "yield": {
+                "first": "320",
+                "second": ""
+              },
+              "elongation": {
+                "first": "7",
+                "second": ""
+              },
+              "hardness": {
+                "first": "150",
+                "second": "220"
+              }
+            }
+          },
+          {
+            "id": "alloy-4",
+            "name": "EN-GJS-600-3",
+            "values": {
+              "tensile": {
+                "first": "600",
+                "second": ""
+              },
+              "yield": {
+                "first": "370",
+                "second": ""
+              },
+              "elongation": {
+                "first": "3",
+                "second": ""
+              },
+              "hardness": {
+                "first": "190",
+                "second": "270"
+              }
+            }
+          },
+          {
+            "id": "alloy-5",
+            "name": "CuAl10Fe5Ni5",
+            "values": {
+              "tensile": {
+                "first": "650",
+                "second": ""
+              },
+              "yield": {
+                "first": "280",
+                "second": ""
+              },
+              "elongation": {
+                "first": "13",
+                "second": ""
+              },
+              "hardness": {
+                "first": "150",
+                "second": ""
+              }
+            }
+          },
+          {
+            "id": "alloy-6",
+            "name": "AISI 316 (CF8M)",
+            "values": {
+              "tensile": {
+                "first": "485",
+                "second": ""
+              },
+              "yield": {
+                "first": "205",
+                "second": ""
+              },
+              "elongation": {
+                "first": "30",
+                "second": ""
+              },
+              "hardness": {
+                "first": "146",
+                "second": "212"
+              }
+            }
+          },
+          {
+            "id": "alloy-7",
+            "name": "Duplex 2205",
+            "values": {
+              "tensile": {
+                "first": "620",
+                "second": ""
+              },
+              "yield": {
+                "first": "415",
+                "second": ""
+              },
+              "elongation": {
+                "first": "25",
+                "second": ""
+              },
+              "hardness": {
+                "first": "200",
+                "second": "260"
+              }
+            }
+          }
+        ],
+        "notes": [
+          {
+            "id": "note-1",
+            "title": "EN-GJL-250 (GG25):",
+            "description": "Высокое гашение вибраций для стандартных спиральных корпусов."
+          },
+          {
+            "id": "note-2",
+            "title": "EN-GJS-400/500/600:",
+            "description": "Высокопрочный чугун до 600 МПа и 15 % удлинения для напорных корпусов."
+          },
+          {
+            "id": "note-3",
+            "title": "CuAl10 & Duplex 2205:",
+            "description": "Стойкость к коррозии, кавитации и рассолу для обратного осмоса и морских систем."
+          }
+        ]
+      },
+      "meltingThermalCycle": {
+        "label": "Тепловой Цикл Плавки",
+        "title": "Тепловой Цикл Плавки",
+        "description": "Литейный участок Sempa 1 · индукционная плавка",
+        "duration": "45",
+        "unit": "мин",
+        "caption": "Опубликованный цикл плавки",
+        "furnaceLabel": "ИНДУКЦИОННЫЕ ПЕЧИ",
+        "furnaceCapacity": "2 × 2,000 kg\n+ 1 × 500 kg",
+        "note": "Тепловые записи и документы плавки включаются в согласованный пакет контроля и выпуска."
+      },
+      "sandEcology": {
+        "label": "Песок и Экология",
+        "title": "Песок и Экология",
+        "percentage": 95,
+        "caption": "Регенерация песка"
+      },
+      "printBreakeven": {
+        "label": "Окупаемость 3D-печати",
+        "title": "Окупаемость 3D-печати",
+        "description": "Сравните традиционную оснастку с печатными песчаными формами, используя затраты в одной валюте.",
+        "formula": "Количество окупаемости = стоимость оснастки ÷ (стоимость печатной отливки − стоимость традиционной отливки).",
+        "toolingLabel": "Стоимость традиционной оснастки",
+        "conventionalLabel": "Стоимость традиционной отливки",
+        "printedLabel": "Стоимость печатной отливки",
+        "resultText": "{count} отливок",
+        "emptyText": "Введите затраты проекта для сравнения.",
+        "noCrossoverText": "При этих значениях печать не дороже на единицу; конечной точки пересечения нет."
+      },
+      "metrologyDeviation": {
+        "label": "Метрологические Отклонения",
+        "title": "Метрологические Отклонения",
+        "description": "Цветовой анализ отклонений CAD от детали и размерный контроль припусков и критических толщин стенок.",
+        "accuracy": "0.020",
+        "unit": "mm",
+        "caption": "Точность оптического сканирования с фотограмметрической сетью"
+      },
+      "images": {
+        "metrology": "/foundry/image.webp"
+      }
+    },
+    "quality_documentation": {
+      "heading": {
+        "title": "Качество закладывается в предложение.",
+        "description": "Применимый стандарт, критические размеры, методы испытаний, критерии приёмки, контрольные точки с участием заказчика и комплект документации согласовываются до разрешения на производство."
+      },
+      "columns": [
+        "КАТЕГОРИЯ",
+        "МЕТОД / ПОДТВЕРЖДЕНИЕ",
+        "ОБЛАСТЬ ПРИМЕНЕНИЯ",
+        "ПРЕДОСТАВЛЯЕМЫЙ ДОКУМЕНТ"
+      ],
+      "rows": [
+        {
+          "id": "quality-1",
+          "category": "Химический состав",
+          "method": "Спектрометрический анализ, оптико-эмиссионная спектроскопия (OES), PMI",
+          "scope": "Каждый ковш и партия плавки проверяются по допустимому химическому составу EN/ASTM",
+          "deliverable": "Отчёт спектрального анализа и журнал плавки"
+        },
+        {
+          "id": "quality-2",
+          "category": "Механические свойства",
+          "method": "Испытание на растяжение, предел текучести, относительное удлинение, твёрдость по Бринеллю (HBW), ударное испытание по Шарпи",
+          "scope": "Образцы, отлитые из той же плавки, что и детали",
+          "deliverable": "Сертификат механических испытаний по EN 10204 3.1"
+        },
+        {
+          "id": "quality-3",
+          "category": "Исследование микроструктуры",
+          "method": "Исследование на металлографическом микроскопе, степень шаровидности графита, соотношение перлита и феррита",
+          "scope": "Критические марки высокопрочного чугуна для подтверждения шаровидной формы графита",
+          "deliverable": "Микрофотографии структуры и заключение"
+        },
+        {
+          "id": "quality-4",
+          "category": "Неразрушающий контроль (NDT)",
+          "method": "Визуальный (VT), капиллярный (PT), магнитопорошковый (MT), ультразвуковой (UT), радиографический (RT)",
+          "scope": "Стенки под давлением, лопатки рабочих колёс и критические гидравлические зоны",
+          "deliverable": "Протоколы NDT, оформленные сертифицированными специалистами I/II уровня"
+        },
+        {
+          "id": "quality-5",
+          "category": "Размерная метрология",
+          "method": "Прецизионная КИМ, оптическое 3D-сканирование синим лазером",
+          "scope": "Критические базы обработки, толщины стенок, окружности расположения болтов фланцев, профили каналов",
+          "deliverable": "Полный отчёт измерений на КИМ и цветовая карта отклонений от CAD-модели"
+        },
+        {
+          "id": "quality-6",
+          "category": "Испытания давлением и гидростатические испытания",
+          "method": "Гидростатические испытания до 100 bar, проверка герметичности гелием",
+          "scope": "100% корпусов и гидравлических узлов, работающих под давлением",
+          "deliverable": "Сертификат гидростатических испытаний с применением поверенного оборудования"
+        }
+      ],
+      "packageLabel": "ВАРИАНТЫ КОМПЛЕКТА ДОКУМЕНТАЦИИ:",
+      "packageOptions": [
+        "Сертификат соответствия SEMPA (CoC)",
+        "EN 10204 3.1 / 3.2",
+        "ОТЧЁТ ИЗМЕРЕНИЙ НА КИМ",
+        "ОТЧЁТЫ NDT",
+        "PPAP / FAI"
+      ]
+    },
+    "finishing_catalog": {
+      "heading": {
+        "title": "От выбивки до необходимой степени готовности.",
+        "description": "Финишные операции, внешняя обработка и состояние при поставке указываются в предложении, чтобы заказчик точно знал, что получит."
+      },
+      "stages": [
+        {
+          "id": "finishing-1",
+          "title": "ВЫБИВКА",
+          "description": "Удаление формы и первичное отделение."
+        },
+        {
+          "id": "finishing-2",
+          "title": "ДРОБЕМЁТНАЯ ОЧИСТКА",
+          "description": "Удаление формы и первичное отделение."
+        },
+        {
+          "id": "finishing-3",
+          "title": "ОБРУБКА",
+          "description": "Удаление формы и первичное отделение."
+        },
+        {
+          "id": "finishing-4",
+          "title": "ШЛИФОВАНИЕ",
+          "description": "Удаление формы и первичное отделение."
+        },
+        {
+          "id": "finishing-5",
+          "title": "ВНЕШНЯЯ ОБРАБОТКА",
+          "description": "Удаление формы и первичное отделение."
+        },
+        {
+          "id": "finishing-6",
+          "title": "ФИНИШНАЯ ОБРАБОТКА ПОВЕРХНОСТИ",
+          "description": "Удаление формы и первичное отделение."
+        }
+      ],
+      "catalog": {
+        "label": "Каталог возможностей литейного производства · Издание 2026",
+        "title": "Скачайте полный PDF-документ объёмом 20 страниц.",
+        "description": "Содержит полные металлургические таблицы, журналы мощности печей, координаты станочного парка и процедуры качества.",
+        "buttonText": "СКАЧАТЬ PDF (2026 v1)"
+      },
+      "files": {
+        "catalog": "/foundry/foundry-capabilities-2026-v1.pdf"
+      }
+    }
+  }
+}

@@ -1,12 +1,14 @@
 "use client";
+import {useHomeContent} from "@/features/home/HomeData";
 
-import Link from "next/link";
+import Link from "@/components/routing/SiteLink";
 
 import Image from "next/image";
 
 import {
   type PointerEvent as ReactPointerEvent,
   useCallback,
+  useMemo,
   useEffect,
   useRef,
   useState,
@@ -32,19 +34,13 @@ const PUMP_ROTATE_DELTA_EVENT = "sempa:pump-rotate-delta";
 
 const PUMP_ROTATE_END_EVENT = "sempa:pump-rotate-end";
 
-const ACTIVE_PRODUCTS = HOME_PUMPS;
-
-const LOOP_PRODUCTS = Array.from(
-  { length: ACTIVE_PRODUCTS.length * 5 },
-  (_, index) => ({
-    ...ACTIVE_PRODUCTS[index % ACTIVE_PRODUCTS.length],
-    loopKey: `p-${index}`,
-  }),
-);
-
 const PRODUCT_STAGE_Y = -96;
 
 export default function Product({ selectionReadyRef }: { selectionReadyRef: { current: boolean } }) {
+ const copy=useHomeContent().home_products;
+ const ACTIVE_PRODUCTS=useMemo(()=>HOME_PUMPS.map(model=>{const id='pump-'+model.id,card=copy.cards.find(c=>c.id===id)!;return {...model,...card,id:model.id,image:copy.images[id]};}),[copy]);
+ const LOOP_PRODUCTS=useMemo(()=>Array.from({length:ACTIVE_PRODUCTS.length*5},(_,index)=>({...ACTIVE_PRODUCTS[index%ACTIVE_PRODUCTS.length],loopKey:'p-'+index})),[ACTIVE_PRODUCTS]);
+
   const sectionRef = useRef<HTMLElement>(null);
 
   const cardRef = useRef<HTMLDivElement>(null);
@@ -83,34 +79,41 @@ export default function Product({ selectionReadyRef }: { selectionReadyRef: { cu
 
   const wakeStripRef = useRef<() => void>(() => {});
   const leavingProductsRef = useRef(false);
+  const requestedModelRef = useRef<string>(ACTIVE_PRODUCTS[0].modelUrl);
+
+  const getProductIndex = useCallback((position: number) => {
+    const stop = Math.max(0, Math.min(ACTIVE_PRODUCTS.length - 1, Math.round(position)));
+    return window.matchMedia("(max-width: 767px)").matches
+      ? (ACTIVE_PRODUCTS.length - stop) % ACTIVE_PRODUCTS.length
+      : stop;
+  }, [ACTIVE_PRODUCTS.length]);
+
+  const selectGalleryModel = useCallback((position: number) => {
+    if (!selectionReadyRef.current) return;
+    const modelUrl = ACTIVE_PRODUCTS[getProductIndex(position)].modelUrl;
+    if (requestedModelRef.current === modelUrl) return;
+    requestedModelRef.current = modelUrl;
+    window.dispatchEvent(new CustomEvent(PUMP_MODEL_SELECT_EVENT, { detail: { modelUrl } }));
+  }, [ACTIVE_PRODUCTS, getProductIndex, selectionReadyRef]);
 
   const setStripPosition = useCallback((value: number, syncControl = true) => {
     if (!selectionReadyRef.current) return;
     const position = Math.max(0, Math.min(ACTIVE_PRODUCTS.length - 1, value));
-
     const mobile = window.matchMedia("(max-width: 767px)").matches;
     stripPositionRef.current = ACTIVE_PRODUCTS.length + (mobile ? -position : position);
 
-    const index = mobile
-      ? (ACTIVE_PRODUCTS.length - Math.round(position)) % ACTIVE_PRODUCTS.length
-      : Math.round(position);
-
+    const index = getProductIndex(position);
     if (activeIndexRef.current !== index) {
       activeIndexRef.current = index;
-
       setActiveIndex(index);
-
-      window.dispatchEvent(
-        new CustomEvent(PUMP_MODEL_SELECT_EVENT, {
-          detail: { modelUrl: ACTIVE_PRODUCTS[index].modelUrl },
-        }),
-      );
     }
 
-    if (syncControl) setGalleryPosition(position);
-
+    if (syncControl) {
+      setGalleryPosition(position);
+      selectGalleryModel(position);
+    }
     wakeStripRef.current();
-  }, [selectionReadyRef]);
+  }, [selectionReadyRef, ACTIVE_PRODUCTS.length, getProductIndex, selectGalleryModel]);
 
   useEffect(() => {
     const row = stripTrackRef.current;
@@ -232,7 +235,7 @@ export default function Product({ selectionReadyRef }: { selectionReadyRef: { cu
 
       wakeStripRef.current = () => {};
     };
-  }, []);
+  }, [ACTIVE_PRODUCTS,LOOP_PRODUCTS.length]);
 
   const activeIndexRef = useRef(0);
 
@@ -250,6 +253,7 @@ export default function Product({ selectionReadyRef }: { selectionReadyRef: { cu
       stripPositionRef.current = ACTIVE_PRODUCTS.length;
       wakeStripRef.current();
       const modelUrl = ACTIVE_PRODUCTS[0].modelUrl;
+      requestedModelRef.current = modelUrl;
       window.dispatchEvent(
         new CustomEvent(PUMP_MODEL_SELECT_EVENT, { detail: { modelUrl } }),
       );
@@ -271,7 +275,7 @@ export default function Product({ selectionReadyRef }: { selectionReadyRef: { cu
         restoreSelectedProduct,
       );
     };
-  }, []);
+  }, [ACTIVE_PRODUCTS]);
 
   const modelRotateRef = useRef({
     active: false,
@@ -280,23 +284,7 @@ export default function Product({ selectionReadyRef }: { selectionReadyRef: { cu
     lastY: 0,
   });
 
-  const jumpToProduct = (index: number) => {
-    if (!selectionReadyRef.current) return;
-    if (index < 0 || index >= ACTIVE_PRODUCTS.length) return;
-
-    if (activeIndexRef.current === index) return;
-
-    activeIndexRef.current = index;
-
-    setActiveIndex(index);
-    setGalleryPosition(window.matchMedia("(max-width: 767px)").matches ? (ACTIVE_PRODUCTS.length - index) % ACTIVE_PRODUCTS.length : index);
-
-    window.dispatchEvent(
-      new CustomEvent(PUMP_MODEL_SELECT_EVENT, {
-        detail: { modelUrl: ACTIVE_PRODUCTS[index].modelUrl },
-      }),
-    );
-  };
+  const jumpToProduct=(index:number)=>{if(index<0||index>=ACTIVE_PRODUCTS.length)return;setStripPosition(window.matchMedia('(max-width:767px)').matches?(ACTIVE_PRODUCTS.length-index)%ACTIVE_PRODUCTS.length:index);};
 
   const handleModelRotatePointerDown = (
     event: ReactPointerEvent<HTMLDivElement>,
@@ -694,7 +682,7 @@ export default function Product({ selectionReadyRef }: { selectionReadyRef: { cu
               "var(--product-video-mask, linear-gradient(to bottom, transparent 0px, rgba(0,0,0,0.35) 80px, black clamp(180px, 21svh, 260px)))",
           }}
         >
-          <source src="/home/products/product-vid.mp4" type="video/mp4" />
+          <source src={copy.videos.background} type="video/mp4" />
         </video>
 
         <div
@@ -709,8 +697,8 @@ export default function Product({ selectionReadyRef }: { selectionReadyRef: { cu
           <Link
             ref={categoriesButtonRef}
             data-home-categories
-            href="/pump-series"
-            aria-label="View All Categories"
+            href={copy.button.href}
+            aria-label={copy.button.text}
             className="
 
             group
@@ -763,7 +751,7 @@ export default function Product({ selectionReadyRef }: { selectionReadyRef: { cu
 
           "
           >
-            <span
+            <span data-home-fit="1" data-home-button-label
               className="
 
               relative
@@ -801,7 +789,7 @@ export default function Product({ selectionReadyRef }: { selectionReadyRef: { cu
                 fontVariationSettings: '"wght" 410, "wdth" 125, "opsz" 20',
               }}
             >
-              View All Categories
+              {copy.button.text}
             </span>
 
             <span
@@ -871,7 +859,7 @@ export default function Product({ selectionReadyRef }: { selectionReadyRef: { cu
 
           {/* LEFT TITLE */}
 
-          <h2
+          <h2 data-home-fit="3"
             ref={titleRef}
             data-home-product-title
             className="
@@ -907,14 +895,12 @@ export default function Product({ selectionReadyRef }: { selectionReadyRef: { cu
               fontVariationSettings: '"wght" 410, "wdth" 125, "opsz" 67',
             }}
           >
-            Advanced <br />
-            Pumping <br />
-            Technologies
+            {copy.heading.title}
           </h2>
 
           {/* LEFT DESCRIPTION */}
 
-          <p
+          <p data-home-fit="5"
             ref={descriptionRef}
             data-home-product-description
             className="
@@ -948,9 +934,7 @@ export default function Product({ selectionReadyRef }: { selectionReadyRef: { cu
               fontVariationSettings: '"wght" 270, "wdth" 125, "opsz" 16',
             }}
           >
-            Browse our advanced pump categories, <br />
-            engineered for ultimate reliability, energy <br />
-            efficiency, and seamless industrial integration.
+            {copy.heading.description}
           </p>
 
           {/* FLYING CARD */}
@@ -1022,7 +1006,7 @@ export default function Product({ selectionReadyRef }: { selectionReadyRef: { cu
                 }}
               />
 
-              <p
+              <p data-home-fit="3"
                 className="
 
                 absolute
@@ -1053,7 +1037,7 @@ export default function Product({ selectionReadyRef }: { selectionReadyRef: { cu
                 {activeProduct.title}
               </p>
 
-              <p
+              <p data-home-fit="5"
                 className="
 
                 absolute
@@ -1086,7 +1070,7 @@ export default function Product({ selectionReadyRef }: { selectionReadyRef: { cu
                 {activeProduct.description}
               </p>
 
-              <span
+              <span data-home-fit="2"
                 className="
 
                 absolute
@@ -1305,7 +1289,7 @@ export default function Product({ selectionReadyRef }: { selectionReadyRef: { cu
                             className="w-full overflow-hidden text-[9px] leading-[1.2] text-[#0057E7] [display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:2]"
                             style={{ fontFamily: "var(--font-sf-pro)" }}
                           >
-                            {product.description}
+                            {product.hoverDescription}
                           </span>
                         </div>
                       </div>
@@ -1326,6 +1310,7 @@ export default function Product({ selectionReadyRef }: { selectionReadyRef: { cu
               value={galleryPosition}
               count={ACTIVE_PRODUCTS.length}
               onChange={(position) => setStripPosition(position, false)}
+              onSelect={selectGalleryModel}
             />
           </div>
         </div>

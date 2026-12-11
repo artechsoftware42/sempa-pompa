@@ -59,7 +59,8 @@ const industryHotspots: SolutionHotspot[] = [
 export type Solution = {
   slug: string;
   title: string;
-  category: "special-area" | "infrastructure" | "wastewater" | "agriculture";
+  category: string;
+  headingTitle?: string;
   image: string;
   description: string;
   hotspots: SolutionHotspot[];

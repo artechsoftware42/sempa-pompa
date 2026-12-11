@@ -1,4 +1,7 @@
 "use client";
+import {usePageContentLayout} from "@/hooks/usePageContentLayout";
+
+import {useGreenPump} from "./GreenPumpData";
 
 import {
   useRef as useMobileSnapRailtsx_Ref,
@@ -13,7 +16,7 @@ import { useRef as useGreenPumpHerotsx_Ref } from "react";
 
 import useGreenPumpHerotsx_ViewportVideo from "@/components/media/useViewportVideo";
 
-import GreenPumpLinktsx_Link from "next/link";
+import GreenPumpLinktsx_Link from "@/components/routing/SiteLink";
 
 import { FiArrowDownRight as GreenPumpLinktsx_FiArrowDownRight } from "react-icons/fi";
 
@@ -41,7 +44,6 @@ import {
   FiArrowLeft as ManufacturingBenefitsCarouseltsx_FiArrowLeft,
   FiArrowRight as ManufacturingBenefitsCarouseltsx_FiArrowRight,
   FiArrowUpRight as ManufacturingBenefitsCarouseltsx_FiArrowUpRight,
-  FiArrowDownRight as ManufacturingBenefitsCarouseltsx_FiArrowDownRight,
 } from "react-icons/fi";
 
 import { useRef as useApproachAndProductstsx_Ref } from "react";
@@ -54,7 +56,6 @@ import type { CSSProperties } from "react";
 
 import useRepeatingTitle from "@/components/ui/useRepeatingTitle";
 import {
-  AnimatePresence,
   motion,
   useReducedMotion,
   useScroll,
@@ -62,7 +63,9 @@ import {
   type MotionValue,
   type Variants,
 } from "framer-motion";
-import { Fragment, useRef } from "react";
+import { Fragment, useRef, useLayoutEffect } from "react";
+
+const greenVideoType=(src:string)=>/\.webm(?:[?#]|$)/i.test(src)?"video/webm":/\.mov(?:[?#]|$)/i.test(src)?"video/quicktime":"video/mp4";
 
 // About Us-inspired entrances: viewport-local, replayable and layout-safe.
 type GreenRevealDirection = "up" | "left" | "right";
@@ -122,43 +125,20 @@ function greenHeroEnter(reduced: boolean, delay: number, y = 24) {
 
 // Her 3-4 harf, kaydırma ilerledikçe açık griden özgün rengine döner.
 // Sözcüklerin doğal satır kırılımını bozmamak için gruplar kelime içinde oluşturulur.
-const GREEN_PUMP_OUTRO_PARTS = [
-  {
-    text: "Green Pump: It's the step we're taking toward a future with less energy consumption,",
-    color: "#27272a",
-  },
-  {
-    text: "lower carbon emissions, and greater efficiency.",
-    color: "#2c7e4e",
-  },
-] as const;
-
-const GREEN_PUMP_OUTRO_WORDS = GREEN_PUMP_OUTRO_PARTS.flatMap((part) =>
-  part.text.split(" ").map((word) => ({
-    chunks: Array.from({ length: Math.ceil(word.length / 4) }, (_, index) =>
-      word.slice(index * 4, index * 4 + 4),
-    ),
-    color: part.color,
-  })),
-);
-
-const GREEN_PUMP_OUTRO_CHUNKS = GREEN_PUMP_OUTRO_WORDS.reduce(
-  (total, word) => total + word.chunks.length,
-  0,
-);
-
 function GreenPumpOutroChunk({
   text,
   color,
   index,
   progress,
+  total,
 }: {
+  total:number;
   text: string;
   color: string;
   index: number;
   progress: MotionValue<number>;
 }) {
-  const start = (index / GREEN_PUMP_OUTRO_CHUNKS) * 0.94;
+  const start = (index / total) * 0.94;
   const end = Math.min(1, start + 0.12);
   const animatedColor = useTransform(
     progress,
@@ -170,6 +150,11 @@ function GreenPumpOutroChunk({
 }
 
 function GreenPumpOutroText() {
+ const text=useGreenPump().green_approach.outro,comma=text.indexOf(",");
+ const GREEN_PUMP_OUTRO_PARTS=comma<0?[{text,color:"#27272a"}]:[{text:text.slice(0,comma+1),color:"#27272a"},{text:text.slice(comma+1).trim(),color:"#2c7e4e"}];
+ const GREEN_PUMP_OUTRO_WORDS=GREEN_PUMP_OUTRO_PARTS.flatMap(part=>part.text.split(/\s+/).map(word=>({chunks:Array.from({length:Math.ceil(word.length/4)},(_,i)=>word.slice(i*4,i*4+4)),color:part.color})));
+ const total=GREEN_PUMP_OUTRO_WORDS.reduce((sum,word)=>sum+word.chunks.length,0);
+
   const headingRef = useRef<HTMLParagraphElement>(null);
   const reduced = useReducedMotion() ?? false;
   const { scrollYProgress } = useScroll({
@@ -205,6 +190,7 @@ function GreenPumpOutroText() {
                   text={chunk}
                   color={word.color}
                   index={chunkIndex++}
+                  total={total}
                   progress={scrollYProgress}
                 />
               ))}
@@ -308,7 +294,7 @@ function MobileSnapRailtsx_MobileSnapRail({
   );
 }
 
-const GreenPumpHerotsx_approaches = [
+const heroApproachLayout = [
   {
     label: "Human-Centric Green Approach",
     icon: "/green-pump/user.webp",
@@ -373,6 +359,8 @@ function GreenLeafWords({
 }
 
 function GreenPumpHerotsx_GreenPumpHero() {
+ const data=useGreenPump().hero;
+ const GreenPumpHerotsx_approaches=heroApproachLayout.map((layout,i)=>({...layout,...data.cards[i],icon:data.images.icons[data.cards[i].id as keyof typeof data.images.icons]}));
   const title = useRepeatingTitle(2900);
   const reduced = useReducedMotion() ?? false;
 
@@ -397,13 +385,13 @@ function GreenPumpHerotsx_GreenPumpHero() {
           loop
           playsInline
           preload="metadata"
-          poster="/green-pump/green-pump-hero-poster.webp"
+          poster={data.images.poster}
           className="absolute inset-0 h-full w-full object-cover object-center"
           tabIndex={-1}
         >
           <source
-            src="/green-pump/green-pump-hero-pingpong.webm"
-            type="video/webm"
+            src={data.videos.background}
+            type={greenVideoType(data.videos.background)}
           />
         </video>
       </div>
@@ -411,14 +399,14 @@ function GreenPumpHerotsx_GreenPumpHero() {
       <motion.h1
         {...greenHeroEnter(reduced, 0.12, 18)}
         ref={title}
-        aria-label="A MORE EFFICIENT PUMP, A MORE SUSTAINABLE FUTURE"
+        aria-label={data.heading.titleLine1+" "+data.heading.titleLine2}
         id="green-pump-title"
         className="relative z-10 mx-auto max-w-[300px] px-4 pt-10 text-center text-[clamp(24px,6.4vw,28px)] md:absolute md:inset-x-5 md:max-w-[760px] md:px-0 md:pt-0 leading-[1.12] [font-weight:650] [font-variation-settings:'wght'_650,'wdth'_125] tracking-[-0.04em] text-[#2c7e4e] md:top-[calc(80px+var(--site-header-height,97px))] md:text-[30px]"
       >
         <span aria-hidden="true">
-          <GreenLeafWords text="A MORE EFFICIENT PUMP," />
+          <GreenLeafWords text={data.heading.titleLine1} />
           <br className="hidden md:block" />{" "}
-          <GreenLeafWords text="A MORE SUSTAINABLE FUTURE" offset={21} />
+          <GreenLeafWords text={data.heading.titleLine2} offset={data.heading.titleLine1.length} />
         </span>
 
         <span
@@ -508,7 +496,7 @@ function GreenPumpHerotsx_GreenPumpHero() {
         className="relative z-10 mx-auto mt-[clamp(230px,65vw,330px)] w-[min(95%,360px)] md:absolute md:top-[48%] md:left-1/2 md:mt-0 md:w-[344px] md:-translate-x-1/2"
       >
         <GreenPumpHerotsx_Image
-          src="/green-pump/green-pump-icon.svg"
+          src={data.images.logo}
           alt="Green Pump by Sempa"
           width={1541}
           height={842}
@@ -781,7 +769,7 @@ const greenPumpCtaStyles = `
   }
 `;
 
-const CarbonFootprintSectiontsx_cards = [
+const carbonCardLayout = [
   {
     id: "emissions",
     title: "Emission Identification",
@@ -858,14 +846,16 @@ function CarbonFootprintSectiontsx_DetailButton({
   panelId,
   onClick,
   dark = false,
+  protocol=false,
 }: {
-  label: "Inspect" | "Protocol Details";
+  protocol?:boolean;
+  label: string;
   expanded: boolean;
   panelId: string;
   onClick: () => void;
   dark?: boolean;
 }) {
-  const protocol = label === "Protocol Details";
+
 
   return (
     <button
@@ -892,6 +882,7 @@ function CarbonFootprintSectiontsx_CertificateBadge({
 }: {
   audited?: boolean;
 }) {
+  const data=useGreenPump().carbon_footprint;
   return (
     <span
       className={`inline-flex max-w-full items-center gap-2 rounded-[7px] bg-[#f7f7f7] px-[7px] py-[3px] text-[11px] leading-[1.12] text-[#9eb7d0] ${audited ? "min-h-[29px] w-[253px]" : "min-h-[29px] w-[242px]"}`}
@@ -899,8 +890,8 @@ function CarbonFootprintSectiontsx_CertificateBadge({
       <Image
         src={
           audited
-            ? "/green-pump/green-secure.png"
-            : "/green-pump/verify-green.png"
+            ? data.images.auditedIcon
+            : data.images.verifiedIcon
         }
         alt=""
         aria-hidden="true"
@@ -909,8 +900,8 @@ function CarbonFootprintSectiontsx_CertificateBadge({
         className="size-6 shrink-0 object-contain"
       />
       {audited
-        ? "Audited GHG Protocol standard"
-        : "Verified Governance Standard"}
+        ? data.overview.auditedText
+        : data.overview.verifiedText}
     </span>
   );
 }
@@ -947,9 +938,10 @@ const carbonCardIcons = {
 function CarbonFootprintSectiontsx_CardIcon({
   kind,
 }: {
-  kind: (typeof CarbonFootprintSectiontsx_cards)[number]["kind"];
+  kind: (typeof carbonCardLayout)[number]["kind"];
 }) {
-  const icon = carbonCardIcons[kind];
+  const shared=useGreenPump().carbon_footprint.images.icons;
+  const icon = {...carbonCardIcons[kind],src:shared[kind]};
   return (
     <span className="flex h-[30px] w-[27px] shrink-0 items-center justify-center">
       <Image
@@ -966,6 +958,8 @@ function CarbonFootprintSectiontsx_CardIcon({
 }
 
 function CarbonFootprintSectiontsx_CarbonFootprintSection() {
+ const data=useGreenPump().carbon_footprint,o=data.overview;
+ const CarbonFootprintSectiontsx_cards=carbonCardLayout.map((layout,i)=>({...layout,...data.cards[i]}));
   const [expanded, setExpanded] = useCarbonFootprintSectiontsx_State<
     Record<string, boolean>
   >({});
@@ -987,16 +981,16 @@ function CarbonFootprintSectiontsx_CarbonFootprintSection() {
         >
           <div className="flex min-h-[45px] w-[301px] max-w-full items-center gap-3 rounded-[15px] bg-[#f7f7f7]/90 px-4 py-[8px] text-[13px] leading-[1.12] text-[#2c7e4e]">
             <Image
-              src="/green-pump/green-ball.png"
+              src={data.images.badgeIcon}
               alt=""
               aria-hidden="true"
               width={108}
               height={108}
               className="h-auto w-8 shrink-0 object-contain"
             />
-            <span className="min-w-0 flex-1">ISO 14064-1:2018 Certified</span>
+            <span className="min-w-0 flex-1">{o.badge}</span>
             <Image
-              src="/green-pump/info.webp"
+              src={data.images.infoIcon}
               alt=""
               aria-hidden="true"
               width={80}
@@ -1008,42 +1002,30 @@ function CarbonFootprintSectiontsx_CarbonFootprintSection() {
           <h2
             id="carbon-footprint-title"
             className="mt-[39px] max-w-[470px] text-[22px] leading-[1.12] [font-weight:540] [font-variation-settings:'wght'_540,'wdth'_125]"
-          >
-            Measuring Our Carbon Footprint, Planning Our Future.
-          </h2>
+          >{o.title}</h2>
 
-          <p className="mt-[57px] max-w-[445px] text-[15px] leading-[1.08] text-[#2c7e4e]">
-            A crucial step in our sustainability journey is the measurement and
-            monitoring of greenhouse gas emissions. By systematically tracking
-            our direct and indirect carbon output across all operational scopes,
-            we transform environmental metrics into decisive strategic insights.
-          </p>
+          <p className="mt-[57px] max-w-[445px] text-[15px] leading-[1.08] text-[#2c7e4e]">{o.description}</p>
 
-          <p className="mt-[77px] max-w-[390px] text-[12px] leading-[1.12] text-[#2c7e4e]">
-            For us, calculating our carbon footprint is not merely a reporting
-            exercise; it is a critical management tool.
-          </p>
+          <p className="mt-[77px] max-w-[390px] text-[12px] leading-[1.12] text-[#2c7e4e]">{o.note}</p>
 
           <div className="mt-[17px]">
             <CarbonFootprintSectiontsx_CertificateBadge />
           </div>
 
           <div className="mt-auto pt-9 md:pb-[47px]">
-            <h3 className="text-[12px] leading-none [font-weight:410]">
-              OPERATIONAL MANTRA
-            </h3>
+            <h3 className="text-[12px] leading-none [font-weight:410]">{o.mantraTitle}</h3>
             <ol className="mt-[10px] grid max-w-[436px] grid-cols-1 gap-[10px] sm:grid-cols-3">
-              {["WE MEASURE", "WE MONITOR", "WE IMPROVE"].map(
+              {o.mantras.map(
                 (mantra, index) => (
                   <motion.li
                     {...greenReveal("up", 0.1 + index * 0.08, reduced, 0.2)}
-                    key={mantra}
+                    key={mantra.id}
                     className="flex min-h-[63px] flex-col justify-between gap-2 rounded-[15px] border border-white/60 bg-[#f7f7f7] p-[8px]"
                   >
                     <div className="flex items-center justify-between gap-2 text-[11px] leading-none text-[#2c7e4e]">
                       <span>{String(index + 1).padStart(2, "0")}</span>
                       <Image
-                        src="/green-pump/green-ball.png"
+                        src={data.images.badgeIcon}
                         alt=""
                         aria-hidden="true"
                         width={12}
@@ -1051,7 +1033,7 @@ function CarbonFootprintSectiontsx_CarbonFootprintSection() {
                         className="size-3 shrink-0 object-contain"
                       />
                     </div>
-                    <p className="text-[14px] leading-[1.12]">{mantra}</p>
+                    <p className="text-[14px] leading-[1.12]">{mantra.text}</p>
                   </motion.li>
                 ),
               )}
@@ -1060,7 +1042,7 @@ function CarbonFootprintSectiontsx_CarbonFootprintSection() {
             <div className="mt-[10px] flex max-w-[436px] flex-wrap items-center justify-between gap-2">
               <CarbonFootprintSectiontsx_CertificateBadge audited />
               <CarbonFootprintSectiontsx_DetailButton
-                label="Protocol Details"
+                label={o.buttonText} protocol
                 panelId="green-protocol-details"
                 expanded={Boolean(expanded.protocol)}
                 onClick={() => toggle("protocol")}
@@ -1073,16 +1055,8 @@ function CarbonFootprintSectiontsx_CarbonFootprintSection() {
               hidden={!expanded.protocol}
               className="mt-4 rounded-xl border border-white/60 bg-white/35 p-4 text-[12px] leading-[1.35] text-[#194f30]"
             >
-              <h4 id="green-protocol-heading" className="mb-2 font-[540]">
-                GHG Protocol reporting scopes
-              </h4>
-              <p>
-                The GHG Protocol distinguishes direct emissions (Scope 1),
-                purchased energy (Scope 2), and other value-chain emissions
-                (Scope 3). Consistent reporting boundaries, activity data, and
-                emission factors support measurement, monitoring, and
-                improvement over time.
-              </p>
+              <h4 id="green-protocol-heading" className="mb-2 font-[540]">{o.protocolTitle}</h4>
+              <p>{o.protocolDescription}</p>
             </div>
           </div>
         </motion.article>
@@ -1090,8 +1064,8 @@ function CarbonFootprintSectiontsx_CarbonFootprintSection() {
         {/* Right cards: two compact vertical cards, then two flatter horizontal cards. */}
         <MobileSnapRailtsx_MobileSnapRail
           label="Carbon footprint insights"
-          count={4}
-          desktopClassName="[--rail-card-width:min(80vw,330px)] md:grid md:grid-cols-2 md:gap-[14px] lg:grid-rows-[271px_202px_201px]"
+          count={data.cards.length}
+          desktopClassName="[--rail-card-width:min(80vw,330px)] md:grid md:grid-cols-2 md:gap-[14px] lg:auto-rows-min"
         >
           {CarbonFootprintSectiontsx_cards.map((card, index) => {
             const dark = card.kind === "resources";
@@ -1145,7 +1119,7 @@ function CarbonFootprintSectiontsx_CarbonFootprintSection() {
                       <div className="hidden shrink-0 items-start gap-[45px] md:flex">
                         <div className="w-[108px]">{metrics}</div>
                         <CarbonFootprintSectiontsx_DetailButton
-                          label="Inspect"
+                          label={card.buttonText}
                           panelId={panelId}
                           expanded={Boolean(expanded[card.id])}
                           onClick={() => toggle(card.id)}
@@ -1171,7 +1145,7 @@ function CarbonFootprintSectiontsx_CarbonFootprintSection() {
                     <div className="mt-auto flex items-end justify-between gap-2 pt-4">
                       {metrics}
                       <CarbonFootprintSectiontsx_DetailButton
-                        label="Inspect"
+                        label={card.buttonText}
                         panelId={panelId}
                         expanded={Boolean(expanded[card.id])}
                         onClick={() => toggle(card.id)}
@@ -1183,7 +1157,7 @@ function CarbonFootprintSectiontsx_CarbonFootprintSection() {
                     <div className="mt-auto flex items-end justify-between gap-3 pt-4 md:hidden">
                       {metrics}
                       <CarbonFootprintSectiontsx_DetailButton
-                        label="Inspect"
+                        label={card.buttonText}
                         panelId={panelId}
                         expanded={Boolean(expanded[card.id])}
                         onClick={() => toggle(card.id)}
@@ -1210,7 +1184,7 @@ function CarbonFootprintSectiontsx_CarbonFootprintSection() {
   );
 }
 
-const SustainableManufacturingtsx_metrics = [
+const manufacturingMetricLayout = [
   {
     label: "Efficiency Standard",
     value: "IE4 / IE5",
@@ -1251,6 +1225,8 @@ const SustainableManufacturingtsx_metrics = [
 ];
 
 function SustainableManufacturingtsx_SustainableManufacturing() {
+ const data=useGreenPump().sustainable_manufacturing;
+ const SustainableManufacturingtsx_metrics=manufacturingMetricLayout.map((layout,i)=>({...layout,...data.metrics[i],icon:data.images.icons[data.metrics[i].id as keyof typeof data.images.icons]}));
   const section = useSustainableManufacturingtsx_Ref<HTMLElement>(null);
   const reduced = useReducedMotion() ?? false;
 
@@ -1342,16 +1318,9 @@ function SustainableManufacturingtsx_SustainableManufacturing() {
         <h2
           id="sustainable-manufacturing-title"
           className="text-[clamp(30px,4vw,50px)] leading-none font-[410] text-[#2c7e4e]"
-        >
-          Sustainable Manufacturing
-        </h2>
+        >{data.heading.title}</h2>
 
-        <p className="mx-auto mt-4 max-w-[680px] text-[14px] leading-[1.12] md:text-[15px]">
-          At SEMPA Pump, sustainability is not limited merely to energy
-          consumption. We aim to reduce our environmental impacts through the
-          efficient utilization of resources in production and the continuous
-          development of processes.
-        </p>
+        <p className="mx-auto mt-4 max-w-[680px] text-[14px] leading-[1.12] md:text-[15px]">{data.heading.description}</p>
       </motion.header>
 
       <div className="relative mx-auto max-w-[1000px] md:mt-14">
@@ -1366,11 +1335,9 @@ function SustainableManufacturingtsx_SustainableManufacturing() {
             className="absolute inset-0 flex flex-col items-center justify-center text-[#2c7e4e]"
           >
             <span className="text-[clamp(72px,16vw,150px)] leading-none font-[540]">
-              97%
+              {data.metrics[1].value}
             </span>
-            <span className="mt-4 text-[14px] text-[#2c7e4e]">
-              Recyclability
-            </span>
+            <span className="mt-4 text-[14px] text-[#2c7e4e]">{data.metrics[1].label}</span>
           </div>
 
           <video
@@ -1386,8 +1353,8 @@ function SustainableManufacturingtsx_SustainableManufacturing() {
           >
             {/* VP9/WebM preserves the original 97% video's transparency. */}
             <source
-              src="/green-pump/97percent-pingpong.webm"
-              type="video/webm"
+              src={data.videos.main}
+              type={greenVideoType(data.videos.main)}
             />
           </video>
         </motion.div>
@@ -1452,75 +1419,15 @@ function SustainableManufacturingtsx_SustainableManufacturing() {
   );
 }
 
-const ManufacturingBenefitsCarouseltsx_benefits = [
-  {
-    id: "waste",
-    title: "Waste Reduction",
-    description:
-      "Metal shavings, casting slag, and packaging materials from manufacturing processes are segregated at source and transferred to certified recyclers, minimizing disposed waste volume.",
-    label: "Material Recovery",
-    value: "Certified Recyclers",
-  },
-
-  {
-    id: "energy",
-    title: "Energy Efficiency",
-    description:
-      "High-efficiency motors, hydraulic flow optimization, and energy-saving production lines.",
-    label: "Motor & Flow Efficiency",
-    value: "IE4 / IE5 Standart",
-  },
-
-  {
-    id: "lifespan",
-    title: "Extended Product Lifespan",
-    description:
-      "SEMPA pumps are engineered with mechanical robustness to operate reliably for decades. Wear-resistant specialized alloys, anti-corrosive epoxy coatings, and dynamically balanced bearings multiply operational lifespan.",
-    label: "Built for Longevity",
-    value: "Wear-Resistant Design",
-  },
-
-  {
-    id: "maintenance",
-    title: "Streamlined Maintenance & Service",
-    description:
-      "The Back Pull-Out modular design allows maintenance without dismantling piping, reducing downtime and service requirements.",
-    label: "Modular Service Design",
-    value: "Back Pull-Out",
-  },
-
-  {
-    id: "resources",
-    title: "Effective Resource Utilization",
-    description:
-      "Every gram of material, each kilowatt of energy, and every production resource is managed through optimized and responsible manufacturing processes.",
-    label: "Responsible Manufacturing",
-    value: "Optimized Resources",
-  },
-];
-
-const ManufacturingBenefitsCarouseltsx_count =
-  ManufacturingBenefitsCarouseltsx_benefits.length;
-
-const ManufacturingBenefitsCarouseltsx_slides = Array.from(
-  { length: ManufacturingBenefitsCarouseltsx_count * 3 },
-  (_, position) => ({
-    ...ManufacturingBenefitsCarouseltsx_benefits[
-      position % ManufacturingBenefitsCarouseltsx_count
-    ],
-    position,
-  }),
-);
-
-const ManufacturingBenefitsCarouseltsx_wrap = (index: number) =>
-  ((index % ManufacturingBenefitsCarouseltsx_count) +
-    ManufacturingBenefitsCarouseltsx_count) %
-  ManufacturingBenefitsCarouseltsx_count;
-
 function ManufacturingBenefitsCarouseltsx_ManufacturingBenefitsCarousel() {
+ const ManufacturingBenefitsCarouseltsx_benefits=useGreenPump().sustainable_manufacturing.benefits;
+ const ManufacturingBenefitsCarouseltsx_count=ManufacturingBenefitsCarouseltsx_benefits.length;
+ const ManufacturingBenefitsCarouseltsx_slides=Array.from({length:ManufacturingBenefitsCarouseltsx_count*3},(_,position)=>({...ManufacturingBenefitsCarouseltsx_benefits[position%ManufacturingBenefitsCarouseltsx_count],position}));
+ const ManufacturingBenefitsCarouseltsx_wrap=(index:number)=>ManufacturingBenefitsCarouseltsx_count?((index%ManufacturingBenefitsCarouseltsx_count)+ManufacturingBenefitsCarouseltsx_count)%ManufacturingBenefitsCarouseltsx_count:0;
+
   const reduced = useReducedMotion() ?? false;
   const [position, setPosition] = useManufacturingBenefitsCarouseltsx_State(
-    ManufacturingBenefitsCarouseltsx_count + 1,
+    ManufacturingBenefitsCarouseltsx_count + Math.min(1,Math.max(0,ManufacturingBenefitsCarouseltsx_count-1)),
   );
 
   const [animated, setAnimated] =
@@ -1530,6 +1437,7 @@ function ManufacturingBenefitsCarouseltsx_ManufacturingBenefitsCarousel() {
   const movement = useManufacturingBenefitsCarouseltsx_Ref(false);
 
   const region = useManufacturingBenefitsCarouseltsx_Ref<HTMLDivElement>(null);
+  const previousSelection = useRef(position);
 
   const gesture = useManufacturingBenefitsCarouseltsx_Ref<{
     x: number;
@@ -1545,6 +1453,22 @@ function ManufacturingBenefitsCarouseltsx_ManufacturingBenefitsCarousel() {
     ManufacturingBenefitsCarouseltsx_benefits[
       ManufacturingBenefitsCarouseltsx_wrap(position)
     ];
+
+  useLayoutEffect(() => {
+    const previous = previousSelection.current;
+    previousSelection.current = position;
+    if (previous === position || !animated || reduced) return;
+    for (const index of [previous, position]) {
+      const copy = region.current?.querySelector<HTMLElement>(`[data-benefit-position="${index}"] [data-benefit-copy]`);
+      if (!copy) continue;
+      copy.getAnimations().forEach(animation => animation.cancel());
+      copy.animate([
+        {opacity:0,transform:`translateY(${index === position ? 10 : -10}px)`,offset:0},
+        {opacity:.12,offset:.2},
+        {opacity:1,transform:"translateY(0)",offset:1},
+      ], {duration:900,easing:"cubic-bezier(0.4, 0, 0.2, 1)"});
+    }
+  }, [position, animated, reduced, region]);
 
   useManufacturingBenefitsCarouseltsx_Effect(() => {
     if (animated) return;
@@ -1592,7 +1516,7 @@ function ManufacturingBenefitsCarouseltsx_ManufacturingBenefitsCarousel() {
       }
       movement.current = false;
       setMoving(false);
-    }, 950);
+    }, 1250);
     return () => clearTimeout(timer);
   }, [moving, position]);
 
@@ -1635,6 +1559,7 @@ function ManufacturingBenefitsCarouseltsx_ManufacturingBenefitsCarousel() {
     }
   }
 
+  if(!active)return null;
   return (
     <section
       aria-labelledby="manufacturing-benefits-title"
@@ -1679,10 +1604,11 @@ function ManufacturingBenefitsCarouseltsx_ManufacturingBenefitsCarousel() {
             suppressClick.current = false;
           }
         }}
+        data-benefit-stage
         className="relative mx-auto h-[670px] max-w-[1100px] touch-pan-y overflow-hidden rounded-[15px] [--benefit-passive:140px] [--benefit-active:clamp(164px,48vw,200px)] [--benefit-gap:40px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2c7e4e] md:[--benefit-passive:160px] md:[--benefit-active:180px] md:[--benefit-gap:60px]"
       >
         <div
-          className={`absolute top-2 left-1/2 flex w-max items-start gap-[var(--benefit-gap)] ${animated ? "transition-transform duration-[900ms] ease-[cubic-bezier(.4,0,.2,1)]" : "transition-none"} motion-reduce:transition-none`}
+          className={`absolute top-2 left-1/2 flex w-max items-start gap-[var(--benefit-gap)] ${animated ? "transition-transform duration-[1200ms] ease-[cubic-bezier(.4,0,.2,1)]" : "transition-none"} motion-reduce:transition-none`}
           style={{
             transform: `translate3d(calc(-${position} * (var(--benefit-passive) + var(--benefit-gap)) - var(--benefit-active) / 2), 0, 0)`,
           }}
@@ -1702,70 +1628,43 @@ function ManufacturingBenefitsCarouseltsx_ManufacturingBenefitsCarousel() {
                 aria-hidden={!visible}
                 inert={!visible}
                 data-active={selected ? "true" : "false"}
-                className={`relative flex shrink-0 flex-col overflow-hidden rounded-[15px] [&>*]:relative border px-4 py-5 ${animated ? "transition-[width,height,margin,background-color,box-shadow] duration-[900ms] ease-[cubic-bezier(.4,0,.2,1)]" : "transition-none"} motion-reduce:transition-none ${selected ? "mt-0 h-[640px] w-[var(--benefit-active)] border-transparent bg-transparent text-center before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-[245px] before:rounded-[15px] before:bg-white/65 md:border-white/40 md:bg-white/65 md:before:hidden shadow-[inset_0_1px_8px_#fff,0_10px_30px_#2c7e4e0a]" : "mt-5 h-[600px] w-[var(--benefit-passive)] border-transparent bg-transparent "}`}
+                data-benefit-position={slide.position}
+                className={`relative flex shrink-0 flex-col overflow-hidden rounded-[15px] [&>*]:relative border px-4 py-5 ${animated ? "transition-[width,height,margin,background-color,box-shadow] duration-[1200ms] ease-[cubic-bezier(.4,0,.2,1)]" : "transition-none"} motion-reduce:transition-none ${selected ? "mt-4 h-[640px] w-[var(--benefit-active)] border-transparent bg-transparent text-center before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-[245px] before:rounded-[15px] before:bg-white/65 md:border-white/40 md:bg-white/65 md:before:hidden shadow-[inset_0_1px_8px_#fff,0_10px_30px_#2c7e4e0a]" : "mt-5 h-[600px] w-[var(--benefit-passive)] border-transparent bg-transparent "}`}
               >
-                <AnimatePresence initial={false} mode="popLayout">
-                  <motion.div
-                    key={selected ? "active" : "passive"}
-                    initial={reduced ? false : { opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    transition={{ duration: reduced ? 0 : 0.7, ease: [0.4, 0, 0.2, 1] }}
-                    className={`relative flex shrink-0 flex-col ${selected ? "h-[600px] w-[calc(var(--benefit-active)_-_32px)]" : "h-[560px] w-[calc(var(--benefit-passive)_-_32px)]"}`}
-                  >
-                <h3
-                  className={`${selected ? `h-20 max-w-[190px] shrink-0 leading-none [font-weight:410] ${slide.id === "energy" ? "text-[clamp(21px,6vw,25px)]" : "text-[18px] md:text-[20px]"}` : "text-[15px] leading-[1.12] font-[410]"}`}
+                <div
+                  data-benefit-copy
+                  className={`relative flex shrink-0 flex-col [interpolate-size:allow-keywords] transition-none motion-reduce:transition-none ${selected ? "h-[600px] w-[calc(var(--benefit-active)_-_32px)]" : "h-[560px] w-[calc(var(--benefit-passive)_-_32px)]"}`}
                 >
-                  {slide.title}
-                </h3>
-
-                {selected ? (
-                  <>
-                    <span
-                      aria-hidden="true"
-                      className="mt-8 flex size-8 shrink-0 self-start items-center justify-center rounded-full bg-[#2c7e4e] text-[#a5c843]! shadow-[0_0_24px_6px_#2c7e4e55]"
-                    >
-                      <ManufacturingBenefitsCarouseltsx_FiArrowDownRight
-                        className="size-6"
-                        strokeWidth={3}
-                      />
-                    </span>
-
-                    <div aria-hidden="true" className="mt-10 h-11 shrink-0" />
-                  </>
-                ) : (
+                  <h3
+                    className={`shrink-0 transition-none motion-reduce:transition-none ${selected ? `min-h-[128px]! max-w-[190px] pt-12 leading-none [font-weight:410] text-[24px] md:text-[28px]` : "h-auto text-[15px] leading-[1.12] font-[410]"}`}
+                  >
+                    {slide.title}
+                  </h3>
                   <button
                     type="button"
                     tabIndex={-1}
                     aria-label={`Show ${slide.title}`}
-                    aria-disabled={moving}
+                    aria-pressed={selected}
+                    aria-disabled={moving || selected}
                     onClick={() => moveTo(slide.position)}
-                    className="mt-4 flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#27272a] text-white! transition-[background-color,transform] duration-200 hover:rotate-6 hover:bg-[#2c7e4e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2c7e4e]"
+                    className={`flex size-8 shrink-0 self-start cursor-pointer items-center justify-center rounded-full transition-[background-color,color,box-shadow] duration-[1200ms] motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2c7e4e] ${selected ? "mt-8 bg-[#2c7e4e] text-[#a5c843]! shadow-[0_0_24px_6px_#2c7e4e55]" : "mt-4 bg-[#27272a] text-white! hover:bg-[#2c7e4e]"}`}
                   >
                     <ManufacturingBenefitsCarouseltsx_FiArrowUpRight
-                      className="size-5"
+                      className={`${animated ? "transition-[transform,width,height] duration-[1200ms] ease-[cubic-bezier(.4,0,.2,1)]" : "transition-none"} motion-reduce:transition-none ${selected ? "size-6 rotate-90" : "size-5 rotate-0"}`}
                       strokeWidth={3}
                     />
                   </button>
-                )}
-
-                <p
-                  className={`text-[12px] leading-[1.12] ${selected ? "absolute inset-x-0 top-[287px] m-0 text-[#9eb7d0]" : "text-[#9eb7d0] mt-10"}`}
-                >
-                  {slide.description}
-                </p>
-
-                {selected && (
-                  <div className="mt-auto flex min-h-[90px] shrink-0 flex-col justify-center rounded-lg bg-[#a5c843] p-3 text-[#27272a] md:mx-auto md:w-full">
+                  <div aria-hidden="true" className={`shrink-0 transition-none motion-reduce:transition-none ${selected ? "mt-10 h-11" : "mt-0 h-0"}`} />
+                  <p data-benefit-description
+                    className={`mb-0 text-[12px] leading-[1.12] text-[#9eb7d0] transition-none motion-reduce:transition-none ${selected ? "mt-[59px]" : "mt-10"}`}
+                  >
+                    {slide.description}
+                  </p>
+                  <div aria-hidden={!selected} className={`absolute inset-x-0 bottom-0 flex min-h-[90px] flex-col justify-center rounded-lg bg-[#a5c843] p-3 text-[#27272a] transition-none motion-reduce:transition-none ${selected ? "opacity-100" : "pointer-events-none opacity-0"}`}>
                     <p className="text-[11px] leading-[1.12]">{slide.label}</p>
-
-                    <p className="mt-3 text-[15px] leading-[1.12] [font-weight:540]">
-                      {slide.value}
-                    </p>
+                    <p className="mt-3 text-[15px] leading-[1.12] [font-weight:540]">{slide.value}</p>
                   </div>
-                )}
-                  </motion.div>
-                </AnimatePresence>
+                </div>
               </article>
             );
           })}
@@ -1774,14 +1673,15 @@ function ManufacturingBenefitsCarouseltsx_ManufacturingBenefitsCarousel() {
         <nav
           aria-label="Manufacturing benefit navigation"
           data-carousel-moving={moving}
+          aria-busy={moving}
           inert={moving}
-          style={{ opacity: moving ? 0 : 1, pointerEvents: moving ? "none" : undefined, transition: `opacity ${moving ? 240 : 500}ms ease-in-out` }}
+          style={{opacity:moving?0:1,pointerEvents:moving?"none":undefined,transition:reduced?"none":`opacity ${moving?400:180}ms ease-in-out`}}
           className="absolute left-1/2 top-[240px] z-10 flex -translate-x-1/2 gap-5"
         >
-          <button type="button" aria-label="Previous manufacturing benefit" onClick={() => moveTo(position - 1)} className="grid size-11 cursor-pointer place-items-center rounded-full text-[#9eb7d0] hover:text-[#2c7e4e] focus-visible:outline-2 focus-visible:outline-[#2c7e4e]">
+          <button type="button" aria-label="Previous manufacturing benefit" aria-disabled={moving} onClick={() => moveTo(position + 1)} className="grid size-11 cursor-pointer place-items-center rounded-full text-[#9eb7d0] hover:text-[#2c7e4e] focus-visible:outline-2 focus-visible:outline-[#2c7e4e]">
             <ManufacturingBenefitsCarouseltsx_FiArrowLeft className="size-7 md:size-8" strokeWidth={3} />
           </button>
-          <button type="button" aria-label="Next manufacturing benefit" onClick={() => moveTo(position + 1)} className="grid size-11 cursor-pointer place-items-center rounded-full text-[#9eb7d0] hover:text-[#2c7e4e] focus-visible:outline-2 focus-visible:outline-[#2c7e4e]">
+          <button type="button" aria-label="Next manufacturing benefit" aria-disabled={moving} onClick={() => moveTo(position - 1)} className="grid size-11 cursor-pointer place-items-center rounded-full text-[#9eb7d0] hover:text-[#2c7e4e] focus-visible:outline-2 focus-visible:outline-[#2c7e4e]">
             <ManufacturingBenefitsCarouseltsx_FiArrowRight className="size-7 md:size-8" strokeWidth={3} />
           </button>
         </nav>
@@ -1805,7 +1705,7 @@ function ManufacturingBenefitsCarouseltsx_ManufacturingBenefitsCarousel() {
   );
 }
 
-const ApproachAndProductstsx_approachCards = [
+const greenApproachLayout = [
   {
     title: "More Efficient",
     description:
@@ -1851,33 +1751,8 @@ const ApproachAndProductstsx_approachCards = [
   },
 ];
 
-const ApproachAndProductstsx_productCards = [
-  {
-    title: "Quality",
-    description:
-      "Tight machining tolerances, high-grade metallurgical casting, and zero-defect quality inspection protocols at every step.",
-  },
-
-  {
-    title: "Durability",
-    description:
-      "Special alloy ductile iron casings, corrosion-proof stainless/bronze impellers, and heavy-duty bearing arrangements endure for decades without wear.",
-  },
-
-  {
-    title: "Reliability",
-    description:
-      "Optimized hydraulic geometries and thermal stability ensure consistent flow rates and pressure heads even under extreme duty cycles.",
-  },
-
-  {
-    title: "Maintainability",
-    description:
-      "Thanks to the Back Pull-Out design philosophy, seal, bearing, and motor replacements are executed in minutes without pipe dismantling.",
-  },
-];
-
 function CarbonReportingRing() {
+ const data=useGreenPump().green_approach;
   const filterId = `${useId()}-circle-key`;
   const video = useApproachAndProductstsx_Ref<HTMLVideoElement>(null);
   useApproachAndProductstsx_ViewportVideo(video);
@@ -1904,13 +1779,18 @@ function CarbonReportingRing() {
         style={{ filter: `url(#${filterId}) hue-rotate(25deg)` }}
         className="pointer-events-none absolute top-1/2 -left-4 size-24 -translate-y-1/2 rounded-full object-cover md:size-[104px]"
       >
-        <source src="/green-pump/circle-animation.mp4" type="video/mp4" />
+        <source src={data.videos.ring} type={greenVideoType(data.videos.ring)} />
       </video>
     </>
   );
 }
 
 function ApproachAndProductstsx_ApproachAndProducts() {
+ const content=useGreenPump(),products=content.long_lasting,data=content.green_approach;
+ const ApproachAndProductstsx_productCards=products.cards;
+ const ApproachAndProductstsx_approachCards=greenApproachLayout.map((layout,i)=>({...layout,...data.cards[i],icon:data.images.icons[data.cards[i].id as keyof typeof data.images.icons]}));
+ const comma=products.heading.title.indexOf(",");
+ const productHeading=comma<0?[products.heading.title]:[products.heading.title.slice(0,comma+1),products.heading.title.slice(comma+1).trim()];
   const reduced = useReducedMotion() ?? false;
   const pump = useApproachAndProductstsx_Ref<HTMLVideoElement>(null);
 
@@ -1936,7 +1816,8 @@ function ApproachAndProductstsx_ApproachAndProducts() {
           className="absolute inset-x-0 top-0 -z-10 h-[440px] w-full object-cover object-center md:h-full"
           onError={(event) => {
             const element = event.currentTarget;
-            if (element.dataset.pingpongFallback === "true") return;
+            if(products.videos.background!=="/green-pump/green-flow-slider-pingpong.mp4")return;
+                      if (element.dataset.pingpongFallback === "true") return;
             element.dataset.pingpongFallback = "true";
             element.src = "/green-pump/green-flow-slider.mp4";
             element.load();
@@ -1945,8 +1826,8 @@ function ApproachAndProductstsx_ApproachAndProducts() {
         >
           {/* Forward + reversed frames encoded into one file. */}
           <source
-            src="/green-pump/green-flow-slider-pingpong.mp4"
-            type="video/mp4"
+            src={products.videos.background}
+            type={greenVideoType(products.videos.background)}
           />
         </video>
 
@@ -1964,15 +1845,10 @@ function ApproachAndProductstsx_ApproachAndProducts() {
               id="lasting-products-title"
               className="mx-auto max-w-[900px] text-[clamp(30px,4vw,50px)] leading-none"
             >
-              Long-Lasting Products,
-              <br className="hidden md:block" /> Less Resource Consumption
+              {productHeading[0]}{productHeading[1]&&<><br/>{productHeading[1]}</>}
             </h2>
 
-            <p className="mx-auto mt-28 max-w-[760px] md:mt-4 text-[13px] leading-[1.12] md:text-[15px]">
-              A product operating reliably for an extended lifespan contributes
-              directly to reducing the need for new equipment and replacement
-              parts.
-            </p>
+            <p className="mx-auto mt-28 max-w-[760px] md:mt-4 text-[13px] leading-[1.12] md:text-[15px]">{products.heading.description}</p>
           </motion.header>
 
           <ul className="mt-12 grid grid-cols-1 gap-3 md:mt-14 md:grid-cols-2 lg:mt-auto lg:-mb-3 lg:grid-cols-4">
@@ -2011,19 +1887,14 @@ function ApproachAndProductstsx_ApproachAndProducts() {
               id="green-approach-title"
               className="max-w-[300px] text-[clamp(36px,12vw,50px)] md:max-w-[520px] md:text-[clamp(36px,4vw,50px)] leading-none text-[#2c7e4e]"
             >
-              Our Green Pump
-              <br />
-              Approach
+              {data.heading.title}
             </motion.h2>
 
             <motion.p
               {...greenReveal("left", 0.12, reduced, 0.2)}
               className="mt-8 max-w-[640px] text-[14px] leading-[1.12] md:mt-[44px] md:text-[15px]"
             >
-              SEMPA Pump&apos;s “Green Pump” approach represents a philosophy
-              that considers not merely the manufacturing phase, but the
-              complete product lifecycle extending from initial design through
-              to end-of-life.
+              {data.heading.description}
             </motion.p>
 
             <ul className="mt-7 grid grid-cols-1 gap-3 md:grid-cols-2 md:mt-[46px] md:gap-4">
@@ -2048,7 +1919,7 @@ function ApproachAndProductstsx_ApproachAndProducts() {
                       0.15,
                     )}
                     key={title}
-                    className="group min-h-[150px] min-w-0 rounded-[15px] border border-[#9eb7d0]/25 bg-white/80 p-5 transition-[translate,border-color,background-color,box-shadow] duration-300 ease-in-out hover:-translate-y-1 hover:border-[#2c7e4e]/50 hover:bg-[#f7fff2] hover:shadow-[0_10px_25px_#2c7e4e12] motion-reduce:translate-none! motion-reduce:transition-none md:min-h-[159px] md:p-[22px] lg:h-[159px]"
+                    className="group min-h-[150px] min-w-0 rounded-[15px] border border-[#9eb7d0]/25 bg-white/80 p-5 transition-[translate,border-color,background-color,box-shadow] duration-300 ease-in-out hover:-translate-y-1 hover:border-[#2c7e4e]/50 hover:bg-[#f7fff2] hover:shadow-[0_10px_25px_#2c7e4e12] motion-reduce:translate-none! motion-reduce:transition-none md:min-h-[159px] md:p-[22px] lg:min-h-[159px]"
                   >
                     {/* Source aspect ratios are preserved. The fixed 30px slot keeps
                       card titles at their reference positions; the glow can extend. */}
@@ -2101,6 +1972,7 @@ function ApproachAndProductstsx_ApproachAndProducts() {
                     aria-label="Blue Sempa pump demonstrating durable pump engineering"
                     onError={(event) => {
                       const element = event.currentTarget;
+                      if(data.videos.pump!=="/green-pump/pump-video-pingpong.webm")return;
                       if (element.dataset.pingpongFallback === "true") return;
                       element.dataset.pingpongFallback = "true";
                       element.src = "/green-pump/pump-video.webm";
@@ -2110,8 +1982,8 @@ function ApproachAndProductstsx_ApproachAndProducts() {
                     className="absolute top-1/2 left-1/2 h-auto w-[255%] max-w-none -translate-x-1/2 -translate-y-1/2 object-contain md:w-[199%] lg:top-[calc(50%-12px)] lg:left-[calc(50%-40px)] lg:w-[282%]"
                   >
                     <source
-                      src="/green-pump/pump-video-pingpong.webm"
-                      type="video/webm"
+                      src={data.videos.pump}
+                      type={greenVideoType(data.videos.pump)}
                     />
                   </video>
                 </div>
@@ -2128,16 +2000,14 @@ function ApproachAndProductstsx_ApproachAndProducts() {
             <div className="relative z-10 mx-auto -mt-24 max-w-[360px] text-center md:-mt-28 lg:absolute lg:right-0 lg:bottom-[90px] lg:mt-0 lg:w-[360px]">
               <div className="relative ml-auto flex min-h-[60px] max-w-[205px] items-center justify-end gap-1 px-0 py-2 md:min-h-[66px]">
                 <CarbonReportingRing />
-                <h3 className="relative max-w-[126px] text-right text-[12px] leading-[1.02] text-[#27272a] md:text-[13px]">
-                  We Are Reporting Our Carbon Footprint
-                </h3>
+                <h3 className="relative max-w-[126px] text-right text-[12px] leading-[1.02] text-[#27272a] md:text-[13px]">{data.reporting.title}</h3>
 
                 <span
                   aria-hidden="true"
                   className="relative h-[61px] w-[51px] shrink-0"
                 >
                   <Image
-                    src="/green-pump/document.webp"
+                    src={data.images.reportingIcon}
                     alt=""
                     width={345}
                     height={364}
@@ -2146,11 +2016,7 @@ function ApproachAndProductstsx_ApproachAndProducts() {
                 </span>
               </div>
 
-              <p className="sr-only text-[12px] leading-[1.12] text-[#9eb7d0] md:not-sr-only md:mt-3">
-                Under ISO 14064 GHG verification and ISO 50001 Energy Management
-                frameworks, we rigorously audit Scope 1, Scope 2, and Scope 3
-                emissions to ensure data-driven decarbonization.
-              </p>
+              <p className="sr-only text-[12px] leading-[1.12] text-[#9eb7d0] md:not-sr-only md:mt-3">{data.reporting.description}</p>
             </div>
           </motion.div>
         </div>
@@ -2161,16 +2027,7 @@ function ApproachAndProductstsx_ApproachAndProducts() {
   );
 }
 
-const technologyTags = [
-  "Energy Efficiency",
-  "Sustainable Design",
-  "Eco-Friendly",
-  "High Performance",
-  "Low Carbon",
-  "GreenFlow Initiative",
-];
-
-const advantages = [
+const advantageLayout = [
   {
     title: "Optimal Performance",
     description:
@@ -2202,9 +2059,13 @@ const advantages = [
 ];
 
 export default function GreenPumpPage() {
+ usePageContentLayout("green-pump");
+
+ const content=useGreenPump(),energy=content.energy_efficiency;
+ const technologyTags=energy.left.tags,advantages=advantageLayout.map((layout,i)=>({...layout,...content.efficiency_advantages.cards[i]}));
   const reduced = useReducedMotion() ?? false;
   return (
-    <main
+    <main data-content-page="green-pump"
       data-header-underlay
       onDragStart={(event) => {
         const target = event.target;
@@ -2245,9 +2106,7 @@ export default function GreenPumpPage() {
               <h2
                 id="green-technology-title"
                 className="max-w-[329px] text-[25px] leading-[1.12] [font-weight:540] [font-variation-settings:'wght'_540,'wdth'_125]"
-              >
-                Energy-Efficient Pump Technologies for a Sustainable Future
-              </h2>
+              >{energy.left.title}</h2>
 
               <ul
                 aria-label="Technology features"
@@ -2263,15 +2122,10 @@ export default function GreenPumpPage() {
                 ))}
               </ul>
 
-              <p className="mt-4 max-w-[289px] text-[15px] leading-[1.12]">
-                The environmental impact lies in the energy consumed over the
-                product’s lifespan.
-              </p>
+              <p className="mt-4 max-w-[289px] text-[15px] leading-[1.12]">{energy.left.description}</p>
 
               <div className="mt-5">
-                <GreenPumpLinktsx_GreenPumpLink href="/contact#contact-write-title">
-                  Request Efficiency Analysis
-                </GreenPumpLinktsx_GreenPumpLink>
+                <GreenPumpLinktsx_GreenPumpLink href={energy.left.button.href}>{energy.left.button.text}</GreenPumpLinktsx_GreenPumpLink>
               </div>
             </motion.div>
 
@@ -2280,7 +2134,7 @@ export default function GreenPumpPage() {
               className="relative order-1 min-w-0 md:order-none md:col-span-2 md:row-start-2 min-[75rem]:col-span-1 min-[75rem]:row-start-auto"
             >
               <Image
-                src="/green-pump/01.jpg"
+                src={energy.images.hero}
                 alt="Metallic Sempa symbol with solar panels"
                 width={1376}
                 height={768}
@@ -2293,23 +2147,15 @@ export default function GreenPumpPage() {
               {...greenReveal("right", 0.08, reduced, 0.16)}
               className="order-2 min-w-0 md:order-none md:col-start-2 md:row-start-1 min-[75rem]:col-start-3 min-[75rem]:row-start-auto"
             >
-              <h2 className="max-w-[300px] text-[25px] leading-[1.12] [font-weight:540] [font-variation-settings:'wght'_540,'wdth'_125] text-[#a5c843]">
-                2MW Solar Plant Provides 40% of Energy
-              </h2>
+              <h2 className="max-w-[300px] text-[25px] leading-[1.12] [font-weight:540] [font-variation-settings:'wght'_540,'wdth'_125] text-[#a5c843]">{energy.right.title}</h2>
 
-              <p className="mt-6 max-w-[300px] text-[15px] leading-[1.12] min-[75rem]:max-w-[251px]">
-                At Sempa Pump, we view sustainability not merely as an
-                environmental responsibility, but as an integral part of our
-                product development, production, and business practices.
-              </p>
+              <p className="mt-6 max-w-[300px] text-[15px] leading-[1.12] min-[75rem]:max-w-[251px]">{energy.right.description}</p>
 
               <div className="mt-5">
                 <GreenPumpLinktsx_GreenPumpLink
-                  href="/e-mission"
+                  href={energy.right.button.href}
                   variant="lime"
-                >
-                  Discover Sustainability
-                </GreenPumpLinktsx_GreenPumpLink>
+                >{energy.right.button.text}</GreenPumpLinktsx_GreenPumpLink>
               </div>
             </motion.div>
           </div>
@@ -2324,7 +2170,7 @@ export default function GreenPumpPage() {
             aria-hidden="true"
           >
             <Image
-              src="/green-pump/02.png"
+              src={content.efficiency_advantages.images.background}
               alt=""
               width={1654}
               height={1009}
@@ -2365,7 +2211,7 @@ export default function GreenPumpPage() {
 
       <SustainableManufacturingtsx_SustainableManufacturing />
 
-      <ManufacturingBenefitsCarouseltsx_ManufacturingBenefitsCarousel />
+      <ManufacturingBenefitsCarouseltsx_ManufacturingBenefitsCarousel key={content.sustainable_manufacturing.benefits.map(item=>item.id).join(":")}/>
 
       <ApproachAndProductstsx_ApproachAndProducts />
     </main>

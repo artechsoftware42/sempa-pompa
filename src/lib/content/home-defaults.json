@@ -1,0 +1,1798 @@
+{
+  "en": {
+    "home_hero": {
+      "title": "It all starts with",
+      "words": [
+        {
+          "id": "word-1",
+          "text": "engineering"
+        },
+        {
+          "id": "word-2",
+          "text": "experience"
+        },
+        {
+          "id": "word-3",
+          "text": "innovation"
+        },
+        {
+          "id": "word-4",
+          "text": "precision"
+        }
+      ],
+      "buttons": [
+        {
+          "id": "explore",
+          "text": "EXPLORE THE PRODUCTS",
+          "href": "/all-products"
+        },
+        {
+          "id": "contact",
+          "text": "CONTACT YOUR SUPERVISOR",
+          "href": "/contact"
+        }
+      ],
+      "hold": {
+        "title": "HOLD TO BLAST",
+        "description": "Break it apart. Discover what drives it.",
+        "waitingText": "HOLD",
+        "readyText": "READY"
+      },
+      "description": "A city's drinking water, a factory's cooling system, the irrigation of a field. We've been working wherever there's a fluid since 1972.",
+      "caption": "Centrifugal Pump Manufacturing",
+      "videos": {
+        "background": "/home/hero/hero-vid.mp4"
+      }
+    },
+    "home_products": {
+      "heading": {
+        "title": "Advanced Pumping Technologies",
+        "description": "Browse our advanced pump categories, engineered for ultimate reliability, energy efficiency, and seamless industrial integration."
+      },
+      "cards": [
+        {
+          "id": "pump-1",
+          "name": "SCE Series",
+          "title": "Split Case Pumps",
+          "description": "Split-case centrifugal pump with a horizontally divided casing.",
+          "hoverDescription": "A divided casing gives access to the pump internal components."
+        },
+        {
+          "id": "pump-2",
+          "name": "ARS-UF Series",
+          "title": "Multi Stage Pumps",
+          "description": "End-suction multistage pump for applications requiring pressure across multiple stages.",
+          "hoverDescription": "Multiple pumping stages support fluid-transfer applications with higher pressure requirements."
+        },
+        {
+          "id": "pump-3",
+          "name": "ASL 600H",
+          "title": "Axial Flow Pumps",
+          "description": "Axial-flow elbow propeller pump for high-volume fluid transfer.",
+          "hoverDescription": "Explore the elbow propeller configuration used for high-volume flow applications."
+        },
+        {
+          "id": "pump-4",
+          "name": "DPT Series",
+          "title": "Wastewater Pumps",
+          "description": "Wastewater pump designed for sewage handling and fluid transfer.",
+          "hoverDescription": "A pump configuration intended for sewage handling and wastewater transfer installations."
+        },
+        {
+          "id": "pump-5",
+          "name": "SCE Series",
+          "title": "Split Case Pumps",
+          "description": "Split-case centrifugal pump with a divided casing for access to internal components.",
+          "hoverDescription": "View the split-case arrangement and its accessible internal pump assembly."
+        },
+        {
+          "id": "pump-6",
+          "name": "SVDP Series",
+          "title": "Vertical Turbine Pumps",
+          "description": "Vertical-shaft turbine pump for water intake and fluid transfer installations.",
+          "hoverDescription": "Explore a vertical turbine configuration for water-intake installations."
+        },
+        {
+          "id": "pump-7",
+          "name": "TKF Series",
+          "title": "End Suction Pumps",
+          "description": "Single-stage end-suction centrifugal pump for fluid transfer systems.",
+          "hoverDescription": "A single-stage configuration with end suction for fluid-transfer applications."
+        },
+        {
+          "id": "pump-8",
+          "name": "TKF-KE Series",
+          "title": "Self Priming Pumps",
+          "description": "Self-priming pump for applications requiring suction-line priming.",
+          "hoverDescription": "Explore a self-priming arrangement for applications where the suction line requires priming."
+        }
+      ],
+      "button": {
+        "text": "View All Categories",
+        "href": "/pump-series"
+      },
+      "images": {
+        "pump-1": "/home/products/product.webp",
+        "pump-2": "/home/products/1-k.jpg",
+        "pump-3": "/home/products/asl.jpg",
+        "pump-4": "/home/products/dpt-di.jpg",
+        "pump-5": "/home/products/product.webp",
+        "pump-6": "/home/products/dpt-tr-100.jpg",
+        "pump-7": "/home/products/tkf-80.jpg",
+        "pump-8": "/home/products/tkf-ke.jpg"
+      },
+      "videos": {
+        "background": "/home/products/product-vid.mp4"
+      }
+    },
+    "home_solutions": {
+      "heading": {
+        "title": "High-Performance Pumping Solutions for Global Industries",
+        "description": "Sempa Pompa delivers advanced engineering and innovative fluid transfer technologies tailored to the unique demands of diverse sectors."
+      },
+      "scrollText": "Scroll Down to Learn more",
+      "videos": {
+        "scroll": "/home/solution/scroll-down.mp4"
+      }
+    },
+    "home_factory": {
+      "heading": {
+        "title": "High-Performance Pumping Solutions for Global Industries",
+        "description": "Sempa Pompa delivers advanced engineering and innovative fluid transfer technologies tailored to the unique demands of diverse sectors."
+      },
+      "cards": [
+        {
+          "id": "employees",
+          "value": "330+",
+          "title": "Employee Recruitment",
+          "description": "A strong workforce driving our manufacturing excellence.",
+          "button": {
+            "text": "Join Our Team",
+            "href": "/career"
+          }
+        },
+        {
+          "id": "facility",
+          "value": "132K",
+          "title": "Production Facility",
+          "description": "Advanced engineering powered by a massive scale of manufacturing.",
+          "button": {
+            "text": "Factory Tour",
+            "href": "/production"
+          }
+        },
+        {
+          "id": "export",
+          "value": "100+",
+          "title": "Export Country",
+          "description": "Bringing Sempa reliability to more than 100 countries globally.",
+          "button": {
+            "text": "Export",
+            "href": "/global"
+          }
+        }
+      ],
+      "scrollText": "Scroll Down to Learn more",
+      "images": {
+        "coordinates": "/home/solution-factory/koordinat.webp"
+      },
+      "videos": {
+        "background": "/home/solution-factory/factory.webm",
+        "employees": "/home/solution-factory/icon01.webm",
+        "facility": "/home/solution-factory/icon02.webm",
+        "export": "/home/solution-factory/icon03.webm",
+        "scroll": "/home/solution/scroll-down.mp4"
+      }
+    },
+    "home_capabilities": {
+      "cards": [
+        {
+          "id": "capability-1",
+          "title": "Foundry Park",
+          "tags": [
+            {
+              "id": "engineers",
+              "text": "[25+] Specialized Engineers"
+            },
+            {
+              "id": "simulation",
+              "text": "3D CAD & Advanced Fluid Simulation"
+            },
+            {
+              "id": "experience",
+              "text": "50+ Years of Engineering"
+            }
+          ],
+          "description": "We combine advanced engineering with creativity to offer innovative fluid solutions. Supported by our R&D team and advanced test simulations, we turn complex customer needs into reality.",
+          "button": {
+            "text": "Discover",
+            "href": "/foundry"
+          }
+        },
+        {
+          "id": "capability-2",
+          "title": "Innovation & Design",
+          "tags": [
+            {
+              "id": "creative",
+              "text": "Creative Engineering"
+            },
+            {
+              "id": "research",
+              "text": "Advanced R&D Solutions"
+            },
+            {
+              "id": "technology",
+              "text": "Future-Ready Technology"
+            }
+          ],
+          "description": "We transform bold ideas into intelligent engineering solutions. Through research, digital innovation and advanced design technologies, we create efficient and reliable systems for tomorrow.",
+          "button": {
+            "text": "Discover",
+            "href": "/im-pump-technology"
+          }
+        },
+        {
+          "id": "capability-3",
+          "title": "Production Excellence",
+          "tags": [
+            {
+              "id": "precision",
+              "text": "Precision Manufacturing"
+            },
+            {
+              "id": "technology",
+              "text": "Advanced Production Systems"
+            },
+            {
+              "id": "quality",
+              "text": "Quality at Every Stage"
+            }
+          ],
+          "description": "Our manufacturing capabilities bring precision and innovation together. With advanced production technologies and continuous quality control, we deliver dependable pumping solutions for demanding industries.",
+          "button": {
+            "text": "Discover",
+            "href": "/production"
+          }
+        },
+        {
+          "id": "capability-4",
+          "title": "Global Solutions",
+          "tags": [
+            {
+              "id": "global",
+              "text": "Global Engineering Network"
+            },
+            {
+              "id": "industries",
+              "text": "Industry-Specific Solutions"
+            },
+            {
+              "id": "reliability",
+              "text": "Trusted Performance"
+            }
+          ],
+          "description": "We support industries worldwide with reliable fluid transfer technologies. Combining engineering expertise with a global perspective, we develop solutions tailored to diverse operational needs.",
+          "button": {
+            "text": "Discover",
+            "href": "/global"
+          }
+        }
+      ],
+      "images": {
+        "capability-1": "/home/stack-card/stack-card-img01.webp",
+        "capability-2": "/home/stack-card/stack-card-img02.webp",
+        "capability-3": "/home/stack-card/stack-card-img02.webp",
+        "capability-4": "/home/stack-card/stack-card-img02.webp"
+      }
+    },
+    "global_presence": {},
+    "home_smart_pump": {
+      "heading": {
+        "title": "Smart Pump Selection Assistant",
+        "description": "Discover the most efficient pumping solution in seconds. Simply enter your technical parameters such as flow rate, pressure, and fluid type, and let our advanced configurator select the ideal Sempa pump for your specific industry needs."
+      },
+      "cardTitle": "Find the Perfect Match for Your Project",
+      "button": {
+        "text": "Pump Selection",
+        "href": "/all-products"
+      },
+      "cards": [
+        {
+          "id": "process-1",
+          "title": "Input System Parameters"
+        },
+        {
+          "id": "process-2",
+          "title": "Smart Matching Connection"
+        },
+        {
+          "id": "process-3",
+          "title": "View Performance Curves"
+        },
+        {
+          "id": "process-4",
+          "title": "Export Technical Data"
+        }
+      ],
+      "images": {
+        "hand": "/home/smart-pump/robot-el.webp"
+      },
+      "videos": {
+        "fingerprint": "/home/solution-factory/fingerprint.mp4",
+        "curve": "/home/smart-pump/curve-line-transparent.webm"
+      }
+    },
+    "home_news": {
+      "heading": {
+        "title": "Latest News & Announcements",
+        "description": "Stay up-to-date with our latest global projects, technological innovations, and corporate developments. Discover how Sempa is making an impact across industries worldwide."
+      },
+      "viewAll": {
+        "text": "View All",
+        "href": "/news"
+      },
+      "discoverText": "Discover",
+      "selections": [
+        {
+          "id": "selection-1",
+          "newsId": "ifat-saudi-arabia"
+        }
+      ],
+      "eventsTitle": "Upcoming Events Discover Now",
+      "events": [
+        {
+          "id": "event-1",
+          "title": "We Are Participating in the IFAT Munich Trade Show",
+          "date": "2027-05-05",
+          "href": "/news"
+        },
+        {
+          "id": "event-2",
+          "title": "We Are Participating in the IFAT Munich Trade Show",
+          "date": "2027-05-05",
+          "href": "/news"
+        }
+      ],
+      "images": {
+        "event-1": "/home/home-news/event.webp",
+        "event-2": "/home/home-news/event.webp"
+      }
+    },
+    "home_trust": {
+      "heading": {
+        "title": "Proven Performance. Global Trust.",
+        "description": "Our high-performance pumps power thousands of successful projects across 100+ countries."
+      },
+      "scrollText": "Scroll Down to Learn more",
+      "images": {
+        "symbol": "/home/global-trust/ikon.png",
+        "logos": [
+          {
+            "id": "iski",
+            "src": "/home/global-trust/iski.png"
+          },
+          {
+            "id": "ilbank",
+            "src": "/home/global-trust/ilbank.png"
+          },
+          {
+            "id": "isdemir",
+            "src": "/home/global-trust/isdemir.png"
+          },
+          {
+            "id": "izsu",
+            "src": "/home/global-trust/izsu.png"
+          }
+        ]
+      },
+      "videos": {
+        "scroll": "/home/solution/scroll-down.mp4"
+      }
+    },
+    "home_social": {
+      "title": "I'M PUMP TECHNOLOGY",
+      "subtitle": "EXPLORING IDEAS THROUGH DAILY DESIGN PRACTICE.",
+      "description": "Concepts, explorations, and interface experiments shared openly as part of our creative process.",
+      "button": {
+        "text": "VIEW ON DRIBBBLE",
+        "href": "https://dribbble.com/"
+      },
+      "images": {
+        "gallery": [
+          {
+            "id": "ai",
+            "src": "/home/social-media/reference/ai.webp"
+          },
+          {
+            "id": "studio",
+            "src": "/home/social-media/reference/studio.webp"
+          },
+          {
+            "id": "shank",
+            "src": "/home/social-media/reference/shank.webp"
+          },
+          {
+            "id": "watch",
+            "src": "/home/social-media/reference/watch.webp"
+          },
+          {
+            "id": "trends",
+            "src": "/home/social-media/reference/trends.webp"
+          },
+          {
+            "id": "novaglam",
+            "src": "/home/social-media/reference/novaglam.webp"
+          },
+          {
+            "id": "music",
+            "src": "/home/social-media/reference/music.webp"
+          },
+          {
+            "id": "headphones",
+            "src": "/home/social-media/reference/headphones.webp"
+          },
+          {
+            "id": "editorial",
+            "src": "/home/social-media/reference/editorial.webp"
+          }
+        ]
+      }
+    },
+    "home_video": {
+      "title": "Promotional Video",
+      "name": "Sempa Pump Manufacturing Plant Promotional Video",
+      "videos": {
+        "main": "/home/home-video/home-video.webm"
+      }
+    },
+    "home_newsletter": {}
+  },
+  "tr": {
+    "home_hero": {
+      "title": "Her şey bununla başlar",
+      "words": [
+        {
+          "id": "word-1",
+          "text": "mühendislik"
+        },
+        {
+          "id": "word-2",
+          "text": "deneyim"
+        },
+        {
+          "id": "word-3",
+          "text": "yenilik"
+        },
+        {
+          "id": "word-4",
+          "text": "hassasiyet"
+        }
+      ],
+      "buttons": [
+        {
+          "id": "explore",
+          "text": "ÜRÜNLERİ KEŞFEDİN",
+          "href": "/all-products"
+        },
+        {
+          "id": "contact",
+          "text": "UZMANINIZLA GÖRÜŞÜN",
+          "href": "/contact"
+        }
+      ],
+      "hold": {
+        "title": "AYIRMAK İÇİN BASILI TUTUN",
+        "description": "Parçalarına ayırın. Gücünün kaynağını keşfedin.",
+        "waitingText": "BASILI TUT",
+        "readyText": "HAZIR"
+      },
+      "description": "Bir şehrin içme suyu, bir fabrikanın soğutma sistemi, bir tarlanın sulanması. 1972’den beri akışkanın olduğu her yerde çalışıyoruz.",
+      "caption": "Santrifüj Pompa Üretimi",
+      "videos": {
+        "background": "/home/hero/hero-vid.mp4"
+      }
+    },
+    "home_products": {
+      "heading": {
+        "title": "İleri Pompa Teknolojileri",
+        "description": "Üstün güvenilirlik, enerji verimliliği ve endüstriyel sistemlerle uyum için geliştirilen pompa kategorilerimizi keşfedin."
+      },
+      "cards": [
+        {
+          "id": "pump-1",
+          "name": "SCE Serisi",
+          "title": "Çift Emişli Pompalar",
+          "description": "Yatay olarak bölünmüş gövdeye sahip çift emişli santrifüj pompa.",
+          "hoverDescription": "Bölünmüş gövde, pompanın iç bileşenlerine kolay erişim sağlar."
+        },
+        {
+          "id": "pump-2",
+          "name": "ARS-UF Serisi",
+          "title": "Çok Kademeli Pompalar",
+          "description": "Birden fazla kademede basınç gerektiren uygulamalar için uçtan emişli çok kademeli pompa.",
+          "hoverDescription": "Çoklu pompalama kademeleri, yüksek basınç gerektiren akışkan transferini destekler."
+        },
+        {
+          "id": "pump-3",
+          "name": "ASL 600H",
+          "title": "Eksenel Akışlı Pompalar",
+          "description": "Yüksek debili akışkan transferi için dirsekli pervaneli eksenel akış pompası.",
+          "hoverDescription": "Yüksek debili uygulamalarda kullanılan dirsekli pervane yapısını keşfedin."
+        },
+        {
+          "id": "pump-4",
+          "name": "DPT Serisi",
+          "title": "Atık Su Pompaları",
+          "description": "Kanalizasyon ve akışkan transferi için tasarlanmış atık su pompası.",
+          "hoverDescription": "Kanalizasyon ve atık su transfer tesisatları için geliştirilmiş pompa yapısı."
+        },
+        {
+          "id": "pump-5",
+          "name": "SCE Serisi",
+          "title": "Çift Emişli Pompalar",
+          "description": "İç bileşenlere erişim sağlayan bölünmüş gövdeli çift emişli santrifüj pompa.",
+          "hoverDescription": "Çift emişli yapıyı ve erişilebilir iç pompa grubunu inceleyin."
+        },
+        {
+          "id": "pump-6",
+          "name": "SVDP Serisi",
+          "title": "Düşey Milli Türbin Pompalar",
+          "description": "Su alma ve akışkan transfer tesisatları için düşey milli türbin pompa.",
+          "hoverDescription": "Su alma tesisatları için düşey türbin pompa yapısını keşfedin."
+        },
+        {
+          "id": "pump-7",
+          "name": "TKF Serisi",
+          "title": "Uçtan Emişli Pompalar",
+          "description": "Akışkan transfer sistemleri için tek kademeli uçtan emişli santrifüj pompa.",
+          "hoverDescription": "Akışkan transferinde kullanılan tek kademeli uçtan emişli yapı."
+        },
+        {
+          "id": "pump-8",
+          "name": "TKF-KE Serisi",
+          "title": "Kendinden Emişli Pompalar",
+          "description": "Emiş hattının doldurulmasını gerektiren uygulamalar için kendinden emişli pompa.",
+          "hoverDescription": "Emiş hattının doldurulması gereken uygulamalar için kendinden emişli yapıyı keşfedin."
+        }
+      ],
+      "button": {
+        "text": "Tüm Kategoriler",
+        "href": "/pump-series"
+      },
+      "images": {
+        "pump-1": "/home/products/product.webp",
+        "pump-2": "/home/products/1-k.jpg",
+        "pump-3": "/home/products/asl.jpg",
+        "pump-4": "/home/products/dpt-di.jpg",
+        "pump-5": "/home/products/product.webp",
+        "pump-6": "/home/products/dpt-tr-100.jpg",
+        "pump-7": "/home/products/tkf-80.jpg",
+        "pump-8": "/home/products/tkf-ke.jpg"
+      },
+      "videos": {
+        "background": "/home/products/product-vid.mp4"
+      }
+    },
+    "home_solutions": {
+      "heading": {
+        "title": "Küresel Endüstriler İçin Yüksek Performanslı Pompa Çözümleri",
+        "description": "Sempa Pompa, farklı sektörlerin ihtiyaçlarına uygun ileri mühendislik ve yenilikçi akışkan transfer teknolojileri sunar."
+      },
+      "scrollText": "Daha Fazlası İçin Aşağı Kaydırın",
+      "videos": {
+        "scroll": "/home/solution/scroll-down.mp4"
+      }
+    },
+    "home_factory": {
+      "heading": {
+        "title": "Küresel Endüstriler İçin Yüksek Performanslı Pompa Çözümleri",
+        "description": "Sempa Pompa, farklı sektörlerin ihtiyaçlarına uygun ileri mühendislik ve yenilikçi akışkan transfer teknolojileri sunar."
+      },
+      "cards": [
+        {
+          "id": "employees",
+          "value": "330+",
+          "title": "Çalışan İstihdamı",
+          "description": "Üretimdeki mükemmelliğimizi ileri taşıyan güçlü bir ekip.",
+          "button": {
+            "text": "Ekibimize Katılın",
+            "href": "/career"
+          }
+        },
+        {
+          "id": "facility",
+          "value": "132K",
+          "title": "Üretim Tesisi",
+          "description": "Geniş üretim kapasitesiyle güçlenen ileri mühendislik.",
+          "button": {
+            "text": "Fabrika Turu",
+            "href": "/production"
+          }
+        },
+        {
+          "id": "export",
+          "value": "100+",
+          "title": "İhracat Yapılan Ülke",
+          "description": "Sempa güvenilirliğini dünya genelinde 100’den fazla ülkeye taşıyoruz.",
+          "button": {
+            "text": "İhracat",
+            "href": "/global"
+          }
+        }
+      ],
+      "scrollText": "Daha Fazlası İçin Aşağı Kaydırın",
+      "images": {
+        "coordinates": "/home/solution-factory/koordinat.webp"
+      },
+      "videos": {
+        "background": "/home/solution-factory/factory.webm",
+        "employees": "/home/solution-factory/icon01.webm",
+        "facility": "/home/solution-factory/icon02.webm",
+        "export": "/home/solution-factory/icon03.webm",
+        "scroll": "/home/solution/scroll-down.mp4"
+      }
+    },
+    "home_capabilities": {
+      "cards": [
+        {
+          "id": "capability-1",
+          "title": "Döküm Parkı",
+          "tags": [
+            {
+              "id": "engineers",
+              "text": "[25+] Uzman Mühendis"
+            },
+            {
+              "id": "simulation",
+              "text": "3D CAD ve İleri Akışkan Simülasyonu"
+            },
+            {
+              "id": "experience",
+              "text": "50+ Yıllık Mühendislik"
+            }
+          ],
+          "description": "İleri mühendisliği yaratıcılıkla birleştirerek yenilikçi akışkan çözümleri sunuyoruz. Ar-Ge ekibimiz ve gelişmiş test simülasyonlarımızla karmaşık müşteri ihtiyaçlarını gerçeğe dönüştürüyoruz.",
+          "button": {
+            "text": "Keşfet",
+            "href": "/foundry"
+          }
+        },
+        {
+          "id": "capability-2",
+          "title": "İnovasyon ve Tasarım",
+          "tags": [
+            {
+              "id": "creative",
+              "text": "Yaratıcı Mühendislik"
+            },
+            {
+              "id": "research",
+              "text": "İleri Ar-Ge Çözümleri"
+            },
+            {
+              "id": "technology",
+              "text": "Geleceğe Hazır Teknoloji"
+            }
+          ],
+          "description": "Cesur fikirleri akıllı mühendislik çözümlerine dönüştürüyoruz. Araştırma, dijital yenilik ve ileri tasarım teknolojileriyle yarın için verimli ve güvenilir sistemler geliştiriyoruz.",
+          "button": {
+            "text": "Keşfet",
+            "href": "/im-pump-technology"
+          }
+        },
+        {
+          "id": "capability-3",
+          "title": "Üretimde Mükemmellik",
+          "tags": [
+            {
+              "id": "precision",
+              "text": "Hassas Üretim"
+            },
+            {
+              "id": "technology",
+              "text": "İleri Üretim Sistemleri"
+            },
+            {
+              "id": "quality",
+              "text": "Her Aşamada Kalite"
+            }
+          ],
+          "description": "Üretim yetkinliğimiz hassasiyet ve yeniliği bir araya getirir. İleri üretim teknolojileri ve sürekli kalite kontrolüyle zorlu endüstriler için güvenilir pompa çözümleri sunuyoruz.",
+          "button": {
+            "text": "Keşfet",
+            "href": "/production"
+          }
+        },
+        {
+          "id": "capability-4",
+          "title": "Küresel Çözümler",
+          "tags": [
+            {
+              "id": "global",
+              "text": "Küresel Mühendislik Ağı"
+            },
+            {
+              "id": "industries",
+              "text": "Sektöre Özel Çözümler"
+            },
+            {
+              "id": "reliability",
+              "text": "Güvenilir Performans"
+            }
+          ],
+          "description": "Güvenilir akışkan transfer teknolojileriyle dünya genelindeki endüstrileri destekliyoruz. Mühendislik uzmanlığımızı küresel bakış açısıyla birleştirerek farklı işletme ihtiyaçlarına özel çözümler geliştiriyoruz.",
+          "button": {
+            "text": "Keşfet",
+            "href": "/global"
+          }
+        }
+      ],
+      "images": {
+        "capability-1": "/home/stack-card/stack-card-img01.webp",
+        "capability-2": "/home/stack-card/stack-card-img02.webp",
+        "capability-3": "/home/stack-card/stack-card-img02.webp",
+        "capability-4": "/home/stack-card/stack-card-img02.webp"
+      }
+    },
+    "global_presence": {},
+    "home_smart_pump": {
+      "heading": {
+        "title": "Akıllı Pompa Seçim Asistanı",
+        "description": "En verimli pompa çözümünü saniyeler içinde keşfedin. Debi, basınç ve akışkan türü gibi teknik parametrelerinizi girin; gelişmiş yapılandırıcımız sektörünüz için ideal Sempa pompasını seçsin."
+      },
+      "cardTitle": "Projeniz İçin En Uygun Pompayı Bulun",
+      "button": {
+        "text": "Pompa Seçimi",
+        "href": "/all-products"
+      },
+      "cards": [
+        {
+          "id": "process-1",
+          "title": "Sistem Parametrelerini Girin"
+        },
+        {
+          "id": "process-2",
+          "title": "Akıllı Eşleştirme"
+        },
+        {
+          "id": "process-3",
+          "title": "Performans Eğrilerini Görün"
+        },
+        {
+          "id": "process-4",
+          "title": "Teknik Verileri Dışa Aktarın"
+        }
+      ],
+      "images": {
+        "hand": "/home/smart-pump/robot-el.webp"
+      },
+      "videos": {
+        "fingerprint": "/home/solution-factory/fingerprint.mp4",
+        "curve": "/home/smart-pump/curve-line-transparent.webm"
+      }
+    },
+    "home_news": {
+      "heading": {
+        "title": "Son Haberler ve Duyurular",
+        "description": "Küresel projelerimiz, teknolojik yeniliklerimiz ve kurumsal gelişmelerimizden haberdar olun. Sempa’nın dünya genelindeki sektörlere nasıl değer kattığını keşfedin."
+      },
+      "viewAll": {
+        "text": "Tümünü Görüntüle",
+        "href": "/news"
+      },
+      "discoverText": "Keşfet",
+      "selections": [
+        {
+          "id": "selection-1",
+          "newsId": "ifat-saudi-arabia"
+        }
+      ],
+      "eventsTitle": "Yaklaşan Etkinlikleri Keşfedin",
+      "events": [
+        {
+          "id": "event-1",
+          "title": "IFAT Münih Fuarı’na Katılıyoruz",
+          "date": "2027-05-05",
+          "href": "/news"
+        },
+        {
+          "id": "event-2",
+          "title": "IFAT Münih Fuarı’na Katılıyoruz",
+          "date": "2027-05-05",
+          "href": "/news"
+        }
+      ],
+      "images": {
+        "event-1": "/home/home-news/event.webp",
+        "event-2": "/home/home-news/event.webp"
+      }
+    },
+    "home_trust": {
+      "heading": {
+        "title": "Kanıtlanmış Performans. Küresel Güven.",
+        "description": "Yüksek performanslı pompalarımız, 100’den fazla ülkede binlerce başarılı projeye güç veriyor."
+      },
+      "scrollText": "Daha Fazlası İçin Aşağı Kaydırın",
+      "images": {
+        "symbol": "/home/global-trust/ikon.png",
+        "logos": [
+          {
+            "id": "iski",
+            "src": "/home/global-trust/iski.png"
+          },
+          {
+            "id": "ilbank",
+            "src": "/home/global-trust/ilbank.png"
+          },
+          {
+            "id": "isdemir",
+            "src": "/home/global-trust/isdemir.png"
+          },
+          {
+            "id": "izsu",
+            "src": "/home/global-trust/izsu.png"
+          }
+        ]
+      },
+      "videos": {
+        "scroll": "/home/solution/scroll-down.mp4"
+      }
+    },
+    "home_social": {
+      "title": "I'M PUMP TECHNOLOGY",
+      "subtitle": "GÜNLÜK TASARIM ÇALIŞMALARIYLA FİKİRLERİ KEŞFEDİYORUZ.",
+      "description": "Yaratıcı sürecimizin bir parçası olarak konseptleri, keşifleri ve arayüz denemelerini açıkça paylaşıyoruz.",
+      "button": {
+        "text": "DRIBBBLE’DA İNCELEYİN",
+        "href": "https://dribbble.com/"
+      },
+      "images": {
+        "gallery": [
+          {
+            "id": "ai",
+            "src": "/home/social-media/reference/ai.webp"
+          },
+          {
+            "id": "studio",
+            "src": "/home/social-media/reference/studio.webp"
+          },
+          {
+            "id": "shank",
+            "src": "/home/social-media/reference/shank.webp"
+          },
+          {
+            "id": "watch",
+            "src": "/home/social-media/reference/watch.webp"
+          },
+          {
+            "id": "trends",
+            "src": "/home/social-media/reference/trends.webp"
+          },
+          {
+            "id": "novaglam",
+            "src": "/home/social-media/reference/novaglam.webp"
+          },
+          {
+            "id": "music",
+            "src": "/home/social-media/reference/music.webp"
+          },
+          {
+            "id": "headphones",
+            "src": "/home/social-media/reference/headphones.webp"
+          },
+          {
+            "id": "editorial",
+            "src": "/home/social-media/reference/editorial.webp"
+          }
+        ]
+      }
+    },
+    "home_video": {
+      "title": "Tanıtım Videosu",
+      "name": "Sempa Pompa Üretim Tesisi Tanıtım Videosu",
+      "videos": {
+        "main": "/home/home-video/home-video.webm"
+      }
+    },
+    "home_newsletter": {}
+  },
+  "es": {
+    "home_hero": {
+      "title": "Todo comienza con",
+      "words": [
+        {
+          "id": "word-1",
+          "text": "ingeniería"
+        },
+        {
+          "id": "word-2",
+          "text": "experiencia"
+        },
+        {
+          "id": "word-3",
+          "text": "innovación"
+        },
+        {
+          "id": "word-4",
+          "text": "precisión"
+        }
+      ],
+      "buttons": [
+        {
+          "id": "explore",
+          "text": "EXPLORAR PRODUCTOS",
+          "href": "/all-products"
+        },
+        {
+          "id": "contact",
+          "text": "CONTACTAR A SU ASESOR",
+          "href": "/contact"
+        }
+      ],
+      "hold": {
+        "title": "MANTENGA PARA DESARMAR",
+        "description": "Desármela. Descubra qué la impulsa.",
+        "waitingText": "MANTENER",
+        "readyText": "LISTO"
+      },
+      "description": "El agua potable de una ciudad, la refrigeración de una fábrica, el riego de un campo. Desde 1972 trabajamos donde hay un fluido.",
+      "caption": "Fabricación de Bombas Centrífugas",
+      "videos": {
+        "background": "/home/hero/hero-vid.mp4"
+      }
+    },
+    "home_products": {
+      "heading": {
+        "title": "Tecnologías Avanzadas de Bombeo",
+        "description": "Descubra nuestras categorías de bombas, diseñadas para ofrecer fiabilidad, eficiencia energética e integración industrial."
+      },
+      "cards": [
+        {
+          "id": "pump-1",
+          "name": "Serie SCE",
+          "title": "Bombas de Cámara Partida",
+          "description": "Bomba centrífuga de cámara partida con carcasa dividida horizontalmente.",
+          "hoverDescription": "La carcasa dividida permite acceder a los componentes internos de la bomba."
+        },
+        {
+          "id": "pump-2",
+          "name": "Serie ARS-UF",
+          "title": "Bombas Multietapa",
+          "description": "Bomba multietapa de aspiración axial para aplicaciones que requieren presión en varias etapas.",
+          "hoverDescription": "Las múltiples etapas permiten transferir fluidos con mayores exigencias de presión."
+        },
+        {
+          "id": "pump-3",
+          "name": "ASL 600H",
+          "title": "Bombas de Flujo Axial",
+          "description": "Bomba de flujo axial con hélice en codo para transferir grandes caudales.",
+          "hoverDescription": "Descubra la configuración de hélice en codo para aplicaciones de gran caudal."
+        },
+        {
+          "id": "pump-4",
+          "name": "Serie DPT",
+          "title": "Bombas de Aguas Residuales",
+          "description": "Bomba de aguas residuales diseñada para el saneamiento y la transferencia de fluidos.",
+          "hoverDescription": "Una configuración destinada a instalaciones de saneamiento y transferencia de aguas residuales."
+        },
+        {
+          "id": "pump-5",
+          "name": "Serie SCE",
+          "title": "Bombas de Cámara Partida",
+          "description": "Bomba centrífuga con carcasa dividida para acceder a sus componentes internos.",
+          "hoverDescription": "Consulte la disposición de cámara partida y su conjunto interno accesible."
+        },
+        {
+          "id": "pump-6",
+          "name": "Serie SVDP",
+          "title": "Bombas de Turbina Vertical",
+          "description": "Bomba de turbina de eje vertical para captación de agua y transferencia de fluidos.",
+          "hoverDescription": "Descubra una configuración de turbina vertical para instalaciones de captación de agua."
+        },
+        {
+          "id": "pump-7",
+          "name": "Serie TKF",
+          "title": "Bombas de Aspiración Axial",
+          "description": "Bomba centrífuga monoetapa de aspiración axial para sistemas de transferencia de fluidos.",
+          "hoverDescription": "Una configuración monoetapa de aspiración axial para la transferencia de fluidos."
+        },
+        {
+          "id": "pump-8",
+          "name": "Serie TKF-KE",
+          "title": "Bombas Autoaspirantes",
+          "description": "Bomba autoaspirante para aplicaciones que requieren cebado de la tubería de aspiración.",
+          "hoverDescription": "Descubra una configuración autoaspirante para aplicaciones que requieren cebar la tubería de aspiración."
+        }
+      ],
+      "button": {
+        "text": "Todas las Categorías",
+        "href": "/pump-series"
+      },
+      "images": {
+        "pump-1": "/home/products/product.webp",
+        "pump-2": "/home/products/1-k.jpg",
+        "pump-3": "/home/products/asl.jpg",
+        "pump-4": "/home/products/dpt-di.jpg",
+        "pump-5": "/home/products/product.webp",
+        "pump-6": "/home/products/dpt-tr-100.jpg",
+        "pump-7": "/home/products/tkf-80.jpg",
+        "pump-8": "/home/products/tkf-ke.jpg"
+      },
+      "videos": {
+        "background": "/home/products/product-vid.mp4"
+      }
+    },
+    "home_solutions": {
+      "heading": {
+        "title": "Soluciones de Bombeo de Alto Rendimiento para la Industria Global",
+        "description": "Sempa Pompa ofrece ingeniería avanzada y tecnologías innovadoras de transferencia de fluidos adaptadas a las necesidades de cada sector."
+      },
+      "scrollText": "Deslice para Saber Más",
+      "videos": {
+        "scroll": "/home/solution/scroll-down.mp4"
+      }
+    },
+    "home_factory": {
+      "heading": {
+        "title": "Soluciones de Bombeo de Alto Rendimiento para la Industria Global",
+        "description": "Sempa Pompa ofrece ingeniería avanzada y tecnologías innovadoras de transferencia de fluidos adaptadas a las necesidades de cada sector."
+      },
+      "cards": [
+        {
+          "id": "employees",
+          "value": "330+",
+          "title": "Empleo",
+          "description": "Un equipo sólido que impulsa nuestra excelencia industrial.",
+          "button": {
+            "text": "Únase al Equipo",
+            "href": "/career"
+          }
+        },
+        {
+          "id": "facility",
+          "value": "132K",
+          "title": "Planta de Producción",
+          "description": "Ingeniería avanzada respaldada por una gran capacidad de fabricación.",
+          "button": {
+            "text": "Visita a la Fábrica",
+            "href": "/production"
+          }
+        },
+        {
+          "id": "export",
+          "value": "100+",
+          "title": "Países de Exportación",
+          "description": "Llevamos la fiabilidad de Sempa a más de 100 países del mundo.",
+          "button": {
+            "text": "Exportación",
+            "href": "/global"
+          }
+        }
+      ],
+      "scrollText": "Deslice para Saber Más",
+      "images": {
+        "coordinates": "/home/solution-factory/koordinat.webp"
+      },
+      "videos": {
+        "background": "/home/solution-factory/factory.webm",
+        "employees": "/home/solution-factory/icon01.webm",
+        "facility": "/home/solution-factory/icon02.webm",
+        "export": "/home/solution-factory/icon03.webm",
+        "scroll": "/home/solution/scroll-down.mp4"
+      }
+    },
+    "home_capabilities": {
+      "cards": [
+        {
+          "id": "capability-1",
+          "title": "Parque de Fundición",
+          "tags": [
+            {
+              "id": "engineers",
+              "text": "[25+] Ingenieros Especializados"
+            },
+            {
+              "id": "simulation",
+              "text": "CAD 3D y Simulación Avanzada de Fluidos"
+            },
+            {
+              "id": "experience",
+              "text": "Más de 50 Años de Ingeniería"
+            }
+          ],
+          "description": "Combinamos ingeniería avanzada y creatividad para ofrecer soluciones innovadoras de fluidos. Con nuestro equipo de I+D y simulaciones de ensayo avanzadas, hacemos realidad las necesidades complejas de nuestros clientes.",
+          "button": {
+            "text": "Descubrir",
+            "href": "/foundry"
+          }
+        },
+        {
+          "id": "capability-2",
+          "title": "Innovación y Diseño",
+          "tags": [
+            {
+              "id": "creative",
+              "text": "Ingeniería Creativa"
+            },
+            {
+              "id": "research",
+              "text": "Soluciones Avanzadas de I+D"
+            },
+            {
+              "id": "technology",
+              "text": "Tecnología para el Futuro"
+            }
+          ],
+          "description": "Transformamos ideas audaces en soluciones de ingeniería inteligentes. Mediante investigación, innovación digital y diseño avanzado, creamos sistemas eficientes y fiables para el futuro.",
+          "button": {
+            "text": "Descubrir",
+            "href": "/im-pump-technology"
+          }
+        },
+        {
+          "id": "capability-3",
+          "title": "Excelencia en Producción",
+          "tags": [
+            {
+              "id": "precision",
+              "text": "Fabricación de Precisión"
+            },
+            {
+              "id": "technology",
+              "text": "Sistemas Avanzados de Producción"
+            },
+            {
+              "id": "quality",
+              "text": "Calidad en Cada Etapa"
+            }
+          ],
+          "description": "Nuestra fabricación une precisión e innovación. Con tecnologías de producción avanzadas y control continuo de calidad, ofrecemos soluciones de bombeo fiables para industrias exigentes.",
+          "button": {
+            "text": "Descubrir",
+            "href": "/production"
+          }
+        },
+        {
+          "id": "capability-4",
+          "title": "Soluciones Globales",
+          "tags": [
+            {
+              "id": "global",
+              "text": "Red Global de Ingeniería"
+            },
+            {
+              "id": "industries",
+              "text": "Soluciones por Industria"
+            },
+            {
+              "id": "reliability",
+              "text": "Rendimiento Fiable"
+            }
+          ],
+          "description": "Apoyamos a industrias de todo el mundo con tecnologías fiables de transferencia de fluidos. Unimos experiencia técnica y visión global para crear soluciones adaptadas a distintas necesidades operativas.",
+          "button": {
+            "text": "Descubrir",
+            "href": "/global"
+          }
+        }
+      ],
+      "images": {
+        "capability-1": "/home/stack-card/stack-card-img01.webp",
+        "capability-2": "/home/stack-card/stack-card-img02.webp",
+        "capability-3": "/home/stack-card/stack-card-img02.webp",
+        "capability-4": "/home/stack-card/stack-card-img02.webp"
+      }
+    },
+    "global_presence": {},
+    "home_smart_pump": {
+      "heading": {
+        "title": "Asistente de Selección de Bombas",
+        "description": "Descubra la solución de bombeo más eficiente en segundos. Introduzca caudal, presión y tipo de fluido, y nuestro configurador avanzado seleccionará la bomba Sempa ideal para su industria."
+      },
+      "cardTitle": "Encuentre la Bomba Ideal para su Proyecto",
+      "button": {
+        "text": "Selección de Bombas",
+        "href": "/all-products"
+      },
+      "cards": [
+        {
+          "id": "process-1",
+          "title": "Introduzca los Parámetros"
+        },
+        {
+          "id": "process-2",
+          "title": "Conexión Inteligente"
+        },
+        {
+          "id": "process-3",
+          "title": "Consulte Curvas de Rendimiento"
+        },
+        {
+          "id": "process-4",
+          "title": "Exporte los Datos Técnicos"
+        }
+      ],
+      "images": {
+        "hand": "/home/smart-pump/robot-el.webp"
+      },
+      "videos": {
+        "fingerprint": "/home/solution-factory/fingerprint.mp4",
+        "curve": "/home/smart-pump/curve-line-transparent.webm"
+      }
+    },
+    "home_news": {
+      "heading": {
+        "title": "Noticias y Novedades",
+        "description": "Conozca nuestros proyectos globales, innovaciones tecnológicas y novedades corporativas. Descubra cómo Sempa genera impacto en industrias de todo el mundo."
+      },
+      "viewAll": {
+        "text": "Ver Todo",
+        "href": "/news"
+      },
+      "discoverText": "Descubrir",
+      "selections": [
+        {
+          "id": "selection-1",
+          "newsId": "ifat-saudi-arabia"
+        }
+      ],
+      "eventsTitle": "Descubra Próximos Eventos",
+      "events": [
+        {
+          "id": "event-1",
+          "title": "Participamos en la Feria IFAT de Múnich",
+          "date": "2027-05-05",
+          "href": "/news"
+        },
+        {
+          "id": "event-2",
+          "title": "Participamos en la Feria IFAT de Múnich",
+          "date": "2027-05-05",
+          "href": "/news"
+        }
+      ],
+      "images": {
+        "event-1": "/home/home-news/event.webp",
+        "event-2": "/home/home-news/event.webp"
+      }
+    },
+    "home_trust": {
+      "heading": {
+        "title": "Rendimiento Probado. Confianza Global.",
+        "description": "Nuestras bombas de alto rendimiento impulsan miles de proyectos exitosos en más de 100 países."
+      },
+      "scrollText": "Deslice para Saber Más",
+      "images": {
+        "symbol": "/home/global-trust/ikon.png",
+        "logos": [
+          {
+            "id": "iski",
+            "src": "/home/global-trust/iski.png"
+          },
+          {
+            "id": "ilbank",
+            "src": "/home/global-trust/ilbank.png"
+          },
+          {
+            "id": "isdemir",
+            "src": "/home/global-trust/isdemir.png"
+          },
+          {
+            "id": "izsu",
+            "src": "/home/global-trust/izsu.png"
+          }
+        ]
+      },
+      "videos": {
+        "scroll": "/home/solution/scroll-down.mp4"
+      }
+    },
+    "home_social": {
+      "title": "I'M PUMP TECHNOLOGY",
+      "subtitle": "EXPLORAMOS IDEAS MEDIANTE LA PRÁCTICA DIARIA DEL DISEÑO.",
+      "description": "Compartimos conceptos, exploraciones y experimentos de interfaz como parte de nuestro proceso creativo.",
+      "button": {
+        "text": "VER EN DRIBBBLE",
+        "href": "https://dribbble.com/"
+      },
+      "images": {
+        "gallery": [
+          {
+            "id": "ai",
+            "src": "/home/social-media/reference/ai.webp"
+          },
+          {
+            "id": "studio",
+            "src": "/home/social-media/reference/studio.webp"
+          },
+          {
+            "id": "shank",
+            "src": "/home/social-media/reference/shank.webp"
+          },
+          {
+            "id": "watch",
+            "src": "/home/social-media/reference/watch.webp"
+          },
+          {
+            "id": "trends",
+            "src": "/home/social-media/reference/trends.webp"
+          },
+          {
+            "id": "novaglam",
+            "src": "/home/social-media/reference/novaglam.webp"
+          },
+          {
+            "id": "music",
+            "src": "/home/social-media/reference/music.webp"
+          },
+          {
+            "id": "headphones",
+            "src": "/home/social-media/reference/headphones.webp"
+          },
+          {
+            "id": "editorial",
+            "src": "/home/social-media/reference/editorial.webp"
+          }
+        ]
+      }
+    },
+    "home_video": {
+      "title": "Vídeo Corporativo",
+      "name": "Vídeo de Presentación de la Planta Sempa Pompa",
+      "videos": {
+        "main": "/home/home-video/home-video.webm"
+      }
+    },
+    "home_newsletter": {}
+  },
+  "ru": {
+    "home_hero": {
+      "title": "Всё начинается с",
+      "words": [
+        {
+          "id": "word-1",
+          "text": "инженерии"
+        },
+        {
+          "id": "word-2",
+          "text": "опыта"
+        },
+        {
+          "id": "word-3",
+          "text": "инноваций"
+        },
+        {
+          "id": "word-4",
+          "text": "точности"
+        }
+      ],
+      "buttons": [
+        {
+          "id": "explore",
+          "text": "СМОТРЕТЬ ПРОДУКЦИЮ",
+          "href": "/all-products"
+        },
+        {
+          "id": "contact",
+          "text": "СВЯЗАТЬСЯ С КОНСУЛЬТАНТОМ",
+          "href": "/contact"
+        }
+      ],
+      "hold": {
+        "title": "УДЕРЖИВАЙТЕ ДЛЯ РАЗБОРКИ",
+        "description": "Разберите насос. Узнайте, что приводит его в движение.",
+        "waitingText": "ДЕРЖАТЬ",
+        "readyText": "ГОТОВО"
+      },
+      "description": "Питьевая вода города, охлаждение завода, орошение поля. С 1972 года мы работаем везде, где есть жидкости.",
+      "caption": "Производство Центробежных Насосов",
+      "videos": {
+        "background": "/home/hero/hero-vid.mp4"
+      }
+    },
+    "home_products": {
+      "heading": {
+        "title": "Передовые Насосные Технологии",
+        "description": "Откройте наши категории насосов, разработанных для надёжности, энергоэффективности и интеграции в промышленные системы."
+      },
+      "cards": [
+        {
+          "id": "pump-1",
+          "name": "Серия SCE",
+          "title": "Насосы Двустороннего Входа",
+          "description": "Центробежный насос с горизонтально разъёмным корпусом.",
+          "hoverDescription": "Разъёмный корпус обеспечивает доступ к внутренним компонентам насоса."
+        },
+        {
+          "id": "pump-2",
+          "name": "Серия ARS-UF",
+          "title": "Многоступенчатые Насосы",
+          "description": "Многоступенчатый насос с торцевым всасыванием для задач, требующих повышения давления на нескольких ступенях.",
+          "hoverDescription": "Несколько ступеней обеспечивают перекачивание жидкости при повышенных требованиях к давлению."
+        },
+        {
+          "id": "pump-3",
+          "name": "ASL 600H",
+          "title": "Осевые Насосы",
+          "description": "Осевой насос с коленчатой пропеллерной конструкцией для больших расходов жидкости.",
+          "hoverDescription": "Изучите пропеллерную конструкцию с коленом для задач с большим расходом."
+        },
+        {
+          "id": "pump-4",
+          "name": "Серия DPT",
+          "title": "Канализационные Насосы",
+          "description": "Насос для отвода сточных вод и перекачивания жидкостей.",
+          "hoverDescription": "Конструкция для систем канализации и перекачивания сточных вод."
+        },
+        {
+          "id": "pump-5",
+          "name": "Серия SCE",
+          "title": "Насосы Двустороннего Входа",
+          "description": "Центробежный насос с разъёмным корпусом для доступа к внутренним компонентам.",
+          "hoverDescription": "Изучите разъёмную конструкцию и доступный внутренний насосный узел."
+        },
+        {
+          "id": "pump-6",
+          "name": "Серия SVDP",
+          "title": "Вертикальные Турбинные Насосы",
+          "description": "Турбинный насос с вертикальным валом для водозабора и перекачивания жидкостей.",
+          "hoverDescription": "Изучите вертикальную турбинную конструкцию для водозаборных установок."
+        },
+        {
+          "id": "pump-7",
+          "name": "Серия TKF",
+          "title": "Насосы с Торцевым Всасыванием",
+          "description": "Одноступенчатый центробежный насос с торцевым всасыванием для перекачивания жидкостей.",
+          "hoverDescription": "Одноступенчатая конструкция с торцевым всасыванием для перекачивания жидкостей."
+        },
+        {
+          "id": "pump-8",
+          "name": "Серия TKF-KE",
+          "title": "Самовсасывающие Насосы",
+          "description": "Самовсасывающий насос для задач, требующих заполнения всасывающей линии.",
+          "hoverDescription": "Изучите самовсасывающую конструкцию для задач с предварительным заполнением всасывающей линии."
+        }
+      ],
+      "button": {
+        "text": "Все Категории",
+        "href": "/pump-series"
+      },
+      "images": {
+        "pump-1": "/home/products/product.webp",
+        "pump-2": "/home/products/1-k.jpg",
+        "pump-3": "/home/products/asl.jpg",
+        "pump-4": "/home/products/dpt-di.jpg",
+        "pump-5": "/home/products/product.webp",
+        "pump-6": "/home/products/dpt-tr-100.jpg",
+        "pump-7": "/home/products/tkf-80.jpg",
+        "pump-8": "/home/products/tkf-ke.jpg"
+      },
+      "videos": {
+        "background": "/home/products/product-vid.mp4"
+      }
+    },
+    "home_solutions": {
+      "heading": {
+        "title": "Высокоэффективные Насосные Решения для Мировой Промышленности",
+        "description": "Sempa Pompa предлагает передовые инженерные решения и инновационные технологии перекачивания жидкостей с учётом потребностей разных отраслей."
+      },
+      "scrollText": "Прокрутите, Чтобы Узнать Больше",
+      "videos": {
+        "scroll": "/home/solution/scroll-down.mp4"
+      }
+    },
+    "home_factory": {
+      "heading": {
+        "title": "Высокоэффективные Насосные Решения для Мировой Промышленности",
+        "description": "Sempa Pompa предлагает передовые инженерные решения и инновационные технологии перекачивания жидкостей с учётом потребностей разных отраслей."
+      },
+      "cards": [
+        {
+          "id": "employees",
+          "value": "330+",
+          "title": "Сотрудники",
+          "description": "Сильная команда, обеспечивающая совершенство нашего производства.",
+          "button": {
+            "text": "В Нашу Команду",
+            "href": "/career"
+          }
+        },
+        {
+          "id": "facility",
+          "value": "132K",
+          "title": "Производственная Площадка",
+          "description": "Передовая инженерия на базе масштабного производства.",
+          "button": {
+            "text": "Экскурсия по Заводу",
+            "href": "/production"
+          }
+        },
+        {
+          "id": "export",
+          "value": "100+",
+          "title": "Страны Экспорта",
+          "description": "Мы обеспечиваем надёжность Sempa в более чем 100 странах мира.",
+          "button": {
+            "text": "Экспорт",
+            "href": "/global"
+          }
+        }
+      ],
+      "scrollText": "Прокрутите, Чтобы Узнать Больше",
+      "images": {
+        "coordinates": "/home/solution-factory/koordinat.webp"
+      },
+      "videos": {
+        "background": "/home/solution-factory/factory.webm",
+        "employees": "/home/solution-factory/icon01.webm",
+        "facility": "/home/solution-factory/icon02.webm",
+        "export": "/home/solution-factory/icon03.webm",
+        "scroll": "/home/solution/scroll-down.mp4"
+      }
+    },
+    "home_capabilities": {
+      "cards": [
+        {
+          "id": "capability-1",
+          "title": "Литейный Парк",
+          "tags": [
+            {
+              "id": "engineers",
+              "text": "[25+] Профильных Инженеров"
+            },
+            {
+              "id": "simulation",
+              "text": "3D CAD и Моделирование Потоков"
+            },
+            {
+              "id": "experience",
+              "text": "Более 50 Лет в Инженерии"
+            }
+          ],
+          "description": "Мы объединяем передовую инженерию и творчество для создания инновационных решений. Команда исследований и разработок и современные испытательные симуляции превращают сложные задачи клиентов в реальные решения.",
+          "button": {
+            "text": "Подробнее",
+            "href": "/foundry"
+          }
+        },
+        {
+          "id": "capability-2",
+          "title": "Инновации и Дизайн",
+          "tags": [
+            {
+              "id": "creative",
+              "text": "Творческая Инженерия"
+            },
+            {
+              "id": "research",
+              "text": "Передовые Разработки"
+            },
+            {
+              "id": "technology",
+              "text": "Технологии Будущего"
+            }
+          ],
+          "description": "Мы превращаем смелые идеи в интеллектуальные инженерные решения. Исследования, цифровые инновации и передовое проектирование помогают создавать эффективные и надёжные системы будущего.",
+          "button": {
+            "text": "Подробнее",
+            "href": "/im-pump-technology"
+          }
+        },
+        {
+          "id": "capability-3",
+          "title": "Совершенство Производства",
+          "tags": [
+            {
+              "id": "precision",
+              "text": "Точное Производство"
+            },
+            {
+              "id": "technology",
+              "text": "Передовые Системы Производства"
+            },
+            {
+              "id": "quality",
+              "text": "Качество на Каждом Этапе"
+            }
+          ],
+          "description": "Наше производство объединяет точность и инновации. Современные технологии и непрерывный контроль качества позволяют создавать надёжные насосные решения для самых требовательных отраслей.",
+          "button": {
+            "text": "Подробнее",
+            "href": "/production"
+          }
+        },
+        {
+          "id": "capability-4",
+          "title": "Глобальные Решения",
+          "tags": [
+            {
+              "id": "global",
+              "text": "Мировая Инженерная Сеть"
+            },
+            {
+              "id": "industries",
+              "text": "Отраслевые Решения"
+            },
+            {
+              "id": "reliability",
+              "text": "Надёжная Работа"
+            }
+          ],
+          "description": "Мы поддерживаем промышленность по всему миру надёжными технологиями перекачивания жидкостей. Инженерный опыт и глобальный подход позволяют создавать решения для различных эксплуатационных задач.",
+          "button": {
+            "text": "Подробнее",
+            "href": "/global"
+          }
+        }
+      ],
+      "images": {
+        "capability-1": "/home/stack-card/stack-card-img01.webp",
+        "capability-2": "/home/stack-card/stack-card-img02.webp",
+        "capability-3": "/home/stack-card/stack-card-img02.webp",
+        "capability-4": "/home/stack-card/stack-card-img02.webp"
+      }
+    },
+    "global_presence": {},
+    "home_smart_pump": {
+      "heading": {
+        "title": "Умный Подбор Насосов",
+        "description": "Найдите самое эффективное насосное решение за секунды. Укажите расход, давление и тип жидкости, и наш конфигуратор подберёт идеальный насос Sempa для вашей отрасли."
+      },
+      "cardTitle": "Найдите Идеальный Насос для Проекта",
+      "button": {
+        "text": "Подбор Насоса",
+        "href": "/all-products"
+      },
+      "cards": [
+        {
+          "id": "process-1",
+          "title": "Введите Параметры Системы"
+        },
+        {
+          "id": "process-2",
+          "title": "Умное Сопоставление"
+        },
+        {
+          "id": "process-3",
+          "title": "Рабочие Характеристики"
+        },
+        {
+          "id": "process-4",
+          "title": "Экспорт Технических Данных"
+        }
+      ],
+      "images": {
+        "hand": "/home/smart-pump/robot-el.webp"
+      },
+      "videos": {
+        "fingerprint": "/home/solution-factory/fingerprint.mp4",
+        "curve": "/home/smart-pump/curve-line-transparent.webm"
+      }
+    },
+    "home_news": {
+      "heading": {
+        "title": "Новости и Объявления",
+        "description": "Следите за нашими международными проектами, технологическими инновациями и новостями компании. Узнайте, как Sempa помогает промышленности по всему миру."
+      },
+      "viewAll": {
+        "text": "Смотреть Всё",
+        "href": "/news"
+      },
+      "discoverText": "Подробнее",
+      "selections": [
+        {
+          "id": "selection-1",
+          "newsId": "ifat-saudi-arabia"
+        }
+      ],
+      "eventsTitle": "Ближайшие Мероприятия",
+      "events": [
+        {
+          "id": "event-1",
+          "title": "Мы Участвуем в Выставке IFAT в Мюнхене",
+          "date": "2027-05-05",
+          "href": "/news"
+        },
+        {
+          "id": "event-2",
+          "title": "Мы Участвуем в Выставке IFAT в Мюнхене",
+          "date": "2027-05-05",
+          "href": "/news"
+        }
+      ],
+      "images": {
+        "event-1": "/home/home-news/event.webp",
+        "event-2": "/home/home-news/event.webp"
+      }
+    },
+    "home_trust": {
+      "heading": {
+        "title": "Проверенная Работа. Мировое Доверие.",
+        "description": "Наши высокоэффективные насосы обеспечивают работу тысяч успешных проектов в более чем 100 странах."
+      },
+      "scrollText": "Прокрутите, Чтобы Узнать Больше",
+      "images": {
+        "symbol": "/home/global-trust/ikon.png",
+        "logos": [
+          {
+            "id": "iski",
+            "src": "/home/global-trust/iski.png"
+          },
+          {
+            "id": "ilbank",
+            "src": "/home/global-trust/ilbank.png"
+          },
+          {
+            "id": "isdemir",
+            "src": "/home/global-trust/isdemir.png"
+          },
+          {
+            "id": "izsu",
+            "src": "/home/global-trust/izsu.png"
+          }
+        ]
+      },
+      "videos": {
+        "scroll": "/home/solution/scroll-down.mp4"
+      }
+    },
+    "home_social": {
+      "title": "I'M PUMP TECHNOLOGY",
+      "subtitle": "ИССЛЕДУЕМ ИДЕИ ЧЕРЕЗ ЕЖЕДНЕВНУЮ ПРАКТИКУ ДИЗАЙНА.",
+      "description": "Открыто делимся концепциями, исследованиями и экспериментами с интерфейсами как частью нашего творческого процесса.",
+      "button": {
+        "text": "СМОТРЕТЬ НА DRIBBBLE",
+        "href": "https://dribbble.com/"
+      },
+      "images": {
+        "gallery": [
+          {
+            "id": "ai",
+            "src": "/home/social-media/reference/ai.webp"
+          },
+          {
+            "id": "studio",
+            "src": "/home/social-media/reference/studio.webp"
+          },
+          {
+            "id": "shank",
+            "src": "/home/social-media/reference/shank.webp"
+          },
+          {
+            "id": "watch",
+            "src": "/home/social-media/reference/watch.webp"
+          },
+          {
+            "id": "trends",
+            "src": "/home/social-media/reference/trends.webp"
+          },
+          {
+            "id": "novaglam",
+            "src": "/home/social-media/reference/novaglam.webp"
+          },
+          {
+            "id": "music",
+            "src": "/home/social-media/reference/music.webp"
+          },
+          {
+            "id": "headphones",
+            "src": "/home/social-media/reference/headphones.webp"
+          },
+          {
+            "id": "editorial",
+            "src": "/home/social-media/reference/editorial.webp"
+          }
+        ]
+      }
+    },
+    "home_video": {
+      "title": "Презентационный Ролик",
+      "name": "Презентационный Ролик Завода Sempa Pompa",
+      "videos": {
+        "main": "/home/home-video/home-video.webm"
+      }
+    },
+    "home_newsletter": {}
+  }
+}

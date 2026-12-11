@@ -1,0 +1,598 @@
+{
+  "en": {
+    "hero": {
+      "heading": {
+        "label": "E-Service",
+        "title": "What is Sempa e-service Team?",
+        "description": "Your digital gateway to uninterrupted performance. The Sempa e-service Team provides rapid online technical support, remote troubleshooting, and expert guidance to keep your critical systems running smoothly worldwide."
+      },
+      "images": {
+        "background": "/e-service/e-service%20hero.webp"
+      }
+    },
+    "advantages": {
+      "cards": [
+        {
+          "id": "cloud",
+          "title": "Sempa Cloud Platform",
+          "description": "Centralized ticket processing and live status tracking."
+        },
+        {
+          "id": "serial",
+          "title": "Product Serial ID",
+          "description": "Instant access to warranty, hydraulic curve and history by serial number."
+        },
+        {
+          "id": "parts",
+          "title": "Original Spare Parts",
+          "description": "100% genuine factory-certified impellers, shafts and mechanical seals."
+        },
+        {
+          "id": "network",
+          "title": "Certified Service Network",
+          "description": "Rigorously scored, trained and audited technical service teams."
+        }
+      ],
+      "images": {
+        "cloud": "/e-service/cloud.webp",
+        "serial": "/e-service/qr.webp",
+        "parts": "/e-service/shield.webp",
+        "network": "/e-service/tool.webp"
+      }
+    },
+    "service_form": {
+      "request": {
+        "expertiseLabel": "Pump Model / Type",
+        "expertisePlaceholder": "Örn: TKF-K 100-250, ARS veya Dikey Milli",
+        "serialLabel": "Serial Number (If available)",
+        "serialPlaceholder": "Örn: 2024-88421 veya etiket no",
+        "typeLabel": "Request Type",
+        "locationLabel": "City / Plant Location",
+        "locationPlaceholder": "Örn: Konya, İstanbul, İzmir veya Ülke",
+        "detailsLabel": "Issue / Request Details",
+        "detailsPlaceholder": "Describe the issue (vibration, pressure drop, leak, or required part details).",
+        "notice": "For critical emergencies, call our hotline directly:",
+        "options": [
+          {
+            "id": "request-1",
+            "label": "Breakdown & Urgent Repair"
+          },
+          {
+            "id": "request-2",
+            "label": "Maintenance Request"
+          },
+          {
+            "id": "request-3",
+            "label": "Spare Parts Request"
+          },
+          {
+            "id": "request-4",
+            "label": "Technical Support"
+          },
+          {
+            "id": "request-5",
+            "label": "Installation & Commissioning"
+          },
+          {
+            "id": "request-6",
+            "label": "Other"
+          }
+        ],
+        "label": "Quick Service Request",
+        "supportPhone": "444 6 413"
+      },
+      "network": {
+        "expertiseLabel": "Service Expertise / Specialization",
+        "expertisePlaceholder": "Örn: Pompa bakımı, mekanik onarım veya devreye alma",
+        "serialLabel": "Certification / Registration No (If available)",
+        "serialPlaceholder": "Örn: Servis sertifikası veya firma kayıt numarası",
+        "typeLabel": "Application Type",
+        "locationLabel": "Service Region / City",
+        "locationPlaceholder": "Örn: Konya, İstanbul, İzmir veya hizmet bölgeniz",
+        "detailsLabel": "Service Network Application Details",
+        "detailsPlaceholder": "Describe your technical experience, team, facilities and service coverage.",
+        "notice": "For service network enquiries, call our team directly:",
+        "options": [
+          {
+            "id": "network-1",
+            "label": "Authorized Service Partnership"
+          },
+          {
+            "id": "network-2",
+            "label": "Maintenance & Repair Partner"
+          },
+          {
+            "id": "network-3",
+            "label": "Installation & Commissioning Partner"
+          },
+          {
+            "id": "network-4",
+            "label": "Spare Parts Partner"
+          },
+          {
+            "id": "network-5",
+            "label": "Technical Support Partner"
+          },
+          {
+            "id": "network-6",
+            "label": "Other"
+          }
+        ],
+        "label": "Join Service Network",
+        "supportPhone": "444 6 413"
+      },
+      "common": {
+        "contactLabel": "Contact Person",
+        "contactPlaceholder": "Adınız Soyadınız",
+        "companyLabel": "Company Name",
+        "companyPlaceholder": "Örn: XYZ Sanayi A.Ş.",
+        "phoneLabel": "Phone Number",
+        "phonePlaceholder": "05XX XXX XX XX",
+        "phoneError": "Enter a phone number in 05XX XXX XX XX format.",
+        "requiredError": "Please complete this field.",
+        "sendText": "Send",
+        "inactiveText": "Form submission is not active yet. Your information has not been sent.",
+        "sendingMessage": "Submitting your application…",
+        "successMessage": "Your application has been received. Our team will contact you.",
+        "errorMessage": "Your application could not be submitted. Please try again."
+      },
+      "images": {
+        "request": "/e-service/arrow.webp",
+        "network": "/e-service/puzzle.webp"
+      }
+    },
+    "closing": {
+      "heading": {
+        "title": "if we stop, life stops!",
+        "description": "Water is the lifeblood of the world, and our pumps are its beating heart. We ensure uninterrupted flow for cities, industries, and critical systems 24/7."
+      }
+    }
+  },
+  "tr": {
+    "hero": {
+      "heading": {
+        "label": "E-Service",
+        "title": "Sempa e-service Ekibi Nedir?",
+        "description": "Kesintisiz performansa açılan dijital kapınız. Sempa e-service Ekibi, kritik sistemlerinizin dünya çapında sorunsuz çalışması için hızlı çevrimiçi teknik destek, uzaktan sorun giderme ve uzman rehberliği sunar."
+      },
+      "images": {
+        "background": "/e-service/e-service%20hero.webp"
+      }
+    },
+    "advantages": {
+      "cards": [
+        {
+          "id": "cloud",
+          "title": "Sempa Bulut Platformu",
+          "description": "Merkezi talep yönetimi ve canlı durum takibi."
+        },
+        {
+          "id": "serial",
+          "title": "Ürün Seri Kimliği",
+          "description": "Seri numarasıyla garantiye, hidrolik eğriye ve geçmişe anında erişim."
+        },
+        {
+          "id": "parts",
+          "title": "Orijinal Yedek Parçalar",
+          "description": "Fabrika onaylı, %100 orijinal çarklar, miller ve mekanik salmastralar."
+        },
+        {
+          "id": "network",
+          "title": "Sertifikalı Servis Ağı",
+          "description": "Titizlikle değerlendirilen, eğitilen ve denetlenen teknik servis ekipleri."
+        }
+      ],
+      "images": {
+        "cloud": "/e-service/cloud.webp",
+        "serial": "/e-service/qr.webp",
+        "parts": "/e-service/shield.webp",
+        "network": "/e-service/tool.webp"
+      }
+    },
+    "service_form": {
+      "request": {
+        "expertiseLabel": "Pompa Modeli / Türü",
+        "expertisePlaceholder": "Örn: TKF-K 100-250, ARS veya Dikey Milli",
+        "serialLabel": "Seri Numarası (Varsa)",
+        "serialPlaceholder": "Örn: 2024-88421 veya etiket no",
+        "typeLabel": "Talep Türü",
+        "locationLabel": "Şehir / Tesis Konumu",
+        "locationPlaceholder": "Örn: Konya, İstanbul, İzmir veya Ülke",
+        "detailsLabel": "Sorun / Talep Detayları",
+        "detailsPlaceholder": "Sorunu açıklayın (titreşim, basınç düşüşü, sızıntı veya gerekli parça detayları).",
+        "notice": "Kritik acil durumlarda doğrudan destek hattımızı arayın:",
+        "options": [
+          {
+            "id": "request-1",
+            "label": "Arıza ve Acil Onarım"
+          },
+          {
+            "id": "request-2",
+            "label": "Bakım Talebi"
+          },
+          {
+            "id": "request-3",
+            "label": "Yedek Parça Talebi"
+          },
+          {
+            "id": "request-4",
+            "label": "Teknik Destek"
+          },
+          {
+            "id": "request-5",
+            "label": "Kurulum ve Devreye Alma"
+          },
+          {
+            "id": "request-6",
+            "label": "Diğer"
+          }
+        ],
+        "label": "Hızlı Servis Talebi",
+        "supportPhone": "444 6 413"
+      },
+      "network": {
+        "expertiseLabel": "Servis Uzmanlığı / Uzmanlık Alanı",
+        "expertisePlaceholder": "Örn: Pompa bakımı, mekanik onarım veya devreye alma",
+        "serialLabel": "Sertifika / Kayıt Numarası (Varsa)",
+        "serialPlaceholder": "Örn: Servis sertifikası veya firma kayıt numarası",
+        "typeLabel": "Başvuru Türü",
+        "locationLabel": "Hizmet Bölgesi / Şehir",
+        "locationPlaceholder": "Örn: Konya, İstanbul, İzmir veya hizmet bölgeniz",
+        "detailsLabel": "Servis Ağı Başvuru Detayları",
+        "detailsPlaceholder": "Teknik deneyiminizi, ekibinizi, tesislerinizi ve hizmet kapsamınızı açıklayın.",
+        "notice": "Servis ağı sorularınız için doğrudan ekibimizi arayın:",
+        "options": [
+          {
+            "id": "network-1",
+            "label": "Yetkili Servis Ortaklığı"
+          },
+          {
+            "id": "network-2",
+            "label": "Bakım ve Onarım Ortağı"
+          },
+          {
+            "id": "network-3",
+            "label": "Kurulum ve Devreye Alma Ortağı"
+          },
+          {
+            "id": "network-4",
+            "label": "Yedek Parça Ortağı"
+          },
+          {
+            "id": "network-5",
+            "label": "Teknik Destek Ortağı"
+          },
+          {
+            "id": "network-6",
+            "label": "Diğer"
+          }
+        ],
+        "label": "Servis Ağına Katılın",
+        "supportPhone": "444 6 413"
+      },
+      "common": {
+        "contactLabel": "Yetkili Kişi",
+        "contactPlaceholder": "Adınız Soyadınız",
+        "companyLabel": "Şirket Adı",
+        "companyPlaceholder": "Örn: XYZ Sanayi A.Ş.",
+        "phoneLabel": "Telefon Numarası",
+        "phonePlaceholder": "05XX XXX XX XX",
+        "phoneError": "Telefon numarasını 05XX XXX XX XX formatında giriniz.",
+        "requiredError": "Lütfen bu alanı doldurun.",
+        "sendText": "Gönder",
+        "inactiveText": "Form gönderimi henüz aktif değil. Bilgileriniz gönderilmedi.",
+        "sendingMessage": "Başvurunuz gönderiliyor…",
+        "successMessage": "Başvurunuz alındı. Ekibimiz sizinle iletişime geçecektir.",
+        "errorMessage": "Başvurunuz gönderilemedi. Lütfen yeniden deneyin."
+      },
+      "images": {
+        "request": "/e-service/arrow.webp",
+        "network": "/e-service/puzzle.webp"
+      }
+    },
+    "closing": {
+      "heading": {
+        "title": "biz durursak hayat durur!",
+        "description": "Su dünyanın yaşam kaynağıdır; pompalarımız ise onun atan kalbidir. Şehirler, endüstriler ve kritik sistemler için 7/24 kesintisiz akış sağlıyoruz."
+      }
+    }
+  },
+  "es": {
+    "hero": {
+      "heading": {
+        "label": "E-Service",
+        "title": "¿Qué es el equipo e-service de Sempa?",
+        "description": "Su puerta digital al rendimiento ininterrumpido. El equipo e-service de Sempa ofrece asistencia técnica rápida en línea, resolución remota de problemas y orientación experta para mantener sus sistemas críticos funcionando sin interrupciones en todo el mundo."
+      },
+      "images": {
+        "background": "/e-service/e-service%20hero.webp"
+      }
+    },
+    "advantages": {
+      "cards": [
+        {
+          "id": "cloud",
+          "title": "Plataforma en la Nube Sempa",
+          "description": "Gestión centralizada de solicitudes y seguimiento de estado en directo."
+        },
+        {
+          "id": "serial",
+          "title": "Identificación de Serie del Producto",
+          "description": "Acceso inmediato a la garantía, curva hidráulica e historial mediante el número de serie."
+        },
+        {
+          "id": "parts",
+          "title": "Repuestos Originales",
+          "description": "Impulsores, ejes y cierres mecánicos 100% originales certificados por fábrica."
+        },
+        {
+          "id": "network",
+          "title": "Red de Servicio Certificada",
+          "description": "Equipos de servicio técnico rigurosamente evaluados, formados y auditados."
+        }
+      ],
+      "images": {
+        "cloud": "/e-service/cloud.webp",
+        "serial": "/e-service/qr.webp",
+        "parts": "/e-service/shield.webp",
+        "network": "/e-service/tool.webp"
+      }
+    },
+    "service_form": {
+      "request": {
+        "expertiseLabel": "Modelo / Tipo de Bomba",
+        "expertisePlaceholder": "Ej.: TKF-K 100-250, ARS o eje vertical",
+        "serialLabel": "Número de Serie (Si está disponible)",
+        "serialPlaceholder": "Ej.: 2024-88421 o número de placa",
+        "typeLabel": "Tipo de Solicitud",
+        "locationLabel": "Ciudad / Ubicación de la Planta",
+        "locationPlaceholder": "Ej.: Konya, Estambul, Esmirna o país",
+        "detailsLabel": "Detalles del Problema / Solicitud",
+        "detailsPlaceholder": "Describa el problema (vibración, caída de presión, fuga o repuesto necesario).",
+        "notice": "En emergencias críticas, llame directamente a nuestra línea de asistencia:",
+        "options": [
+          {
+            "id": "request-1",
+            "label": "Avería y Reparación Urgente"
+          },
+          {
+            "id": "request-2",
+            "label": "Solicitud de Mantenimiento"
+          },
+          {
+            "id": "request-3",
+            "label": "Solicitud de Repuestos"
+          },
+          {
+            "id": "request-4",
+            "label": "Asistencia Técnica"
+          },
+          {
+            "id": "request-5",
+            "label": "Instalación y Puesta en Marcha"
+          },
+          {
+            "id": "request-6",
+            "label": "Otro"
+          }
+        ],
+        "label": "Solicitud Rápida de Servicio",
+        "supportPhone": "444 6 413"
+      },
+      "network": {
+        "expertiseLabel": "Especialidad del Servicio",
+        "expertisePlaceholder": "Ej.: mantenimiento de bombas, reparación mecánica o puesta en marcha",
+        "serialLabel": "Certificación / Registro (Si está disponible)",
+        "serialPlaceholder": "Ej.: certificado de servicio o registro de empresa",
+        "typeLabel": "Tipo de Candidatura",
+        "locationLabel": "Región de Servicio / Ciudad",
+        "locationPlaceholder": "Ej.: Konya, Estambul, Esmirna o su región de servicio",
+        "detailsLabel": "Detalles de la Candidatura a la Red",
+        "detailsPlaceholder": "Describa su experiencia técnica, equipo, instalaciones y cobertura de servicio.",
+        "notice": "Para consultas sobre la red de servicio, llame directamente a nuestro equipo:",
+        "options": [
+          {
+            "id": "network-1",
+            "label": "Socio de Servicio Autorizado"
+          },
+          {
+            "id": "network-2",
+            "label": "Socio de Mantenimiento y Reparación"
+          },
+          {
+            "id": "network-3",
+            "label": "Socio de Instalación y Puesta en Marcha"
+          },
+          {
+            "id": "network-4",
+            "label": "Socio de Repuestos"
+          },
+          {
+            "id": "network-5",
+            "label": "Socio de Asistencia Técnica"
+          },
+          {
+            "id": "network-6",
+            "label": "Otro"
+          }
+        ],
+        "label": "Únase a la Red de Servicio",
+        "supportPhone": "444 6 413"
+      },
+      "common": {
+        "contactLabel": "Persona de Contacto",
+        "contactPlaceholder": "Nombre y apellidos",
+        "companyLabel": "Nombre de la Empresa",
+        "companyPlaceholder": "Ej.: XYZ Industrial S.A.",
+        "phoneLabel": "Número de Teléfono",
+        "phonePlaceholder": "05XX XXX XX XX",
+        "phoneError": "Introduzca un teléfono con el formato 05XX XXX XX XX.",
+        "requiredError": "Complete este campo.",
+        "sendText": "Enviar",
+        "inactiveText": "El envío del formulario aún no está activo. Sus datos no se han enviado.",
+        "sendingMessage": "Enviando su solicitud…",
+        "successMessage": "Hemos recibido su solicitud. Nuestro equipo se pondrá en contacto con usted.",
+        "errorMessage": "No se pudo enviar su solicitud. Inténtelo de nuevo."
+      },
+      "images": {
+        "request": "/e-service/arrow.webp",
+        "network": "/e-service/puzzle.webp"
+      }
+    },
+    "closing": {
+      "heading": {
+        "title": "¡si paramos, la vida se detiene!",
+        "description": "El agua es la fuente de vida del mundo y nuestras bombas son su corazón. Garantizamos un flujo ininterrumpido para ciudades, industrias y sistemas críticos las 24 horas del día."
+      }
+    }
+  },
+  "ru": {
+    "hero": {
+      "heading": {
+        "label": "E-Service",
+        "title": "Что такое команда e-service Sempa?",
+        "description": "Ваш цифровой путь к бесперебойной работе. Команда e-service Sempa предоставляет оперативную техническую поддержку онлайн, дистанционную диагностику и консультации экспертов, чтобы ваши критически важные системы работали без сбоев по всему миру."
+      },
+      "images": {
+        "background": "/e-service/e-service%20hero.webp"
+      }
+    },
+    "advantages": {
+      "cards": [
+        {
+          "id": "cloud",
+          "title": "Облачная Платформа Sempa",
+          "description": "Централизованная обработка заявок и отслеживание статуса в реальном времени."
+        },
+        {
+          "id": "serial",
+          "title": "Серийный Номер Продукта",
+          "description": "Мгновенный доступ к гарантии, гидравлической характеристике и истории по серийному номеру."
+        },
+        {
+          "id": "parts",
+          "title": "Оригинальные Запасные Части",
+          "description": "100% оригинальные рабочие колёса, валы и механические уплотнения с заводской сертификацией."
+        },
+        {
+          "id": "network",
+          "title": "Сертифицированная Сервисная Сеть",
+          "description": "Тщательно оцениваемые, обучаемые и проверяемые команды технического обслуживания."
+        }
+      ],
+      "images": {
+        "cloud": "/e-service/cloud.webp",
+        "serial": "/e-service/qr.webp",
+        "parts": "/e-service/shield.webp",
+        "network": "/e-service/tool.webp"
+      }
+    },
+    "service_form": {
+      "request": {
+        "expertiseLabel": "Модель / Тип Насоса",
+        "expertisePlaceholder": "Напр.: TKF-K 100-250, ARS или вертикальный вал",
+        "serialLabel": "Серийный Номер (При наличии)",
+        "serialPlaceholder": "Напр.: 2024-88421 или номер на табличке",
+        "typeLabel": "Тип Заявки",
+        "locationLabel": "Город / Расположение Объекта",
+        "locationPlaceholder": "Напр.: Конья, Стамбул, Измир или страна",
+        "detailsLabel": "Описание Проблемы / Запроса",
+        "detailsPlaceholder": "Опишите проблему (вибрация, падение давления, утечка или необходимая деталь).",
+        "notice": "В критической ситуации звоните напрямую на горячую линию:",
+        "options": [
+          {
+            "id": "request-1",
+            "label": "Авария и Срочный Ремонт"
+          },
+          {
+            "id": "request-2",
+            "label": "Техническое Обслуживание"
+          },
+          {
+            "id": "request-3",
+            "label": "Запасные Части"
+          },
+          {
+            "id": "request-4",
+            "label": "Техническая Поддержка"
+          },
+          {
+            "id": "request-5",
+            "label": "Монтаж и Пусконаладка"
+          },
+          {
+            "id": "request-6",
+            "label": "Другое"
+          }
+        ],
+        "label": "Быстрая Заявка на Сервис",
+        "supportPhone": "444 6 413"
+      },
+      "network": {
+        "expertiseLabel": "Сервисная Специализация",
+        "expertisePlaceholder": "Напр.: обслуживание насосов, механический ремонт или пусконаладка",
+        "serialLabel": "Сертификат / Регистрация (При наличии)",
+        "serialPlaceholder": "Напр.: сервисный сертификат или регистрационный номер компании",
+        "typeLabel": "Тип Заявления",
+        "locationLabel": "Регион Обслуживания / Город",
+        "locationPlaceholder": "Напр.: Конья, Стамбул, Измир или ваш регион",
+        "detailsLabel": "Подробности Заявления в Сервисную Сеть",
+        "detailsPlaceholder": "Опишите технический опыт, команду, оборудование и географию обслуживания.",
+        "notice": "По вопросам сервисной сети звоните нашей команде напрямую:",
+        "options": [
+          {
+            "id": "network-1",
+            "label": "Авторизованный Сервисный Партнёр"
+          },
+          {
+            "id": "network-2",
+            "label": "Партнёр по Обслуживанию и Ремонту"
+          },
+          {
+            "id": "network-3",
+            "label": "Партнёр по Монтажу и Пусконаладке"
+          },
+          {
+            "id": "network-4",
+            "label": "Партнёр по Запасным Частям"
+          },
+          {
+            "id": "network-5",
+            "label": "Партнёр по Технической Поддержке"
+          },
+          {
+            "id": "network-6",
+            "label": "Другое"
+          }
+        ],
+        "label": "Присоединиться к Сервисной Сети",
+        "supportPhone": "444 6 413"
+      },
+      "common": {
+        "contactLabel": "Контактное Лицо",
+        "contactPlaceholder": "Имя и фамилия",
+        "companyLabel": "Название Компании",
+        "companyPlaceholder": "Напр.: XYZ Промышленность",
+        "phoneLabel": "Номер Телефона",
+        "phonePlaceholder": "05XX XXX XX XX",
+        "phoneError": "Введите телефон в формате 05XX XXX XX XX.",
+        "requiredError": "Заполните это поле.",
+        "sendText": "Отправить",
+        "inactiveText": "Отправка формы пока не активна. Ваши данные не были отправлены.",
+        "sendingMessage": "Отправка заявки…",
+        "successMessage": "Ваша заявка получена. Наша команда свяжется с вами.",
+        "errorMessage": "Не удалось отправить заявку. Повторите попытку."
+      },
+      "images": {
+        "request": "/e-service/arrow.webp",
+        "network": "/e-service/puzzle.webp"
+      }
+    },
+    "closing": {
+      "heading": {
+        "title": "если мы остановимся, жизнь остановится!",
+        "description": "Вода — источник жизни на Земле, а наши насосы — её бьющееся сердце. Мы обеспечиваем непрерывный поток для городов, промышленности и критически важных систем круглосуточно."
+      }
+    }
+  }
+}

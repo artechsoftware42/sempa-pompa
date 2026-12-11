@@ -1,6 +1,11 @@
 "use client";
+import {SiteAnchor} from "@/components/routing/SiteLink";
+
+import {analyticsDefaults,type Alloy,type AlloyParameter} from "@/lib/content/foundry-analytics";
 import Image from "next/image";
-import Link from "next/link";
+import {useFoundry} from "./FoundryData";
+import {headingLines} from "@/lib/content/digital-pages";
+import Link from "@/components/routing/SiteLink";
 import {
   motion,
   useInView,
@@ -21,12 +26,10 @@ import {
 import {
   LuCheck,
   LuCloudDownload,
-  LuFactory,
   LuFlame,
   LuLayers,
   LuScale,
   LuScanLine,
-  LuShieldCheck,
   LuTrendingUp,
 } from "react-icons/lu";
 import NewsletterSubscription from "@/components/newsletter/NewsletterSubscription";
@@ -96,6 +99,8 @@ const descriptionText =
 // All letter layers keep identical line breaks. Only the invisible anchor copy
 // contains tiny flame bursts, each attached to a real word corner.
 function FoundryHeroHeadline({ sparks = false }: { sparks?: boolean }) {
+ const {hero}=useFoundry();
+ if(hero.heading.title!=="Engineered Castings. Single-Source Accountability.")return <span className="block break-words">{hero.heading.title}</span>;
   return (
     <>
       <span className="relative whitespace-nowrap">
@@ -288,314 +293,7 @@ function ScrollColorText({ parts }: { parts: RevealPart[] }) {
     </span>
   );
 }
-const capacity = [
-  {
-    value: "4,000 kg",
-    label: "MAX SINGLE PIECE",
-    description: "Project-specific envelope & pit casting",
-    color: "text-white",
-  },
-  {
-    value: "3",
-    label: "MOLDING ROUTES",
-    description: "Automatic green sand, resin line & hand",
-    color: "text-white",
-  },
-  {
-    value: "95%",
-    label: "SAND RECLAMATION",
-    description: "Automatic green sand, resin line & hand",
-    color: "text-[#00FF26]",
-  },
-  {
-    value: "100+",
-    label: "CNC MACHINES",
-    description: "5-Axis vertical, horizontal & CMM inspection",
-    color: "text-[#E30A17]",
-  },
-];
-const production = [
-  {
-    process: "Automatic Green Sand",
-    machine: "Flaskless automated",
-    weight: "1–60 kg",
-    envelope: "800 × 800 × 500 mm",
-    rate: "90 molds / hour",
-    fit: "Repeatable small and medium parts",
-    detail:
-      "High-speed automated flaskless green sand molding for serial impellers, flanges, and compact volute production with tight dimensional tolerances.",
-  },
-  {
-    process: "Resin Molding Line",
-    machine: "No-bake furan resin",
-    weight: "30–600 kg",
-    envelope: "2,000 × 2,500 × 2,000 mm",
-    rate: "30 molds / day",
-    fit: "Medium batches and complex geometry",
-    detail:
-      "Chemically bonded no-bake resin sand line optimized for intricate core packages, multi-stage pump diffusers, and medium-size pump bodies.",
-  },
-  {
-    process: "Resin Hand Molding",
-    machine: "Heavy section",
-    weight: "200–4,000 kg",
-    envelope: "Project-specific envelope",
-    rate: "Project-based schedule",
-    fit: "Large, low-volume heavy castings",
-    detail:
-      "Heavy floor and pit molding for double-suction split-case volute casings, large municipal pump housings, and custom heavy industrial rotating equipment.",
-  },
-];
-const inHouseMaterials = [
-  {
-    name: "Grey Cast Iron",
-    standard:
-      "EN-GJL-200 / 250 / 300 (GG20–GG30) | ASTM A48 Class 30 / 35 / 40",
-    description:
-      "Excellent vibration damping, high machinability, and superior dimensional stability for standard industrial pump volutes and bearing brackets.",
-    points: [
-      "Tensile: 200–300 MPa",
-      "Brinell Hardness: 160–240 HB",
-      "Thermal stability",
-    ],
-  },
-  {
-    name: "Ductile Cast Iron",
-    standard: "EN-GJS-400-15 / 500-7 / 600-3 (GGG40–GGG60) | ASTM A536",
-    description:
-      "Spheroidal graphite microstructure delivering exceptional tensile strength, impact resistance, and elongation for high-pressure multi-stage casings.",
-    points: [
-      "Tensile: up to 600 MPa",
-      "Elongation: up to 15%",
-      "High impact resilience",
-    ],
-  },
-  {
-    name: "Bronze & Copper Alloys",
-    standard: "CuSn10, CuSn12 (RG10), CuAl10Fe5Ni5 (Nickel Aluminum Bronze)",
-    description:
-      "Superior corrosion and cavitation resistance for seawater intake pumps, marine propulsion, and aggressive industrial fluids.",
-    points: [
-      "Seawater resistant",
-      "Anti-cavitation",
-      "Self-lubricating qualities",
-    ],
-  },
-];
-const partnerMaterials = [
-  {
-    name: "Stainless Steel",
-    standard: "Stainless steel · approved-partner route",
-    description:
-      "Sourced through Sempa’s approved-partner network and fully inspected and machined by Sempa.",
-    points: [
-      "Approved-partner sourcing",
-      "Sempa inspection",
-      "Documented acceptance",
-    ],
-  },
-  {
-    name: "Duplex Alloys",
-    standard: "Duplex · approved-partner route",
-    description:
-      "Project requirements, grade selection, inspection scope and documentation are agreed before production release.",
-    points: [
-      "Project-specific grade selection",
-      "Inspection and machining",
-      "Single-interface coordination",
-    ],
-  },
-  {
-    name: "Superalloys",
-    standard: "Special alloys · approved-partner route",
-    description:
-      "Special-alloy castings follow the same coordinated inspection, machining and documented release process.",
-    points: [
-      "Approved-partner sourcing",
-      "Coordinated machining",
-      "Documented release",
-    ],
-  },
-];
-const machiningStages = [
-  {
-    title: "AS-CAST",
-    text: "Visual & receipt check",
-    position: "top-[14%] left-[2%] min-[768px]:top-[28%]",
-  },
-  {
-    title: "DATUM",
-    text: "Rough alignment",
-    position: "top-[8%] right-[12%] min-[768px]:top-[15%]",
-  },
-  {
-    title: "FULL CNC",
-    text: "Critical tolerances",
-    position: "bottom-0 left-[4%] min-[768px]:bottom-[15%]",
-  },
-  {
-    title: "CMM METRO",
-    text: "Documented release",
-    position:
-      "bottom-0 right-[10%] min-[768px]:bottom-[5%] min-[768px]:right-[26%]",
-  },
-];
-const castingFilters = [
-  "All Castings",
-  "Casing",
-  "Impeller",
-  "Bracket",
-  "Special",
-] as const;
-const analysisTabs = [
-  { label: "Alloys Comparison", Icon: LuScale },
-  { label: "Melting Thermal Cycle", Icon: LuFlame },
-  { label: "Sand & Ecology", Icon: LuLayers },
-  { label: "3D Print Breakeven", Icon: LuTrendingUp },
-  { label: "Metrology Deviation", Icon: LuScanLine },
-];
-const parameters = [
-  "Tensile (Rm)",
-  "Yield (Rp0.2)",
-  "Elongation (A5)",
-  "Hardness (HB)",
-] as const;
-
-// Grade-level reference figures, not batch-specific test results.
-// EN-GJS: https://www.roeth-guss.de/en/materials/
-// EN-GJL-250: https://walze-coswig.de/en/home/products/hand-mould-casting/material-information-on-hand-mould-casting/
-// CuAl10Fe5Ni5-C (CC333G): https://www.fitscherguss.de/en/alloys/copper-aluminium-alloys
-// CF8M: https://www.stainlessfoundry.com/selector/cf8m/
-// Cast duplex 2205 (A890 4A): https://fondinox.it/en/materials/gr-4a/
-const alloys = [
-  {
-    name: "EN-GJL-250",
-    tensile: 250,
-    yield: null,
-    elongation: null,
-    hardness: { min: 180, max: 255 },
-  },
-  {
-    name: "EN-GJS-400-15",
-    tensile: 400,
-    yield: 250,
-    elongation: 15,
-    hardness: { min: 135, max: 180 },
-  },
-  {
-    name: "EN-GJS-500-7",
-    tensile: 500,
-    yield: 320,
-    elongation: 7,
-    hardness: { min: 150, max: 220 },
-  },
-  {
-    name: "EN-GJS-600-3",
-    tensile: 600,
-    yield: 370,
-    elongation: 3,
-    hardness: { min: 190, max: 270 },
-  },
-  {
-    name: "CuAl10Fe5Ni5",
-    tensile: 650,
-    yield: 280,
-    elongation: 13,
-    hardness: { min: 150, max: null },
-  },
-  {
-    name: "AISI 316 (CF8M)",
-    tensile: 485,
-    yield: 205,
-    elongation: 30,
-    hardness: { min: 146, max: 212 },
-  },
-  {
-    name: "Duplex 2205",
-    tensile: 620,
-    yield: 415,
-    elongation: 25,
-    hardness: { min: 200, max: 260 },
-  },
-];
-const alloyChartSettings = {
-  "Tensile (Rm)": {
-    title: "Tensile Strength Rm",
-    description: "Reference ultimate tensile strength by casting grade.",
-    unit: "MPa",
-    max: 800,
-  },
-  "Yield (Rp0.2)": {
-    title: "Yield Strength Rp0.2",
-    description:
-      "0.2% proof stress; unavailable where the grade has no defined Rp0.2 value.",
-    unit: "MPa",
-    max: 500,
-  },
-  "Elongation (A5)": {
-    title: "Elongation A5",
-    description:
-      "Reference minimum elongation at fracture, expressed as a percentage.",
-    unit: "%",
-    max: 40,
-  },
-  "Hardness (HB)": {
-    title: "Brinell Hardness HB",
-    description:
-      "Published Brinell hardness bands, where available, by alloy grade.",
-    unit: "HB",
-    max: 320,
-  },
-} satisfies Record<
-  (typeof parameters)[number],
-  { title: string; description: string; unit: string; max: number }
->;
-const qualityRows = [
-  [
-    "Chemical Composition",
-    "Spectrometric analysis, Optical Emission Spectroscopy (OES), PMI",
-    "Every melt ladle and heat lot against EN/ASTM chemical limits",
-    "Spectro analysis report & Melt heat log",
-  ],
-  [
-    "Mechanical Properties",
-    "Tensile test, yield strength, elongation, Brinell hardness (HBW), Charpy impact",
-    "Test bars poured in the same heat lot as the castings",
-    "Mechanical test certificate per EN 10204 3.1",
-  ],
-  [
-    "Microstructure Review",
-    "Metallographic microscope inspection, nodularity percent, pearlite/ferrite ratio",
-    "Critical ductile iron grades to ensure spheroidal graphite nodularity",
-    "Microstructure micrographs & evaluation",
-  ],
-  [
-    "Non-Destructive Testing (NDT)",
-    "Visual (VT), Liquid Penetrant (PT), Magnetic Particle (MT), Ultrasonic (UT), Radiographic (RT)",
-    "Pressure-retaining walls, impeller vanes, and critical hydraulic zones",
-    "Level I/II certified NDT inspection sheets",
-  ],
-  [
-    "Dimensional Metrology",
-    "Precision CMM, 3D blue laser optical scanning",
-    "Critical machining datums, wall thickness, flange bolt circles, runner profiles",
-    "Full CMM dimensional report & CAD deviation color map",
-  ],
-  [
-    "Pressure & Hydrostatic",
-    "Hydrostatic pressure testing up to 100 bar, helium leak testing",
-    "100% of pressure-bearing casings and hydraulic assemblies",
-    "Calibrated hydrostatic pressure test certificate",
-  ],
-];
-const finishing = [
-  "SHAKE OUT",
-  "SHOT BLASTING",
-  "FETTLING",
-  "GRINDING",
-  "EXTERNAL PROCESSING",
-  "SURFACE FINISHING",
-];
+const machiningPositions=["top-[14%] left-[2%] min-[768px]:top-[28%]","top-[8%] right-[12%] min-[768px]:top-[15%]","bottom-0 left-[4%] min-[768px]:bottom-[15%]","bottom-0 right-[10%] min-[768px]:bottom-[5%] min-[768px]:right-[26%]"];
 function FoundryCarousel({
   children,
   label,
@@ -809,68 +507,33 @@ function SectionTitle({
     </motion.div>
   );
 }
-function AlloyComparisonChart({
-  parameter,
-}: {
-  parameter: (typeof parameters)[number];
-}) {
-  const id = useId().replaceAll(":", "");
-  const reduced = useReducedMotion() ?? false;
-  const chartRef = useRef<HTMLDivElement>(null);
-  const chartInView = useInView(chartRef, {
-    amount: 0.28,
-    margin: "0px 0px -8% 0px",
-    once: true,
-  });
-  const settings = alloyChartSettings[parameter];
-  const baseline = 380;
-  const plotHeight = 340;
-  const yFor = (value: number) =>
-    baseline - (value / settings.max) * plotHeight;
-  const readAlloy = (alloy: (typeof alloys)[number]) => {
-    if (parameter === "Tensile (Rm)") {
-      return {
-        value: alloy.tensile,
-        rangeEnd: null,
-        label: `${alloy.tensile}`,
-      };
-    }
-    if (parameter === "Yield (Rp0.2)") {
-      return {
-        value: alloy.yield,
-        rangeEnd: null,
-        label: alloy.yield === null ? "N/A" : `${alloy.yield}`,
-      };
-    }
-    if (parameter === "Elongation (A5)") {
-      return {
-        value: alloy.elongation,
-        rangeEnd: null,
-        label: alloy.elongation === null ? "N/A" : `${alloy.elongation}`,
-      };
-    }
-    return {
-      value: alloy.hardness.min,
-      rangeEnd: alloy.hardness.max,
-      label:
-        alloy.hardness.max === null
-          ? `≥${alloy.hardness.min}`
-          : `${alloy.hardness.min}–${alloy.hardness.max}`,
-    };
-  };
+function AlloyComparisonChart({parameter,alloys,unavailableText}:{parameter:AlloyParameter;alloys:Alloy[];unavailableText:string}) {
+ const id=useId().replaceAll(":",""),reduced=useReducedMotion()??false,chartRef=useRef<HTMLDivElement>(null);
+ const chartInView=useInView(chartRef,{amount:0.28,margin:"0px 0px -8% 0px",once:true});
+ const settings=parameter,baseline=380,plotHeight=340;
+ const yFor=(value:number)=>baseline-((value-settings.axisMinimum)/(settings.axisMaximum-settings.axisMinimum))*plotHeight;
+ const plotWidth=Math.max(1120,alloys.length*160),chartWidth=plotWidth+80;
+ const slotWidth=plotWidth/Math.max(1,alloys.length),barWidth=Math.min(80,slotWidth*.3375);
+ const readAlloy=(alloy:Alloy)=>{
+  const reading=alloy.values[parameter.id]??{first:"",second:""},values=[reading.first,reading.second].filter(value=>value.trim()).map(Number);
+  const value=values[0]??null,rangeEnd=values.length===2?values[1]:null;
+  return {value,rangeEnd,label:value===null?unavailableText:rangeEnd===null?String(value):String(value)+"–"+rangeEnd};
+ };
 
   return (
     <div
       ref={chartRef}
       tabIndex={0}
       role="img"
-      aria-label={`${settings.title} comparison in ${settings.unit}: ${alloys.map((alloy) => `${alloy.name} ${readAlloy(alloy).label}`).join("; ")}. N/A indicates no comparable grade value.`}
-      className="overflow-x-auto overscroll-x-contain pb-2 focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#E30A17]"
+      aria-label={`${settings.title} comparison in ${settings.unit}: ${alloys.map((alloy) => `${alloy.name} ${readAlloy(alloy).label}`).join("; ")}. `}
+      className="overflow-x-auto overflow-y-hidden overscroll-x-contain pb-2 focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#E30A17]"
     >
       <svg
-        viewBox="0 0 1200 445"
+        data-alloy-chart
+        style={{"--content-chart-scale":chartWidth/1200} as CSSProperties}
+        viewBox={`0 0 ${chartWidth} 445`}
         preserveAspectRatio="none"
-        className="block h-[clamp(400px,123vw,520px)] w-full min-w-[1000px] min-[768px]:h-auto min-[768px]:min-w-[850px] min-[1200px]:min-w-[650px]"
+        className="block h-[clamp(400px,123vw,520px)] w-full min-w-[1000px] md:h-auto md:min-w-[850px] xl:min-w-[650px]"
         aria-hidden="true"
       >
         <defs>
@@ -879,23 +542,20 @@ function AlloyComparisonChart({
             <stop offset="1" stopColor="#27272A" stopOpacity="0" />
           </linearGradient>
         </defs>
-        {Array.from(
-          { length: 5 },
-          (_, index) => (settings.max / 4) * index,
-        ).map((tick) => (
-          <g key={tick}>
+        {settings.ticks.map((tick) => (
+          <g key={tick.id}>
             <text
               x="44"
-              y={yFor(tick) - 5}
+              y={yFor(tick.value) - 5}
               fill="#F7F7F7"
               fontSize="14"
               textAnchor="end"
             >
-              {tick}
+              {tick.value}
             </text>
             <text
               x="44"
-              y={yFor(tick) + 8}
+              y={yFor(tick.value) + 8}
               fill="#BABACA"
               fontSize="9"
               textAnchor="end"
@@ -904,12 +564,12 @@ function AlloyComparisonChart({
             </text>
             <line
               x1="65"
-              x2="1190"
-              y1={yFor(tick)}
-              y2={yFor(tick)}
+              x2={chartWidth-10}
+              y1={yFor(tick.value)}
+              y2={yFor(tick.value)}
               stroke="#9EB7D0"
               strokeWidth="1"
-              strokeDasharray={tick ? "3 4" : undefined}
+              strokeDasharray={tick.value ? "3 4" : undefined}
               opacity=".65"
             />
           </g>
@@ -921,16 +581,16 @@ function AlloyComparisonChart({
             const barHeight = baseline - barTop;
             const rangeTop = yFor(reading.rangeEnd ?? reading.value ?? 0);
             const active = reduced || chartInView;
-            const delay = reduced ? 0 : index * 0.09;
-            const barX = 108 + index * 155;
-            const centerX = barX + 27;
+            const delay = reduced ? 0 : Math.min(index * 0.09,0.45);
+            const barX = 65 + (index + .5) * slotWidth - barWidth / 2;
+            const centerX = barX + barWidth / 2;
             return (
-              <g key={alloy.name}>
+              <g key={alloy.id}>
                 {reading.value !== null ? (
                   <>
                     <motion.rect
                       x={barX}
-                      width="54"
+                      width={barWidth}
                       rx="6"
                       fill={`url(#${id})`}
                       initial={false}
@@ -948,7 +608,7 @@ function AlloyComparisonChart({
                     {reading.rangeEnd !== null && (
                       <motion.rect
                         x={barX}
-                        width="54"
+                        width={barWidth}
                         rx="3"
                         fill="#F97316"
                         fillOpacity="0.25"
@@ -971,8 +631,8 @@ function AlloyComparisonChart({
                   </>
                 ) : (
                   <line
-                    x1={barX + 10}
-                    x2={barX + 44}
+                    x1={barX}
+                    x2={barX+barWidth}
                     y1="380"
                     y2="380"
                     stroke="#BABACA"
@@ -983,7 +643,7 @@ function AlloyComparisonChart({
                 <motion.text
                   x={centerX}
                   fill={reading.value === null ? "#BABACA" : "#F7F7F7"}
-                  fontSize={parameter === "Hardness (HB)" ? "12" : "14"}
+                  fontSize={Math.max(8,Math.min(14,slotWidth/7))}
                   fontWeight="600"
                   textAnchor="middle"
                   initial={false}
@@ -1007,7 +667,8 @@ function AlloyComparisonChart({
                   y="412"
                   fill="#BABACA"
                   fontSize="10"
-                  className="max-[767px]:text-[12px]"
+ textLength={alloy.name.length*6>slotWidth*.9?slotWidth*.9:undefined} lengthAdjust="spacingAndGlyphs"
+                  className="max-md:text-[12px]"
                   textAnchor="middle"
                 >
                   {alloy.name}
@@ -1022,10 +683,14 @@ function AlloyComparisonChart({
   );
 }
 function EngineeringAnalytics() {
+ const saved=useFoundry().engineering_analytics,data=saved?.alloyComparison?saved:analyticsDefaults();
+ const {alloyComparison:comparison,meltingThermalCycle:melting,sandEcology:sand,printBreakeven:printing,metrologyDeviation:metrology}=data;
+ const analysisTabs=[{label:comparison.label,Icon:LuScale},{label:melting.label,Icon:LuFlame},{label:sand.label,Icon:LuLayers},{label:printing.label,Icon:LuTrendingUp},{label:metrology.label,Icon:LuScanLine}];
+
   const reduced = useReducedMotion() ?? false;
   const [tab, setTab] = useState(0);
-  const [parameter, setParameter] =
-    useState<(typeof parameters)[number]>("Tensile (Rm)");
+const [parameterId,setParameter]=useState(comparison.parameters[0]?.id??"");
+ const parameter=comparison.parameters.find(item=>item.id===parameterId)??comparison.parameters[0]??analyticsDefaults().alloyComparison.parameters[0];
   const [costs, setCosts] = useState({
     tooling: "",
     conventional: "",
@@ -1044,19 +709,9 @@ function EngineeringAnalytics() {
   return (
     <section
       id="foundry-analytics"
-      className={`${frame} pt-24 min-[1200px]:pt-[calc(170*var(--foundry-unit))]`}
+      className={`${frame} pt-24 xl:pt-[calc(170*var(--foundry-unit))]`}
     >
-      <SectionTitle
-        description="Comparative mechanical properties, additive tooling breakeven economics, induction furnace thermal control, and laser metrology tolerance curves."
-        revealParts={[
-          { text: "Foundry Engineering &", tone: "red" },
-          { text: "Process Analytics.", tone: "red", breakBefore: "always" },
-        ]}
-      >
-        Foundry Engineering &amp;
-        <br />
-        Process Analytics.
-      </SectionTitle>
+      <SectionTitle description={data.heading.description} revealParts={[{text:data.heading.title,tone:"red"}]}>{data.heading.title}</SectionTitle>
       {/* The selector and its statistics panel enter as one coordinated sequence. */}
       <motion.div
         initial={reduced ? false : "hidden"}
@@ -1106,7 +761,7 @@ function EngineeringAnalytics() {
                 [next]?.focus();
             }
           }}
-          className="mx-auto mt-8 flex w-full max-w-[440px] flex-col gap-2 rounded-2xl border border-white/5 bg-black/65 p-4 min-[768px]:w-fit min-[768px]:max-w-full min-[768px]:flex-row min-[768px]:flex-wrap min-[768px]:justify-center min-[1200px]:gap-1 min-[1200px]:bg-black/25 min-[1200px]:p-3 shadow-[0_5px_25px_rgba(0,0,0,.6)] min-[1200px]:mt-[calc(50*var(--foundry-unit))]"
+          className="mx-auto mt-8 flex w-full max-w-[440px] flex-col gap-2 rounded-2xl border border-white/5 bg-black/65 p-4 md:w-fit md:max-w-full md:flex-row md:flex-wrap md:justify-center xl:gap-1 xl:bg-black/25 xl:p-3 shadow-[0_5px_25px_rgba(0,0,0,.6)] xl:mt-[calc(50*var(--foundry-unit))]"
         >
           {analysisTabs.map(({ label, Icon }, index) => (
             <button
@@ -1142,62 +797,54 @@ function EngineeringAnalytics() {
           id={`${tabId}-panel`}
           role="tabpanel"
           aria-labelledby={`${tabId}-tab-${tab}`}
-          className="mt-12 min-[1200px]:mt-[calc(130*var(--foundry-unit))]"
+          className="mt-12 xl:mt-[calc(130*var(--foundry-unit))]"
         >
           {/* Keep the chart mounted when switching tabs so its in-view animation state survives. */}
           <div hidden={tab !== 0} aria-hidden={tab !== 0}>
-            <div className="flex flex-col justify-between gap-8 min-[1200px]:flex-row min-[1200px]:items-center min-[1200px]:border-b min-[1200px]:border-white/60 min-[1200px]:pb-7">
-              <div className="min-w-0 border-b border-white/60 pb-7 text-center min-[768px]:text-left min-[1200px]:border-0 min-[1200px]:pb-0">
-                <h3 className="m-0 flex flex-col items-center gap-2 min-[768px]:flex-row min-[768px]:flex-wrap min-[768px]:gap-3 text-[clamp(25px,7.7vw,32px)] leading-none tracking-[-0.04em] min-[1200px]:text-[calc(36*var(--foundry-unit))]">
-                  {alloyChartSettings[parameter].title}
+            <div className="flex flex-col justify-between gap-8 xl:flex-row xl:items-center xl:border-b xl:border-white/60 xl:pb-7">
+              <div className="min-w-0 border-b border-white/60 pb-7 text-center md:text-left xl:border-0 xl:pb-0">
+                <h3 className="m-0 flex flex-col items-center gap-2 md:flex-row md:flex-wrap md:gap-3 text-[clamp(25px,7.7vw,32px)] leading-none tracking-[-0.04em] xl:text-[calc(36*var(--foundry-unit))]">
+                  {parameter.title}
                   <span className="rounded border border-white/25 bg-[#E30A17] px-2 py-1 text-[12px] font-bold">
-                    {alloyChartSettings[parameter].unit}
+                    {parameter.unit}
                   </span>
                 </h3>
                 <p className={`${body} mt-2 mb-0 text-white/70`}>
-                  {alloyChartSettings[parameter].description}
+                  {parameter.description}
                 </p>
               </div>
               <div
                 role="group"
-                aria-label="Material parameter"
-                className="mx-auto grid w-full max-w-[330px] grid-cols-2 items-center gap-2 min-[768px]:flex min-[768px]:w-auto min-[768px]:max-w-none min-[768px]:flex-wrap min-[768px]:justify-start min-[1200px]:mx-0"
+                aria-label={comparison.parameterLabel}
+                className="mx-auto grid w-full max-w-[330px] grid-cols-2 items-center gap-2 md:flex md:w-auto md:max-w-none md:flex-wrap md:justify-start xl:mx-0"
               >
                 <span
-                  className={`${body} col-span-2 w-full text-center min-[768px]:w-auto min-[768px]:text-left`}
+                  className={`${body} col-span-2 w-full text-center md:w-auto md:text-left`}
                 >
-                  Parameter:
+                  {comparison.parameterLabel}
                 </span>
-                {parameters.map((item) => (
+                {comparison.parameters.map((item) => (
                   <button
-                    key={item}
+                    key={item.id}
                     type="button"
-                    aria-pressed={parameter === item}
-                    onClick={() => setParameter(item)}
-                    className={`cursor-pointer rounded-lg px-3 py-1.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${parameter === item ? "bg-[#E30A17]" : "bg-[#F7F7F7]"}`}
+                    aria-pressed={parameter.id === item.id}
+                    onClick={() => setParameter(item.id)}
+                    className={`cursor-pointer rounded-lg px-3 py-1.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${parameter.id === item.id ? "bg-[#E30A17]" : "bg-[#F7F7F7]"}`}
                   >
                     <span
-                      className={`${body} ${parameter === item ? "text-white" : "text-[#A1A1A1]"}`}
+                      className={`${body} ${parameter.id === item.id ? "text-white" : "text-[#A1A1A1]"}`}
                     >
-                      {item}
+                      {item.label}
                     </span>
                   </button>
                 ))}
               </div>
             </div>
             <figure className="mt-6">
-              <AlloyComparisonChart parameter={parameter} />
-              <figcaption className="mt-3 text-center text-[12px] leading-relaxed text-white/50 min-[768px]:text-left">
-                {parameter === "Hardness (HB)" && (
-                  <span className="mb-1 block text-[#FDBA74]">
-                    Solid bar: published lower bound · Orange extension:
-                    reported hardness range · ≥: minimum only.
-                  </span>
-                )}
-                Grade-level reference data for comparison only. Actual results
-                vary by casting process and inspection scope; confirm against
-                the applicable material standard and test certificate. N/A means
-                no directly comparable grade value is specified.
+              <AlloyComparisonChart key={parameter.id} parameter={parameter} alloys={comparison.alloys} unavailableText={comparison.unavailableText}/>
+              <figcaption className="mt-3 text-center text-[12px] leading-relaxed text-white/50 md:text-left">
+{comparison.alloys.some(alloy=>alloy.values[parameter.id]?.first.trim()&&alloy.values[parameter.id]?.second.trim())&&<span className="mb-1 block text-[#FDBA74]">{parameter.rangeNote}</span>}
+ {comparison.referenceNote}
               </figcaption>
             </figure>
             <motion.div
@@ -1210,13 +857,9 @@ function EngineeringAnalytics() {
                   transition: { staggerChildren: reduced ? 0 : 0.12 },
                 },
               }}
-              className="mt-8 grid gap-4 min-[768px]:grid-cols-3"
+              className="mt-8 grid gap-4 md:grid-cols-3"
             >
-              {[
-                "EN-GJL-250 (GG25):",
-                "EN-GJS-400/500/600:",
-                "CuAl10 & Duplex 2205:",
-              ].map((label, i) => (
+              {comparison.notes.map((note, i) => (
                 <motion.div
                   variants={{
                     hidden: { opacity: reduced ? 1 : 0, y: reduced ? 0 : 26 },
@@ -1229,22 +872,18 @@ function EngineeringAnalytics() {
                       },
                     },
                   }}
-                  key={label}
+                  key={note.id}
                   className={`min-h-[96px] rounded-xl border border-white/60 p-4 ${i === 1 ? "bg-[#E30A17]" : "bg-[#F7F7F7]"}`}
                 >
                   <h4
                     className={`${small} m-0 font-semibold ${i === 1 ? "text-white" : "text-[#E30A17]"}`}
                   >
-                    {label}
+                    {note.title}
                   </h4>
                   <p
                     className={`${body} mt-2 mb-0 ${i === 1 ? "text-white" : "text-[#27272A]"}`}
                   >
-                    {i === 0
-                      ? "Superior vibration damping and low resonant transmission for standard volute bodies."
-                      : i === 1
-                        ? "Spheroidal graphite iron reaching up to 600 MPa tensile and 15% elongation for pressure casings."
-                        : "Corrosion, cavitation, and brine resistance for reverse osmosis and marine systems."}
+                    {note.description}
                   </p>
                 </motion.div>
               ))}
@@ -1261,32 +900,30 @@ function EngineeringAnalytics() {
               }}
             >
               {tab === 1 && (
-                <div className="grid gap-8 rounded-2xl border border-white/15 bg-white/5 p-7 min-[768px]:grid-cols-2">
+                <div className="grid gap-8 rounded-2xl border border-white/15 bg-white/5 p-7 md:grid-cols-2">
                   <div>
                     <h3 className={`${heading} ${redText}`}>
-                      Melting Thermal Cycle
+                      {melting.title}
                     </h3>
                     <p className={`${body} mt-5 text-white/65`}>
-                      Sempa Foundry Bay 1 · induction melting
+                      {melting.description}
                     </p>
                     <p className="my-8 text-[64px] leading-none">
-                      45 <span className="text-[22px] text-white/60">min</span>
+                      {melting.duration} <span className="text-[22px] text-white/60">{melting.unit}</span>
                     </p>
-                    <p className={body}>Published melt cycle</p>
+                    <p className={body}>{melting.caption}</p>
                   </div>
                   <div className="flex flex-col justify-center gap-6">
                     <div className={`${glass} rounded-xl p-6`}>
                       <p className={`${small} mt-0 text-white/60`}>
-                        INDUCTION FURNACES
+                        {melting.furnaceLabel}
                       </p>
-                      <p className="m-0 text-[26px] leading-tight">
-                        2 × 2,000 kg
-                        <br />+ 1 × 500 kg
+                      <p className="m-0 whitespace-pre-line text-[26px] leading-tight">
+                        {melting.furnaceCapacity}
                       </p>
                     </div>
                     <p className={`${body} text-white/65`}>
-                      Thermal records and heat-lot documentation are included in
-                      the agreed inspection and release package.
+                      {melting.note}
                     </p>
                   </div>
                 </div>
@@ -1294,48 +931,46 @@ function EngineeringAnalytics() {
               {tab === 2 && (
                 <div className="rounded-2xl border border-white/15 bg-white/5 p-7">
                   <h3 className={`${heading} ${redText}`}>
-                    Sand &amp; Ecology
+                    {sand.title}
                   </h3>
                   <p className="my-10 text-[80px] leading-none text-[#00FF26]">
-                    95%
+                    {sand.percentage}%
                   </p>
-                  <p className={body}>Sand reclamation</p>
+                  <p className={body}>{sand.caption}</p>
                   <div
                     role="meter"
-                    aria-label="Sand reclamation"
+                    aria-label={sand.caption}
                     aria-valuemin={0}
                     aria-valuemax={100}
-                    aria-valuenow={95}
+                    aria-valuenow={sand.percentage}
                     className="mt-8 h-5 overflow-hidden rounded-full bg-white/10"
                   >
-                    <div className="h-full w-[95%] rounded-full bg-linear-to-r from-[#E30A17] to-[#00B954]" />
+                    <div style={{width:sand.percentage+"%"}} className="h-full rounded-full bg-linear-to-r from-[#E30A17] to-[#00B954]" />
                   </div>
                 </div>
               )}
               {tab === 3 && (
-                <div className="grid gap-8 rounded-2xl border border-white/15 bg-white/5 p-7 min-[768px]:grid-cols-2">
+                <div className="grid gap-8 rounded-2xl border border-white/15 bg-white/5 p-7 md:grid-cols-2">
                   <div>
                     <h3 className={`${heading} ${redText}`}>
-                      3D Print Breakeven
+                      {printing.title}
                     </h3>
                     <p className={`${body} mt-6 text-white/65`}>
-                      Compare conventional pattern tooling with printed sand
-                      molds using your project costs in the same currency.
+                      {printing.description}
                     </p>
                     <p className={`${small} mt-6 text-white/60`}>
-                      Breakeven quantity = tooling cost ÷ (printed cost per
-                      casting − conventional cost per casting).
+                      {printing.formula}
                     </p>
                   </div>
                   <div className="flex flex-col gap-4">
                     {(
                       [
-                        { key: "tooling", label: "Conventional tooling cost" },
+                        { key: "tooling", label: printing.toolingLabel },
                         {
                           key: "conventional",
-                          label: "Conventional cost per casting",
+                          label: printing.conventionalLabel,
                         },
-                        { key: "printed", label: "Printed cost per casting" },
+                        { key: "printed", label: printing.printedLabel },
                       ] as const
                     ).map((item) => (
                       <label
@@ -1363,40 +998,37 @@ function EngineeringAnalytics() {
                       className="rounded-xl bg-[#E30A17]/20 p-5 text-[20px]"
                     >
                       {breakEven
-                        ? `${breakEven.toLocaleString()} castings`
-                        : "Enter your project costs to compare."}
+                        ? printing.resultText.replaceAll("{count}",breakEven.toLocaleString())
+                        : printing.emptyText}
                     </output>
                     {costs.printed && costs.conventional && difference <= 0 && (
                       <p className={`${small} m-0 text-white/65`}>
-                        At these inputs, printing has no higher per-casting
-                        cost; there is no finite crossover quantity.
+                        {printing.noCrossoverText}
                       </p>
                     )}
                   </div>
                 </div>
               )}
               {tab === 4 && (
-                <div className="grid gap-8 rounded-2xl border border-white/15 bg-white/5 p-7 min-[768px]:grid-cols-2">
+                <div className="grid gap-8 rounded-2xl border border-white/15 bg-white/5 p-7 md:grid-cols-2">
                   <div>
                     <h3 className={`${heading} ${redText}`}>
-                      Metrology Deviation
+                      {metrology.title}
                     </h3>
                     <p className={`${body} mt-6 text-white/65`}>
-                      CAD-to-part color deviation analysis and dimensional
-                      verification of casting stock allowances and critical wall
-                      thicknesses.
+                      {metrology.description}
                     </p>
                     <p className="my-8 text-[54px] leading-none">
-                      0.020{" "}
-                      <span className="text-[22px] text-white/60">mm</span>
+                      {metrology.accuracy}{" "}
+                      <span className="text-[22px] text-white/60">{metrology.unit}</span>
                     </p>
                     <p className={small}>
-                      Optical scanning accuracy with photogrammetry grid
+                      {metrology.caption}
                     </p>
                   </div>
                   <div className="relative min-h-[240px] overflow-hidden rounded-xl">
                     <Image
-                      src={asset("image.webp")}
+                      src={data.images.metrology}
                       alt="Optical dimensional inspection"
                       fill
                       sizes="(min-width:768px) 40vw, 85vw"
@@ -1413,16 +1045,18 @@ function EngineeringAnalytics() {
   );
 }
 export default function FoundryPage() {
+  const content=useFoundry(),{hero,production_capacity:productionData,printing,materials:materialData,machining,casting_examples:castingData,quality_documentation:quality,finishing_catalog:finishingData}=content;
+ const capacity=hero.capacityCards.map((item,i)=>({...item,color:["text-white","text-white","text-[#00FF26]","text-[#E30A17]"][i]})),production=productionData.rows,machiningStages=machining.stages.map((item,i)=>({...item,position:machiningPositions[i]})),qualityRows=quality.rows.map(item=>[item.category,item.method,item.scope,item.deliverable]),finishing=finishingData.stages;
   const reduced = useReducedMotion() ?? false;
   const [materialRoute, setMaterialRoute] = useState<"in-house" | "partner">(
     "in-house",
   );
   const [castingFilter, setCastingFilter] =
-    useState<(typeof castingFilters)[number]>("All Castings");
+    useState("all");
   const materials =
-    materialRoute === "in-house" ? inHouseMaterials : partnerMaterials;
+    materialRoute === "in-house" ? materialData.inHouse.items : materialData.partner.items;
   return (
-    <main
+    <main data-content-page="foundry"
       data-foundry-page
       className="relative isolate w-full overflow-x-clip bg-[#111011] text-[#F7F7F7] before:pointer-events-none before:absolute before:inset-x-0 before:-top-[200px] before:-z-10 before:h-[200px] before:bg-[#111011] before:content-[''] [--foundry-unit:1px] min-[1200px]:[--foundry-unit:clamp(0.833333px,0.0694444444vw,1.777778px)] [font-family:var(--font-sf-pro),_sans-serif]! [font-weight:410]! [font-variation-settings:'wght'_410,_'wdth'_132,_'opsz'_28]! [font-optical-sizing:none] [background-image:linear-gradient(140deg,#100D0D_0%,#151213_52%,#363335_100%)]"
     >
@@ -1431,7 +1065,7 @@ export default function FoundryPage() {
         className="pointer-events-none absolute inset-0 overflow-hidden"
       >
         <FoundryVideo
-          src={asset("fire_bp1.webm")}
+          src={hero.videos.background}
           className="sticky top-0 h-svh w-full object-cover opacity-25 mix-blend-screen"
         />
       </div>
@@ -1757,10 +1391,10 @@ export default function FoundryPage() {
           `}</style>
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-[clamp(480px,140vw,640px)] overflow-hidden min-[768px]:bottom-0 min-[768px]:h-full"
+            className="pointer-events-none absolute inset-x-0 top-0 h-[clamp(480px,140vw,640px)] overflow-hidden md:max-lg:[mask-image:linear-gradient(to_bottom,black_0%,black_45%,rgba(0,0,0,0.5)_75%,transparent_100%)] min-[768px]:bottom-0 min-[768px]:h-full"
           >
             <Image
-              src={asset("dokumhane-hero.webp")}
+              src={hero.images.background}
               alt=""
               fill
               unoptimized
@@ -1787,12 +1421,12 @@ export default function FoundryPage() {
             </svg>
           </div>
           <div
-            className={`${frame} relative grid gap-6 pt-[160px] min-[768px]:grid-cols-2 min-[768px]:gap-8 min-[1200px]:grid-cols-[588fr_523fr] min-[1200px]:gap-x-[calc(89*var(--foundry-unit))] min-[1200px]:gap-y-[calc(60*var(--foundry-unit))] min-[1200px]:pt-[calc(200*var(--foundry-unit))]`}
+            className={`${frame} relative grid gap-6 pt-[160px] md:max-lg:gap-y-8 md:max-lg:pt-32 min-[768px]:grid-cols-2 min-[768px]:gap-8 min-[1200px]:grid-cols-[588fr_523fr] min-[1200px]:gap-x-[calc(89*var(--foundry-unit))] min-[1200px]:gap-y-[calc(60*var(--foundry-unit))] min-[1200px]:pt-[calc(200*var(--foundry-unit))]`}
           >
             <div className="contents min-[1200px]:block min-[1200px]:min-w-0">
               <h1
                 id="foundry-hero-title"
-                className="foundry-molten-heading relative order-1 m-0 min-w-0 self-center text-[clamp(24px,6.4vw,40px)] leading-none tracking-[-0.04em] min-[768px]:text-[clamp(30px,4.5vw,46px)] min-[1200px]:order-none min-[1200px]:text-[calc(80*var(--foundry-unit))]"
+                className="foundry-molten-heading relative order-1 m-0 min-w-0 self-center md:max-lg:col-span-2 md:max-lg:text-[44px] text-[clamp(24px,6.4vw,40px)] leading-none tracking-[-0.04em] min-[768px]:text-[clamp(30px,4.5vw,46px)] min-[1200px]:order-none min-[1200px]:text-[calc(80*var(--foundry-unit))]"
               >
                 <span className="foundry-molten-final">
                   <FoundryHeroHeadline />
@@ -1828,28 +1462,14 @@ export default function FoundryPage() {
                 </span>
               </h1>
               <FoundryCarousel kind="routes" label="Foundry production routes">
-                {[
-                  {
-                    title: "In-House Foundry Route",
-                    text: "Grey iron, ductile iron (nodular), and bronze melted and cast directly in Sempa’s own induction furnaces.",
-                    Icon: LuFactory,
-                  },
-                  {
-                    title: "Special-Alloy Route",
-                    text: "Stainless steel, duplex & superalloys sourced via pre-approved partners and fully inspected & machined by Sempa.",
-                    Icon: LuShieldCheck,
-                  },
-                ].map((item) => (
+                {hero.routes.map((item) => (
                   <article
-                    key={item.title}
+                    key={item.id}
                     className={`${heroGlass} h-full rounded-[15px] p-4 min-[1200px]:p-[calc(19*var(--foundry-unit))]`}
                   >
                     <h2 className="m-0 flex items-center gap-3 text-[19px] leading-[1.07] tracking-[-0.04em] min-[1200px]:text-[calc(20*var(--foundry-unit))]">
                       <span className="flex size-9 shrink-0 -rotate-6 items-center justify-center rounded-lg border border-white/10 bg-linear-to-br from-[#E30A17] to-[#7D060D]">
-                        <item.Icon
-                          aria-hidden="true"
-                          className="size-5 rotate-6"
-                        />
+                        <Image src={hero.images.routeIcons[item.id as keyof typeof hero.images.routeIcons]} alt="" width={26} height={26} unoptimized className="size-6 object-contain"/>
                       </span>
                       {item.title}
                     </h2>
@@ -1862,11 +1482,11 @@ export default function FoundryPage() {
             </div>
             <motion.div
               {...reveal("right", 0.12, reduced)}
-              className="relative order-2 min-w-0 pt-8 min-[1200px]:order-none min-[1200px]:pt-[calc(30*var(--foundry-unit))]"
+              className="relative order-2 min-w-0 pt-8 md:max-lg:col-span-2 md:max-lg:w-full md:max-lg:max-w-[560px] md:max-lg:justify-self-center min-[1200px]:order-none min-[1200px]:pt-[calc(30*var(--foundry-unit))]"
             >
-              <div className="relative aspect-[523/450] overflow-hidden rounded-[24px] min-[1200px]:aspect-[523/544] min-[1200px]:rounded-[calc(30*var(--foundry-unit))] border-2 border-white/65">
+              <div className="relative aspect-[523/450] overflow-hidden rounded-[24px] md:max-lg:aspect-[16/10] min-[1200px]:aspect-[523/544] min-[1200px]:rounded-[calc(30*var(--foundry-unit))] border-2 border-white/65">
                 <Image
-                  src={asset("DSC05461.webp")}
+                  src={hero.images.hero}
                   alt="Sempa foundry team pouring molten metal from an induction furnace"
                   fill
                   unoptimized
@@ -1880,14 +1500,14 @@ export default function FoundryPage() {
                 className={`${heroGlass} absolute top-0 left-1/2 flex w-max max-w-full -translate-x-1/2 items-center gap-2 rounded-[15px] px-3 py-2 min-[1200px]:left-0 min-[1200px]:w-auto min-[1200px]:translate-x-0 min-[1200px]:gap-3 min-[1200px]:px-4 min-[1200px]:py-3`}
               >
                 <span className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-linear-to-br from-[#E30A17] to-[#7D060D] text-[16px] min-[1200px]:size-10 min-[1200px]:text-[20px]">
-                  4T
+                  {hero.piece.value}
                 </span>
                 <div>
                   <p className="m-0 text-[9px] leading-tight">
-                    Max Casting Piece
+                    <Image src={hero.images.pieceIcon} alt="" width={12} height={12} unoptimized className="mr-1 inline-block size-3 align-middle"/>{hero.piece.title}
                   </p>
                   <p className={`${small} mt-1 mb-0 font-semibold`}>
-                    4,000 kg / 8,820 lb
+                    {hero.piece.description}
                   </p>
                 </div>
               </div>
@@ -1895,26 +1515,22 @@ export default function FoundryPage() {
                 className={`${heroGlass} absolute bottom-4 left-3 right-3 rounded-[15px] p-3 min-[1200px]:top-[15%] min-[1200px]:bottom-auto min-[1200px]:right-auto min-[1200px]:max-w-[95%] min-[1200px]:p-4 min-[1200px]:-left-[calc(35*var(--foundry-unit))]`}
               >
                 <div className="flex flex-wrap justify-between gap-3 text-[9px] leading-none">
-                  <span>SEMPA FOUNDRY BAY 1</span>
-                  <span className="text-[#9EB7D0]">132,000 m² FACILITY</span>
+                  <span>{hero.facility.title}</span>
+                  <span className="text-[#9EB7D0]">{hero.facility.label}</span>
                 </div>
                 <p className={`${small} mt-3 mb-0`}>
-                  2 × 2,000 kg + 1 × 500 kg Induction Furnaces ·<br />
-                  45 min Melt Cycle
+                  {hero.facility.furnaces} ·<br />
+                  {hero.facility.cycle}
                 </p>
               </div>
             </motion.div>
             <motion.p
               {...reveal("up", 0.08, reduced)}
-              className={`${body} order-4 m-0 max-w-[48ch] self-start min-[1200px]:order-none`}
+              className={`${body} order-4 m-0 max-w-[48ch] self-start md:max-lg:col-span-2 md:max-lg:max-w-none md:max-lg:text-[17px] md:max-lg:leading-[1.4] min-[1200px]:order-none`}
             >
-              Sempa operates its own modern foundry in Konya, producing grey
-              cast iron, ductile iron, and selected bronze castings with
-              complete single-interface coordination. From 3D CAD drawing
-              review, additive 3D sand printing, to CNC precision machining and
-              full documented release.
+              {hero.description}
             </motion.p>
-            <div className="order-5 grid grid-cols-2 gap-3 min-[1200px]:order-none min-[1200px]:grid-cols-4">
+            <div className="order-5 grid grid-cols-2 gap-3 md:max-lg:col-span-2 md:max-lg:grid-cols-4 min-[1200px]:order-none min-[1200px]:grid-cols-4">
               {capacity.map((item, index) => (
                 <motion.article
                   {...reveal(
@@ -1922,8 +1538,8 @@ export default function FoundryPage() {
                     index * 0.06,
                     reduced,
                   )}
-                  key={item.label}
-                  className={`${heroGlass} max-[767px]:bg-white/15 min-h-[160px] min-w-0 rounded-[15px] p-5 min-[1200px]:min-h-0 min-[1200px]:p-[calc(15*var(--foundry-unit))]`}
+                  key={item.id}
+                  className={`${heroGlass} max-[767px]:bg-white/15 min-h-[160px] min-w-0 rounded-[15px] p-5 md:max-lg:min-h-0 md:max-lg:p-4 min-[1200px]:min-h-0 min-[1200px]:p-[calc(15*var(--foundry-unit))]`}
                 >
                   <p className={`${body} ${item.color} m-0 font-semibold`}>
                     {item.value}
@@ -1942,38 +1558,7 @@ export default function FoundryPage() {
           aria-label="Production routing envelope"
           className={`${frame} pt-20 min-[1200px]:pt-[calc(120*var(--foundry-unit))]`}
         >
-          <SectionTitle
-            eyebrow="A clear operating envelope for faster sourcing decisions."
-            revealParts={[
-              {
-                text: "Published Sempa production data provides the initial routing envelope.",
-                tone: "white",
-              },
-              {
-                text: "Final feasibility depends on geometry, alloy grade, annual demand",
-                tone: "red",
-                spaceBefore: true,
-              },
-              {
-                text: "profile, and inspection",
-                tone: "red",
-                breakBefore: "mobile",
-              },
-              { text: "scope.", tone: "red", breakBefore: "mobile" },
-            ]}
-          >
-            <span className="text-[#F7F7F7]">
-              Published Sempa production data provides the initial routing
-              envelope.
-            </span>{" "}
-            <span className={redText}>
-              Final feasibility depends on geometry, alloy grade, annual demand
-              <br className="min-[768px]:hidden" />
-              <span className="hidden min-[768px]:inline"> </span>profile, and
-              inspection
-              <br className="min-[768px]:hidden" />
-              <span className="hidden min-[768px]:inline"> </span>scope.
-            </span>
+          <SectionTitle eyebrow={productionData.heading.label} revealParts={[{text:headingLines(productionData.heading.title,"Published Sempa production data provides the initial routing envelope.")[0],tone:"white"},{text:headingLines(productionData.heading.title,"Published Sempa production data provides the initial routing envelope.")[1],tone:"red",spaceBefore:true}]}>{productionData.heading.title}
           </SectionTitle>
           <motion.div
             {...reveal("up", 0.1, reduced)}
@@ -1989,13 +1574,7 @@ export default function FoundryPage() {
                 </caption>
                 <thead>
                   <tr>
-                    {[
-                      "MOLDING PROCESS",
-                      "CAST WEIGHT",
-                      "MOLD / FLASK ENVELOPE",
-                      "NOMINAL RATE",
-                      "BEST FIT APPLICATION",
-                    ].map((label) => (
+                    {productionData.columns.map((label) => (
                       <th
                         key={label}
                         scope="col"
@@ -2009,7 +1588,7 @@ export default function FoundryPage() {
                 <tbody>
                   {production.map((row) => (
                     <tr
-                      key={row.process}
+                      key={row.id}
                       className="border-t border-white/55 align-top first:border-t-0"
                     >
                       <th scope="row" className="px-5 py-10 font-normal">
@@ -2049,11 +1628,10 @@ export default function FoundryPage() {
               </table>
               <div className="flex justify-between gap-16 whitespace-nowrap border-t border-white/40 bg-linear-to-b from-[#E30A17] to-[#7D060D] px-7 py-[14px] text-[12px] leading-tight">
                 <span className={tableText}>
-                  * Project-specific feasibility confirmed upon 3D CAD and batch
-                  analysis review.
+                  {productionData.note}
                 </span>
                 <span className={tableText}>
-                  ISO 9001:2015 ACCREDITED FOUNDRY
+                  {productionData.accreditation}
                 </span>
               </div>
             </div>
@@ -2064,57 +1642,21 @@ export default function FoundryPage() {
           aria-label="3D sand printing and optical scanning"
           className={`${frame} pt-24 min-[1200px]:pt-[calc(170*var(--foundry-unit))]`}
         >
-          <SectionTitle
-            description="Eliminating conventional wooden pattern tooling delays. Directly converting 3D digital CAD into functional silica sand molds and verifying cast geometries with sub-millimeter laser metrology."
-            revealParts={[
-              { text: "3D Sand Printing &", tone: "red" },
-              {
-                text: "Optical 3D Scanning.",
-                tone: "red",
-                breakBefore: "always",
-              },
-            ]}
-          >
-            3D Sand Printing &amp;
-            <br />
-            Optical 3D Scanning.
+          <SectionTitle description={printing.heading.description} revealParts={headingLines(printing.heading.title,"3D Sand Printing &").map((text,i)=>({text,tone:"red" as const,breakBefore:i?"always" as const:undefined}))}>{printing.heading.title}
           </SectionTitle>
           <div className="mx-auto mt-14 grid max-w-[1050px] gap-8 min-[768px]:grid-cols-2 min-[1200px]:mt-[calc(100*var(--foundry-unit))] min-[1200px]:gap-[calc(90*var(--foundry-unit))]">
-            {[
-              {
-                eyebrow: "KOCEL AJS 2500 SYSTEM",
-                badge: "NO PATTERN TOOLING",
-                title: "Additive 3D Sand Printing",
-                text: "Complex hydraulic cores, runner systems, and low-volume prototypes produced directly from CAD data. Drastically compresses lead times from months down to days while enabling undercut geometry impossible with conventional draft angles.",
-                points: [
-                  "Build Envelope: 2,500 × 1,500 × 1,000 mm",
-                  "Shortens prototype cycle by 70% vs wooden tooling",
-                  "Zero core shifts in intricate double-curvature pump impellers",
-                ],
-              },
-              {
-                eyebrow: "SCANTECH KSCAN-MAGIC II",
-                badge: "METROLOGY GRADE",
-                title: "Optical 3D Scanning & Inspection",
-                text: "Reverse engineering and dimensional inspection of patterns, as-cast surfaces, and fully machined components. CAD-to-part color deviation analysis provides immediate visual verification of casting stock allowances and critical wall thicknesses.",
-                points: [
-                  "Accuracy down to 0.020 mm with photogrammetry grid",
-                  "Shortens prototype cycle by 70% vs wooden tooling",
-                  "Zero core shifts in intricate double-curvature pump impellers",
-                ],
-              },
-            ].map((item, index) => (
+            {printing.cards.map((item, index) => (
               <div
-                key={item.title}
+                key={item.id}
                 className={
-                  index
+                  index % 2
                     ? "min-[1200px]:translate-y-[calc(90*var(--foundry-unit))]"
                     : ""
                 }
               >
                 <motion.article
                   {...reveal(
-                    index === 0 ? "left" : "right",
+                    index % 2 === 0 ? "left" : "right",
                     index * 0.08,
                     reduced,
                   )}
@@ -2130,7 +1672,7 @@ export default function FoundryPage() {
                   <p className={`${body} m-0 text-[#BABACA]`}>{item.text}</p>
                   <div className="relative aspect-[414/219] overflow-hidden rounded-[15px]">
                     <Image
-                      src={asset("image.webp")}
+                      src={printing.images.cardImages[item.id as keyof typeof printing.images.cardImages] || asset("image.webp")}
                       alt={item.title}
                       fill
                       sizes="(min-width:900px) 35vw, 85vw"
@@ -2138,8 +1680,8 @@ export default function FoundryPage() {
                     />
                   </div>
                   <ul className={`${small} m-0 space-y-3 pl-4 text-[#BABACA]`}>
-                    {item.points.map((point) => (
-                      <li key={point}>{point}</li>
+                    {item.points.map((point,pointIndex) => (
+                      <li key={pointIndex}>{point}</li>
                     ))}
                   </ul>
                 </motion.article>
@@ -2152,20 +1694,7 @@ export default function FoundryPage() {
           aria-label="Material routes"
           className={`${frame} pt-28 min-[1200px]:pt-[calc(260*var(--foundry-unit))]`}
         >
-          <SectionTitle
-            description="We state clearly what is cast in-house and what is supplied through Sempa’s approved-partner network. Both routes pass through Sempa’s inspection, machining, and documented acceptance."
-            revealParts={[
-              { text: "Two material routes.", tone: "red" },
-              {
-                text: "One Sempa release.",
-                tone: "red",
-                breakBefore: "always",
-              },
-            ]}
-          >
-            Two material routes.
-            <br />
-            One Sempa release.
+          <SectionTitle description={materialData.heading.description} revealParts={headingLines(materialData.heading.title,"Two material routes.").map((text,i)=>({text,tone:"red" as const,breakBefore:i?"always" as const:undefined}))}>{materialData.heading.title}
           </SectionTitle>
           <motion.div
             {...reveal("up", 0.08, reduced)}
@@ -2176,11 +1705,11 @@ export default function FoundryPage() {
             {[
               {
                 key: "in-house",
-                label: "In-House Route (Grey, Ductile, Bronze)",
+                label: materialData.inHouse.label,
               },
               {
                 key: "partner",
-                label: "Special-Alloy Route (Stainless, Duplex, Superalloys)",
+                label: materialData.partner.label,
               },
             ].map((item) => (
               <button
@@ -2197,7 +1726,7 @@ export default function FoundryPage() {
                   {item.label}
                 </span>
                 <span className={`${body} min-[768px]:hidden`}>
-                  {item.key === "partner" ? "Special-Alloy Route" : item.label}
+                  {item.key === "partner" ? materialData.partner.mobileLabel : item.label}
                 </span>
               </button>
             ))}
@@ -2209,11 +1738,11 @@ export default function FoundryPage() {
             <span>
               ●{" "}
               {materialRoute === "in-house"
-                ? "MELTED & CAST IN SEMPA KONYA FOUNDRY"
-                : "APPROVED-PARTNER CASTING · SEMPA INSPECTION & MACHINING"}
+                ? materialData.inHouse.badge
+                : materialData.partner.badge}
             </span>
             {materialRoute === "in-house" && (
-              <span>2 × 2,000 kg + 1 × 500 kg INDUCTION FURNACES</span>
+              <span>{hero.facility.furnaces}</span>
             )}
           </motion.div>
           <div className="mt-8 grid gap-4 min-[768px]:grid-cols-2 min-[1024px]:grid-cols-3 min-[1200px]:gap-6">
@@ -2224,11 +1753,11 @@ export default function FoundryPage() {
                   index * 0.06,
                   reduced,
                 )}
-                key={item.name}
+                key={item.id}
                 className="flex min-h-[420px] min-w-0 flex-col rounded-[30px] min-[1200px]:rounded-[20px] min-[768px]:max-[1023px]:last:col-span-2 min-[768px]:max-[1023px]:last:w-[calc(50%-8px)] min-[768px]:max-[1023px]:last:justify-self-center border-2 border-[#E30A17]/80 bg-linear-to-br from-[#E30A17]/20 to-black/30 p-8 min-[768px]:p-6 shadow-[0_1px_2px_rgba(227,10,23,.1)] backdrop-blur-[30px] min-[1200px]:min-h-[calc(429*var(--foundry-unit))] min-[1200px]:p-[calc(32*var(--foundry-unit))]"
               >
                 <p className="m-0 text-[10px] leading-none text-[#E30A17] min-[1200px]:text-[9px]">
-                  GRADE FAMILY 0{index + 1}
+                  {materialData.gradeLabel} {String(index + 1).padStart(2,"0")}
                 </p>
                 <h3 className="mt-5 mb-0 text-[21px] leading-[1.07] tracking-[-0.04em] min-[1200px]:text-[calc(20*var(--foundry-unit))]">
                   {item.name}
@@ -2240,9 +1769,9 @@ export default function FoundryPage() {
                 </p>
                 <p className={`${body} mt-0 mb-8`}>{item.description}</p>
                 <ul className="mt-auto mb-0 space-y-4 border-t border-white/50 pt-4 pl-0">
-                  {item.points.map((point) => (
+                  {item.points.map((point,pointIndex) => (
                     <li
-                      key={point}
+                      key={pointIndex}
                       className={`${small} flex list-none items-start gap-2 text-white`}
                     >
                       <LuCheck
@@ -2264,11 +1793,11 @@ export default function FoundryPage() {
         >
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-[25%] -bottom-24 -z-10 overflow-hidden min-[1200px]:-bottom-[calc(120*var(--foundry-unit))]"
+            className="pointer-events-none absolute inset-x-0 top-0 -bottom-24 -z-10 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent_0%,rgba(0,0,0,0.04)_8%,rgba(0,0,0,0.3)_20%,black_38%,black_60%,rgba(0,0,0,0.65)_76%,rgba(0,0,0,0.15)_91%,transparent_100%)] min-[1200px]:-bottom-[calc(120*var(--foundry-unit))]"
           >
             <FoundryVideo
-              src={asset("fire_bp2.webm")}
-              className="h-full w-full object-cover object-bottom opacity-40 mix-blend-screen [mask-image:linear-gradient(to_bottom,transparent,black_45%)]"
+              src={machining.videos.background}
+              className="h-full w-full object-cover object-bottom opacity-40 mix-blend-screen"
             />
           </div>
           <div
@@ -2279,7 +1808,7 @@ export default function FoundryPage() {
               className="relative aspect-[572/482] min-w-0"
             >
               <Image
-                src={asset("dokumhane.webp")}
+                src={machining.images.hero}
                 alt="Integrated Sempa casting, machining and inspection"
                 fill
                 unoptimized
@@ -2288,7 +1817,8 @@ export default function FoundryPage() {
               />
               {machiningStages.map((item) => (
                 <div
-                  key={item.title}
+                  key={item.id}
+                  data-machining-label
                   className={`${glass} absolute ${item.position} w-[32%] rounded-xl p-2 min-[1200px]:w-[23%] min-[1200px]:p-3 shadow-[inset_-13px_2px_29px_rgba(227,10,23,.65)]`}
                 >
                   <h3 className="m-0 text-[clamp(10px,1.2vw,15px)] leading-[1.12]">
@@ -2305,15 +1835,10 @@ export default function FoundryPage() {
               className="pt-5 min-[1200px]:pt-[calc(65*var(--foundry-unit))]"
             >
               <h2 className={`${heading} ${redText}`}>
-                Cast. Machine.
-                <br />
-                Inspect. Deliver.
+                {headingLines(machining.heading.title,"Cast. Machine.").map((line,i)=><span key={i} className="block">{line}</span>)}
               </h2>
               <p className={`${body} mt-6 mb-0 max-w-[503px]`}>
-                Sempa’s in-house machining infrastructure converts castings into
-                finished, assembly-ready components according to approved
-                customer drawings. Horizontal and vertical turning and milling
-                support both serial production and customized components.
+                {machining.heading.description}
               </p>
             </motion.div>
           </div>
@@ -2326,14 +1851,10 @@ export default function FoundryPage() {
           <div className="flex flex-col justify-between gap-8 min-[1200px]:flex-row">
             <motion.div {...reveal("left", 0, reduced)}>
               <h2 className={`${heading} text-[#E30A17]`}>
-                Examples of<span className="min-[1200px]:hidden"> </span>
-                <br className="hidden min-[1200px]:block" />
-                Casting Parts.
+                {headingLines(castingData.heading.title,"Examples of").map((line,i)=><span key={i} className="block">{line}</span>)}
               </h2>
               <p className={`${body} mt-5 mb-0 max-w-[50ch]`}>
-                Precision-engineered cast components manufactured for demanding
-                hydraulic, municipal, and industrial rotating machinery
-                applications.
+                {castingData.heading.description}
               </p>
             </motion.div>
             <motion.div
@@ -2342,18 +1863,18 @@ export default function FoundryPage() {
               aria-label="Filter casting examples"
               className={`${glass} flex h-fit max-w-full flex-wrap gap-2 rounded-[13px] p-4 min-[1200px]:p-2`}
             >
-              {castingFilters.map((item) => (
+              {[{id:"all",label:castingData.allText},...castingData.filters].map((item) => (
                 <button
-                  key={item}
+                  key={item.id}
                   type="button"
-                  aria-pressed={castingFilter === item}
-                  onClick={() => setCastingFilter(item)}
-                  className={`cursor-pointer rounded-lg px-2 py-2 min-[1200px]:px-3 focus-visible:outline-2 focus-visible:outline-white ${castingFilter === item ? "bg-linear-to-b from-white to-[#BABACA]" : "hover:bg-white/10"}`}
+                  aria-pressed={castingFilter === item.id}
+                  onClick={() => setCastingFilter(item.id)}
+                  className={`cursor-pointer rounded-lg px-2 py-2 min-[1200px]:px-3 focus-visible:outline-2 focus-visible:outline-white ${castingFilter === item.id ? "bg-linear-to-b from-white to-[#BABACA]" : "hover:bg-white/10"}`}
                 >
                   <span
-                    className={`${body} min-[1200px]:text-[calc(12*var(--foundry-unit))] ${castingFilter === item ? "text-black" : "text-white"}`}
+                    className={`${body} min-[1200px]:text-[calc(12*var(--foundry-unit))] ${castingFilter === item.id ? "text-black" : "text-white"}`}
                   >
-                    {item}
+                    {item.label}
                   </span>
                 </button>
               ))}
@@ -2363,47 +1884,43 @@ export default function FoundryPage() {
             aria-live="polite"
             className="mt-12 grid gap-5 min-[768px]:grid-cols-2 min-[1200px]:mt-[calc(60*var(--foundry-unit))] min-[1200px]:grid-cols-3"
           >
-            {castingFilter === "All Castings" || castingFilter === "Casing" ? (
-              Array.from({ length: 6 }, (_, index) => (
+            {castingData.parts.some(part=>castingFilter==="all"||part.filterId===castingFilter) ? (
+              castingData.parts.filter(part=>castingFilter==="all"||part.filterId===castingFilter).map((part,index) => (
                 <motion.article
                   {...reveal(
                     index % 3 === 0 ? "left" : index % 3 === 2 ? "right" : "up",
                     Math.min(index * 0.05, 0.25),
                     reduced,
                   )}
-                  key={index}
+                  key={part.id}
                   className="min-w-0 rounded-[15px] bg-white/15 p-5 min-[1200px]:p-[calc(24*var(--foundry-unit))]"
                 >
                   <div className="relative aspect-[325/255] overflow-hidden min-[768px]:aspect-[325/217] rounded-[15px]">
                     <Image
-                      src={asset("image.webp")}
+                      src={castingData.images.partImages[part.id as keyof typeof castingData.images.partImages] || asset("image.webp")}
                       alt="CMM inspection of a casting"
                       fill
                       sizes="(min-width:1200px) 25vw, (min-width:768px) 40vw, 75vw"
                       className="object-cover"
                     />
                     <span className="absolute top-3 left-3 rounded-lg bg-[#E30A17] px-2 py-1 text-[11px]">
-                      85 Kg
+                      {part.weight}
                     </span>
                     <span className="absolute bottom-3 left-3 max-w-[90%] rounded-lg bg-[#F7F7F7] px-2 py-1 text-[10px] text-[#E30A17]">
-                      INSPECTION: 100% CMM
+                      {part.inspection}
                     </span>
                   </div>
                   <p className={`${small} mt-5 mb-0`}>
-                    Ductile Iron EN-GJS-500-7
+                    {part.material}
                   </p>
                   <h3 className="mt-6 mb-0 text-[24px] leading-[1.12] tracking-normal [font-variation-settings:'wght'_540,'wdth'_132] min-[1200px]:text-[calc(25*var(--foundry-unit))]">
-                    End-Suction Volute
-                    <br />
-                    Pump Casing
+                    {part.title}
                   </h3>
                   <p className={`${small} mt-6 mb-0`}>
-                    DN 150 × DN 100 · 650 mm outer dia
+                    {part.dimensions}
                   </p>
                   <p className={`${body} mt-6 mb-0`}>
-                    Single-stage volute pump casing per ISO 2858. Molded on the
-                    resin line with core assembly for optimized hydraulic flow
-                    and minimum wall friction.
+                    {part.description}
                   </p>
                 </motion.article>
               ))
@@ -2413,21 +1930,20 @@ export default function FoundryPage() {
                 className="col-span-full flex min-h-[240px] flex-col items-center justify-center gap-6 text-center"
               >
                 <p className={body}>
-                  Contact our engineering team for {castingFilter.toLowerCase()}{" "}
-                  casting examples and project requirements.
+                  {castingData.empty.text.replaceAll("{category}",castingData.filters.find(item=>item.id===castingFilter)?.label??"")}
                 </p>
                 <Link
-                  href="/contact"
+                  href={castingData.empty.href}
                   className="rounded-lg border border-white/60 px-5 py-3 text-[13px]"
                 >
-                  Contact Sempa
+                  {castingData.empty.contactText}
                 </Link>
                 <button
                   type="button"
-                  onClick={() => setCastingFilter("All Castings")}
+                  onClick={() => setCastingFilter("all")}
                   className="cursor-pointer text-[12px] underline"
                 >
-                  Show all castings
+                  {castingData.empty.resetText}
                 </button>
               </motion.div>
             )}
@@ -2440,16 +1956,7 @@ export default function FoundryPage() {
           aria-label="Quality and documentation"
           className={`${frame} pt-24 min-[1200px]:pt-[calc(170*var(--foundry-unit))]`}
         >
-          <SectionTitle
-            description="The governing standard, critical dimensions, test methods, acceptance criteria, witness points, and documentation package are aligned and agreed before production release."
-            revealParts={[
-              { text: "Quality designed into", tone: "red" },
-              { text: "the quotation.", tone: "red", breakBefore: "always" },
-            ]}
-          >
-            Quality designed into
-            <br />
-            the quotation.
+          <SectionTitle description={quality.heading.description} revealParts={headingLines(quality.heading.title,"Quality designed into").map((text,i)=>({text,tone:"red" as const,breakBefore:i?"always" as const:undefined}))}>{quality.heading.title}
           </SectionTitle>
           <motion.div
             {...reveal("up", 0.1, reduced)}
@@ -2467,12 +1974,7 @@ export default function FoundryPage() {
                 </caption>
                 <thead>
                   <tr>
-                    {[
-                      "CATEGORY",
-                      "METHOD / EVIDENCE",
-                      "APPLICATION SCOPE",
-                      "DELIVERABLE DOCUMENT",
-                    ].map((label) => (
+                    {quality.columns.map((label) => (
                       <th
                         key={label}
                         scope="col"
@@ -2484,12 +1986,12 @@ export default function FoundryPage() {
                   </tr>
                 </thead>
                 <tbody>
-                  {qualityRows.map((row) => (
-                    <tr key={row[0]} className="border-b border-white/15">
+                  {qualityRows.map((row,rowIndex) => (
+                    <tr key={quality.rows[rowIndex].id} className="border-b border-white/15">
                       {row.map((cell, index) =>
                         index === 0 ? (
                           <th
-                            key={cell}
+                            key={index}
                             scope="row"
                             className={`${body} max-[767px]:text-[13px] py-6 pr-5 font-medium`}
                           >
@@ -2497,7 +1999,7 @@ export default function FoundryPage() {
                           </th>
                         ) : (
                           <td
-                            key={cell}
+                            key={index}
                             className={`${small} max-[767px]:text-[11px] py-6 pr-5 ${index === 3 ? "text-[#E30A17]" : "text-[#BABACA]"}`}
                           >
                             {cell}
@@ -2511,18 +2013,12 @@ export default function FoundryPage() {
             </div>
             <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
               <p className="m-0 text-[9px] text-[#BABACA]">
-                DOCUMENT PACKAGE OPTIONS:
+                {quality.packageLabel}
               </p>
               <div className="flex flex-wrap gap-2">
-                {[
-                  "SEMPA CoC",
-                  "EN 10204 3.1 / 3.2",
-                  "CMM DIMENSIONAL",
-                  "NDT REPORTS",
-                  "PPAP / FAI",
-                ].map((label) => (
+                {quality.packageOptions.map((label,optionIndex) => (
                   <span
-                    key={label}
+                    key={optionIndex}
                     className="rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-[9px]"
                   >
                     {label}
@@ -2537,27 +2033,12 @@ export default function FoundryPage() {
           aria-label="Finishing and delivery"
           className={`${frame} pt-24 min-[1200px]:pt-[calc(170*var(--foundry-unit))]`}
         >
-          <SectionTitle
-            titleClassName="max-[767px]:max-w-[85%] max-[767px]:text-[clamp(25px,7.4vw,32px)]"
-            description="Finishing, external processing and delivery condition are defined in the quotation so the customer knows exactly what arrives."
-            revealParts={[
-              { text: "From shakeout to the level", tone: "red" },
-              {
-                text: "of completion you need.",
-                tone: "red",
-                breakBefore: "desktop",
-              },
-            ]}
-          >
-            From shakeout to the level
-            <span className="min-[1200px]:hidden"> </span>
-            <br className="hidden min-[1200px]:block" />
-            of completion you need.
+          <SectionTitle description={finishingData.heading.description} revealParts={headingLines(finishingData.heading.title,"From shakeout to the level").map((text,i)=>({text,tone:"red" as const,breakBefore:i?"always" as const:undefined}))}>{finishingData.heading.title}
           </SectionTitle>
           <FoundryCarousel kind="finishing" label="Finishing stages">
-            {finishing.map((label, index) => (
+            {finishing.map((item, index) => (
               <article
-                key={label}
+                key={item.id}
                 className={`border border-white/65 bg-white/15 backdrop-blur-[30px] flex h-full min-h-[230px] min-w-0 flex-col justify-between gap-8 rounded-[20px] p-4 min-[1200px]:min-h-[calc(237*var(--foundry-unit))] min-[1200px]:px-[calc(13*var(--foundry-unit))] min-[1200px]:py-[calc(23*var(--foundry-unit))]`}
               >
                 <p className="m-0 text-[36px] leading-none min-[1200px]:text-[calc(36*var(--foundry-unit))]">
@@ -2566,14 +2047,14 @@ export default function FoundryPage() {
                 <h3
                   className={`${body} max-[767px]:text-[clamp(14px,4.1vw,16px)] m-0 font-medium`}
                 >
-                  {label.split(" ").map((word) => (
-                    <span key={word} className="block">
+                  {item.title.split(" ").map((word,wordIndex) => (
+                    <span key={wordIndex} className="block">
                       {word}
                     </span>
                   ))}
                 </h3>
                 <p className={`${body} m-0`}>
-                  Mold removal and initial separation.
+                  {item.description}
                 </p>
               </article>
             ))}
@@ -2584,18 +2065,17 @@ export default function FoundryPage() {
           >
             <div>
               <p className={`${small} m-0`}>
-                Foundry Capabilities Catalog · 2026 Edition
+                {finishingData.catalog.label}
               </p>
               <h3 className="mt-4 mb-0 text-[25px] leading-none tracking-[-0.04em] text-[#E30A17] min-[1200px]:text-[calc(25*var(--foundry-unit))]">
-                Download the Complete 20-Page PDF Document.
+                {finishingData.catalog.title}
               </h3>
               <p className="mt-4 mb-0 text-[10px] leading-tight">
-                Includes full metallurgical tables, furnace power logs, machine
-                park coordinates, and quality procedures.
+                {finishingData.catalog.description}
               </p>
             </div>
-            <a
-              href={asset("foundry-capabilities-2026-v1.pdf")}
+            <SiteAnchor
+              href={finishingData.files.catalog}
               download
               className="flex w-fit max-w-full shrink-0 items-center gap-3 rounded-[10px] bg-white/15 px-4 py-3 transition-colors hover:bg-white/25 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             >
@@ -2603,16 +2083,18 @@ export default function FoundryPage() {
                 aria-hidden="true"
                 className="size-6 shrink-0 text-[#E30A17]"
               />
-              <span className={body}>DOWNLOAD PDF (2026 v1)</span>
-            </a>
+              <span className={body}>{finishingData.catalog.buttonText}</span>
+            </SiteAnchor>
           </motion.div>
         </section>
-        <motion.div
-          {...reveal("up", 0, reduced)}
-          className={`${frame} pt-20 pb-20 min-[1200px]:pt-[calc(120*var(--foundry-unit))] min-[1200px]:pb-[calc(120*var(--foundry-unit))]`}
-        >
-          <NewsletterSubscription variant="foundry" />
-        </motion.div>
+        <div className="bg-[linear-gradient(to_bottom,transparent_0%,rgba(48,46,47,0.1)_28%,rgba(48,46,47,0.45)_58%,rgba(48,46,47,0.85)_83%,#302e2f_100%)]">
+          <motion.div
+            {...reveal("up", 0, reduced)}
+            className={`${frame} pt-20 pb-20 min-[1200px]:pt-[calc(120*var(--foundry-unit))] min-[1200px]:pb-[calc(120*var(--foundry-unit))]`}
+          >
+            <NewsletterSubscription variant="foundry" />
+          </motion.div>
+        </div>
       </div>
     </main>
   );

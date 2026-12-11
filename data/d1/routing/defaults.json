@@ -1,0 +1,1050 @@
+{
+  "version": 1,
+  "pages": [
+    {
+      "id": "home",
+      "title": "Ana Sayfa",
+      "paths": {
+        "en": "/en",
+        "tr": "/tr",
+        "es": "/es",
+        "ru": "/ru"
+      },
+      "sections": [
+        {
+          "id": "products",
+          "title": "Ürün Galerisi",
+          "anchors": {
+            "en": "products",
+            "tr": "urun-galerisi",
+            "es": "products",
+            "ru": "products"
+          }
+        },
+        {
+          "id": "factory",
+          "title": "Fabrika ve Üretim",
+          "anchors": {
+            "en": "factory",
+            "tr": "fabrika-ve-uretim",
+            "es": "factory",
+            "ru": "factory"
+          }
+        },
+        {
+          "id": "solutions",
+          "title": "Çözümler",
+          "anchors": {
+            "en": "solutions",
+            "tr": "cozumler",
+            "es": "solutions",
+            "ru": "solutions"
+          }
+        },
+        {
+          "id": "stack-cards",
+          "title": "Üretim Alanları",
+          "anchors": {
+            "en": "stack-cards",
+            "tr": "uretim-alanlari",
+            "es": "stack-cards",
+            "ru": "stack-cards"
+          }
+        },
+        {
+          "id": "social-media",
+          "title": "Sosyal Medya ve Tasarım Galerisi",
+          "anchors": {
+            "en": "social-media",
+            "tr": "sosyal-medya-ve-tasarim-galerisi",
+            "es": "social-media",
+            "ru": "social-media"
+          }
+        },
+        {
+          "id": "smart-pump",
+          "title": "Akıllı Pompa Seçimi",
+          "anchors": {
+            "en": "smart-pump",
+            "tr": "akilli-pompa-secimi",
+            "es": "smart-pump",
+            "ru": "smart-pump"
+          }
+        },
+        {
+          "id": "global-trust",
+          "title": "Referanslar ve Küresel Güven",
+          "anchors": {
+            "en": "global-trust",
+            "tr": "referanslar-ve-kuresel-guven",
+            "es": "global-trust",
+            "ru": "global-trust"
+          }
+        },
+        {
+          "id": "home-news",
+          "title": "Haberler ve Duyurular",
+          "anchors": {
+            "en": "home-news",
+            "tr": "haberler-ve-duyurular",
+            "es": "home-news",
+            "ru": "home-news"
+          }
+        }
+      ]
+    },
+    {
+      "id": "about-us",
+      "title": "Hakkımızda",
+      "paths": {
+        "en": "/en/about-us",
+        "tr": "/tr/hakkimizda",
+        "es": "/es/sobre-nosotros",
+        "ru": "/ru/o-nas"
+      },
+      "sections": [
+        {
+          "id": "about-hero-title",
+          "title": "Giriş",
+          "anchors": {
+            "en": "about-hero-title",
+            "tr": "giris",
+            "es": "about-hero-title",
+            "ru": "about-hero-title"
+          }
+        },
+        {
+          "id": "our-story",
+          "title": "Hikâyemiz",
+          "anchors": {
+            "en": "our-story",
+            "tr": "hikayemiz",
+            "es": "our-story",
+            "ru": "our-story"
+          }
+        },
+        {
+          "id": "global-reach",
+          "title": "Küresel Varlığımız",
+          "anchors": {
+            "en": "global-reach",
+            "tr": "kuresel-varligimiz",
+            "es": "global-reach",
+            "ru": "global-reach"
+          }
+        }
+      ]
+    },
+    {
+      "id": "all-products",
+      "title": "Tüm Ürünler",
+      "paths": {
+        "en": "/en/all-products",
+        "tr": "/tr/tum-urunler",
+        "es": "/es/todos-los-productos",
+        "ru": "/ru/vse-produkty"
+      },
+      "sections": [
+        {
+          "id": "catalog-title",
+          "title": "Ürün Kataloğu",
+          "anchors": {
+            "en": "catalog-title",
+            "tr": "urun-katalogu",
+            "es": "catalog-title",
+            "ru": "catalog-title"
+          }
+        }
+      ]
+    },
+    {
+      "id": "blog",
+      "title": "Blog",
+      "paths": {
+        "en": "/en/blog",
+        "tr": "/tr/yazilar",
+        "es": "/es/articulos",
+        "ru": "/ru/blog-ru"
+      },
+      "sections": [
+        {
+          "id": "blog-articles",
+          "title": "Makaleler",
+          "anchors": {
+            "en": "blog-articles",
+            "tr": "makaleler",
+            "es": "blog-articles",
+            "ru": "blog-articles"
+          }
+        }
+      ]
+    },
+    {
+      "id": "blog-detail",
+      "title": "Blog Detay",
+      "paths": {
+        "en": "/en/blog-detail",
+        "tr": "/tr/yazi",
+        "es": "/es/articulo",
+        "ru": "/ru/statya"
+      },
+      "sections": [
+        {
+          "id": "table-of-contents",
+          "title": "İçindekiler",
+          "anchors": {
+            "en": "table-of-contents",
+            "tr": "icindekiler",
+            "es": "table-of-contents",
+            "ru": "table-of-contents"
+          }
+        },
+        {
+          "id": "related-articles",
+          "title": "İlgili Yazılar",
+          "anchors": {
+            "en": "related-articles",
+            "tr": "ilgili-yazilar",
+            "es": "related-articles",
+            "ru": "related-articles"
+          }
+        }
+      ]
+    },
+    {
+      "id": "career",
+      "title": "Kariyer",
+      "paths": {
+        "en": "/en/career",
+        "tr": "/tr/kariyer",
+        "es": "/es/carreras",
+        "ru": "/ru/karera"
+      },
+      "sections": [
+        {
+          "id": "career-heading",
+          "title": "Giriş",
+          "anchors": {
+            "en": "career-heading",
+            "tr": "giris",
+            "es": "career-heading",
+            "ru": "career-heading"
+          }
+        },
+        {
+          "id": "career-vacancies",
+          "title": "Açık Pozisyonlar",
+          "anchors": {
+            "en": "career-vacancies",
+            "tr": "acik-pozisyonlar",
+            "es": "career-vacancies",
+            "ru": "career-vacancies"
+          }
+        },
+        {
+          "id": "career-application",
+          "title": "Başvuru Formu",
+          "anchors": {
+            "en": "career-application",
+            "tr": "basvuru-formu",
+            "es": "career-application",
+            "ru": "career-application"
+          }
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "title": "İletişim",
+      "paths": {
+        "en": "/en/contact",
+        "tr": "/tr/iletisim",
+        "es": "/es/contacto",
+        "ru": "/ru/kontakty"
+      },
+      "sections": [
+        {
+          "id": "contact-title",
+          "title": "Giriş",
+          "anchors": {
+            "en": "contact-title",
+            "tr": "giris",
+            "es": "contact-title",
+            "ru": "contact-title"
+          }
+        },
+        {
+          "id": "contact-logistics-title",
+          "title": "Ulaşım Rehberi",
+          "anchors": {
+            "en": "contact-logistics-title",
+            "tr": "ulasim-rehberi",
+            "es": "contact-logistics-title",
+            "ru": "contact-logistics-title"
+          }
+        },
+        {
+          "id": "contact-headquarters-title",
+          "title": "Ofisler",
+          "anchors": {
+            "en": "contact-headquarters-title",
+            "tr": "ofisler",
+            "es": "contact-headquarters-title",
+            "ru": "contact-headquarters-title"
+          }
+        },
+        {
+          "id": "contact-sales-title",
+          "title": "Satış Ekibi",
+          "anchors": {
+            "en": "contact-sales-title",
+            "tr": "satis-ekibi",
+            "es": "contact-sales-title",
+            "ru": "contact-sales-title"
+          }
+        },
+        {
+          "id": "contact-write-title",
+          "title": "İletişim Formu",
+          "anchors": {
+            "en": "contact-write-title",
+            "tr": "iletisim-formu",
+            "es": "contact-write-title",
+            "ru": "contact-write-title"
+          }
+        }
+      ]
+    },
+    {
+      "id": "e-mission",
+      "title": "E-Mission",
+      "paths": {
+        "en": "/en/e-mission",
+        "tr": "/tr/e-misyon",
+        "es": "/es/e-mision",
+        "ru": "/ru/e-missiya"
+      },
+      "sections": [
+        {
+          "id": "emission-title",
+          "title": "Giriş",
+          "anchors": {
+            "en": "emission-title",
+            "tr": "giris",
+            "es": "emission-title",
+            "ru": "emission-title"
+          }
+        }
+      ]
+    },
+    {
+      "id": "e-service",
+      "title": "E-Service",
+      "paths": {
+        "en": "/en/e-service",
+        "tr": "/tr/e-servis",
+        "es": "/es/servicio-electronico",
+        "ru": "/ru/elektronnyy-servis"
+      },
+      "sections": [
+        {
+          "id": "service-page-heading",
+          "title": "Giriş",
+          "anchors": {
+            "en": "service-page-heading",
+            "tr": "giris",
+            "es": "service-page-heading",
+            "ru": "service-page-heading"
+          }
+        },
+        {
+          "id": "service-form-panel",
+          "title": "Servis ve İş Ortaklığı Formları",
+          "anchors": {
+            "en": "service-form-panel",
+            "tr": "servis-ve-is-ortakligi-formlari",
+            "es": "service-form-panel",
+            "ru": "service-form-panel"
+          }
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Sıkça Sorulan Sorular",
+      "paths": {
+        "en": "/en/faq",
+        "tr": "/tr/sikca-sorulan-sorular",
+        "es": "/es/preguntas-frecuentes",
+        "ru": "/ru/voprosy-i-otvety"
+      },
+      "sections": []
+    },
+    {
+      "id": "foundry",
+      "title": "Dökümhane",
+      "paths": {
+        "en": "/en/foundry",
+        "tr": "/tr/dokumhane",
+        "es": "/es/fundicion",
+        "ru": "/ru/liteynoe-proizvodstvo"
+      },
+      "sections": [
+        {
+          "id": "foundry-hero-title",
+          "title": "Giriş",
+          "anchors": {
+            "en": "foundry-hero-title",
+            "tr": "giris",
+            "es": "foundry-hero-title",
+            "ru": "foundry-hero-title"
+          }
+        },
+        {
+          "id": "foundry-analytics",
+          "title": "Mühendislik ve İşlem Analizleri",
+          "anchors": {
+            "en": "foundry-analytics",
+            "tr": "muhendislik-ve-islem-analizleri",
+            "es": "foundry-analytics",
+            "ru": "foundry-analytics"
+          }
+        }
+      ]
+    },
+    {
+      "id": "global",
+      "title": "Global",
+      "paths": {
+        "en": "/en/global",
+        "tr": "/tr/kuresel",
+        "es": "/es/presencia-global",
+        "ru": "/ru/globalnoe-prisutstvie"
+      },
+      "sections": [
+        {
+          "id": "international-case-studies-title",
+          "title": "Uluslararası Projeler",
+          "anchors": {
+            "en": "international-case-studies-title",
+            "tr": "uluslararasi-projeler",
+            "es": "international-case-studies-title",
+            "ru": "international-case-studies-title"
+          }
+        },
+        {
+          "id": "global-partnership",
+          "title": "Küresel İş Ortaklığı ve Lojistik",
+          "anchors": {
+            "en": "global-partnership",
+            "tr": "kuresel-is-ortakligi-ve-lojistik",
+            "es": "global-partnership",
+            "ru": "global-partnership"
+          }
+        },
+        {
+          "id": "strategic-export-corridors",
+          "title": "Stratejik İhracat Güzergâhları",
+          "anchors": {
+            "en": "strategic-export-corridors",
+            "tr": "stratejik-ihracat-guzergahlari",
+            "es": "strategic-export-corridors",
+            "ru": "strategic-export-corridors"
+          }
+        },
+        {
+          "id": "global-partnership-desk",
+          "title": "İhracat ve Distribütörlük Formu",
+          "anchors": {
+            "en": "global-partnership-desk",
+            "tr": "ihracat-ve-distributorluk-formu",
+            "es": "global-partnership-desk",
+            "ru": "global-partnership-desk"
+          }
+        }
+      ]
+    },
+    {
+      "id": "green-pump",
+      "title": "Green Pump",
+      "paths": {
+        "en": "/en/green-pump",
+        "tr": "/tr/yesil-pompa",
+        "es": "/es/bomba-verde",
+        "ru": "/ru/zelenyy-nasos"
+      },
+      "sections": [
+        {
+          "id": "green-pump-title",
+          "title": "Giriş",
+          "anchors": {
+            "en": "green-pump-title",
+            "tr": "giris",
+            "es": "green-pump-title",
+            "ru": "green-pump-title"
+          }
+        },
+        {
+          "id": "carbon-footprint-title",
+          "title": "Karbon Ayak İzi",
+          "anchors": {
+            "en": "carbon-footprint-title",
+            "tr": "karbon-ayak-izi",
+            "es": "carbon-footprint-title",
+            "ru": "carbon-footprint-title"
+          }
+        },
+        {
+          "id": "sustainable-manufacturing-title",
+          "title": "Sürdürülebilir Üretim",
+          "anchors": {
+            "en": "sustainable-manufacturing-title",
+            "tr": "surdurulebilir-uretim",
+            "es": "sustainable-manufacturing-title",
+            "ru": "sustainable-manufacturing-title"
+          }
+        },
+        {
+          "id": "lasting-products-title",
+          "title": "Uzun Ömürlü Ürünler",
+          "anchors": {
+            "en": "lasting-products-title",
+            "tr": "uzun-omurlu-urunler",
+            "es": "lasting-products-title",
+            "ru": "lasting-products-title"
+          }
+        },
+        {
+          "id": "green-approach-title",
+          "title": "Yeşil Pompa Yaklaşımı",
+          "anchors": {
+            "en": "green-approach-title",
+            "tr": "yesil-pompa-yaklasimi",
+            "es": "green-approach-title",
+            "ru": "green-approach-title"
+          }
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "title": "Tarihçe",
+      "paths": {
+        "en": "/en/history",
+        "tr": "/tr/tarihce",
+        "es": "/es/historia",
+        "ru": "/ru/istoriya"
+      },
+      "sections": [
+        {
+          "id": "history-snow-title",
+          "title": "Tarihçe",
+          "anchors": {
+            "en": "history-snow-title",
+            "tr": "tarihce",
+            "es": "history-snow-title",
+            "ru": "history-snow-title"
+          }
+        }
+      ]
+    },
+    {
+      "id": "im-pump-technology",
+      "title": "I'm Pump Technology",
+      "paths": {
+        "en": "/en/im-pump-technology",
+        "tr": "/tr/im-pompa-teknolojisi",
+        "es": "/es/tecnologia-im-pump",
+        "ru": "/ru/tekhnologiya-im-pump"
+      },
+      "sections": [
+        {
+          "id": "im-pump-heading",
+          "title": "Giriş",
+          "anchors": {
+            "en": "im-pump-heading",
+            "tr": "giris",
+            "es": "im-pump-heading",
+            "ru": "im-pump-heading"
+          }
+        },
+        {
+          "id": "engineering-philosophy-title",
+          "title": "Mühendislik Kimliği",
+          "anchors": {
+            "en": "engineering-philosophy-title",
+            "tr": "muhendislik-kimligi",
+            "es": "engineering-philosophy-title",
+            "ru": "engineering-philosophy-title"
+          }
+        },
+        {
+          "id": "engineering-promises-title",
+          "title": "Temel Yetkinlikler",
+          "anchors": {
+            "en": "engineering-promises-title",
+            "tr": "temel-yetkinlikler",
+            "es": "engineering-promises-title",
+            "ru": "engineering-promises-title"
+          }
+        },
+        {
+          "id": "standards-title",
+          "title": "Uluslararası Standartlar",
+          "anchors": {
+            "en": "standards-title",
+            "tr": "uluslararasi-standartlar",
+            "es": "standards-title",
+            "ru": "standards-title"
+          }
+        },
+        {
+          "id": "engineering-lifecycle-title",
+          "title": "Üretim Süreçleri",
+          "anchors": {
+            "en": "engineering-lifecycle-title",
+            "tr": "uretim-surecleri",
+            "es": "engineering-lifecycle-title",
+            "ru": "engineering-lifecycle-title"
+          }
+        }
+      ]
+    },
+    {
+      "id": "media",
+      "title": "Medya",
+      "paths": {
+        "en": "/en/media",
+        "tr": "/tr/medya",
+        "es": "/es/medios",
+        "ru": "/ru/multimedia"
+      },
+      "sections": []
+    },
+    {
+      "id": "news",
+      "title": "Haberler",
+      "paths": {
+        "en": "/en/news",
+        "tr": "/tr/haberler",
+        "es": "/es/noticias",
+        "ru": "/ru/novosti"
+      },
+      "sections": [
+        {
+          "id": "latest-news-title",
+          "title": "Son Haberler",
+          "anchors": {
+            "en": "latest-news-title",
+            "tr": "son-haberler",
+            "es": "latest-news-title",
+            "ru": "latest-news-title"
+          }
+        }
+      ]
+    },
+    {
+      "id": "news-detail",
+      "title": "Haber Detay",
+      "paths": {
+        "en": "/en/news-detail",
+        "tr": "/tr/haber",
+        "es": "/es/noticia",
+        "ru": "/ru/novost"
+      },
+      "sections": [
+        {
+          "id": "news-title",
+          "title": "Haber Başlığı",
+          "anchors": {
+            "en": "news-title",
+            "tr": "haber-basligi",
+            "es": "news-title",
+            "ru": "news-title"
+          }
+        },
+        {
+          "id": "related-title",
+          "title": "İlgili Haberler",
+          "anchors": {
+            "en": "related-title",
+            "tr": "ilgili-haberler",
+            "es": "related-title",
+            "ru": "related-title"
+          }
+        }
+      ]
+    },
+    {
+      "id": "product-detail",
+      "title": "Ürün Detay",
+      "paths": {
+        "en": "/en/product-detail",
+        "tr": "/tr/urun-detayi",
+        "es": "/es/detalle-producto",
+        "ru": "/ru/produkt"
+      },
+      "sections": [
+        {
+          "id": "product-heading",
+          "title": "Giriş",
+          "anchors": {
+            "en": "product-heading",
+            "tr": "giris",
+            "es": "product-heading",
+            "ru": "product-heading"
+          }
+        },
+        {
+          "id": "product-features-title",
+          "title": "Teknik Özellikler",
+          "anchors": {
+            "en": "product-features-title",
+            "tr": "teknik-ozellikler",
+            "es": "product-features-title",
+            "ru": "product-features-title"
+          }
+        },
+        {
+          "id": "pump-design-title",
+          "title": "Pompa Tasarım Özellikleri",
+          "anchors": {
+            "en": "pump-design-title",
+            "tr": "pompa-tasarim-ozellikleri",
+            "es": "pump-design-title",
+            "ru": "pump-design-title"
+          }
+        },
+        {
+          "id": "product-applications",
+          "title": "Kullanım Alanları ve İletişim",
+          "anchors": {
+            "en": "product-applications",
+            "tr": "kullanim-alanlari-ve-iletisim",
+            "es": "product-applications",
+            "ru": "product-applications"
+          }
+        },
+        {
+          "id": "sectional-title",
+          "title": "Kesit Çizimleri",
+          "anchors": {
+            "en": "sectional-title",
+            "tr": "kesit-cizimleri",
+            "es": "sectional-title",
+            "ru": "sectional-title"
+          }
+        },
+        {
+          "id": "folders-title",
+          "title": "Dosyalar",
+          "anchors": {
+            "en": "folders-title",
+            "tr": "dosyalar",
+            "es": "folders-title",
+            "ru": "folders-title"
+          }
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "title": "Üretim",
+      "paths": {
+        "en": "/en/production",
+        "tr": "/tr/uretim",
+        "es": "/es/produccion",
+        "ru": "/ru/proizvodstvo"
+      },
+      "sections": [
+        {
+          "id": "production-factory",
+          "title": "Fabrika",
+          "anchors": {
+            "en": "production-factory",
+            "tr": "fabrika",
+            "es": "production-factory",
+            "ru": "production-factory"
+          }
+        },
+        {
+          "id": "production-engineering-title",
+          "title": "Mühendislik Süreçleri",
+          "anchors": {
+            "en": "production-engineering-title",
+            "tr": "muhendislik-surecleri",
+            "es": "production-engineering-title",
+            "ru": "production-engineering-title"
+          }
+        },
+        {
+          "id": "production-other-title",
+          "title": "Diğer Bölümler",
+          "anchors": {
+            "en": "production-other-title",
+            "tr": "diger-bolumler",
+            "es": "production-other-title",
+            "ru": "production-other-title"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pump-series",
+      "title": "Pompa Serileri",
+      "paths": {
+        "en": "/en/pump-series",
+        "tr": "/tr/pompa-serileri",
+        "es": "/es/series-de-bombas",
+        "ru": "/ru/serii-nasosov"
+      },
+      "sections": [
+        {
+          "id": "pump-series-title",
+          "title": "Pompa Serileri",
+          "anchors": {
+            "en": "pump-series-title",
+            "tr": "pompa-serileri",
+            "es": "pump-series-title",
+            "ru": "pump-series-title"
+          }
+        }
+      ]
+    },
+    {
+      "id": "quality",
+      "title": "Kalite",
+      "paths": {
+        "en": "/en/quality",
+        "tr": "/tr/kalite",
+        "es": "/es/calidad",
+        "ru": "/ru/kachestvo"
+      },
+      "sections": [
+        {
+          "id": "quality-title",
+          "title": "Giriş",
+          "anchors": {
+            "en": "quality-title",
+            "tr": "giris",
+            "es": "quality-title",
+            "ru": "quality-title"
+          }
+        },
+        {
+          "id": "quality-certificates-title",
+          "title": "Sertifikalar",
+          "anchors": {
+            "en": "quality-certificates-title",
+            "tr": "sertifikalar",
+            "es": "quality-certificates-title",
+            "ru": "quality-certificates-title"
+          }
+        },
+        {
+          "id": "quality-inspection-title",
+          "title": "Kalite Kontrol Süreçleri",
+          "anchors": {
+            "en": "quality-inspection-title",
+            "tr": "kalite-kontrol-surecleri",
+            "es": "quality-inspection-title",
+            "ru": "quality-inspection-title"
+          }
+        },
+        {
+          "id": "quality-policy",
+          "title": "Kalite Politikaları",
+          "anchors": {
+            "en": "quality-policy",
+            "tr": "kalite-politikalari",
+            "es": "quality-policy",
+            "ru": "quality-policy"
+          }
+        }
+      ]
+    },
+    {
+      "id": "solutions-category",
+      "title": "Çözüm Kategorileri",
+      "paths": {
+        "en": "/en/solutions-category",
+        "tr": "/tr/cozumler",
+        "es": "/es/soluciones",
+        "ru": "/ru/resheniya"
+      },
+      "sections": [
+        {
+          "id": "solution-special-area",
+          "title": "Özel Alanlar",
+          "anchors": {
+            "en": "solution-special-area",
+            "tr": "ozel-alanlar",
+            "es": "solution-special-area",
+            "ru": "solution-special-area"
+          }
+        },
+        {
+          "id": "solution-infrastructure",
+          "title": "Altyapı ve Üstyapı",
+          "anchors": {
+            "en": "solution-infrastructure",
+            "tr": "altyapi-ve-ustyapi",
+            "es": "solution-infrastructure",
+            "ru": "solution-infrastructure"
+          }
+        },
+        {
+          "id": "solution-wastewater",
+          "title": "Atık Su Yönetimi",
+          "anchors": {
+            "en": "solution-wastewater",
+            "tr": "atik-su-yonetimi",
+            "es": "solution-wastewater",
+            "ru": "solution-wastewater"
+          }
+        },
+        {
+          "id": "solution-agriculture",
+          "title": "Tarım",
+          "anchors": {
+            "en": "solution-agriculture",
+            "tr": "tarim",
+            "es": "solution-agriculture",
+            "ru": "solution-agriculture"
+          }
+        }
+      ]
+    },
+    {
+      "id": "solutions-detail",
+      "title": "Çözüm Detay",
+      "paths": {
+        "en": "/en/solutions-detail",
+        "tr": "/tr/cozum",
+        "es": "/es/solucion",
+        "ru": "/ru/reshenie"
+      },
+      "sections": []
+    },
+    {
+      "id": "sustainability",
+      "title": "Sürdürülebilirlik",
+      "paths": {
+        "en": "/en/sustainability",
+        "tr": "/tr/surdurulebilirlik",
+        "es": "/es/sostenibilidad",
+        "ru": "/ru/ustoychivoe-razvitie"
+      },
+      "sections": [
+        {
+          "id": "sustainability-title",
+          "title": "Giriş",
+          "anchors": {
+            "en": "sustainability-title",
+            "tr": "giris",
+            "es": "sustainability-title",
+            "ru": "sustainability-title"
+          }
+        },
+        {
+          "id": "sustainable-factory",
+          "title": "Sürdürülebilir Fabrika",
+          "anchors": {
+            "en": "sustainable-factory",
+            "tr": "surdurulebilir-fabrika",
+            "es": "sustainable-factory",
+            "ru": "sustainable-factory"
+          }
+        },
+        {
+          "id": "esg-title",
+          "title": "Çevresel, Sosyal ve Kurumsal Yönetim",
+          "anchors": {
+            "en": "esg-title",
+            "tr": "cevresel-sosyal-ve-kurumsal-yonetim",
+            "es": "esg-title",
+            "ru": "esg-title"
+          }
+        },
+        {
+          "id": "governance-title",
+          "title": "Kurumsal Yönetim",
+          "anchors": {
+            "en": "governance-title",
+            "tr": "kurumsal-yonetim",
+            "es": "governance-title",
+            "ru": "governance-title"
+          }
+        }
+      ]
+    },
+    {
+      "id": "media/all-catalog",
+      "title": "media · Kataloglar",
+      "paths": {
+        "en": "/en/media/all-catalog",
+        "tr": "/tr/medya/all-catalog",
+        "es": "/es/medios/all-catalog",
+        "ru": "/ru/multimedia/all-catalog"
+      },
+      "sections": []
+    },
+    {
+      "id": "media/video",
+      "title": "media · Videolar",
+      "paths": {
+        "en": "/en/media/video",
+        "tr": "/tr/medya/video",
+        "es": "/es/medios/video",
+        "ru": "/ru/multimedia/video"
+      },
+      "sections": []
+    },
+    {
+      "id": "media/photo",
+      "title": "media · Fotoğraf Albümleri",
+      "paths": {
+        "en": "/en/media/photo",
+        "tr": "/tr/medya/photo",
+        "es": "/es/medios/photo",
+        "ru": "/ru/multimedia/photo"
+      },
+      "sections": []
+    },
+    {
+      "id": "media/user-manuals",
+      "title": "media · Kullanım Kılavuzları",
+      "paths": {
+        "en": "/en/media/user-manuals",
+        "tr": "/tr/medya/user-manuals",
+        "es": "/es/medios/user-manuals",
+        "ru": "/ru/multimedia/user-manuals"
+      },
+      "sections": []
+    },
+    {
+      "id": "media/documents-certification",
+      "title": "media · Doküman ve Sertifikalar",
+      "paths": {
+        "en": "/en/media/documents-certification",
+        "tr": "/tr/medya/documents-certification",
+        "es": "/es/medios/documents-certification",
+        "ru": "/ru/multimedia/documents-certification"
+      },
+      "sections": []
+    },
+    {
+      "id": "media/pump-control-panel",
+      "title": "media · Kontrol Paneli Kılavuzları",
+      "paths": {
+        "en": "/en/media/pump-control-panel",
+        "tr": "/tr/medya/pump-control-panel",
+        "es": "/es/medios/pump-control-panel",
+        "ru": "/ru/multimedia/pump-control-panel"
+      },
+      "sections": []
+    }
+  ],
+  "aliases": [],
+  "anchorAliases": []
+}

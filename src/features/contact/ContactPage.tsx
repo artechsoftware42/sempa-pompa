@@ -1,11 +1,18 @@
 "use client";
+import {usePageContentLayout} from "@/hooks/usePageContentLayout";
+import HumanVerification from "@/components/security/HumanVerification";
+import {FORM_SECURITY_COPY} from "@/lib/content/form-security";
+import {SiteAnchor} from "@/components/routing/SiteLink";
+
 import Image from "next/image";
+import {useContact,useContactLocale,useContactSiteKey} from "./ContactData";
+import {matchesSalesFilter,googleDirections,mapCoordinates,salesRegionRows} from "@/lib/content/contact";
 import ContactInteractiveMap from "./ContactInteractiveMap";
 import NewsletterSubscription from "@/components/newsletter/NewsletterSubscription";
 import SendButton from "@/components/ui/SendButton";
 import useViewportVideo from "@/components/media/useViewportVideo";
 import useRepeatingTitle from "@/components/ui/useRepeatingTitle";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { Fragment,useEffect, useRef, useState, type FormEvent } from "react";
 import {
   FiArrowDownRight,
   FiFileText,
@@ -71,113 +78,27 @@ function contactHeroEnter(reduced: boolean, delay: number, y = 20) {
   };
 }
 
-const headquartersAddress =
-  "Büyükkayacık Organize Sanayi Bölgesi Mahallesi 22. Sokak No:4, 42250 Selçuklu, Konya, Türkiye";
-const plazaAddress =
-  "Büsan Özel Organize Sanayi Bölgesi 10644. Sk. No:43-45-47, Karatay, Konya, Türkiye";
-// Verified Maps pin avoids the street-only query resolving to another Konya district.
-const locationCoordinates: Record<string, string> = {
-  [headquartersAddress]: "37.995635,32.6233606",
-  [plazaAddress]: "37.919543,32.542606",
-};
-const offices = [
-  { id: "plaza", title: "SEMPA PLAZA" },
-  { id: "istanbul", title: "OFFICE ISTANBUL" },
-  { id: "egypt", title: "OFFICE EYGPT" },
-] as const;
-const salesFilterRows = [
-  ["ALL", "EUROPE", "NORTH AMERICA"],
-  ["ASIAN PASIFIC", "NORTH AFRICA"],
-  ["SOUTH AMERICA", "MIDDLE EAST"],
-  ["ASIA", "AFRICA", "CIS"],
-  ["DOMECTIC SALES TEAM"],
-] as const;
-type SalesFilter = (typeof salesFilterRows)[number][number];
-type SalesContact = {
-  name: string;
-  role: string;
-  email: string;
-  region: SalesFilter | "GLOBAL";
-};
-const salesContacts: SalesContact[] = [
-  {
-    name: "Sempa Türkiye",
-    role: "Forwarding By Secretariat",
-    email: "info@sempapompa.com",
-    region: "DOMECTIC SALES TEAM",
-  },
-  {
-    name: "Sema Nur Topbaş",
-    role: "Africa Regional Manager",
-    email: "s.turan@sempapompa.com",
-    region: "AFRICA",
-  },
-  {
-    name: "Aslı Bilirgen",
-    role: "Asia Regional Manager",
-    email: "a.bilirgen@sempapompa.com",
-    region: "ASIA",
-  },
-  {
-    name: "Muzaffer Ferahkaya",
-    role: "Export Manager",
-    email: "mu.ferahkaya@sempapompa.com",
-    region: "GLOBAL",
-  },
-  {
-    name: "Mehmet Toklu",
-    role: "Middle East Sales Representative",
-    email: "m.toklu@sempapompa.com",
-    region: "MIDDLE EAST",
-  },
-  {
-    name: "Mehmet Enes İnan",
-    role: "Export Sales Technical Manager",
-    email: "e.inan@sempapompa.com",
-    region: "GLOBAL",
-  },
-  {
-    name: "Mehmet Ferahkaya",
-    role: "Sales Director",
-    email: "me.ferahkaya@sempapompa.com",
-    region: "GLOBAL",
-  },
-  {
-    name: "İlayda Beyza Onat",
-    role: "CIS Regional Manager",
-    email: "ib.ferahkaya@sempapompa.com",
-    region: "CIS",
-  },
-];
-function matchesSalesFilter(contact: SalesContact, filter: SalesFilter) {
-  if (filter === "ALL" || contact.region === filter) return true;
-  // Unassigned export leads remain available in international divisions.
-  if (filter !== "DOMECTIC SALES TEAM" && contact.region === "GLOBAL")
-    return true;
-  if (filter === "NORTH AFRICA") return contact.region === "AFRICA";
-  if (filter === "ASIAN PASIFIC") return contact.region === "ASIA";
-  return false;
-}
-function googleDirections(address: string) {
-  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(locationCoordinates[address] ?? address)}&travelmode=driving`;
-}
+
+type SalesFilter=string;
+function TextLines({text}:{text:string}){return <>{text.split("\n").map((line,index)=><Fragment key={index}>{index>0&&<br/>}{line}</Fragment>)}</>;}
 function MapServiceLinks({
   address,
   location,
+  coordinates="",officeId,
 }: {
   address: string;
   location: string;
+  coordinates?:string;officeId?:string;
 }) {
-  const isPlaza = address === plazaAddress;
-  const destination = encodeURIComponent(
-    locationCoordinates[address] ?? address,
-  );
+  const content=useContact();
+  const icons=officeId?content.offices.images:content.headquarters.images;
+  const destination=encodeURIComponent(coordinates||address.replace(/\n/g," "));
   return (
     <nav
       className="contact-map-services [.contact-page_&]:[display:flex]! [.contact-page_&]:[align-items:center] [.contact-page_&]:[flex-shrink:0] [.contact-page_&]:[gap:calc(12_*_var(--location-unit))] [.contact-page_&_a]:[display:grid]! [.contact-page_&_a]:[place-items:center] [.contact-page_&_a]:[width:calc(34_*_var(--location-unit))] [.contact-page_&_a]:[height:calc(34_*_var(--location-unit))] [.contact-page_&_a]:[border-radius:8px] [.contact-page_&_a]:[transition:transform_200ms_ease] [.contact-page_&_svg]:[width:calc(30_*_var(--location-unit))] [.contact-page_&_svg]:[height:calc(30_*_var(--location-unit))] [.contact-page_&_a:hover]:[transform:translateY(-3px)] [.contact-page_.contact-office-content_&]:[gap:calc(6_*_var(--location-unit))] max-[768px]:[.contact-page_&_a]:[width:36px] max-[768px]:[.contact-page_&_a]:[height:36px] motion-reduce:[.contact-page_&_a]:[transition:none] max-[768px]:[.contact-page_.contact-headquarters_&]:[gap:6px] max-[768px]:[.contact-page_.contact-headquarters_&_a]:[width:28px] max-[768px]:[.contact-page_.contact-headquarters_&_a]:[height:32px] max-[768px]:[.contact-page_.contact-headquarters_&_svg]:[width:24px] max-[768px]:[.contact-page_.contact-headquarters_&_svg]:[height:24px] max-[768px]:[.contact-page_.contact-office-content_&_a]:[width:28px] max-[768px]:[.contact-page_.contact-office-content_&_a]:[height:32px] max-[768px]:[.contact-page_.contact-office-content_&_svg]:[width:24px] max-[768px]:[.contact-page_.contact-office-content_&_svg]:[height:24px]"
       aria-label={`${location} map services`}
     >
-      <a
+      <SiteAnchor
         href={`https://yandex.com/maps/?mode=routes&rtext=~${destination}&rtt=auto`}
         target="_blank"
         rel="noopener noreferrer"
@@ -185,31 +106,33 @@ function MapServiceLinks({
         title="Yandex Maps"
       >
         <Image
-          src={isPlaza ? "/Contact/yandex-white.png" : "/Contact/yandex.png"}
+          src={icons.yandex}
+          unoptimized
           alt=""
           width={30}
           height={30}
           className="h-[calc(30_*_var(--location-unit))] w-[calc(30_*_var(--location-unit))] object-contain max-[768px]:h-6 max-[768px]:w-6"
           aria-hidden="true"
         />
-      </a>
-      <a
-        href={googleDirections(address)}
+      </SiteAnchor>
+      <SiteAnchor
+        href={googleDirections(address,coordinates)}
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`${location}: Get directions with Google Maps`}
         title="Google Maps"
       >
         <Image
-          src={isPlaza ? "/Contact/google-white.png" : "/Contact/google.png"}
+          src={icons.google}
+          unoptimized
           alt=""
           width={30}
           height={30}
           className="h-[calc(30_*_var(--location-unit))] w-[calc(30_*_var(--location-unit))] object-contain max-[768px]:h-6 max-[768px]:w-6"
           aria-hidden="true"
         />
-      </a>
-      <a
+      </SiteAnchor>
+      <SiteAnchor
         href={`https://maps.apple.com/directions?destination=${destination}&mode=driving`}
         target="_blank"
         rel="noopener noreferrer"
@@ -217,27 +140,34 @@ function MapServiceLinks({
         title="Apple Maps"
       >
         <Image
-          src={isPlaza ? "/Contact/apple-white.png" : "/Contact/apple.png"}
+          src={icons.apple}
+          unoptimized
           alt=""
           width={30}
           height={30}
           className="h-[calc(30_*_var(--location-unit))] w-[calc(30_*_var(--location-unit))] object-contain max-[768px]:h-6 max-[768px]:w-6"
           aria-hidden="true"
         />
-      </a>
+      </SiteAnchor>
     </nav>
   );
 }
 function LocationMap({
   address,
   location,
-  compact = false,
+  compact = false,officeId,
 }: {
   address: string;
   location: string;
-  compact?: boolean;
+  compact?: boolean;officeId?:string;
 }) {
-  const isHeadquarters = address === headquartersAddress;
+  const content=useContact();
+  const map=officeId?(content.offices.maps as Record<string,{coordinates:string;mode:string}>)[officeId]:content.headquarters.maps.location;
+  const image=officeId?(content.offices.images.officeMaps as Record<string,string>)[officeId]:content.headquarters.images.map;
+  const coordinates=mapCoordinates(map?.coordinates??"");
+  const interactive=map?.mode==="interactive"&&coordinates!==null;
+  const directionsText=officeId?content.offices.officeItems.find(office=>office.id===officeId)?.directionsText:content.headquarters.directionsText;
+  if(!interactive&&!image)return null;
 
   return (
     <div
@@ -245,15 +175,16 @@ function LocationMap({
         `contact-location-map${compact ? " contact-location-map--compact" : ""}`,
       )}
     >
-      {isHeadquarters ? (
+      {interactive ? (
         <ContactInteractiveMap
-          latitude={37.995635}
-          longitude={32.6233606}
+          latitude={coordinates!.latitude}
+          longitude={coordinates!.longitude}
           location={location}
         />
       ) : (
         <Image
-          src="/contact/map.webp"
+          src={image}
+          unoptimized
           alt={`${location} location map`}
           fill
           sizes={
@@ -263,49 +194,55 @@ function LocationMap({
           }
         />
       )}
-      <a
+      {(map?.coordinates||address)&&<SiteAnchor
         className="contact-directions [.contact-page_&]:[position:absolute] [.contact-page_&]:[z-index:1] [.contact-page_&]:[top:calc(18_*_var(--location-unit))] [.contact-page_&]:[right:calc(18_*_var(--location-unit))] [.contact-page_&]:[display:flex]! [.contact-page_&]:[align-items:center] [.contact-page_&]:[justify-content:center] [.contact-page_&]:[gap:calc(10_*_var(--location-unit))] [.contact-page_&]:[min-height:calc(41_*_var(--location-unit))] [.contact-page_&]:[padding-top:calc(10_*_var(--location-unit))] [.contact-page_&]:[padding-right:calc(15_*_var(--location-unit))] [.contact-page_&]:[padding-bottom:calc(10_*_var(--location-unit))] [.contact-page_&]:[padding-left:calc(15_*_var(--location-unit))] [.contact-page_&]:[border:0.5px_solid_#ffffffb3] [.contact-page_&]:[border-radius:calc(12_*_var(--location-unit))] [.contact-page_&]:[background:#122c4ec4] [.contact-page_&]:[backdrop-filter:blur(12px)] [.contact-page_&]:[color:#f7f7f7]! [.contact-page_&]:[font-size:calc(12_*_var(--location-unit))]! [.contact-page_&]:[line-height:1]! [.contact-page_&]:[letter-spacing:-0.04em] [.contact-page_&]:[white-space:nowrap] [.contact-page_&]:[transition:background_200ms_ease,_box-shadow_200ms_ease] [.contact-page_&_svg]:[width:calc(20_*_var(--location-unit))] [.contact-page_&_svg]:[height:calc(20_*_var(--location-unit))] [.contact-page_&_svg]:[color:#459dff]! [.contact-page_&_svg]:[filter:drop-shadow(0_0_5px_#005effb3)] [.contact-page_&:hover]:[background:#123e6fe6] [.contact-page_&:hover]:[box-shadow:0_0_15px_#005eff40] [.contact-page_.contact-location-map--compact_&&]:[top:50%] [.contact-page_.contact-location-map--compact_&&]:[left:50%] [.contact-page_.contact-location-map--compact_&&]:[right:auto] [.contact-page_.contact-location-map--compact_&&]:[transform:translate(-50%,_-50%)] max-[768px]:[.contact-page_&]:[top:12px] max-[768px]:[.contact-page_&]:[right:12px] max-[768px]:[.contact-page_&]:[min-height:44px] max-[768px]:[.contact-page_&]:[padding-top:10px] max-[768px]:[.contact-page_&]:[padding-right:12px] max-[768px]:[.contact-page_&]:[padding-bottom:10px] max-[768px]:[.contact-page_&]:[padding-left:12px] motion-reduce:[.contact-page_&]:[transition:none] max-[768px]:[.contact-page_.contact-headquarters_&]:[top:calc(100%_+_14px)] max-[768px]:[.contact-page_.contact-headquarters_&]:[left:50%] max-[768px]:[.contact-page_.contact-headquarters_&]:[right:auto] max-[768px]:[.contact-page_.contact-headquarters_&]:[transform:translateX(-50%)] max-[768px]:[.contact-page_.contact-headquarters_&]:[min-height:36px] max-[768px]:[.contact-page_.contact-headquarters_&]:[padding-top:8px] max-[768px]:[.contact-page_.contact-headquarters_&]:[padding-right:14px] max-[768px]:[.contact-page_.contact-headquarters_&]:[padding-bottom:8px] max-[768px]:[.contact-page_.contact-headquarters_&]:[padding-left:14px] max-[768px]:[.contact-page_.contact-headquarters_&]:[border-color:#f7f7f7b3] max-[768px]:[.contact-page_.contact-headquarters_&]:[background:linear-gradient(90deg,_#ffffff40,_#7db7ff66)] max-[768px]:[.contact-page_.contact-headquarters_&]:[color:#f7f7f7]!"
-        href={googleDirections(address)}
+        href={googleDirections(address,map?.coordinates??"")}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`Get Directions to ${location}`}
+        aria-label={`${directionsText}: ${location}`}
       >
         <FiMapPin aria-hidden="true" />
-        Get Directions
-      </a>
+        {directionsText}
+      </SiteAnchor>}
     </div>
   );
 }
 function LocationHours({
   address,
-  location,
+  location,officeId,
 }: {
   address: string;
-  location: string;
+  location: string;officeId?:string;
 }) {
+  const content=useContact();
+  const record=officeId?content.offices.officeItems.find(office=>office.id===officeId)??content.headquarters:content.headquarters;
+  const hours=record.hours;
+  const coordinates=officeId?(content.offices.maps as Record<string,{coordinates:string}>)[officeId]?.coordinates??"":content.headquarters.maps.location.coordinates;
   return (
     <div className="contact-location-footer [.contact-page_&]:[display:flex]! [.contact-page_&]:[align-items:flex-end] [.contact-page_&]:[justify-content:space-between] [.contact-page_&]:[gap:calc(20_*_var(--location-unit))] [.contact-page_&]:[margin-top:calc(24_*_var(--location-unit))] [.contact-page_.contact-office-content_&]:[gap:calc(12_*_var(--location-unit))] [.contact-page_.contact-office-content_&]:[margin-top:calc(20_*_var(--location-unit))]! max-[1200px]:[.contact-page_.contact-office-content_&]:[flex-wrap:wrap] max-[1024px]:[.contact-page_.contact-office-content_&]:[flex-wrap:nowrap] max-[768px]:[.contact-page_&]:[align-items:flex-start] max-[768px]:[.contact-page_&]:[flex-wrap:wrap] max-[768px]:[.contact-page_&]:[gap:18px] max-[768px]:[.contact-page_.contact-office-content_&]:[flex-wrap:nowrap] max-[768px]:[.contact-page_.contact-office-content_&]:[gap:8px] max-[768px]:[.contact-page_.contact-headquarters_&]:[order:3] max-[768px]:[.contact-page_.contact-headquarters_&]:[margin-top:0] max-[768px]:[.contact-page_.contact-headquarters_&]:[flex-wrap:nowrap] max-[768px]:[.contact-page_.contact-headquarters_&]:[align-items:flex-end] max-[768px]:[.contact-page_.contact-headquarters_&]:[gap:8px] max-[768px]:[.contact-page_.contact-office-content_&]:[align-items:flex-end]">
       <div className="contact-business-hours [.contact-page_&_>_p:last-child]:[margin-top:0] [.contact-page_&_>_p:last-child]:[margin-right:0] [.contact-page_&_>_p:last-child]:[margin-bottom:0] [.contact-page_&_>_p:last-child]:[margin-left:0] [.contact-page_&_>_p:last-child]:[font-size:calc(15_*_var(--location-unit))]! [.contact-page_&_>_p:last-child]:[line-height:1]! [.contact-page_.contact-office-content_&_>_p:last-child]:[font-size:calc(12_*_var(--location-unit))]! [.contact-page_.contact-office-content_&_>_p:last-child]:[line-height:1.12]! max-[1024px]:[.contact-page_.contact-office-content_&_>_p:last-child]:[font-size:15px]! max-[768px]:[.contact-page_&_>_p:last-child]:[font-size:14px]! max-[768px]:[.contact-page_&_>_p:last-child]:[line-height:1.2]! max-[768px]:[.contact-page_.contact-office-content_&_>_p:last-child]:[font-size:12px]! max-[768px]:[.contact-page_.contact-headquarters_&_>_p:last-child]:[font-size:12px]! max-[768px]:[.contact-page_.contact-headquarters_&_>_p:last-child]:[line-height:1.12]!">
         <p className="contact-info-label [.contact-page_&]:[margin-top:0] [.contact-page_&]:[margin-right:0] [.contact-page_&]:[margin-bottom:calc(10_*_var(--location-unit))] [.contact-page_&]:[margin-left:0] [.contact-page_&]:[font-size:calc(12_*_var(--location-unit))]! [.contact-page_&]:[font-weight:410]! [.contact-page_&]:[line-height:1.12]! [.contact-page_&]:[letter-spacing:0]">
-          Business Hours
+          {hours.label}
         </p>
         <p>
-          Monday–Friday:
+          <TextLines text={hours.days}/>
           <br />
-          8:00 a.m.–6:00 p.m.
+          <TextLines text={hours.time}/>
         </p>
       </div>
-      <MapServiceLinks address={address} location={location} />
+      {(address||coordinates)&&<MapServiceLinks address={address} location={location} coordinates={coordinates} officeId={officeId}/> }
     </div>
   );
 }
-const contactTitle = [
-  "You can contact us regarding",
-  "our products, projects, technical",
-  "support, and partnerships.",
-];
-
 export default function ContactPage() {
+ usePageContentLayout("contact");
+
+  const {hero,headquarters,offices:officeData,sales_team:salesData,contact_form:formCopy}=useContact();
+  const locale=useContactLocale();
+  const offices=officeData.officeItems,salesContacts=salesData.contacts;
+  const salesFilterRows=salesRegionRows(salesData.regions);
+  const contactTitle=[hero.heading.title];
+
   const reduced = useReducedMotion() ?? false;
   const headingRef = useRepeatingTitle(850);
   const particlesRef = useRef<HTMLVideoElement>(null);
@@ -314,56 +251,45 @@ export default function ContactPage() {
   useViewportVideo(particlesRef);
   useViewportVideo(lightRef);
   useViewportVideo(earthRef);
-  const [openOffice, setOpenOffice] = useState<string | null>("plaza");
-  const [salesFilter, setSalesFilter] = useState<SalesFilter>("ALL");
+  const [openOffice, setOpenOffice] = useState<string | null>(offices[0]?.id??null);
+  const [salesFilter, setSalesFilter] = useState<SalesFilter>("all");
+  const activeSalesFilter=salesData.regions.some(region=>region.id===salesFilter)?salesFilter:"all";
+  const salesFilterLabel=salesData.regions.find(region=>region.id===activeSalesFilter)?.label??"";
   const salesScrollRef = useRef<HTMLDivElement>(null);
   const [salesScrollbar, setSalesScrollbar] = useState({
     visible: false,
     progress: 0,
   });
   const visibleSalesContacts = salesContacts.filter((contact) =>
-    matchesSalesFilter(contact, salesFilter),
+    matchesSalesFilter(contact, activeSalesFilter),
   );
+  const [privacyAccepted,setPrivacyAccepted]=useState(false);
+  const turnstileSiteKey=useContactSiteKey(),[turnstileToken,setTurnstileToken]=useState(""),[turnstileReset,setTurnstileReset]=useState(0);
+  const [isSending,setIsSending]=useState(false);
+  const sendLock=useRef(false),messageRequest=useRef<{id:string;fingerprint:string}|null>(null);
   const attachmentInputRef = useRef<HTMLInputElement>(null);
   const [attachments, setAttachments] = useState<File[]>([]);
   const [isDraggingFiles, setIsDraggingFiles] = useState(false);
   const [attachmentError, setAttachmentError] = useState<string | null>(null);
   const [formFeedback, setFormFeedback] = useState<string | null>(null);
-  function addAttachments(files: File[]) {
-    const accepted = files.filter((file) =>
-      /\.(pdf|jpe?g|png|docx?)$/i.test(file.name),
-    );
-    setAttachmentError(
-      accepted.length < files.length
-        ? "Please select PDF, JPG, JPEG, PNG, DOC or DOCX files."
-        : null,
-    );
-    setAttachments((current) => {
-      const next = [...current];
-      for (const file of accepted) {
-        if (
-          !next.some(
-            (existing) =>
-              existing.name === file.name &&
-              existing.size === file.size &&
-              existing.lastModified === file.lastModified,
-          )
-        )
-          next.push(file);
-      }
-      return next;
-    });
-    setFormFeedback(null);
+  function addAttachments(files:File[]){
+    if(isSending||!files.length)return;setFormFeedback(null);
+    if(files.some(file=>!file.size||!(/\.(pdf|jpe?g|png|docx?)$/i).test(file.name))){setAttachmentError(formCopy.details.typeError);return;}
+    const next=[...attachments];for(const file of files)if(!next.some(item=>item.name===file.name&&item.size===file.size&&item.lastModified===file.lastModified))next.push(file);
+    if(next.length>5){setAttachmentError(formCopy.details.countError);return;}
+    if(next.some(file=>file.size>10*1024*1024)||next.reduce((total,file)=>total+file.size,0)>25*1024*1024){setAttachmentError(formCopy.details.sizeError);return;}
+    setAttachmentError(null);setAttachments(next);
   }
-  function submitContactPreview(event: FormEvent<HTMLFormElement>) {
+  async function submitContactPreview(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if(sendLock.current)return;
     const form = event.currentTarget;
     const email = form.elements.namedItem("corporateEmail") as HTMLInputElement;
     const phone = form.elements.namedItem("phoneNumber") as HTMLInputElement;
     const phoneDigits = phone.value.replace(/\D/g, "");
     email.setCustomValidity(
       email.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())
-        ? "Please enter a valid corporate email address."
+        ? formCopy.contact.emailError
         : "",
     );
     phone.setCustomValidity(
@@ -371,26 +297,34 @@ export default function ContactPage() {
         (phoneDigits.length < 7 ||
           phoneDigits.length > 15 ||
           !/^[+\d\s().-]+$/.test(phone.value))
-        ? "Please enter a valid phone number with 7–15 digits."
+        ? formCopy.contact.phoneError
         : "",
     );
-    for (const name of ["fullName", "companyName"]) {
-      const input = form.elements.namedItem(name) as HTMLInputElement;
-      input.setCustomValidity(
-        input.value.trim() ? "" : "Please complete this field.",
-      );
+    for(const name of ["fullName","companyName","corporateEmail","phoneNumber","privacyConsent"]){
+      const input=form.elements.namedItem(name) as HTMLInputElement;
+      if(input.type==="checkbox")input.setCustomValidity(input.checked?"":formCopy.contact.requiredError);
+      else if(!input.value.trim())input.setCustomValidity(formCopy.contact.requiredError);
+      else if(name==="fullName"||name==="companyName")input.setCustomValidity("");
     }
     if (!form.reportValidity()) {
       setFormFeedback(
-        "Please complete the required contact fields and agree to the Privacy Policy.",
+        formCopy.submission.validationError,
       );
       return;
     }
-    // Frontend preview only. Do not transmit or persist any form data or files.
-    setFormFeedback(
-      "Sending is not enabled yet. Your information and files have not been sent.",
-    );
+    if(attachmentError){setFormFeedback(attachmentError);return;}
+    if(!turnstileToken){setFormFeedback(FORM_SECURITY_COPY[locale].required);return;}
+    const body=new FormData(form);
+    const fingerprint=JSON.stringify({data:Object.fromEntries(body.entries()),attachments:attachments.map(file=>[file.name,file.size,file.lastModified]),locale});
+    if(messageRequest.current?.fingerprint!==fingerprint)messageRequest.current={id:crypto.randomUUID(),fingerprint};
+    body.set("locale",locale);body.set("requestId",messageRequest.current.id);body.set("privacyConsent","true");for(const file of attachments)body.append("attachments",file);
+    sendLock.current=true;setIsSending(true);setFormFeedback(null);
+    try{const response=await fetch("/api/contact/messages",{method:"POST",headers:{"x-turnstile-token":turnstileToken,"x-form-locale":locale},body});if(!response.headers.get("content-type")?.includes("application/json"))throw new Error(formCopy.submission.errorMessage);const data=await response.json();if(!response.ok){if(data.fields)for(const [name,error] of Object.entries(data.fields)){const input=form.elements.namedItem(name) as HTMLInputElement|null;input?.setCustomValidity(String(error));}form.reportValidity();throw new Error(data.error??formCopy.submission.errorMessage);}setFormFeedback(formCopy.submission.readyMessage);form.reset();setPrivacyAccepted(false);setAttachments([]);messageRequest.current=null;}
+    catch(error){setFormFeedback(error instanceof Error?error.message:formCopy.submission.errorMessage);}
+    finally{sendLock.current=false;setIsSending(false);setTurnstileToken("");setTurnstileReset(value=>value+1);}
   }
+
+  useEffect(()=>{if(!isSending)return;const before=(event:BeforeUnloadEvent)=>event.preventDefault();window.addEventListener("beforeunload",before);return()=>window.removeEventListener("beforeunload",before);},[isSending]);
   function selectSalesFilter(filter: SalesFilter) {
     setSalesFilter(filter);
     // A new division starts at its first contact, even after scrolling another list.
@@ -464,13 +398,14 @@ export default function ContactPage() {
     };
   }, [salesFilter]);
   return (
-    <main className="contact-page font-sans [html:has(&)]:[overflow-x:clip] [body:has(&)]:[overflow-x:clip] [--contact-unit:clamp(0.71px,_0.0694444444vw,_1.777778px)] [width:100%] [min-height:100svh] [overflow-x:clip] [background:#ddeeff] [letter-spacing:0] max-[1024px]:[--contact-unit:1px] [font-weight:410]! [font-stretch:125%]! [font-variation-settings:'wght'_410,_'wdth'_125]! [font-optical-sizing:auto]">
+    <main data-content-page="contact" className="contact-page font-sans [html:has(&)]:[overflow-x:clip] [body:has(&)]:[overflow-x:clip] [--contact-unit:clamp(0.71px,_0.0694444444vw,_1.777778px)] [width:100%] [min-height:100svh] [overflow-x:clip] [background:#ddeeff] [letter-spacing:0] max-[1024px]:[--contact-unit:1px] [font-weight:410]! [font-stretch:125%]! [font-variation-settings:'wght'_410,_'wdth'_125]! [font-optical-sizing:auto]">
       <section
         className="contact-hero [.contact-page_&]:[position:relative] [.contact-page_&]:[z-index:1] [.contact-page_&]:[isolation:isolate] [.contact-page_&]:[width:100%] [.contact-page_&]:[height:calc(805_*_var(--contact-unit))] [.contact-page_&]:[overflow:visible] [.contact-page_&]:[background:#061824] [.contact-page_&::after]:[content:''] [.contact-page_&::after]:[position:absolute] [.contact-page_&::after]:[z-index:3] [.contact-page_&::after]:[top:auto] [.contact-page_&::after]:[right:0] [.contact-page_&::after]:[bottom:0] [.contact-page_&::after]:[left:0] [.contact-page_&::after]:[height:1px] [.contact-page_&::after]:[background:#9bdcff] [.contact-page_&::after]:[box-shadow:0_0_8px_#48b8ff80] [.contact-page_&::after]:[pointer-events:none] max-[1024px]:[.contact-page_&]:[height:850px] max-[768px]:[.contact-page_&]:[height:860px] max-[768px]:[.contact-page_&]:[min-height:0] max-[768px]:[.contact-page_&]:[padding-top:0]"
         aria-labelledby="contact-title"
       >
         <Image
-          src="/contact/contact-hero.webp"
+          src={hero.images.background}
+          unoptimized
           alt=""
           fill
           sizes="100vw"
@@ -480,6 +415,7 @@ export default function ContactPage() {
 
         <video
           ref={particlesRef}
+          src={hero.videos.sphere.src}
           className="contact-particles [.contact-page_&]:[position:absolute] [.contact-page_&]:[z-index:1] [.contact-page_&]:[top:calc(337_*_var(--contact-unit))] [.contact-page_&]:[left:calc(-149_*_var(--contact-unit))] [.contact-page_&]:[width:calc(908_*_var(--contact-unit))] [.contact-page_&]:[height:calc(510_*_var(--contact-unit))] [.contact-page_&]:[max-width:none] [.contact-page_&]:[object-fit:contain] [.contact-page_&]:[mix-blend-mode:screen] [.contact-page_&]:[clip-path:inset(0_0_calc(42_*_var(--contact-unit))_0)] [.contact-page_&]:[pointer-events:none] max-[1024px]:[.contact-page_&]:[top:310px] max-[1024px]:[.contact-page_&]:[left:-180px] max-[1024px]:[.contact-page_&]:[width:760px] max-[1024px]:[.contact-page_&]:[height:428px] max-[768px]:[.contact-page_&]:[top:325px] max-[768px]:[.contact-page_&]:[left:-80px] max-[768px]:[.contact-page_&]:[width:480px] max-[768px]:[.contact-page_&]:[height:270px] motion-reduce:[.contact-page_&]:[visibility:hidden]"
           loop
           muted
@@ -489,7 +425,6 @@ export default function ContactPage() {
           disablePictureInPicture
           disableRemotePlayback
         >
-          <source src="/contact/Particle Sphere.webm" type="video/webm" />
         </video>
 
         <motion.h1
@@ -544,26 +479,6 @@ export default function ContactPage() {
           .contact-page .contact-hero::after {
             content: none !important;
           }
-          .contact-page .contact-transport-card {
-            background: rgba(255, 255, 255, .13) !important;
-            border: 1px solid rgba(255, 255, 255, .3) !important;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, .19), 0 12px 30px rgba(0, 0, 0, .16) !important;
-            backdrop-filter: blur(32px) saturate(100%) !important;
-            -webkit-backdrop-filter: blur(32px) saturate(100%) !important;
-          }
-          @media (min-width: 769px) {
-            .contact-page .contact-transport-card h3,
-            .contact-page .contact-transport-card p,
-            .contact-page .contact-transport-card strong {
-              color: #f7fbff !important;
-              text-shadow: 0 1px 8px rgba(0, 0, 0, .7);
-            }
-          }
-          @media (max-width: 768px) {
-            .contact-page .contact-transport-card {
-              background: rgba(255, 255, 255, .84) !important;
-            }
-          }
         `}</style>
 
         <div
@@ -577,6 +492,7 @@ export default function ContactPage() {
         >
           <video
             ref={lightRef}
+            src={hero.videos.light.src}
             loop
             muted
             playsInline
@@ -584,63 +500,57 @@ export default function ContactPage() {
             disablePictureInPicture
             disableRemotePlayback
           >
-            <source
-              src="/contact/0_Light_Line_1920x1080.webm"
-              type="video/webm"
-            />
           </video>
         </div>
 
         <motion.section
           {...contactHeroEnter(reduced, 0.55, 24)}
+          animate={{opacity:1,y:0,filter:"blur(0px)",transitionEnd:{filter:"none"}}}
           className="contact-logistics [.contact-page_&]:[position:absolute] [.contact-page_&]:[z-index:4] [.contact-page_&]:[top:calc(587_*_var(--contact-unit))] [.contact-page_&]:[left:0] [.contact-page_&]:[right:0] [.contact-page_&]:[bottom:0] [.contact-page_&]:[padding-top:calc(26_*_var(--contact-unit))] [.contact-page_&]:[padding-right:calc(120_*_var(--contact-unit))] [.contact-page_&]:[padding-bottom:calc(38_*_var(--contact-unit))] [.contact-page_&]:[padding-left:calc(120_*_var(--contact-unit))] [.contact-page_&]:[isolation:isolate] [.contact-page_&::before]:[content:''] [.contact-page_&::before]:[position:absolute] [.contact-page_&::before]:[z-index:-1] [.contact-page_&::before]:[top:0] [.contact-page_&::before]:[right:0] [.contact-page_&::before]:[bottom:0] [.contact-page_&::before]:[left:0] [.contact-page_&::before]:[background:linear-gradient(110deg,_#183547b3,_#42577380_55%,_#29333bc4)] [.contact-page_&::before]:[backdrop-filter:blur(8px)] [.contact-page_&::before]:[pointer-events:none] [.contact-page_&_h2]:[margin-top:0] [.contact-page_&_h2]:[margin-right:0] [.contact-page_&_h2]:[margin-bottom:0] [.contact-page_&_h2]:[margin-left:0] [.contact-page_&_h2]:[color:#f7f7f7]! [.contact-page_&_h2]:[font-size:calc(20_*_var(--contact-unit))]! [.contact-page_&_h2]:[font-weight:410]! [.contact-page_&_h2]:[line-height:1.2]! [.contact-page_&_h2]:[letter-spacing:-0.04em] max-[1024px]:[.contact-page_&]:[top:572px] max-[1024px]:[.contact-page_&]:[padding-top:30px] max-[1024px]:[.contact-page_&]:[padding-right:6%] max-[1024px]:[.contact-page_&]:[padding-bottom:56px] max-[1024px]:[.contact-page_&]:[padding-left:6%] max-[768px]:[.contact-page_&]:[position:absolute] max-[768px]:[.contact-page_&]:[top:510px] max-[768px]:[.contact-page_&]:[bottom:0] max-[768px]:[.contact-page_&]:[padding-top:20px] max-[768px]:[.contact-page_&]:[padding-right:28px] max-[768px]:[.contact-page_&]:[padding-bottom:0] max-[768px]:[.contact-page_&]:[padding-left:28px] max-[768px]:[.contact-page_&_h2]:[max-width:18em] max-[768px]:[.contact-page_&_h2]:[font-size:18px]! max-[768px]:[.contact-page_&]:[z-index:auto] max-[768px]:[.contact-page_&]:[isolation:auto] max-[768px]:[.contact-page_&::before]:[display:none]! max-[768px]:[.contact-page_&_h2]:[position:relative] max-[768px]:[.contact-page_&_h2]:[z-index:4] max-[768px]:[.contact-page_&_h2]:[line-height:1.12]!"
           aria-labelledby="contact-logistics-title"
         >
           <div className="contact-logistics-inner [.contact-page_&]:[max-width:calc(744_*_var(--contact-unit))] max-[1024px]:[.contact-page_&]:[max-width:67%] max-[768px]:[.contact-page_&]:[max-width:none]">
             <p className="contact-eyebrow [.contact-page_&]:[margin-top:0] [.contact-page_&]:[margin-right:0] [.contact-page_&]:[margin-bottom:calc(10_*_var(--contact-unit))] [.contact-page_&]:[margin-left:0] [.contact-page_&]:[color:#9eb7d0]! [.contact-page_&]:[font-size:calc(12_*_var(--contact-unit))]! [.contact-page_&]:[line-height:1]! [.contact-page_&]:[letter-spacing:-0.04em] max-[768px]:[.contact-page_&]:[font-size:11px]! max-[768px]:[.contact-page_&]:[line-height:1.3]! max-[768px]:[.contact-page_.contact-logistics_&]:[position:relative] max-[768px]:[.contact-page_.contact-logistics_&]:[z-index:4] max-[768px]:[.contact-page_.contact-logistics_&]:[font-size:10px]! max-[768px]:[.contact-page_.contact-logistics_&]:[margin-bottom:8px]">
-              LOGISTICS &amp; TRANSPORTATION GUIDE
+              {hero.logistics.heading.label}
             </p>
             <h2 id="contact-logistics-title">
-              Transportation to the Konya Integrated Plant
+              {hero.logistics.heading.title}
             </h2>
             <div
               className="contact-transport-cards [.contact-page_&]:[position:absolute] [.contact-page_&]:[left:calc(120_*_var(--contact-unit))] [.contact-page_&]:[bottom:calc(-28_*_var(--contact-unit))] [.contact-page_&]:[width:calc(600_*_var(--contact-unit))] [.contact-page_&]:[max-width:calc(100%_-_480_*_var(--contact-unit))] [.contact-page_&]:[display:grid]! [.contact-page_&]:[grid-template-columns:repeat(3,_minmax(0,_1fr))] [.contact-page_&]:[gap:calc(12_*_var(--contact-unit))] [.contact-page_&]:[margin-top:0] [.contact-page_&]:[margin-right:0] [.contact-page_&]:[margin-bottom:0] [.contact-page_&]:[margin-left:0] max-[1024px]:[.contact-page_&]:[left:6%] max-[1024px]:[.contact-page_&]:[bottom:-28px] max-[1024px]:[.contact-page_&]:[width:60%] max-[1024px]:[.contact-page_&]:[max-width:60%] max-[1024px]:[.contact-page_&]:[gap:10px] max-[768px]:[.contact-page_&]:[position:absolute] max-[768px]:[.contact-page_&]:[width:190px] max-[768px]:[.contact-page_&]:[max-width:190px] max-[768px]:[.contact-page_&]:[grid-template-columns:1fr] max-[768px]:[.contact-page_&]:[gap:8px] max-[768px]:[.contact-page_&]:[margin-top:0] max-[768px]:[.contact-page_&]:[z-index:6] max-[768px]:[.contact-page_&]:[left:50%] max-[768px]:[.contact-page_&]:[bottom:-104px] max-[768px]:[.contact-page_&]:[margin-right:0] max-[768px]:[.contact-page_&]:[margin-bottom:0] max-[768px]:[.contact-page_&]:[margin-left:0] max-[768px]:[.contact-page_&]:[transform:translateX(-50%)]"
               lang="tr"
             >
-              <article className="contact-transport-card [.contact-page_&]:[min-width:0] [.contact-page_&]:[padding-top:calc(12_*_var(--contact-unit))] [.contact-page_&]:[padding-right:calc(12_*_var(--contact-unit))] [.contact-page_&]:[padding-bottom:calc(12_*_var(--contact-unit))] [.contact-page_&]:[padding-left:calc(12_*_var(--contact-unit))] [.contact-page_&]:[border:1px_solid_#ffffff26] [.contact-page_&]:[border-radius:calc(11_*_var(--contact-unit))] [.contact-page_&]:[background:linear-gradient(180deg,_#ffffff1f,_#ffffff66)] [.contact-page_&]:[box-shadow:inset_0_1px_12px_#d4eaff18,_0_12px_26px_#005eff12] [.contact-page_&]:[backdrop-filter:blur(20px)] [.contact-page_&]:[letter-spacing:-0.04em] [.contact-page_&_h3]:[display:flex]! [.contact-page_&_h3]:[align-items:center] [.contact-page_&_h3]:[gap:calc(7_*_var(--contact-unit))] [.contact-page_&_h3]:[margin-top:0] [.contact-page_&_h3]:[margin-right:0] [.contact-page_&_h3]:[margin-bottom:calc(8_*_var(--contact-unit))] [.contact-page_&_h3]:[margin-left:0] [.contact-page_&_h3]:[color:#f7f7f7]! [.contact-page_&_h3]:[font-size:calc(12_*_var(--contact-unit))]! [.contact-page_&_h3]:[font-weight:410]! [.contact-page_&_h3]:[line-height:1.2]! [.contact-page_&_h3_svg]:[flex-shrink:0] [.contact-page_&_h3_svg]:[width:calc(16_*_var(--contact-unit))] [.contact-page_&_h3_svg]:[height:calc(16_*_var(--contact-unit))] [.contact-page_&_h3_svg]:[color:#c1ddfa]! [.contact-page_&_h3_svg]:[stroke-width:1.5] [.contact-page_&_p]:[margin-top:0] [.contact-page_&_p]:[margin-right:0] [.contact-page_&_p]:[margin-bottom:0] [.contact-page_&_p]:[margin-left:0] [.contact-page_&_p]:[color:#c6def5]! [.contact-page_&_p]:[font-size:calc(11.5_*_var(--contact-unit))]! [.contact-page_&_p]:[line-height:1.25]! [.contact-page_&_strong]:[color:#f7f7f7]! [.contact-page_&_strong]:[font-weight:410]! max-[1024px]:[.contact-page_&]:[padding-top:12px] max-[1024px]:[.contact-page_&]:[padding-right:10px] max-[1024px]:[.contact-page_&]:[padding-bottom:12px] max-[1024px]:[.contact-page_&]:[padding-left:10px] max-[1024px]:[.contact-page_&_h3]:[flex-wrap:wrap] max-[1024px]:[.contact-page_&_h3]:[font-size:12px]! max-[768px]:[.contact-page_&]:[padding-top:10px] max-[768px]:[.contact-page_&]:[padding-right:14px] max-[768px]:[.contact-page_&]:[padding-bottom:10px] max-[768px]:[.contact-page_&]:[padding-left:14px] max-[768px]:[.contact-page_&_h3]:[flex-wrap:nowrap] max-[768px]:[.contact-page_&_h3]:[font-size:11px]! max-[768px]:[.contact-page_&_h3]:[margin-bottom:6px] max-[768px]:[.contact-page_&_p]:[font-size:11px]! max-[768px]:[.contact-page_&]:[background:linear-gradient(180deg,_#d2e6ff59,_#d2e6ff9c)] max-[768px]:[.contact-page_&_h3]:[color:#18375b]! max-[768px]:[.contact-page_&_p]:[color:#005eff]! max-[768px]:[.contact-page_&_strong]:[color:#0d5792]! max-[768px]:[.contact-page_&_h3_svg]:[width:14px] max-[768px]:[.contact-page_&_h3_svg]:[height:14px] max-[768px]:[.contact-page_&_h3_svg]:[color:#18375b]!">
+              <article className="contact-transport-card [.contact-page_&]:[min-width:0] [.contact-page_&]:[padding-top:calc(12_*_var(--contact-unit))] [.contact-page_&]:[padding-right:calc(12_*_var(--contact-unit))] [.contact-page_&]:[padding-bottom:calc(12_*_var(--contact-unit))] [.contact-page_&]:[padding-left:calc(12_*_var(--contact-unit))] [.contact-page_&]:[border:0.5px_solid_#ffffff99] [.contact-page_&]:[border-radius:calc(11_*_var(--contact-unit))] [.contact-page_&]:[background:linear-gradient(180deg,_#ffffff1f,_#ffffff66)] [.contact-page_&]:[box-shadow:inset_0_1px_12px_#d4eaff18,_0_12px_26px_#005eff12] [.contact-page_&]:[backdrop-filter:blur(30px)] [-webkit-backdrop-filter:blur(30px)] [.contact-page_&]:[letter-spacing:-0.04em] [.contact-page_&_h3]:[display:flex]! [.contact-page_&_h3]:[align-items:center] [.contact-page_&_h3]:[gap:calc(7_*_var(--contact-unit))] [.contact-page_&_h3]:[margin-top:0] [.contact-page_&_h3]:[margin-right:0] [.contact-page_&_h3]:[margin-bottom:calc(8_*_var(--contact-unit))] [.contact-page_&_h3]:[margin-left:0] [.contact-page_&_h3]:[color:#9eb7d0]! [.contact-page_&_h3]:[font-size:calc(12_*_var(--contact-unit))]! [.contact-page_&_h3]:[font-weight:410]! [.contact-page_&_h3]:[line-height:1.2]! [.contact-page_&_h3_svg]:[flex-shrink:0] [.contact-page_&_h3_svg]:[width:calc(16_*_var(--contact-unit))] [.contact-page_&_h3_svg]:[height:calc(16_*_var(--contact-unit))] [.contact-page_&_h3_svg]:[color:#c1ddfa]! [.contact-page_&_h3_svg]:[stroke-width:1.5] [.contact-page_&_p]:[margin-top:0] [.contact-page_&_p]:[margin-right:0] [.contact-page_&_p]:[margin-bottom:0] [.contact-page_&_p]:[margin-left:0] [.contact-page_&_p]:[color:#9eb7d0]! [.contact-page_&_p]:[font-size:calc(11.5_*_var(--contact-unit))]! [.contact-page_&_p]:[line-height:1.25]! [.contact-page_&_strong]:[color:#f7f7f7]! [.contact-page_&_strong]:[font-weight:410]! max-[1024px]:[.contact-page_&]:[padding-top:12px] max-[1024px]:[.contact-page_&]:[padding-right:10px] max-[1024px]:[.contact-page_&]:[padding-bottom:12px] max-[1024px]:[.contact-page_&]:[padding-left:10px] max-[1024px]:[.contact-page_&_h3]:[flex-wrap:wrap] max-[1024px]:[.contact-page_&_h3]:[font-size:12px]! max-[768px]:[.contact-page_&]:[padding-top:10px] max-[768px]:[.contact-page_&]:[padding-right:14px] max-[768px]:[.contact-page_&]:[padding-bottom:10px] max-[768px]:[.contact-page_&]:[padding-left:14px] max-[768px]:[.contact-page_&_h3]:[flex-wrap:nowrap] max-[768px]:[.contact-page_&_h3]:[font-size:11px]! max-[768px]:[.contact-page_&_h3]:[margin-bottom:6px] max-[768px]:[.contact-page_&_p]:[font-size:11px]! max-[768px]:[.contact-page_&]:[background:linear-gradient(180deg,_#d2e6ff59,_#d2e6ff9c)] max-[768px]:[.contact-page_&_h3]:[color:#18375b]! max-[768px]:[.contact-page_&_p]:[color:#005eff]! max-[768px]:[.contact-page_&_strong]:[color:#0d5792]! max-[768px]:[.contact-page_&_h3_svg]:[width:14px] max-[768px]:[.contact-page_&_h3_svg]:[height:14px] max-[768px]:[.contact-page_&_h3_svg]:[color:#18375b]!">
                 <h3>
                   <LuPlane aria-hidden="true" />
-                  Havalimanı
+                  {hero.logistics.cards[0].title}
                 </h3>
                 <p>
-                  Konya Havalimanı:
+                  {hero.logistics.cards[0].description}
                   <br />
-                  <strong>12 km (15 dk)</strong>
+                  <strong>{hero.logistics.cards[0].distance}</strong>
                 </p>
               </article>
-              <article className="contact-transport-card [.contact-page_&]:[min-width:0] [.contact-page_&]:[padding-top:calc(12_*_var(--contact-unit))] [.contact-page_&]:[padding-right:calc(12_*_var(--contact-unit))] [.contact-page_&]:[padding-bottom:calc(12_*_var(--contact-unit))] [.contact-page_&]:[padding-left:calc(12_*_var(--contact-unit))] [.contact-page_&]:[border:1px_solid_#ffffff26] [.contact-page_&]:[border-radius:calc(11_*_var(--contact-unit))] [.contact-page_&]:[background:linear-gradient(180deg,_#ffffff1f,_#ffffff66)] [.contact-page_&]:[box-shadow:inset_0_1px_12px_#d4eaff18,_0_12px_26px_#005eff12] [.contact-page_&]:[backdrop-filter:blur(20px)] [.contact-page_&]:[letter-spacing:-0.04em] [.contact-page_&_h3]:[display:flex]! [.contact-page_&_h3]:[align-items:center] [.contact-page_&_h3]:[gap:calc(7_*_var(--contact-unit))] [.contact-page_&_h3]:[margin-top:0] [.contact-page_&_h3]:[margin-right:0] [.contact-page_&_h3]:[margin-bottom:calc(8_*_var(--contact-unit))] [.contact-page_&_h3]:[margin-left:0] [.contact-page_&_h3]:[color:#f7f7f7]! [.contact-page_&_h3]:[font-size:calc(12_*_var(--contact-unit))]! [.contact-page_&_h3]:[font-weight:410]! [.contact-page_&_h3]:[line-height:1.2]! [.contact-page_&_h3_svg]:[flex-shrink:0] [.contact-page_&_h3_svg]:[width:calc(16_*_var(--contact-unit))] [.contact-page_&_h3_svg]:[height:calc(16_*_var(--contact-unit))] [.contact-page_&_h3_svg]:[color:#c1ddfa]! [.contact-page_&_h3_svg]:[stroke-width:1.5] [.contact-page_&_p]:[margin-top:0] [.contact-page_&_p]:[margin-right:0] [.contact-page_&_p]:[margin-bottom:0] [.contact-page_&_p]:[margin-left:0] [.contact-page_&_p]:[color:#c6def5]! [.contact-page_&_p]:[font-size:calc(11.5_*_var(--contact-unit))]! [.contact-page_&_p]:[line-height:1.25]! [.contact-page_&_strong]:[color:#f7f7f7]! [.contact-page_&_strong]:[font-weight:410]! max-[1024px]:[.contact-page_&]:[padding-top:12px] max-[1024px]:[.contact-page_&]:[padding-right:10px] max-[1024px]:[.contact-page_&]:[padding-bottom:12px] max-[1024px]:[.contact-page_&]:[padding-left:10px] max-[1024px]:[.contact-page_&_h3]:[flex-wrap:wrap] max-[1024px]:[.contact-page_&_h3]:[font-size:12px]! max-[768px]:[.contact-page_&]:[padding-top:10px] max-[768px]:[.contact-page_&]:[padding-right:14px] max-[768px]:[.contact-page_&]:[padding-bottom:10px] max-[768px]:[.contact-page_&]:[padding-left:14px] max-[768px]:[.contact-page_&_h3]:[flex-wrap:nowrap] max-[768px]:[.contact-page_&_h3]:[font-size:11px]! max-[768px]:[.contact-page_&_h3]:[margin-bottom:6px] max-[768px]:[.contact-page_&_p]:[font-size:11px]! max-[768px]:[.contact-page_&]:[background:linear-gradient(180deg,_#d2e6ff59,_#d2e6ff9c)] max-[768px]:[.contact-page_&_h3]:[color:#18375b]! max-[768px]:[.contact-page_&_p]:[color:#005eff]! max-[768px]:[.contact-page_&_strong]:[color:#0d5792]! max-[768px]:[.contact-page_&_h3_svg]:[width:14px] max-[768px]:[.contact-page_&_h3_svg]:[height:14px] max-[768px]:[.contact-page_&_h3_svg]:[color:#18375b]!">
+              <article className="contact-transport-card [.contact-page_&]:[min-width:0] [.contact-page_&]:[padding-top:calc(12_*_var(--contact-unit))] [.contact-page_&]:[padding-right:calc(12_*_var(--contact-unit))] [.contact-page_&]:[padding-bottom:calc(12_*_var(--contact-unit))] [.contact-page_&]:[padding-left:calc(12_*_var(--contact-unit))] [.contact-page_&]:[border:0.5px_solid_#ffffff99] [.contact-page_&]:[border-radius:calc(11_*_var(--contact-unit))] [.contact-page_&]:[background:linear-gradient(180deg,_#ffffff1f,_#ffffff66)] [.contact-page_&]:[box-shadow:inset_0_1px_12px_#d4eaff18,_0_12px_26px_#005eff12] [.contact-page_&]:[backdrop-filter:blur(30px)] [-webkit-backdrop-filter:blur(30px)] [.contact-page_&]:[letter-spacing:-0.04em] [.contact-page_&_h3]:[display:flex]! [.contact-page_&_h3]:[align-items:center] [.contact-page_&_h3]:[gap:calc(7_*_var(--contact-unit))] [.contact-page_&_h3]:[margin-top:0] [.contact-page_&_h3]:[margin-right:0] [.contact-page_&_h3]:[margin-bottom:calc(8_*_var(--contact-unit))] [.contact-page_&_h3]:[margin-left:0] [.contact-page_&_h3]:[color:#9eb7d0]! [.contact-page_&_h3]:[font-size:calc(12_*_var(--contact-unit))]! [.contact-page_&_h3]:[font-weight:410]! [.contact-page_&_h3]:[line-height:1.2]! [.contact-page_&_h3_svg]:[flex-shrink:0] [.contact-page_&_h3_svg]:[width:calc(16_*_var(--contact-unit))] [.contact-page_&_h3_svg]:[height:calc(16_*_var(--contact-unit))] [.contact-page_&_h3_svg]:[color:#c1ddfa]! [.contact-page_&_h3_svg]:[stroke-width:1.5] [.contact-page_&_p]:[margin-top:0] [.contact-page_&_p]:[margin-right:0] [.contact-page_&_p]:[margin-bottom:0] [.contact-page_&_p]:[margin-left:0] [.contact-page_&_p]:[color:#9eb7d0]! [.contact-page_&_p]:[font-size:calc(11.5_*_var(--contact-unit))]! [.contact-page_&_p]:[line-height:1.25]! [.contact-page_&_strong]:[color:#f7f7f7]! [.contact-page_&_strong]:[font-weight:410]! max-[1024px]:[.contact-page_&]:[padding-top:12px] max-[1024px]:[.contact-page_&]:[padding-right:10px] max-[1024px]:[.contact-page_&]:[padding-bottom:12px] max-[1024px]:[.contact-page_&]:[padding-left:10px] max-[1024px]:[.contact-page_&_h3]:[flex-wrap:wrap] max-[1024px]:[.contact-page_&_h3]:[font-size:12px]! max-[768px]:[.contact-page_&]:[padding-top:10px] max-[768px]:[.contact-page_&]:[padding-right:14px] max-[768px]:[.contact-page_&]:[padding-bottom:10px] max-[768px]:[.contact-page_&]:[padding-left:14px] max-[768px]:[.contact-page_&_h3]:[flex-wrap:nowrap] max-[768px]:[.contact-page_&_h3]:[font-size:11px]! max-[768px]:[.contact-page_&_h3]:[margin-bottom:6px] max-[768px]:[.contact-page_&_p]:[font-size:11px]! max-[768px]:[.contact-page_&]:[background:linear-gradient(180deg,_#d2e6ff59,_#d2e6ff9c)] max-[768px]:[.contact-page_&_h3]:[color:#18375b]! max-[768px]:[.contact-page_&_p]:[color:#005eff]! max-[768px]:[.contact-page_&_strong]:[color:#0d5792]! max-[768px]:[.contact-page_&_h3_svg]:[width:14px] max-[768px]:[.contact-page_&_h3_svg]:[height:14px] max-[768px]:[.contact-page_&_h3_svg]:[color:#18375b]!">
                 <h3>
                   <LuTrainFront aria-hidden="true" />
-                  Hızlı Tren{" "}
-                  <span className="contact-yht [.contact-page_&]:[margin-left:calc(-3_*_var(--contact-unit))] [.contact-page_&]:[color:#65b5ff]! max-[768px]:[.contact-page_&]:[color:#005eff]!">
-                    (YHT)
-                  </span>
+                  {hero.logistics.cards[1].title}
                 </h3>
                 <p>
-                  Selçuklu YHT Garı:
+                  {hero.logistics.cards[1].description}
                   <br />
-                  <strong>18 km (20 dk)</strong>
+                  <strong>{hero.logistics.cards[1].distance}</strong>
                 </p>
               </article>
-              <article className="contact-transport-card [.contact-page_&]:[min-width:0] [.contact-page_&]:[padding-top:calc(12_*_var(--contact-unit))] [.contact-page_&]:[padding-right:calc(12_*_var(--contact-unit))] [.contact-page_&]:[padding-bottom:calc(12_*_var(--contact-unit))] [.contact-page_&]:[padding-left:calc(12_*_var(--contact-unit))] [.contact-page_&]:[border:1px_solid_#ffffff26] [.contact-page_&]:[border-radius:calc(11_*_var(--contact-unit))] [.contact-page_&]:[background:linear-gradient(180deg,_#ffffff1f,_#ffffff66)] [.contact-page_&]:[box-shadow:inset_0_1px_12px_#d4eaff18,_0_12px_26px_#005eff12] [.contact-page_&]:[backdrop-filter:blur(20px)] [.contact-page_&]:[letter-spacing:-0.04em] [.contact-page_&_h3]:[display:flex]! [.contact-page_&_h3]:[align-items:center] [.contact-page_&_h3]:[gap:calc(7_*_var(--contact-unit))] [.contact-page_&_h3]:[margin-top:0] [.contact-page_&_h3]:[margin-right:0] [.contact-page_&_h3]:[margin-bottom:calc(8_*_var(--contact-unit))] [.contact-page_&_h3]:[margin-left:0] [.contact-page_&_h3]:[color:#f7f7f7]! [.contact-page_&_h3]:[font-size:calc(12_*_var(--contact-unit))]! [.contact-page_&_h3]:[font-weight:410]! [.contact-page_&_h3]:[line-height:1.2]! [.contact-page_&_h3_svg]:[flex-shrink:0] [.contact-page_&_h3_svg]:[width:calc(16_*_var(--contact-unit))] [.contact-page_&_h3_svg]:[height:calc(16_*_var(--contact-unit))] [.contact-page_&_h3_svg]:[color:#c1ddfa]! [.contact-page_&_h3_svg]:[stroke-width:1.5] [.contact-page_&_p]:[margin-top:0] [.contact-page_&_p]:[margin-right:0] [.contact-page_&_p]:[margin-bottom:0] [.contact-page_&_p]:[margin-left:0] [.contact-page_&_p]:[color:#c6def5]! [.contact-page_&_p]:[font-size:calc(11.5_*_var(--contact-unit))]! [.contact-page_&_p]:[line-height:1.25]! [.contact-page_&_strong]:[color:#f7f7f7]! [.contact-page_&_strong]:[font-weight:410]! max-[1024px]:[.contact-page_&]:[padding-top:12px] max-[1024px]:[.contact-page_&]:[padding-right:10px] max-[1024px]:[.contact-page_&]:[padding-bottom:12px] max-[1024px]:[.contact-page_&]:[padding-left:10px] max-[1024px]:[.contact-page_&_h3]:[flex-wrap:wrap] max-[1024px]:[.contact-page_&_h3]:[font-size:12px]! max-[768px]:[.contact-page_&]:[padding-top:10px] max-[768px]:[.contact-page_&]:[padding-right:14px] max-[768px]:[.contact-page_&]:[padding-bottom:10px] max-[768px]:[.contact-page_&]:[padding-left:14px] max-[768px]:[.contact-page_&_h3]:[flex-wrap:nowrap] max-[768px]:[.contact-page_&_h3]:[font-size:11px]! max-[768px]:[.contact-page_&_h3]:[margin-bottom:6px] max-[768px]:[.contact-page_&_p]:[font-size:11px]! max-[768px]:[.contact-page_&]:[background:linear-gradient(180deg,_#d2e6ff59,_#d2e6ff9c)] max-[768px]:[.contact-page_&_h3]:[color:#18375b]! max-[768px]:[.contact-page_&_p]:[color:#005eff]! max-[768px]:[.contact-page_&_strong]:[color:#0d5792]! max-[768px]:[.contact-page_&_h3_svg]:[width:14px] max-[768px]:[.contact-page_&_h3_svg]:[height:14px] max-[768px]:[.contact-page_&_h3_svg]:[color:#18375b]!">
+              <article className="contact-transport-card [.contact-page_&]:[min-width:0] [.contact-page_&]:[padding-top:calc(12_*_var(--contact-unit))] [.contact-page_&]:[padding-right:calc(12_*_var(--contact-unit))] [.contact-page_&]:[padding-bottom:calc(12_*_var(--contact-unit))] [.contact-page_&]:[padding-left:calc(12_*_var(--contact-unit))] [.contact-page_&]:[border:0.5px_solid_#ffffff99] [.contact-page_&]:[border-radius:calc(11_*_var(--contact-unit))] [.contact-page_&]:[background:linear-gradient(180deg,_#ffffff1f,_#ffffff66)] [.contact-page_&]:[box-shadow:inset_0_1px_12px_#d4eaff18,_0_12px_26px_#005eff12] [.contact-page_&]:[backdrop-filter:blur(30px)] [-webkit-backdrop-filter:blur(30px)] [.contact-page_&]:[letter-spacing:-0.04em] [.contact-page_&_h3]:[display:flex]! [.contact-page_&_h3]:[align-items:center] [.contact-page_&_h3]:[gap:calc(7_*_var(--contact-unit))] [.contact-page_&_h3]:[margin-top:0] [.contact-page_&_h3]:[margin-right:0] [.contact-page_&_h3]:[margin-bottom:calc(8_*_var(--contact-unit))] [.contact-page_&_h3]:[margin-left:0] [.contact-page_&_h3]:[color:#9eb7d0]! [.contact-page_&_h3]:[font-size:calc(12_*_var(--contact-unit))]! [.contact-page_&_h3]:[font-weight:410]! [.contact-page_&_h3]:[line-height:1.2]! [.contact-page_&_h3_svg]:[flex-shrink:0] [.contact-page_&_h3_svg]:[width:calc(16_*_var(--contact-unit))] [.contact-page_&_h3_svg]:[height:calc(16_*_var(--contact-unit))] [.contact-page_&_h3_svg]:[color:#c1ddfa]! [.contact-page_&_h3_svg]:[stroke-width:1.5] [.contact-page_&_p]:[margin-top:0] [.contact-page_&_p]:[margin-right:0] [.contact-page_&_p]:[margin-bottom:0] [.contact-page_&_p]:[margin-left:0] [.contact-page_&_p]:[color:#9eb7d0]! [.contact-page_&_p]:[font-size:calc(11.5_*_var(--contact-unit))]! [.contact-page_&_p]:[line-height:1.25]! [.contact-page_&_strong]:[color:#f7f7f7]! [.contact-page_&_strong]:[font-weight:410]! max-[1024px]:[.contact-page_&]:[padding-top:12px] max-[1024px]:[.contact-page_&]:[padding-right:10px] max-[1024px]:[.contact-page_&]:[padding-bottom:12px] max-[1024px]:[.contact-page_&]:[padding-left:10px] max-[1024px]:[.contact-page_&_h3]:[flex-wrap:wrap] max-[1024px]:[.contact-page_&_h3]:[font-size:12px]! max-[768px]:[.contact-page_&]:[padding-top:10px] max-[768px]:[.contact-page_&]:[padding-right:14px] max-[768px]:[.contact-page_&]:[padding-bottom:10px] max-[768px]:[.contact-page_&]:[padding-left:14px] max-[768px]:[.contact-page_&_h3]:[flex-wrap:nowrap] max-[768px]:[.contact-page_&_h3]:[font-size:11px]! max-[768px]:[.contact-page_&_h3]:[margin-bottom:6px] max-[768px]:[.contact-page_&_p]:[font-size:11px]! max-[768px]:[.contact-page_&]:[background:linear-gradient(180deg,_#d2e6ff59,_#d2e6ff9c)] max-[768px]:[.contact-page_&_h3]:[color:#18375b]! max-[768px]:[.contact-page_&_p]:[color:#005eff]! max-[768px]:[.contact-page_&_strong]:[color:#0d5792]! max-[768px]:[.contact-page_&_h3_svg]:[width:14px] max-[768px]:[.contact-page_&_h3_svg]:[height:14px] max-[768px]:[.contact-page_&_h3_svg]:[color:#18375b]!">
                 <h3>
                   <FiTruck aria-hidden="true" />
-                  Otoyol / Çevre Yolu
+                  {hero.logistics.cards[2].title}
                 </h3>
                 <p>
-                  Konya-Ankara Ç. Yolu:
+                  {hero.logistics.cards[2].description}
                   <br />
-                  <strong>2 km mesafede</strong>
+                  <strong>{hero.logistics.cards[2].distance}</strong>
                 </p>
               </article>
             </div>
@@ -648,7 +558,7 @@ export default function ContactPage() {
         </motion.section>
 
         <Image
-          src="/contact/musteri-temsilcisi.webp"
+          src={hero.images.representative}
           alt="Sempa müşteri temsilcisi"
           width={303}
           height={303}
@@ -665,45 +575,39 @@ export default function ContactPage() {
             aria-labelledby="contact-headquarters-title"
           >
             <div className="contact-headquarters-details max-[768px]:[.contact-page_.contact-headquarters_>_&]:[order:2]">
-              <h2 id="contact-headquarters-title">HEADQUARTERS</h2>
+              <h2 id="contact-headquarters-title">{headquarters.heading.title}</h2>
               <dl className="contact-info-list [.contact-page_&]:[display:grid]! [.contact-page_&]:[gap:calc(25_*_var(--location-unit))] [.contact-page_&]:[margin-top:0] [.contact-page_&]:[margin-right:0] [.contact-page_&]:[margin-bottom:0] [.contact-page_&]:[margin-left:0] [.contact-page_&_dt]:[margin-top:0] [.contact-page_&_dt]:[margin-right:0] [.contact-page_&_dt]:[margin-bottom:calc(10_*_var(--location-unit))] [.contact-page_&_dt]:[margin-left:0] [.contact-page_&_dt]:[font-size:calc(12_*_var(--location-unit))]! [.contact-page_&_dt]:[font-weight:410]! [.contact-page_&_dt]:[line-height:1.12]! [.contact-page_&_dt]:[letter-spacing:0] [.contact-page_&_dd]:[margin-top:0] [.contact-page_&_dd]:[margin-right:0] [.contact-page_&_dd]:[margin-bottom:0] [.contact-page_&_dd]:[margin-left:0] [.contact-page_&_dd]:[font-size:calc(15_*_var(--location-unit))]! [.contact-page_&_dd]:[font-weight:410]! [.contact-page_&_dd]:[line-height:1]! [.contact-page_&_dd]:[overflow-wrap:anywhere] max-[1024px]:[.contact-page_.contact-headquarters_&]:[grid-template-columns:1.3fr_1fr_0.7fr] max-[1024px]:[.contact-page_.contact-headquarters_&]:[gap:24px] max-[1024px]:[.contact-page_&_dd]:[line-height:1.2]! max-[1024px]:[.contact-page_.contact-headquarters_&_dd_br]:[display:none]! max-[768px]:[.contact-page_.contact-headquarters_&]:[grid-template-columns:1fr] max-[768px]:[.contact-page_.contact-headquarters_&]:[gap:24px] max-[768px]:[.contact-page_.contact-headquarters_&_dd_br]:[display:inline]! max-[768px]:[.contact-page_&_dd]:[font-size:14px]! max-[768px]:[.contact-page_&_dd]:[line-height:1.2]!">
                 <div>
-                  <dt>Address</dt>
-                  <dd lang="tr">
-                    Büyükkayacık Organize Sanayi
-                    <br />
-                    Bölgesi Mahallesi 22. Sokak No:4
-                    <br />
-                    42250 Selçuklu, Konya / Türkiye
+                  <dt>{headquarters.address.label}</dt>
+                  <dd lang="tr"><TextLines text={headquarters.address.text}/></dd>
+                </div>
+                <div>
+                  <dt>{headquarters.email.label}</dt>
+                  <dd>
+                    <SiteAnchor href={"mailto:"+headquarters.email.text}>{headquarters.email.text}</SiteAnchor>
                   </dd>
                 </div>
                 <div>
-                  <dt>E-Mail</dt>
+                  <dt>{headquarters.phone.label}</dt>
                   <dd>
-                    <a href="mailto:info@sempapompa.com">info@sempapompa.com</a>
-                  </dd>
-                </div>
-                <div>
-                  <dt>Phone</dt>
-                  <dd>
-                    <a
+                    <SiteAnchor
                       className="contact-location-phone [.contact-page_&]:[color:#0d5792]! [.contact-page_&]:[font-size:calc(25_*_var(--location-unit))]! [.contact-page_&]:[font-weight:540]! [.contact-page_&]:[font-variation-settings:'wght'_540,_'wdth'_125]! [.contact-page_&]:[line-height:1]! [.contact-page_&]:[white-space:nowrap] [.contact-page_.contact-office-communication_&]:[font-size:calc(20_*_var(--location-unit))]! max-[768px]:[.contact-page_.contact-office-communication_&]:[font-size:18px]!"
-                      href="tel:4446413"
+                      href={"tel:"+headquarters.phone.text.replace(/[^+\d]/g,"")}
                     >
-                      444 6 413
-                    </a>
+                      {headquarters.phone.text}
+                    </SiteAnchor>
                   </dd>
                 </div>
               </dl>
             </div>
             <div className="contact-headquarters-map-column [.contact-page_&]:[min-width:0] max-[768px]:[.contact-page_&]:[display:contents]!">
               <LocationMap
-                address={headquartersAddress}
-                location="Headquarters"
+                address={headquarters.address.text}
+                location={headquarters.heading.title}
               />
               <LocationHours
-                address={headquartersAddress}
-                location="Headquarters"
+                address={headquarters.address.text}
+                location={headquarters.heading.title}
               />
             </div>
           </motion.section>
@@ -714,7 +618,8 @@ export default function ContactPage() {
             aria-label="Offices"
           >
             <Image
-              src="/contact/farbrika-logo.webp"
+              src={officeData.images.factory}
+              unoptimized
               alt=""
               width={3840}
               height={2160}
@@ -758,54 +663,50 @@ export default function ContactPage() {
                       inert={!isOpen}
                     >
                       <div className="contact-office-panel-inner [.contact-page_&]:[min-height:0] [.contact-page_&]:[overflow:hidden]">
-                        {office.id === "plaza" ? (
+                        {(office.address.text||office.phone.text||office.email.text||office.hours.days||office.hours.time||(officeData.maps as Record<string,{coordinates:string}>)[office.id]?.coordinates||(officeData.images.officeMaps as Record<string,string>)[office.id]) ? (
                           <div className="contact-office-content [.contact-page_&]:[padding-top:0] [.contact-page_&]:[padding-right:calc(25_*_var(--location-unit))] [.contact-page_&]:[padding-bottom:calc(28_*_var(--location-unit))] [.contact-page_&]:[padding-left:calc(25_*_var(--location-unit))] max-[1200px]:[.contact-page_&]:[padding-left:20px] max-[1200px]:[.contact-page_&]:[padding-right:20px] max-[1024px]:[.contact-page_&]:[padding-left:25px] max-[1024px]:[.contact-page_&]:[padding-right:25px] max-[768px]:[.contact-page_&]:[padding-top:0] max-[768px]:[.contact-page_&]:[padding-right:20px] max-[768px]:[.contact-page_&]:[padding-bottom:26px] max-[768px]:[.contact-page_&]:[padding-left:20px]">
                             <dl className="contact-info-list contact-plaza-info [.contact-page_&]:[display:grid]! [.contact-page_&]:[gap:calc(25_*_var(--location-unit))] [.contact-page_&]:[margin-top:0] [.contact-page_&]:[margin-right:0] [.contact-page_&]:[margin-bottom:0] [.contact-page_&]:[margin-left:0] [.contact-page_&_dt]:[margin-top:0] [.contact-page_&_dt]:[margin-right:0] [.contact-page_&_dt]:[margin-bottom:calc(10_*_var(--location-unit))] [.contact-page_&_dt]:[margin-left:0] [.contact-page_&_dt]:[font-size:calc(12_*_var(--location-unit))]! [.contact-page_&_dt]:[font-weight:410]! [.contact-page_&_dt]:[line-height:1.12]! [.contact-page_&_dt]:[letter-spacing:0] [.contact-page_&_dd]:[margin-top:0] [.contact-page_&_dd]:[margin-right:0] [.contact-page_&_dd]:[margin-bottom:0] [.contact-page_&_dd]:[margin-left:0] [.contact-page_&_dd]:[font-size:calc(15_*_var(--location-unit))]! [.contact-page_&_dd]:[font-weight:410]! [.contact-page_&_dd]:[line-height:1]! [.contact-page_&_dd]:[overflow-wrap:anywhere] max-[1024px]:[.contact-page_.contact-headquarters_&]:[grid-template-columns:1.3fr_1fr_0.7fr] max-[1024px]:[.contact-page_.contact-headquarters_&]:[gap:24px] max-[1024px]:[.contact-page_&_dd]:[line-height:1.2]! max-[1024px]:[.contact-page_.contact-headquarters_&_dd_br]:[display:none]! max-[768px]:[.contact-page_.contact-headquarters_&]:[grid-template-columns:1fr] max-[768px]:[.contact-page_.contact-headquarters_&]:[gap:24px] max-[768px]:[.contact-page_.contact-headquarters_&_dd_br]:[display:inline]! max-[768px]:[.contact-page_&_dd]:[font-size:14px]! max-[768px]:[.contact-page_&_dd]:[line-height:1.2]! max-[1024px]:[.contact-page_&]:[max-width:440px]">
-                              <div>
-                                <dt>Address</dt>
-                                <dd lang="tr">
-                                  Büsan Özel Organize Sanayi
-                                  <br />
-                                  Bölgesi 10644. Sk. No:43-45-47
-                                  <br />
-                                  Karatay, Konya / Türkiye
-                                </dd>
-                              </div>
+                              {office.address.text&&<div>
+                                <dt>{office.address.label}</dt>
+                                <dd lang="tr"><TextLines text={office.address.text}/></dd>
+                              </div>}
                             </dl>
                             <dl className="contact-office-communication contact-info-list [.contact-page_&]:[grid-template-columns:minmax(0,_0.85fr)_minmax(0,_1.15fr)] [.contact-page_&]:[gap:calc(12_*_var(--location-unit))] [.contact-page_&]:[margin-top:calc(20_*_var(--location-unit))] [.contact-page_&]:[margin-right:0] [.contact-page_&]:[margin-bottom:calc(20_*_var(--location-unit))] [.contact-page_&]:[margin-left:0] [.contact-page_&_dd]:[font-size:calc(12_*_var(--location-unit))]! max-[1024px]:[.contact-page_&]:[max-width:440px] max-[1024px]:[.contact-page_&_dd]:[font-size:15px]! max-[768px]:[.contact-page_&]:[grid-template-columns:minmax(100px,_0.8fr)_minmax(0,_1.2fr)] max-[768px]:[.contact-page_&]:[gap:10px] max-[768px]:[.contact-page_&_dd]:[font-size:11px]! [.contact-page_&]:[display:grid]! [.contact-page_&_dt]:[margin-top:0] [.contact-page_&_dt]:[margin-right:0] [.contact-page_&_dt]:[margin-bottom:calc(10_*_var(--location-unit))] [.contact-page_&_dt]:[margin-left:0] [.contact-page_&_dt]:[font-size:calc(12_*_var(--location-unit))]! [.contact-page_&_dt]:[font-weight:410]! [.contact-page_&_dt]:[line-height:1.12]! [.contact-page_&_dt]:[letter-spacing:0] [.contact-page_&_dd]:[margin-top:0] [.contact-page_&_dd]:[margin-right:0] [.contact-page_&_dd]:[margin-bottom:0] [.contact-page_&_dd]:[margin-left:0] [.contact-page_&_dd]:[font-weight:410]! [.contact-page_&_dd]:[line-height:1]! [.contact-page_&_dd]:[overflow-wrap:anywhere] max-[1024px]:[.contact-page_.contact-headquarters_&]:[grid-template-columns:1.3fr_1fr_0.7fr] max-[1024px]:[.contact-page_.contact-headquarters_&]:[gap:24px] max-[1024px]:[.contact-page_&_dd]:[line-height:1.2]! max-[1024px]:[.contact-page_.contact-headquarters_&_dd_br]:[display:none]! max-[768px]:[.contact-page_.contact-headquarters_&]:[grid-template-columns:1fr] max-[768px]:[.contact-page_.contact-headquarters_&]:[gap:24px] max-[768px]:[.contact-page_.contact-headquarters_&_dd_br]:[display:inline]! max-[768px]:[.contact-page_&_dd]:[line-height:1.2]!">
-                              <div>
-                                <dt>Phone</dt>
+                              {office.phone.text&&<div>
+                                <dt>{office.phone.label}</dt>
                                 <dd>
-                                  <a
+                                  <SiteAnchor
                                     className="contact-location-phone [.contact-page_&]:[color:#0d5792]! [.contact-page_&]:[font-size:calc(25_*_var(--location-unit))]! [.contact-page_&]:[font-weight:540]! [.contact-page_&]:[font-variation-settings:'wght'_540,_'wdth'_125]! [.contact-page_&]:[line-height:1]! [.contact-page_&]:[white-space:nowrap] [.contact-page_.contact-office-communication_&]:[font-size:calc(20_*_var(--location-unit))]! max-[768px]:[.contact-page_.contact-office-communication_&]:[font-size:18px]!"
-                                    href="tel:4446413"
+                                    href={"tel:"+office.phone.text.replace(/[^+\d]/g,"")}
                                   >
-                                    444 6 413
-                                  </a>
+                                    {office.phone.text}
+                                  </SiteAnchor>
                                 </dd>
-                              </div>
-                              <div>
-                                <dt>E-Mail</dt>
+                              </div>}
+                              {office.email.text&&<div>
+                                <dt>{office.email.label}</dt>
                                 <dd>
-                                  <a href="mailto:info@sempapompa.com">
-                                    info@sempapompa.com
-                                  </a>
+                                  <SiteAnchor href={"mailto:"+office.email.text}>
+                                    {office.email.text}
+                                  </SiteAnchor>
                                 </dd>
-                              </div>
+                              </div>}
                             </dl>
                             <LocationMap
-                              address={plazaAddress}
-                              location="SEMPA PLAZA"
+                              address={office.address.text}
+                              location={office.title}
+                              officeId={office.id}
                               compact
                             />
                             <LocationHours
-                              address={plazaAddress}
-                              location="SEMPA PLAZA"
+                              address={office.address.text}
+                              location={office.title}
+                              officeId={office.id}
                             />
                           </div>
                         ) : (
                           <div className="contact-office-content contact-office-pending [.contact-page_&]:[padding-top:0] [.contact-page_&]:[padding-right:calc(25_*_var(--location-unit))] [.contact-page_&]:[padding-bottom:calc(28_*_var(--location-unit))] [.contact-page_&]:[padding-left:calc(25_*_var(--location-unit))] max-[1200px]:[.contact-page_&]:[padding-left:20px] max-[1200px]:[.contact-page_&]:[padding-right:20px] max-[1024px]:[.contact-page_&]:[padding-left:25px] max-[1024px]:[.contact-page_&]:[padding-right:25px] max-[768px]:[.contact-page_&]:[padding-top:0] max-[768px]:[.contact-page_&]:[padding-right:20px] max-[768px]:[.contact-page_&]:[padding-bottom:26px] max-[768px]:[.contact-page_&]:[padding-left:20px] [.contact-page_&]:[min-height:calc(395_*_var(--location-unit))] [.contact-page_&]:[display:flex]! [.contact-page_&]:[align-items:flex-start] [.contact-page_&_p]:[margin-top:0] [.contact-page_&_p]:[margin-right:0] [.contact-page_&_p]:[margin-bottom:0] [.contact-page_&_p]:[margin-left:0] [.contact-page_&_p]:[max-width:22em] [.contact-page_&_p]:[color:#0d5792]! [.contact-page_&_p]:[font-size:calc(15_*_var(--location-unit))]! [.contact-page_&_p]:[line-height:1.35]! max-[1024px]:[.contact-page_&]:[min-height:240px] max-[768px]:[.contact-page_&]:[min-height:200px]">
-                            <p>Office contact details will be added soon.</p>
+                            <p>{officeData.pendingText}</p>
                           </div>
                         )}
                       </div>
@@ -932,6 +833,7 @@ export default function ContactPage() {
         `}</style>
         <video
           ref={earthRef}
+          src={salesData.videos.earth.src}
           className="contact-sales-earth [.contact-page_&]:[position:absolute] [.contact-page_&]:[z-index:0] [.contact-page_&]:[top:0] [.contact-page_&]:[right:auto] [.contact-page_&]:[bottom:0] [.contact-page_&]:[left:-8%] [.contact-page_&]:[width:85%] [.contact-page_&]:[height:100%] [.contact-page_&]:[max-width:none] [.contact-page_&]:[object-fit:cover] [.contact-page_&]:[object-position:35%_center] [.contact-page_&]:[opacity:0.55] [.contact-page_&]:[mask-image:linear-gradient(90deg,_#000_0%,_#000_45%,_transparent_100%)] [.contact-page_&]:[pointer-events:none] max-[1200px]:[.contact-page_&]:[width:130%] max-[1200px]:[.contact-page_&]:[left:-30%] max-[1200px]:[.contact-page_&]:[opacity:0.4] motion-reduce:[.contact-page_&]:[visibility:hidden]"
           muted
           loop
@@ -941,7 +843,6 @@ export default function ContactPage() {
           disablePictureInPicture
           disableRemotePlayback
         >
-          <source src="/contact/earth.webm" type="video/webm" />
         </video>
         <div
           className="contact-sales-overlay [.contact-page_&]:[position:absolute] [.contact-page_&]:[z-index:1] [.contact-page_&]:[top:0] [.contact-page_&]:[right:0] [.contact-page_&]:[bottom:0] [.contact-page_&]:[left:0] [.contact-page_&]:[background:linear-gradient(90deg,_#1c2fb866_0%,_#081e638c_40%,_#02111fe6_100%)] [.contact-page_&]:[pointer-events:none]"
@@ -958,7 +859,7 @@ export default function ContactPage() {
               className="contact-sales-introduction [.contact-page_&]:[position:relative] [.contact-page_&]:[padding-top:calc(32_*_var(--sales-unit))] [.contact-page_&::before]:[content:''] [.contact-page_&::before]:[position:absolute] [.contact-page_&::before]:[top:-15%] [.contact-page_&::before]:[right:-25%] [.contact-page_&::before]:[bottom:-15%] [.contact-page_&::before]:[left:-25%] [.contact-page_&::before]:[z-index:-1] [.contact-page_&::before]:[background:radial-gradient(ellipse_at_45%_38%,_#005eff33,_transparent_64%)] [.contact-page_&::before]:[pointer-events:none] max-[1200px]:[.contact-page_&]:[width:100%] max-[1200px]:[.contact-page_&]:[max-width:640px] max-[1200px]:[.contact-page_&]:[margin-left:auto] max-[1200px]:[.contact-page_&]:[margin-right:auto] max-[1200px]:[.contact-page_&]:[padding-top:0]"
             >
               <p className="contact-sales-description [.contact-page_&]:[position:relative] [.contact-page_&]:[margin-top:0] [.contact-page_&]:[margin-right:0] [.contact-page_&]:[margin-bottom:calc(35_*_var(--sales-unit))] [.contact-page_&]:[margin-left:0] [.contact-page_&]:[max-width:15em] [.contact-page_&]:[color:#fff]! [.contact-page_&]:[font-size:calc(25_*_var(--sales-unit))]! [.contact-page_&]:[font-weight:540]! [.contact-page_&]:[font-variation-settings:'wght'_540,_'wdth'_125]! [.contact-page_&]:[line-height:1.12]! [.contact-page_&]:[letter-spacing:-0.04em] [.contact-page_&]:[text-shadow:0_0_26px_#478eff40] max-[1200px]:[.contact-page_&]:[max-width:25em] max-[1200px]:[.contact-page_&]:[margin-bottom:24px] max-[1200px]:[.contact-page_&]:[font-size:22px]! max-[1200px]:[.contact-page_&]:[line-height:1.15]! max-[768px]:[.contact-page_&]:[font-size:21px]!">
-                Connect Directly with Engineering Leads: Specialized Divisions
+                {salesData.heading.description}
               </p>
               <div
                 className="contact-sales-filters [.contact-page_&]:[display:grid]! [.contact-page_&]:[gap:calc(14_*_var(--sales-unit))] [.contact-page_&_button]:[display:inline-flex]! [.contact-page_&_button]:[align-items:center] [.contact-page_&_button]:[justify-content:center] [.contact-page_&_button]:[gap:calc(12_*_var(--sales-unit))] [.contact-page_&_button]:[min-height:calc(37_*_var(--sales-unit))] [.contact-page_&_button]:[padding-top:calc(11_*_var(--sales-unit))] [.contact-page_&_button]:[padding-right:calc(15_*_var(--sales-unit))] [.contact-page_&_button]:[padding-bottom:calc(11_*_var(--sales-unit))] [.contact-page_&_button]:[padding-left:calc(15_*_var(--sales-unit))] [.contact-page_&_button]:[border:1px_solid_#78aaff59] [.contact-page_&_button]:[border-radius:calc(11_*_var(--sales-unit))] [.contact-page_&_button]:[background:#081e6359] [.contact-page_&_button]:[box-shadow:inset_0_0_12px_#478eff14,_0_0_15px_#005eff12] [.contact-page_&_button]:[backdrop-filter:blur(12px)] [.contact-page_&_button]:[color:#dceaff]! [.contact-page_&_button]:[font-style:inherit] [.contact-page_&_button]:[font-variant:inherit] [.contact-page_&_button]:[font-weight:inherit]! [.contact-page_&_button]:[font-stretch:inherit]! [.contact-page_&_button]:[font-size:calc(14_*_var(--sales-unit))]! [.contact-page_&_button]:[line-height:1.1]! [.contact-page_&_button]:[font-family:inherit]! [.contact-page_&_button]:[font-feature-settings:inherit] [.contact-page_&_button]:[font-variation-settings:inherit]! [.contact-page_&_button]:[letter-spacing:0] [.contact-page_&_button]:[cursor:pointer] [.contact-page_&_button]:[transition:background_220ms_ease,_border-color_220ms_ease,_box-shadow_220ms_ease] [.contact-page_&_button:hover]:[background:#005eff40] [.contact-page_&_button:hover]:[border-color:#a3ceffb3] [.contact-page_&_button:hover]:[box-shadow:inset_0_0_12px_#478eff26,_0_0_18px_#005eff40] [.contact-page_&_button[aria-pressed='true']]:[background:linear-gradient(145deg,_#005effb3,_#2c5cb966)] [.contact-page_&_button[aria-pressed='true']]:[border-color:#a7d0ffcc] [.contact-page_&_button[aria-pressed='true']]:[box-shadow:inset_0_0_14px_#78aaff33,_0_0_20px_#005eff59] [.contact-page_&_button[aria-pressed='true']]:[color:#fff]! max-[1200px]:[.contact-page_&]:[width:100%] max-[1200px]:[.contact-page_&]:[margin-left:auto] max-[1200px]:[.contact-page_&]:[margin-right:auto] max-[1200px]:[.contact-page_&]:[gap:8px] max-[1200px]:[.contact-page_&_button]:[min-height:44px] max-[1200px]:[.contact-page_&_button]:[padding-top:10px] max-[1200px]:[.contact-page_&_button]:[padding-right:8px] max-[1200px]:[.contact-page_&_button]:[padding-bottom:10px] max-[1200px]:[.contact-page_&_button]:[padding-left:8px] max-[1200px]:[.contact-page_&_button]:[font-size:10px]! motion-reduce:[.contact-page_&_button]:[transition:none] max-[768px]:[.contact-page_&_button]:[font-size:15px]! max-[768px]:[.contact-page_&_button]:[font-weight:410]! max-[768px]:[.contact-page_&_button]:[font-variation-settings:'wght'_410,_'wdth'_125]! max-[768px]:[.contact-page_&_button]:[line-height:1]! max-[768px]:[.contact-page_&_button]:[letter-spacing:-0.04em] max-[768px]:[.contact-page_&_button]:[color:#fff]! max-[768px]:[.contact-page_&_button]:[padding-left:7px] max-[768px]:[.contact-page_&_button]:[padding-right:7px] max-[360px]:[.contact-page_&_button]:[font-size:13px]! max-[360px]:[.contact-page_&_button]:[padding-left:5px] max-[360px]:[.contact-page_&_button]:[padding-right:5px] max-[360px]:[.contact-page_&_button]:[gap:6px]"
@@ -974,16 +875,17 @@ export default function ContactPage() {
                       <button
                         type="button"
                         key={filter}
-                        aria-pressed={salesFilter === filter}
+                        aria-pressed={activeSalesFilter === filter}
                         onClick={() => selectSalesFilter(filter)}
                         aria-controls="contact-sales-list"
                       >
-                        {filter}
-                        {filter === "DOMECTIC SALES TEAM" && (
+                        {salesData.regions.find(region=>region.id===filter)?.label}
+                        {filter === "domestic" && (
                           <span className="contact-sales-domestic [.contact-page_&]:[display:inline-flex]! [.contact-page_&]:[align-items:center] [.contact-page_&]:[gap:calc(7_*_var(--sales-unit))] [.contact-page_&]:[font-size:calc(10_*_var(--sales-unit))]! [.contact-page_&_img]:[width:calc(22_*_var(--sales-unit))] [.contact-page_&_img]:[height:calc(22_*_var(--sales-unit))] [.contact-page_&_img]:[border-radius:50%] [.contact-page_&_img]:[object-fit:cover] max-[360px]:[.contact-page_&]:[gap:4px] max-[360px]:[.contact-page_&]:[font-size:9px]! max-[360px]:[.contact-page_&_img]:[width:18px] max-[360px]:[.contact-page_&_img]:[height:18px]">
                             <span>TR</span>
                             <Image
-                              src="/contact/flags/tr.png"
+                              src={salesData.images.domesticFlag}
+                              unoptimized
                               alt="Türkiye"
                               width={22}
                               height={22}
@@ -1001,7 +903,7 @@ export default function ContactPage() {
                 {...contactReveal("up", 0, reduced, 0.18)}
                 id="contact-sales-title"
               >
-                Sales Department
+                {salesData.heading.title}
               </motion.h2>
               <motion.div
                 {...contactReveal("right", 0.1, reduced, 0.13)}
@@ -1021,12 +923,12 @@ export default function ContactPage() {
                   >
                     {visibleSalesContacts.map((contact) => (
                       <li
-                        key={contact.email}
+                        key={contact.id}
                         className="contact-sales-person [.contact-page_&]:[display:flex]! [.contact-page_&]:[flex-direction:column] [.contact-page_&]:[align-items:flex-start] [.contact-page_&]:[gap:calc(10_*_var(--sales-unit))] [.contact-page_&]:[min-width:0] [.contact-page_&]:[min-height:calc(116_*_var(--sales-unit))] [.contact-page_&]:[padding-top:calc(16_*_var(--sales-unit))] [.contact-page_&]:[padding-right:calc(16_*_var(--sales-unit))] [.contact-page_&]:[padding-bottom:calc(16_*_var(--sales-unit))] [.contact-page_&]:[padding-left:calc(16_*_var(--sales-unit))] [.contact-page_&]:[border:0.5px_solid_#dce6ef33] [.contact-page_&]:[border-radius:calc(10_*_var(--sales-unit))] [.contact-page_&]:[background:#ffffff17] [.contact-page_&]:[box-shadow:inset_0_1px_10px_#ffffff08] [.contact-page_&]:[transition:background_220ms_ease,_border-color_220ms_ease] [.contact-page_&:hover]:[background:#ffffff24] [.contact-page_&:hover]:[border-color:#dce6ef66] [.contact-page_&_h3]:[margin-top:0] [.contact-page_&_h3]:[margin-right:0] [.contact-page_&_h3]:[margin-bottom:0] [.contact-page_&_h3]:[margin-left:0] [.contact-page_&_h3]:[color:#fff]! [.contact-page_&_h3]:[font-size:calc(16_*_var(--sales-unit))]! [.contact-page_&_h3]:[font-weight:540]! [.contact-page_&_h3]:[font-variation-settings:'wght'_540,_'wdth'_125]! [.contact-page_&_h3]:[line-height:1.15]! [.contact-page_&_h3]:[letter-spacing:-0.04em] [.contact-page_&_p]:[margin-top:0] [.contact-page_&_p]:[margin-right:0] [.contact-page_&_p]:[margin-bottom:0] [.contact-page_&_p]:[margin-left:0] [.contact-page_&_p]:[color:#dce6efb3]! [.contact-page_&_p]:[font-size:calc(12_*_var(--sales-unit))]! [.contact-page_&_p]:[line-height:1.25]! [.contact-page_&_a]:[margin-top:auto] [.contact-page_&_a]:[max-width:100%] [.contact-page_&_a]:[color:#eef6ff]! [.contact-page_&_a]:[font-size:calc(12_*_var(--sales-unit))]! [.contact-page_&_a]:[line-height:1.2]! [.contact-page_&_a]:[overflow-wrap:anywhere] [.contact-page_&_a:hover]:[color:#fff]! [.contact-page_&_a:hover]:[text-decoration:underline]! [.contact-page_&_a:hover]:[text-underline-offset:3px] max-[1200px]:[.contact-page_&]:[padding-top:16px] max-[1200px]:[.contact-page_&]:[padding-right:16px] max-[1200px]:[.contact-page_&]:[padding-bottom:16px] max-[1200px]:[.contact-page_&]:[padding-left:16px] max-[1200px]:[.contact-page_&]:[min-height:112px] max-[1200px]:[.contact-page_&_h3]:[font-size:15px]! max-[1200px]:[.contact-page_&_p]:[font-size:12px]! max-[1200px]:[.contact-page_&_a]:[font-size:12px]! motion-reduce:[.contact-page_&]:[transition:none] max-[768px]:[.contact-page_&]:[min-height:88px] max-[768px]:[.contact-page_&]:[padding-top:12px] max-[768px]:[.contact-page_&]:[padding-right:14px] max-[768px]:[.contact-page_&]:[padding-bottom:12px] max-[768px]:[.contact-page_&]:[padding-left:14px] max-[768px]:[.contact-page_&]:[gap:7px] max-[768px]:[.contact-page_&_h3]:[font-size:20px]! max-[768px]:[.contact-page_&_h3]:[font-weight:410]! max-[768px]:[.contact-page_&_h3]:[font-variation-settings:'wght'_410,_'wdth'_125]! max-[768px]:[.contact-page_&_h3]:[line-height:1.07]! max-[768px]:[.contact-page_&_h3]:[letter-spacing:-0.04em] max-[768px]:[.contact-page_&_p]:[font-size:9px]! max-[768px]:[.contact-page_&_p]:[font-weight:410]! max-[768px]:[.contact-page_&_p]:[line-height:1.12]! max-[768px]:[.contact-page_&_p]:[letter-spacing:-0.04em] max-[768px]:[.contact-page_&_p]:[color:#fff]! max-[768px]:[.contact-page_&_a]:[font-size:12px]! max-[768px]:[.contact-page_&_a]:[font-weight:410]! max-[768px]:[.contact-page_&_a]:[line-height:1.12]! max-[768px]:[.contact-page_&_a]:[letter-spacing:-0.04em] max-[768px]:[.contact-page_&_a]:[color:#fff]!"
                       >
                         <h3>{contact.name}</h3>
                         <p>{contact.role}</p>
-                        <a href={`mailto:${contact.email}`}>{contact.email}</a>
+                        <SiteAnchor href={`mailto:${contact.email}`}>{contact.email}</SiteAnchor>
                       </li>
                     ))}
                   </ul>
@@ -1069,7 +971,7 @@ export default function ContactPage() {
             aria-live="polite"
             aria-atomic="true"
           >
-            {visibleSalesContacts.length} contacts in {salesFilter}.
+            {visibleSalesContacts.length} · {salesData.heading.title} · {salesFilterLabel}.
           </p>
         </div>
       </section>
@@ -1083,9 +985,10 @@ export default function ContactPage() {
             {...contactReveal("up", 0, reduced, 0.18)}
             id="contact-write-title"
           >
-            Write To Us
+            {formCopy.heading.title}
           </motion.h2>
           <motion.form
+            aria-busy={isSending}
             {...contactReveal("up", 0.08, reduced, 0.1)}
             className="contact-write-form [.contact-page_&]:[display:grid]! [.contact-page_&]:[gap:56px] max-[768px]:[.contact-page_&]:[gap:38px]"
             noValidate
@@ -1097,87 +1000,87 @@ export default function ContactPage() {
               setFormFeedback(null);
             }}
           >
-            <fieldset>
-              <legend>Contact Information</legend>
+            <fieldset disabled={isSending}>
+              <legend>{formCopy.contact.title}</legend>
               <div className="contact-write-grid [.contact-page_&]:[display:grid]! [.contact-page_&]:[grid-template-columns:repeat(2,_minmax(0,_1fr))] [.contact-page_&]:[gap:10px_25px] [.contact-page_&_>_label]:[min-width:0] [.contact-page_&_input:not([type='file'])]:[display:block]! [.contact-page_&_input:not([type='file'])]:[width:100%] [.contact-page_&_input:not([type='file'])]:[min-width:0] [.contact-page_&_input:not([type='file'])]:[height:45px] [.contact-page_&_input:not([type='file'])]:[padding-top:12px] [.contact-page_&_input:not([type='file'])]:[padding-right:37px] [.contact-page_&_input:not([type='file'])]:[padding-bottom:12px] [.contact-page_&_input:not([type='file'])]:[padding-left:37px] [.contact-page_&_input:not([type='file'])]:[border:1px_solid_transparent] [.contact-page_&_input:not([type='file'])]:[border-radius:8px] [.contact-page_&_input:not([type='file'])]:[background:#f7f7f7] [.contact-page_&_input:not([type='file'])]:[color:#0d5792]! [.contact-page_&_input:not([type='file'])]:[font-style:inherit] [.contact-page_&_input:not([type='file'])]:[font-variant:inherit] [.contact-page_&_input:not([type='file'])]:[font-weight:inherit]! [.contact-page_&_input:not([type='file'])]:[font-stretch:inherit]! [.contact-page_&_input:not([type='file'])]:[font-size:15px]! [.contact-page_&_input:not([type='file'])]:[line-height:1.2]! [.contact-page_&_input:not([type='file'])]:[font-family:inherit]! [.contact-page_&_input:not([type='file'])]:[font-feature-settings:inherit] [.contact-page_&_input:not([type='file'])]:[font-variation-settings:inherit]! [.contact-page_&_input:not([type='file'])]:[letter-spacing:-0.04em] [.contact-page_&_input:not([type='file'])]:[transition:border-color_180ms_ease,_box-shadow_180ms_ease] [.contact-page_&_textarea]:[display:block]! [.contact-page_&_textarea]:[width:100%] [.contact-page_&_textarea]:[min-width:0] [.contact-page_&_textarea]:[height:188px] [.contact-page_&_textarea]:[padding-top:23px] [.contact-page_&_textarea]:[padding-right:37px] [.contact-page_&_textarea]:[padding-bottom:23px] [.contact-page_&_textarea]:[padding-left:37px] [.contact-page_&_textarea]:[border:1px_solid_transparent] [.contact-page_&_textarea]:[border-radius:8px] [.contact-page_&_textarea]:[background:#f7f7f7] [.contact-page_&_textarea]:[color:#0d5792]! [.contact-page_&_textarea]:[font-style:inherit] [.contact-page_&_textarea]:[font-variant:inherit] [.contact-page_&_textarea]:[font-weight:inherit]! [.contact-page_&_textarea]:[font-stretch:inherit]! [.contact-page_&_textarea]:[font-size:15px]! [.contact-page_&_textarea]:[line-height:1.2]! [.contact-page_&_textarea]:[font-family:inherit]! [.contact-page_&_textarea]:[font-feature-settings:inherit] [.contact-page_&_textarea]:[font-variation-settings:inherit]! [.contact-page_&_textarea]:[letter-spacing:-0.04em] [.contact-page_&_textarea]:[transition:border-color_180ms_ease,_box-shadow_180ms_ease] [.contact-page_&_input::placeholder]:[color:#9eb7d0]! [.contact-page_&_input::placeholder]:[opacity:1] [.contact-page_&_textarea::placeholder]:[color:#9eb7d0]! [.contact-page_&_textarea::placeholder]:[opacity:1] [.contact-page_&_input:focus-visible]:[outline:2px_solid_#005eff33] [.contact-page_&_input:focus-visible]:[outline-offset:1px] [.contact-page_&_input:focus-visible]:[border-color:#9cc7ff] [.contact-page_&_input:focus-visible]:[box-shadow:0_0_14px_#005eff12] [.contact-page_&_textarea:focus-visible]:[outline:2px_solid_#005eff33] [.contact-page_&_textarea:focus-visible]:[outline-offset:1px] [.contact-page_&_textarea:focus-visible]:[border-color:#9cc7ff] [.contact-page_&_textarea:focus-visible]:[box-shadow:0_0_14px_#005eff12] [.contact-page_&_textarea]:[resize:none] [.contact-page_&_textarea]:[overflow-y:auto] max-[1024px]:[.contact-page_&_input:not([type='file'])]:[padding-left:24px] max-[1024px]:[.contact-page_&_input:not([type='file'])]:[padding-right:24px] max-[1024px]:[.contact-page_&_textarea]:[padding-left:24px] max-[1024px]:[.contact-page_&_textarea]:[padding-right:24px] max-[768px]:[.contact-page_&]:[grid-template-columns:1fr] max-[768px]:[.contact-page_&]:[gap:12px] max-[768px]:[.contact-page_&_input:not([type='file'])]:[padding-left:20px] max-[768px]:[.contact-page_&_input:not([type='file'])]:[padding-right:20px] max-[768px]:[.contact-page_&_input:not([type='file'])]:[font-size:14px]! max-[768px]:[.contact-page_&_textarea]:[padding-left:20px] max-[768px]:[.contact-page_&_textarea]:[padding-right:20px] max-[768px]:[.contact-page_&_textarea]:[font-size:14px]! motion-reduce:[.contact-page_&_input]:[transition:none] motion-reduce:[.contact-page_&_textarea]:[transition:none] max-[768px]:[.contact-page_.contact-write-form_>_fieldset:first-child_&_>_label:nth-child(3)]:[order:4] max-[768px]:[.contact-page_.contact-write-form_>_fieldset:first-child_&_>_label:nth-child(4)]:[order:3] max-[768px]:[.contact-page_.contact-write-form_>_fieldset:first-child_&_>_label:nth-child(1)]:[order:1] max-[768px]:[.contact-page_.contact-write-form_>_fieldset:first-child_&_>_label:nth-child(2)]:[order:2]">
                 <label>
-                  <span className="sr-only">Full Name (required)</span>
+                  <span className="sr-only">{formCopy.contact.fullName} ({formCopy.contact.requiredLabel})</span>
                   <input
                     name="fullName"
-                    placeholder="Full Name"
+                    placeholder={formCopy.contact.fullName}
                     autoComplete="name"
                     required
                   />
                 </label>
                 <label>
-                  <span className="sr-only">Company Name (required)</span>
+                  <span className="sr-only">{formCopy.contact.companyName} ({formCopy.contact.requiredLabel})</span>
                   <input
                     name="companyName"
-                    placeholder="Company Name"
+                    placeholder={formCopy.contact.companyName}
                     autoComplete="organization"
                     required
                   />
                 </label>
                 <label>
-                  <span className="sr-only">Corporate Email (required)</span>
+                  <span className="sr-only">{formCopy.contact.corporateEmail} ({formCopy.contact.requiredLabel})</span>
                   <input
                     name="corporateEmail"
                     type="email"
-                    placeholder="Corporate Email"
+                    placeholder={formCopy.contact.corporateEmail}
                     autoComplete="email"
                     required
                   />
                 </label>
                 <label>
-                  <span className="sr-only">Phone Number (required)</span>
+                  <span className="sr-only">{formCopy.contact.phoneNumber} ({formCopy.contact.requiredLabel})</span>
                   <input
                     name="phoneNumber"
                     type="tel"
                     inputMode="tel"
-                    placeholder="Phone Number"
+                    placeholder={formCopy.contact.phoneNumber}
                     autoComplete="tel"
                     required
                   />
                 </label>
               </div>
             </fieldset>
-            <fieldset>
-              <legend>Project Specifications</legend>
+            <fieldset disabled={isSending}>
+              <legend>{formCopy.project.title}</legend>
               <div className="contact-write-grid [.contact-page_&]:[display:grid]! [.contact-page_&]:[grid-template-columns:repeat(2,_minmax(0,_1fr))] [.contact-page_&]:[gap:10px_25px] [.contact-page_&_>_label]:[min-width:0] [.contact-page_&_input:not([type='file'])]:[display:block]! [.contact-page_&_input:not([type='file'])]:[width:100%] [.contact-page_&_input:not([type='file'])]:[min-width:0] [.contact-page_&_input:not([type='file'])]:[height:45px] [.contact-page_&_input:not([type='file'])]:[padding-top:12px] [.contact-page_&_input:not([type='file'])]:[padding-right:37px] [.contact-page_&_input:not([type='file'])]:[padding-bottom:12px] [.contact-page_&_input:not([type='file'])]:[padding-left:37px] [.contact-page_&_input:not([type='file'])]:[border:1px_solid_transparent] [.contact-page_&_input:not([type='file'])]:[border-radius:8px] [.contact-page_&_input:not([type='file'])]:[background:#f7f7f7] [.contact-page_&_input:not([type='file'])]:[color:#0d5792]! [.contact-page_&_input:not([type='file'])]:[font-style:inherit] [.contact-page_&_input:not([type='file'])]:[font-variant:inherit] [.contact-page_&_input:not([type='file'])]:[font-weight:inherit]! [.contact-page_&_input:not([type='file'])]:[font-stretch:inherit]! [.contact-page_&_input:not([type='file'])]:[font-size:15px]! [.contact-page_&_input:not([type='file'])]:[line-height:1.2]! [.contact-page_&_input:not([type='file'])]:[font-family:inherit]! [.contact-page_&_input:not([type='file'])]:[font-feature-settings:inherit] [.contact-page_&_input:not([type='file'])]:[font-variation-settings:inherit]! [.contact-page_&_input:not([type='file'])]:[letter-spacing:-0.04em] [.contact-page_&_input:not([type='file'])]:[transition:border-color_180ms_ease,_box-shadow_180ms_ease] [.contact-page_&_textarea]:[display:block]! [.contact-page_&_textarea]:[width:100%] [.contact-page_&_textarea]:[min-width:0] [.contact-page_&_textarea]:[height:188px] [.contact-page_&_textarea]:[padding-top:23px] [.contact-page_&_textarea]:[padding-right:37px] [.contact-page_&_textarea]:[padding-bottom:23px] [.contact-page_&_textarea]:[padding-left:37px] [.contact-page_&_textarea]:[border:1px_solid_transparent] [.contact-page_&_textarea]:[border-radius:8px] [.contact-page_&_textarea]:[background:#f7f7f7] [.contact-page_&_textarea]:[color:#0d5792]! [.contact-page_&_textarea]:[font-style:inherit] [.contact-page_&_textarea]:[font-variant:inherit] [.contact-page_&_textarea]:[font-weight:inherit]! [.contact-page_&_textarea]:[font-stretch:inherit]! [.contact-page_&_textarea]:[font-size:15px]! [.contact-page_&_textarea]:[line-height:1.2]! [.contact-page_&_textarea]:[font-family:inherit]! [.contact-page_&_textarea]:[font-feature-settings:inherit] [.contact-page_&_textarea]:[font-variation-settings:inherit]! [.contact-page_&_textarea]:[letter-spacing:-0.04em] [.contact-page_&_textarea]:[transition:border-color_180ms_ease,_box-shadow_180ms_ease] [.contact-page_&_input::placeholder]:[color:#9eb7d0]! [.contact-page_&_input::placeholder]:[opacity:1] [.contact-page_&_textarea::placeholder]:[color:#9eb7d0]! [.contact-page_&_textarea::placeholder]:[opacity:1] [.contact-page_&_input:focus-visible]:[outline:2px_solid_#005eff33] [.contact-page_&_input:focus-visible]:[outline-offset:1px] [.contact-page_&_input:focus-visible]:[border-color:#9cc7ff] [.contact-page_&_input:focus-visible]:[box-shadow:0_0_14px_#005eff12] [.contact-page_&_textarea:focus-visible]:[outline:2px_solid_#005eff33] [.contact-page_&_textarea:focus-visible]:[outline-offset:1px] [.contact-page_&_textarea:focus-visible]:[border-color:#9cc7ff] [.contact-page_&_textarea:focus-visible]:[box-shadow:0_0_14px_#005eff12] [.contact-page_&_textarea]:[resize:none] [.contact-page_&_textarea]:[overflow-y:auto] max-[1024px]:[.contact-page_&_input:not([type='file'])]:[padding-left:24px] max-[1024px]:[.contact-page_&_input:not([type='file'])]:[padding-right:24px] max-[1024px]:[.contact-page_&_textarea]:[padding-left:24px] max-[1024px]:[.contact-page_&_textarea]:[padding-right:24px] max-[768px]:[.contact-page_&]:[grid-template-columns:1fr] max-[768px]:[.contact-page_&]:[gap:12px] max-[768px]:[.contact-page_&_input:not([type='file'])]:[padding-left:20px] max-[768px]:[.contact-page_&_input:not([type='file'])]:[padding-right:20px] max-[768px]:[.contact-page_&_input:not([type='file'])]:[font-size:14px]! max-[768px]:[.contact-page_&_textarea]:[padding-left:20px] max-[768px]:[.contact-page_&_textarea]:[padding-right:20px] max-[768px]:[.contact-page_&_textarea]:[font-size:14px]! motion-reduce:[.contact-page_&_input]:[transition:none] motion-reduce:[.contact-page_&_textarea]:[transition:none] max-[768px]:[.contact-page_.contact-write-form_>_fieldset:first-child_&_>_label:nth-child(3)]:[order:4] max-[768px]:[.contact-page_.contact-write-form_>_fieldset:first-child_&_>_label:nth-child(4)]:[order:3] max-[768px]:[.contact-page_.contact-write-form_>_fieldset:first-child_&_>_label:nth-child(1)]:[order:1] max-[768px]:[.contact-page_.contact-write-form_>_fieldset:first-child_&_>_label:nth-child(2)]:[order:2]">
                 <label>
-                  <span className="sr-only">Industry</span>
-                  <input name="industry" placeholder="Industry" />
+                  <span className="sr-only">{formCopy.project.industry}</span>
+                  <input name="industry" placeholder={formCopy.project.industry} />
                 </label>
                 <label>
-                  <span className="sr-only">Fluid Type</span>
-                  <input name="fluidType" placeholder="Fluid Type" />
+                  <span className="sr-only">{formCopy.project.fluidType}</span>
+                  <input name="fluidType" placeholder={formCopy.project.fluidType} />
                 </label>
                 <label>
-                  <span className="sr-only">Estimated Flow Rat</span>
+                  <span className="sr-only">{formCopy.project.estimatedFlowRate}</span>
                   <input
                     name="estimatedFlowRate"
-                    placeholder="Estimated Flow Rat"
+                    placeholder={formCopy.project.estimatedFlowRate}
                   />
                 </label>
                 <label>
-                  <span className="sr-only">Estimated Pressure</span>
+                  <span className="sr-only">{formCopy.project.estimatedPressure}</span>
                   <input
                     name="estimatedPressure"
-                    placeholder="Estimated Pressure"
+                    placeholder={formCopy.project.estimatedPressure}
                   />
                 </label>
               </div>
             </fieldset>
-            <fieldset>
-              <legend>Details &amp; Attachments</legend>
+            <fieldset disabled={isSending}>
+              <legend>{formCopy.details.title}</legend>
               <div className="contact-write-grid [.contact-page_&]:[display:grid]! [.contact-page_&]:[grid-template-columns:repeat(2,_minmax(0,_1fr))] [.contact-page_&]:[gap:10px_25px] [.contact-page_&_>_label]:[min-width:0] [.contact-page_&_input:not([type='file'])]:[display:block]! [.contact-page_&_input:not([type='file'])]:[width:100%] [.contact-page_&_input:not([type='file'])]:[min-width:0] [.contact-page_&_input:not([type='file'])]:[height:45px] [.contact-page_&_input:not([type='file'])]:[padding-top:12px] [.contact-page_&_input:not([type='file'])]:[padding-right:37px] [.contact-page_&_input:not([type='file'])]:[padding-bottom:12px] [.contact-page_&_input:not([type='file'])]:[padding-left:37px] [.contact-page_&_input:not([type='file'])]:[border:1px_solid_transparent] [.contact-page_&_input:not([type='file'])]:[border-radius:8px] [.contact-page_&_input:not([type='file'])]:[background:#f7f7f7] [.contact-page_&_input:not([type='file'])]:[color:#0d5792]! [.contact-page_&_input:not([type='file'])]:[font-style:inherit] [.contact-page_&_input:not([type='file'])]:[font-variant:inherit] [.contact-page_&_input:not([type='file'])]:[font-weight:inherit]! [.contact-page_&_input:not([type='file'])]:[font-stretch:inherit]! [.contact-page_&_input:not([type='file'])]:[font-size:15px]! [.contact-page_&_input:not([type='file'])]:[line-height:1.2]! [.contact-page_&_input:not([type='file'])]:[font-family:inherit]! [.contact-page_&_input:not([type='file'])]:[font-feature-settings:inherit] [.contact-page_&_input:not([type='file'])]:[font-variation-settings:inherit]! [.contact-page_&_input:not([type='file'])]:[letter-spacing:-0.04em] [.contact-page_&_input:not([type='file'])]:[transition:border-color_180ms_ease,_box-shadow_180ms_ease] [.contact-page_&_textarea]:[display:block]! [.contact-page_&_textarea]:[width:100%] [.contact-page_&_textarea]:[min-width:0] [.contact-page_&_textarea]:[height:188px] [.contact-page_&_textarea]:[padding-top:23px] [.contact-page_&_textarea]:[padding-right:37px] [.contact-page_&_textarea]:[padding-bottom:23px] [.contact-page_&_textarea]:[padding-left:37px] [.contact-page_&_textarea]:[border:1px_solid_transparent] [.contact-page_&_textarea]:[border-radius:8px] [.contact-page_&_textarea]:[background:#f7f7f7] [.contact-page_&_textarea]:[color:#0d5792]! [.contact-page_&_textarea]:[font-style:inherit] [.contact-page_&_textarea]:[font-variant:inherit] [.contact-page_&_textarea]:[font-weight:inherit]! [.contact-page_&_textarea]:[font-stretch:inherit]! [.contact-page_&_textarea]:[font-size:15px]! [.contact-page_&_textarea]:[line-height:1.2]! [.contact-page_&_textarea]:[font-family:inherit]! [.contact-page_&_textarea]:[font-feature-settings:inherit] [.contact-page_&_textarea]:[font-variation-settings:inherit]! [.contact-page_&_textarea]:[letter-spacing:-0.04em] [.contact-page_&_textarea]:[transition:border-color_180ms_ease,_box-shadow_180ms_ease] [.contact-page_&_input::placeholder]:[color:#9eb7d0]! [.contact-page_&_input::placeholder]:[opacity:1] [.contact-page_&_textarea::placeholder]:[color:#9eb7d0]! [.contact-page_&_textarea::placeholder]:[opacity:1] [.contact-page_&_input:focus-visible]:[outline:2px_solid_#005eff33] [.contact-page_&_input:focus-visible]:[outline-offset:1px] [.contact-page_&_input:focus-visible]:[border-color:#9cc7ff] [.contact-page_&_input:focus-visible]:[box-shadow:0_0_14px_#005eff12] [.contact-page_&_textarea:focus-visible]:[outline:2px_solid_#005eff33] [.contact-page_&_textarea:focus-visible]:[outline-offset:1px] [.contact-page_&_textarea:focus-visible]:[border-color:#9cc7ff] [.contact-page_&_textarea:focus-visible]:[box-shadow:0_0_14px_#005eff12] [.contact-page_&_textarea]:[resize:none] [.contact-page_&_textarea]:[overflow-y:auto] max-[1024px]:[.contact-page_&_input:not([type='file'])]:[padding-left:24px] max-[1024px]:[.contact-page_&_input:not([type='file'])]:[padding-right:24px] max-[1024px]:[.contact-page_&_textarea]:[padding-left:24px] max-[1024px]:[.contact-page_&_textarea]:[padding-right:24px] max-[768px]:[.contact-page_&]:[grid-template-columns:1fr] max-[768px]:[.contact-page_&]:[gap:12px] max-[768px]:[.contact-page_&_input:not([type='file'])]:[padding-left:20px] max-[768px]:[.contact-page_&_input:not([type='file'])]:[padding-right:20px] max-[768px]:[.contact-page_&_input:not([type='file'])]:[font-size:14px]! max-[768px]:[.contact-page_&_textarea]:[padding-left:20px] max-[768px]:[.contact-page_&_textarea]:[padding-right:20px] max-[768px]:[.contact-page_&_textarea]:[font-size:14px]! motion-reduce:[.contact-page_&_input]:[transition:none] motion-reduce:[.contact-page_&_textarea]:[transition:none] max-[768px]:[.contact-page_.contact-write-form_>_fieldset:first-child_&_>_label:nth-child(3)]:[order:4] max-[768px]:[.contact-page_.contact-write-form_>_fieldset:first-child_&_>_label:nth-child(4)]:[order:3] max-[768px]:[.contact-page_.contact-write-form_>_fieldset:first-child_&_>_label:nth-child(1)]:[order:1] max-[768px]:[.contact-page_.contact-write-form_>_fieldset:first-child_&_>_label:nth-child(2)]:[order:2]">
                 <label>
                   <span className="sr-only">
-                    Project Details &amp; Challenges
+                    {formCopy.details.projectDetails}
                   </span>
                   <textarea
                     name="projectDetails"
-                    placeholder="Project Details & Challenges"
+                    placeholder={formCopy.details.projectDetails}
                   />
                 </label>
                 <div
@@ -1220,9 +1123,9 @@ export default function ContactPage() {
                     className="contact-write-upload-trigger [.contact-page_&]:[display:flex]! [.contact-page_&]:[flex-direction:column] [.contact-page_&]:[align-items:center] [.contact-page_&]:[gap:18px] [.contact-page_&]:[width:100%] [.contact-page_&]:[height:100%] [.contact-page_&]:[padding-top:22px] [.contact-page_&]:[padding-right:25px] [.contact-page_&]:[padding-bottom:16px] [.contact-page_&]:[padding-left:25px] [.contact-page_&]:[border:0] [.contact-page_&]:[border-radius:8px] [.contact-page_&]:[background:transparent] [.contact-page_&]:[color:#9eb7d0]! [.contact-page_&]:[font-style:inherit] [.contact-page_&]:[font-variant:inherit] [.contact-page_&]:[font-weight:inherit]! [.contact-page_&]:[font-stretch:inherit]! [.contact-page_&]:[font-size:15px]! [.contact-page_&]:[line-height:1.2]! [.contact-page_&]:[font-family:inherit]! [.contact-page_&]:[font-feature-settings:inherit] [.contact-page_&]:[font-variation-settings:inherit]! [.contact-page_&]:[letter-spacing:-0.04em] [.contact-page_&]:[cursor:pointer] [.contact-page_&_>_span:first-child]:[align-self:flex-start] max-[768px]:[.contact-page_&]:[padding-left:20px] max-[768px]:[.contact-page_&]:[padding-right:20px] max-[768px]:[.contact-page_&]:[font-size:14px]!"
                     type="button"
                     onClick={() => attachmentInputRef.current?.click()}
-                    aria-label="Upload Technical Documents"
+                    aria-label={formCopy.details.uploadText}
                   >
-                    <span>Upload Technical Documents</span>
+                    <span>{formCopy.details.uploadText}</span>
                     <span className="contact-write-upload-icon [.contact-page_&]:[display:grid]! [.contact-page_&]:[place-items:center] [.contact-page_&]:[flex:0_0_48px] [.contact-page_&]:[width:48px] [.contact-page_&]:[height:48px] [.contact-page_&]:[border-radius:50%] [.contact-page_&]:[background:#e1eeff] [.contact-page_&]:[color:#587c9d]! [.contact-page_&]:[transition:box-shadow_180ms_ease] [.contact-page_&_svg]:[width:24px] [.contact-page_&_svg]:[height:24px] [.contact-page_&_svg]:[stroke-width:1.5] [.contact-page_.contact-write-upload-trigger:hover_&]:[box-shadow:0_0_18px_#005eff26] motion-reduce:[.contact-page_&]:[transition:none]">
                       <FiUpload aria-hidden="true" />
                     </span>
@@ -1232,20 +1135,21 @@ export default function ContactPage() {
                     >
                       <span>
                         <FiFileText />
-                        PDF
+                        {formCopy.details.typeLabels.pdf}
                       </span>
                       <span>
                         <FiImage />
-                        JPG
+                        {formCopy.details.typeLabels.image}
                       </span>
                       <span>
                         <FiFileText />
-                        Word
+                        {formCopy.details.typeLabels.word}
                       </span>
                     </span>
                   </button>
                 </div>
               </div>
+              <p className="mt-3 text-xs text-[#9eb7d0]">{formCopy.details.limitsText}</p>
               {attachmentError && (
                 <p
                   className="contact-write-file-error [.contact-page_&]:[margin-top:12px] [.contact-page_&]:[margin-right:0] [.contact-page_&]:[margin-bottom:0] [.contact-page_&]:[margin-left:0] [.contact-page_&]:[color:#9b3131]! [.contact-page_&]:[font-size:13px]!"
@@ -1279,12 +1183,13 @@ export default function ContactPage() {
                 </ul>
               )}
             </fieldset>
-            <div className="contact-write-actions [.contact-page_&]:[display:flex]! [.contact-page_&]:[flex-direction:column] [.contact-page_&]:[align-items:center] [.contact-page_&]:[gap:25px]">
-              <label className="contact-write-consent [.contact-page_&]:[display:flex]! [.contact-page_&]:[align-items:flex-start] [.contact-page_&]:[gap:8px] [.contact-page_&]:[max-width:100%] [.contact-page_&]:[font-size:15px]! [.contact-page_&]:[line-height:1.2]! [.contact-page_&]:[color:#000]! [.contact-page_&]:[cursor:pointer] [.contact-page_&_input]:[appearance:none] [.contact-page_&_input]:[display:grid]! [.contact-page_&_input]:[place-items:center] [.contact-page_&_input]:[flex:0_0_16px] [.contact-page_&_input]:[width:16px] [.contact-page_&_input]:[height:16px] [.contact-page_&_input]:[margin-top:1px] [.contact-page_&_input]:[margin-right:0] [.contact-page_&_input]:[margin-bottom:0] [.contact-page_&_input]:[margin-left:0] [.contact-page_&_input]:[border:0] [.contact-page_&_input]:[border-radius:3px] [.contact-page_&_input]:[background:#d9d9d9] [.contact-page_&_input]:[cursor:pointer] [.contact-page_&_input:checked]:[background:#005eff] [.contact-page_&_input:checked::after]:[content:''] [.contact-page_&_input:checked::after]:[width:5px] [.contact-page_&_input:checked::after]:[height:9px] [.contact-page_&_input:checked::after]:[border:solid_white] [.contact-page_&_input:checked::after]:[border-width:0_2px_2px_0] [.contact-page_&_input:checked::after]:[transform:translateY(-1px)_rotate(45deg)] [.contact-page_&_input:focus-visible]:[outline:2px_solid_#005eff] [.contact-page_&_input:focus-visible]:[outline-offset:3px] max-[768px]:[.contact-page_&]:[font-size:13px]!">
-                <input name="privacyConsent" type="checkbox" required />
-                <span>I have read and agree to the Privacy Policy.</span>
+            <div className="contact-write-actions min-w-0 w-full [.contact-page_&]:[display:flex]! [.contact-page_&]:[flex-direction:column] [.contact-page_&]:[align-items:center] [.contact-page_&]:[gap:25px]">
+              <label className="contact-write-consent flex max-w-full cursor-pointer items-start gap-2 text-[13px] leading-[1.2] text-black md:text-[15px]">
+                <span className="relative mt-px inline-flex size-4 shrink-0"><input name="privacyConsent" type="checkbox" required disabled={isSending} checked={privacyAccepted} onChange={event=>{setPrivacyAccepted(event.target.checked);setTurnstileToken("");setFormFeedback(null);}} className="peer absolute inset-0 z-10 cursor-pointer opacity-0" style={{margin:0,padding:0,position:"absolute",inset:0,opacity:0,width:"100%",height:"100%"}}/><span aria-hidden="true" className={"pointer-events-none absolute inset-0 grid place-items-center rounded-[3px] border peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#005eff] "+(privacyAccepted?"border-[#005eff] bg-[#005eff] text-white":"border-[#b4c5d6] bg-[#d9d9d9]")}>{privacyAccepted&&<svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m4 10 4 4 8-8"/></svg>}</span></span>
+                <span>{formCopy.submission.privacyText}</span>
               </label>
-              <SendButton label="Send" />
+              <HumanVerification enabled={privacyAccepted} action="contact" siteKey={turnstileSiteKey} locale={locale} resetKey={turnstileReset} onTokenChange={setTurnstileToken}/>
+              <SendButton label={isSending?formCopy.submission.sendingMessage:formCopy.submission.button.text} disabled={isSending||!privacyAccepted||!turnstileToken}/>
               <p
                 className="contact-write-feedback [.contact-page_&]:[min-height:18px] [.contact-page_&]:[margin-top:0] [.contact-page_&]:[margin-right:0] [.contact-page_&]:[margin-bottom:0] [.contact-page_&]:[margin-left:0] [.contact-page_&]:[text-align:center] [.contact-page_&]:[color:#0d5792]! [.contact-page_&]:[font-size:13px]! [.contact-page_&]:[line-height:1.35]!"
                 role="status"

@@ -1,0 +1,837 @@
+{
+  "Engineered Castings. Single-Source Accountability.": {
+    "tr": "Mühendislikle Şekillenen Dökümler. Tek Noktadan Sorumluluk.",
+    "es": "Fundición de precisión. Responsabilidad integral.",
+    "ru": "Инженерное литьё. Единая ответственность."
+  },
+  "In-House Foundry Route": {
+    "tr": "Kendi Dökümhanemizde Üretim",
+    "es": "Producción en nuestra fundición",
+    "ru": "Собственное литейное производство"
+  },
+  "Grey iron, ductile iron (nodular), and bronze melted and cast directly in Sempa’s own induction furnaces.": {
+    "tr": "Pik döküm, sfero döküm ve bronz, doğrudan Sempa’nın kendi indüksiyon ocaklarında ergitilir ve dökülür.",
+    "es": "Hierro gris, hierro dúctil y bronce fundidos y colados directamente en los hornos de inducción propios de Sempa.",
+    "ru": "Серый чугун, высокопрочный чугун с шаровидным графитом и бронза плавятся и отливаются непосредственно в собственных индукционных печах Sempa."
+  },
+  "Special-Alloy Route": {
+    "tr": "Özel Alaşım Üretim Rotası",
+    "es": "Producción de aleaciones especiales",
+    "ru": "Производство специальных сплавов"
+  },
+  "Stainless steel, duplex & superalloys sourced via pre-approved partners and fully inspected & machined by Sempa.": {
+    "tr": "Paslanmaz çelik, dubleks ve süper alaşımlar, ön onaylı iş ortaklarından tedarik edilir; tüm kontrol ve işleme süreçleri Sempa tarafından gerçekleştirilir.",
+    "es": "Acero inoxidable, dúplex y superaleaciones suministrados por socios previamente homologados, con inspección y mecanizado completos a cargo de Sempa.",
+    "ru": "Нержавеющая сталь, дуплексные и суперсплавы поставляются предварительно одобренными партнёрами и проходят полный контроль и механическую обработку в Sempa."
+  },
+  "Max Casting Piece": {
+    "tr": "Maksimum Döküm Parçası",
+    "es": "Pieza de fundición máxima",
+    "ru": "Максимальная масса отливки"
+  },
+  "SEMPA FOUNDRY BAY 1": {
+    "tr": "SEMPA DÖKÜMHANE HOLÜ 1",
+    "es": "NAVE DE FUNDICIÓN SEMPA 1",
+    "ru": "ЛИТЕЙНЫЙ ЦЕХ SEMPA 1"
+  },
+  "132,000 m² FACILITY": {
+    "tr": "132,000 m² TESİS",
+    "es": "INSTALACIONES DE 132,000 m²",
+    "ru": "ПРОИЗВОДСТВЕННЫЙ КОМПЛЕКС 132,000 м²"
+  },
+  "2 × 2,000 kg + 1 × 500 kg Induction Furnaces": {
+    "tr": "2 × 2,000 kg + 1 × 500 kg İndüksiyon Ocağı",
+    "es": "Hornos de inducción: 2 × 2,000 kg + 1 × 500 kg",
+    "ru": "Индукционные печи: 2 × 2,000 kg + 1 × 500 kg"
+  },
+  "45 min Melt Cycle": {
+    "tr": "45 Dakikalık Ergitme Çevrimi",
+    "es": "Ciclo de fusión de 45 minutos",
+    "ru": "Цикл плавки — 45 минут"
+  },
+  "Sempa operates its own modern foundry in Konya, producing grey cast iron, ductile iron, and selected bronze castings with complete single-interface coordination. From 3D CAD drawing review, additive 3D sand printing, to CNC precision machining and full documented release.": {
+    "tr": "Sempa, Konya’daki modern dökümhanesinde pik döküm, sfero döküm ve belirli bronz dökümleri tek noktadan tam koordinasyonla üretir. Süreç; 3D CAD çizim incelemesinden eklemeli 3D kum baskıya, hassas CNC işlemeye ve eksiksiz belgeli teslim onayına kadar uzanır.",
+    "es": "Sempa cuenta con una moderna fundición propia en Konya, donde produce piezas de hierro gris, hierro dúctil y determinados bronces con una coordinación integral a través de un único interlocutor. El proceso abarca la revisión de planos CAD 3D, la impresión 3D de arena, el mecanizado CNC de precisión y la liberación con documentación completa.",
+    "ru": "Sempa управляет собственным современным литейным производством в Конье, выпуская отливки из серого и высокопрочного чугуна, а также отдельных марок бронзы с полной координацией через единого исполнителя. Процесс охватывает проверку 3D-чертежей CAD, аддитивную печать песчаных форм, прецизионную обработку на станках с ЧПУ и выпуск с полным комплектом документации."
+  },
+  "MAX SINGLE PIECE": {
+    "tr": "MAKSİMUM TEK PARÇA AĞIRLIĞI",
+    "es": "PESO MÁXIMO POR PIEZA",
+    "ru": "МАКСИМАЛЬНАЯ МАССА ОДНОЙ ДЕТАЛИ"
+  },
+  "Project-specific envelope & pit casting": {
+    "tr": "Projeye özel ölçüler ve çukurda kalıplama",
+    "es": "Dimensiones específicas del proyecto y moldeo en fosa",
+    "ru": "Габариты под проект и формовка в кессоне"
+  },
+  "MOLDING ROUTES": {
+    "tr": "KALIPLAMA YÖNTEMLERİ",
+    "es": "MÉTODOS DE MOLDEO",
+    "ru": "СПОСОБЫ ФОРМОВКИ"
+  },
+  "Automatic green sand, resin line & hand": {
+    "tr": "Otomatik yaş kum, reçineli hat ve el kalıplama",
+    "es": "Arena verde automática, línea de resina y moldeo manual",
+    "ru": "Автоматическая формовка в сырые смеси, линия со смоляным связующим и ручная формовка"
+  },
+  "SAND RECLAMATION": {
+    "tr": "KUM GERİ KAZANIMI",
+    "es": "RECUPERACIÓN DE ARENA",
+    "ru": "РЕГЕНЕРАЦИЯ ПЕСКА"
+  },
+  "CNC MACHINES": {
+    "tr": "CNC TEZGÂHLARI",
+    "es": "MÁQUINAS CNC",
+    "ru": "СТАНКИ С ЧПУ"
+  },
+  "5-Axis vertical, horizontal & CMM inspection": {
+    "tr": "5 eksenli dikey, yatay işleme ve CMM kontrolü",
+    "es": "Mecanizado vertical y horizontal de 5 ejes e inspección CMM",
+    "ru": "Пятиосевая вертикальная и горизонтальная обработка, контроль на КИМ"
+  },
+  "A clear operating envelope for faster sourcing decisions.": {
+    "tr": "Daha hızlı tedarik kararları için net üretim sınırları.",
+    "es": "Un marco operativo claro para agilizar las decisiones de suministro.",
+    "ru": "Чёткие производственные возможности для ускорения решений о закупках."
+  },
+  "Published Sempa production data provides the initial routing envelope. Final feasibility depends on geometry, alloy grade, annual demand profile, and inspection scope.": {
+    "tr": "Yayımlanan Sempa üretim verileri, ilk üretim rotasının belirlenmesini sağlar. Nihai yapılabilirlik; geometriye, alaşım sınıfına, yıllık talep profiline ve kontrol kapsamına bağlıdır.",
+    "es": "Los datos de producción publicados por Sempa permiten definir la ruta inicial de fabricación. La viabilidad final depende de la geometría, la calidad de la aleación, la demanda anual y el alcance de la inspección.",
+    "ru": "Опубликованные производственные данные Sempa позволяют определить предварительный маршрут изготовления. Окончательная реализуемость зависит от геометрии, марки сплава, годового объёма спроса и объёма контроля."
+  },
+  "MOLDING PROCESS": {
+    "tr": "KALIPLAMA YÖNTEMİ",
+    "es": "PROCESO DE MOLDEO",
+    "ru": "ПРОЦЕСС ФОРМОВКИ"
+  },
+  "CAST WEIGHT": {
+    "tr": "DÖKÜM AĞIRLIĞI",
+    "es": "PESO DE LA PIEZA",
+    "ru": "МАССА ОТЛИВКИ"
+  },
+  "MOLD / FLASK ENVELOPE": {
+    "tr": "KALIP / DERECE ÖLÇÜLERİ",
+    "es": "DIMENSIONES DEL MOLDE / CAJA",
+    "ru": "ГАБАРИТЫ ФОРМЫ / ОПОКИ"
+  },
+  "NOMINAL RATE": {
+    "tr": "NOMİNAL ÜRETİM HIZI",
+    "es": "RITMO NOMINAL",
+    "ru": "НОМИНАЛЬНАЯ ПРОИЗВОДИТЕЛЬНОСТЬ"
+  },
+  "BEST FIT APPLICATION": {
+    "tr": "EN UYGUN UYGULAMA",
+    "es": "APLICACIÓN MÁS ADECUADA",
+    "ru": "ОПТИМАЛЬНОЕ ПРИМЕНЕНИЕ"
+  },
+  "Automatic Green Sand": {
+    "tr": "Otomatik Yaş Kum Kalıplama",
+    "es": "Moldeo automático en arena verde",
+    "ru": "Автоматическая формовка в сырые смеси"
+  },
+  "Flaskless automated": {
+    "tr": "Derecesiz otomatik kalıplama",
+    "es": "Moldeo automático sin caja",
+    "ru": "Автоматическая безопочная формовка"
+  },
+  "90 molds / hour": {
+    "tr": "90 kalıp / saat",
+    "es": "90 moldes / hora",
+    "ru": "90 форм / час"
+  },
+  "Repeatable small and medium parts": {
+    "tr": "Tekrarlanabilir küçük ve orta boy parçalar",
+    "es": "Piezas pequeñas y medianas repetitivas",
+    "ru": "Серийные детали малого и среднего размера"
+  },
+  "High-speed automated flaskless green sand molding for serial impellers, flanges, and compact volute production with tight dimensional tolerances.": {
+    "tr": "Dar boyutsal toleranslarla seri çark, flanş ve kompakt salyangoz üretimi için yüksek hızlı, otomatik derecesiz yaş kum kalıplama.",
+    "es": "Moldeo automático de alta velocidad en arena verde sin caja para la producción en serie de impulsores, bridas y volutas compactas con tolerancias dimensionales ajustadas.",
+    "ru": "Высокоскоростная автоматическая безопочная формовка в сырые смеси для серийного выпуска рабочих колёс, фланцев и компактных спиральных корпусов с жёсткими допусками размеров."
+  },
+  "Resin Molding Line": {
+    "tr": "Reçineli Kalıplama Hattı",
+    "es": "Línea de moldeo con resina",
+    "ru": "Линия формовки со смоляным связующим"
+  },
+  "No-bake furan resin": {
+    "tr": "Kendiliğinden sertleşen furan reçinesi",
+    "es": "Resina furánica de fraguado en frío",
+    "ru": "Холоднотвердеющая фурановая смола"
+  },
+  "30 molds / day": {
+    "tr": "30 kalıp / gün",
+    "es": "30 moldes / día",
+    "ru": "30 форм / день"
+  },
+  "Medium batches and complex geometry": {
+    "tr": "Orta ölçekli partiler ve karmaşık geometri",
+    "es": "Lotes medianos y geometrías complejas",
+    "ru": "Средние партии и сложная геометрия"
+  },
+  "Chemically bonded no-bake resin sand line optimized for intricate core packages, multi-stage pump diffusers, and medium-size pump bodies.": {
+    "tr": "Karmaşık maça grupları, çok kademeli pompa difüzörleri ve orta boy pompa gövdeleri için optimize edilmiş, kimyasal bağlı ve kendiliğinden sertleşen reçineli kum hattı.",
+    "es": "Línea de arena con resina de fraguado en frío y enlace químico, optimizada para conjuntos de machos complejos, difusores de bombas multietapa y cuerpos de bomba de tamaño medio.",
+    "ru": "Линия формовки в химически связанные холоднотвердеющие песчаные смеси, оптимизированная для сложных комплектов стержней, диффузоров многоступенчатых насосов и насосных корпусов среднего размера."
+  },
+  "Resin Hand Molding": {
+    "tr": "Reçineli El Kalıplama",
+    "es": "Moldeo manual con resina",
+    "ru": "Ручная формовка со смоляным связующим"
+  },
+  "Heavy section": {
+    "tr": "Ağır kesitli parçalar",
+    "es": "Piezas de gran sección",
+    "ru": "Массивные сечения"
+  },
+  "Project-specific envelope": {
+    "tr": "Projeye özel ölçüler",
+    "es": "Dimensiones específicas del proyecto",
+    "ru": "Габариты по требованиям проекта"
+  },
+  "Project-based schedule": {
+    "tr": "Projeye göre planlama",
+    "es": "Programación según el proyecto",
+    "ru": "График по проекту"
+  },
+  "Large, low-volume heavy castings": {
+    "tr": "Büyük boy, düşük adetli ağır dökümler",
+    "es": "Piezas grandes y pesadas en series cortas",
+    "ru": "Крупные тяжёлые отливки малых серий"
+  },
+  "Heavy floor and pit molding for double-suction split-case volute casings, large municipal pump housings, and custom heavy industrial rotating equipment.": {
+    "tr": "Çift emişli ayrılabilir salyangoz gövdeleri, büyük belediye tipi pompa gövdeleri ve özel ağır endüstriyel döner ekipmanlar için zeminde ve çukurda ağır parça kalıplama.",
+    "es": "Moldeo pesado en suelo y en fosa para carcasas de voluta de doble aspiración y cámara partida, grandes cuerpos de bombas municipales y equipos rotativos industriales pesados a medida.",
+    "ru": "Крупногабаритная формовка на плацу и в кессоне для разъёмных спиральных корпусов насосов двустороннего входа, крупных коммунальных насосов и специального тяжёлого промышленного вращающегося оборудования."
+  },
+  "* Project-specific feasibility confirmed upon 3D CAD and batch analysis review.": {
+    "tr": "* Projeye özel yapılabilirlik, 3D CAD ve parti analizi incelemesinden sonra doğrulanır.",
+    "es": "* La viabilidad específica se confirma tras revisar el CAD 3D y el análisis del lote.",
+    "ru": "* Реализуемость конкретного проекта подтверждается после проверки 3D-модели CAD и анализа партии."
+  },
+  "ISO 9001:2015 ACCREDITED FOUNDRY": {
+    "tr": "ISO 9001:2015 AKREDİTE DÖKÜMHANE",
+    "es": "FUNDICIÓN ACREDITADA ISO 9001:2015",
+    "ru": "ЛИТЕЙНОЕ ПРОИЗВОДСТВО С АККРЕДИТАЦИЕЙ ISO 9001:2015"
+  },
+  "3D Sand Printing & Optical 3D Scanning.": {
+    "tr": "3D Kum Baskı ve Optik 3D Tarama.",
+    "es": "Impresión 3D de arena y escaneado óptico 3D.",
+    "ru": "3D-печать песчаных форм и оптическое 3D-сканирование."
+  },
+  "Eliminating conventional wooden pattern tooling delays. Directly converting 3D digital CAD into functional silica sand molds and verifying cast geometries with sub-millimeter laser metrology.": {
+    "tr": "Geleneksel ahşap model imalatından kaynaklanan gecikmeleri ortadan kaldırır. 3D CAD verilerini doğrudan işlevsel silis kumu kalıplara dönüştürür ve döküm geometrisini milimetre altı lazer metrolojisiyle doğrular.",
+    "es": "Elimina las demoras de la fabricación de modelos de madera convencionales. Convierte directamente el CAD 3D en moldes funcionales de arena de sílice y verifica la geometría de las piezas mediante metrología láser submilimétrica.",
+    "ru": "Исключает задержки, связанные с изготовлением традиционной деревянной оснастки. Напрямую преобразует 3D-модели CAD в рабочие формы из кварцевого песка и проверяет геометрию отливок с помощью лазерной метрологии с субмиллиметровой точностью."
+  },
+  "KOCEL AJS 2500 SYSTEM": {
+    "tr": "KOCEL AJS 2500 SİSTEMİ",
+    "es": "SISTEMA KOCEL AJS 2500",
+    "ru": "СИСТЕМА KOCEL AJS 2500"
+  },
+  "NO PATTERN TOOLING": {
+    "tr": "MODEL TAKIMI GEREKTİRMEZ",
+    "es": "SIN MODELOS DE FUNDICIÓN",
+    "ru": "БЕЗ МОДЕЛЬНОЙ ОСНАСТКИ"
+  },
+  "Additive 3D Sand Printing": {
+    "tr": "Eklemeli 3D Kum Baskı",
+    "es": "Impresión 3D aditiva de arena",
+    "ru": "Аддитивная 3D-печать песчаных форм"
+  },
+  "Complex hydraulic cores, runner systems, and low-volume prototypes produced directly from CAD data. Drastically compresses lead times from months down to days while enabling undercut geometry impossible with conventional draft angles.": {
+    "tr": "Karmaşık hidrolik maçalar, yolluk sistemleri ve düşük adetli prototipler doğrudan CAD verisinden üretilir. Geleneksel model çıkma açılarıyla mümkün olmayan ters açılı geometrileri mümkün kılarken teslim sürelerini aylardan günlere indirir.",
+    "es": "Machos hidráulicos complejos, sistemas de alimentación y prototipos de bajo volumen fabricados directamente a partir de datos CAD. Reduce los plazos de meses a días y permite geometrías con contrasalidas imposibles con los ángulos de desmoldeo convencionales.",
+    "ru": "Сложные гидравлические стержни, литниковые системы и мелкосерийные прототипы изготавливаются непосредственно по данным CAD. Сроки сокращаются с месяцев до дней, а поднутрения, недоступные при традиционных формовочных уклонах, становятся возможными."
+  },
+  "Build Envelope: 2,500 × 1,500 × 1,000 mm": {
+    "tr": "Baskı Hacmi: 2,500 × 1,500 × 1,000 mm",
+    "es": "Volumen de fabricación: 2,500 × 1,500 × 1,000 mm",
+    "ru": "Рабочая область: 2,500 × 1,500 × 1,000 mm"
+  },
+  "Shortens prototype cycle by 70% vs wooden tooling": {
+    "tr": "Ahşap modellemeye göre prototip çevrimini %70 kısaltır",
+    "es": "Reduce un 70% el ciclo de prototipado frente a los modelos de madera",
+    "ru": "Сокращает цикл прототипирования на 70% по сравнению с деревянной оснасткой"
+  },
+  "Zero core shifts in intricate double-curvature pump impellers": {
+    "tr": "Karmaşık çift eğrilikli pompa çarklarında maça kayması olmaz",
+    "es": "Sin desplazamiento de machos en impulsores complejos de doble curvatura",
+    "ru": "Отсутствие смещения стержней в сложных рабочих колёсах с двойной кривизной"
+  },
+  "METROLOGY GRADE": {
+    "tr": "METROLOJİ HASSASİYETİNDE",
+    "es": "CALIDAD METROLÓGICA",
+    "ru": "МЕТРОЛОГИЧЕСКИЙ КЛАСС"
+  },
+  "Optical 3D Scanning & Inspection": {
+    "tr": "Optik 3D Tarama ve Kontrol",
+    "es": "Escaneado óptico 3D e inspección",
+    "ru": "Оптическое 3D-сканирование и контроль"
+  },
+  "Reverse engineering and dimensional inspection of patterns, as-cast surfaces, and fully machined components. CAD-to-part color deviation analysis provides immediate visual verification of casting stock allowances and critical wall thicknesses.": {
+    "tr": "Modellerin, döküm yüzeylerinin ve tamamen işlenmiş parçaların tersine mühendisliği ve boyutsal kontrolü. CAD ile parça arasındaki renkli sapma analizi, işleme paylarını ve kritik et kalınlıklarını anında görsel olarak doğrular.",
+    "es": "Ingeniería inversa e inspección dimensional de modelos, superficies en bruto y componentes completamente mecanizados. El análisis cromático de desviaciones entre CAD y pieza verifica visualmente los sobremetales de mecanizado y los espesores críticos de pared.",
+    "ru": "Обратное проектирование и размерный контроль моделей, необработанных поверхностей отливок и полностью обработанных деталей. Цветовой анализ отклонений детали от CAD-модели позволяет сразу проверить припуски на обработку и критические толщины стенок."
+  },
+  "Accuracy down to 0.020 mm with photogrammetry grid": {
+    "tr": "Fotogrametri ağıyla 0.020 mm’ye kadar doğruluk",
+    "es": "Precisión de hasta 0.020 mm con red de fotogrametría",
+    "ru": "Точность до 0.020 mm с фотограмметрической сетью"
+  },
+  "Two material routes. One Sempa release.": {
+    "tr": "İki Malzeme Rotası. Tek Sempa Onayı.",
+    "es": "Dos rutas de materiales. Una liberación Sempa.",
+    "ru": "Два маршрута материалов. Единый выпуск Sempa."
+  },
+  "We state clearly what is cast in-house and what is supplied through Sempa’s approved-partner network. Both routes pass through Sempa’s inspection, machining, and documented acceptance.": {
+    "tr": "Hangi malzemelerin kendi dökümhanemizde döküldüğünü ve hangilerinin Sempa’nın onaylı iş ortağı ağı üzerinden sağlandığını açıkça belirtiyoruz. Her iki rota da Sempa’nın kontrol, işleme ve belgeli kabul süreçlerinden geçer.",
+    "es": "Indicamos claramente qué materiales se funden internamente y cuáles se suministran mediante la red de socios homologados de Sempa. Ambas rutas pasan por la inspección, el mecanizado y la aceptación documentada de Sempa.",
+    "ru": "Мы чётко указываем, какие материалы отливаются на собственном производстве, а какие поставляются через сеть одобренных партнёров Sempa. Оба маршрута включают контроль, механическую обработку и документированную приёмку Sempa."
+  },
+  "GRADE FAMILY": {
+    "tr": "MALZEME AİLESİ",
+    "es": "FAMILIA DE MATERIAL",
+    "ru": "ГРУППА МАТЕРИАЛОВ"
+  },
+  "In-House Route (Grey, Ductile, Bronze)": {
+    "tr": "Kendi Üretimimiz (Pik, Sfero, Bronz)",
+    "es": "Producción propia (hierro gris, dúctil y bronce)",
+    "ru": "Собственное производство (серый чугун, высокопрочный чугун, бронза)"
+  },
+  "MELTED & CAST IN SEMPA KONYA FOUNDRY": {
+    "tr": "SEMPA KONYA DÖKÜMHANESİNDE ERGİTİLİR VE DÖKÜLÜR",
+    "es": "FUNDIDO Y COLADO EN LA FUNDICIÓN SEMPA DE KONYA",
+    "ru": "ПЛАВКА И ЛИТЬЁ НА ПРОИЗВОДСТВЕ SEMPA В КОНЬЕ"
+  },
+  "Grey Cast Iron": {
+    "tr": "Pik Dökme Demir",
+    "es": "Hierro fundido gris",
+    "ru": "Серый чугун"
+  },
+  "Excellent vibration damping, high machinability, and superior dimensional stability for standard industrial pump volutes and bearing brackets.": {
+    "tr": "Standart endüstriyel pompa salyangozları ve yatak braketleri için üstün titreşim sönümleme, yüksek işlenebilirlik ve boyutsal kararlılık.",
+    "es": "Excelente amortiguación de vibraciones, alta mecanizabilidad y gran estabilidad dimensional para volutas de bombas industriales y soportes de rodamientos estándar.",
+    "ru": "Отличное гашение вибраций, высокая обрабатываемость и размерная стабильность для стандартных спиральных корпусов промышленных насосов и опор подшипников."
+  },
+  "Tensile: 200–300 MPa": {
+    "tr": "Çekme Dayanımı: 200–300 MPa",
+    "es": "Resistencia a la tracción: 200–300 MPa",
+    "ru": "Прочность на растяжение: 200–300 MPa"
+  },
+  "Brinell Hardness: 160–240 HB": {
+    "tr": "Brinell Sertliği: 160–240 HB",
+    "es": "Dureza Brinell: 160–240 HB",
+    "ru": "Твёрдость по Бринеллю: 160–240 HB"
+  },
+  "Thermal stability": {
+    "tr": "Isıl kararlılık",
+    "es": "Estabilidad térmica",
+    "ru": "Термическая стабильность"
+  },
+  "Ductile Cast Iron": {
+    "tr": "Sfero Dökme Demir",
+    "es": "Hierro fundido dúctil",
+    "ru": "Высокопрочный чугун"
+  },
+  "Spheroidal graphite microstructure delivering exceptional tensile strength, impact resistance, and elongation for high-pressure multi-stage casings.": {
+    "tr": "Yüksek basınçlı çok kademeli gövdeler için yüksek çekme dayanımı, darbe direnci ve uzama sağlayan küresel grafitli mikroyapı.",
+    "es": "Microestructura de grafito esferoidal que ofrece elevada resistencia a la tracción, al impacto y alargamiento para carcasas multietapa de alta presión.",
+    "ru": "Микроструктура с шаровидным графитом обеспечивает высокую прочность на растяжение, ударную стойкость и относительное удлинение для корпусов многоступенчатых насосов высокого давления."
+  },
+  "Tensile: up to 600 MPa": {
+    "tr": "Çekme Dayanımı: 600 MPa’ya kadar",
+    "es": "Resistencia a la tracción: hasta 600 MPa",
+    "ru": "Прочность на растяжение: до 600 MPa"
+  },
+  "Elongation: up to 15%": {
+    "tr": "Uzama: %15’e kadar",
+    "es": "Alargamiento: hasta el 15%",
+    "ru": "Относительное удлинение: до 15%"
+  },
+  "High impact resilience": {
+    "tr": "Yüksek darbe dayanımı",
+    "es": "Alta resistencia al impacto",
+    "ru": "Высокая ударная стойкость"
+  },
+  "Bronze & Copper Alloys": {
+    "tr": "Bronz ve Bakır Alaşımları",
+    "es": "Bronce y aleaciones de cobre",
+    "ru": "Бронза и медные сплавы"
+  },
+  "CuSn10, CuSn12 (RG10), CuAl10Fe5Ni5 (Nickel Aluminum Bronze)": {
+    "tr": "CuSn10, CuSn12 (RG10), CuAl10Fe5Ni5 (Nikel Alüminyum Bronz)",
+    "es": "CuSn10, CuSn12 (RG10), CuAl10Fe5Ni5 (bronce de níquel-aluminio)",
+    "ru": "CuSn10, CuSn12 (RG10), CuAl10Fe5Ni5 (никель-алюминиевая бронза)"
+  },
+  "Superior corrosion and cavitation resistance for seawater intake pumps, marine propulsion, and aggressive industrial fluids.": {
+    "tr": "Deniz suyu emiş pompaları, deniz tahrik sistemleri ve aşındırıcı endüstriyel akışkanlar için üstün korozyon ve kavitasyon direnci.",
+    "es": "Excelente resistencia a la corrosión y la cavitación para bombas de captación de agua de mar, propulsión marina y fluidos industriales agresivos.",
+    "ru": "Высокая стойкость к коррозии и кавитации для насосов забора морской воды, судовых движительных систем и агрессивных промышленных жидкостей."
+  },
+  "Seawater resistant": {
+    "tr": "Deniz suyuna dayanıklı",
+    "es": "Resistente al agua de mar",
+    "ru": "Стойкость к морской воде"
+  },
+  "Anti-cavitation": {
+    "tr": "Kavitasyona dayanıklı",
+    "es": "Resistente a la cavitación",
+    "ru": "Кавитационная стойкость"
+  },
+  "Self-lubricating qualities": {
+    "tr": "Kendinden yağlama özellikleri",
+    "es": "Propiedades autolubricantes",
+    "ru": "Самосмазывающиеся свойства"
+  },
+  "Special-Alloy Route (Stainless, Duplex, Superalloys)": {
+    "tr": "Özel Alaşımlar (Paslanmaz, Dubleks, Süper Alaşımlar)",
+    "es": "Aleaciones especiales (inoxidable, dúplex y superaleaciones)",
+    "ru": "Специальные сплавы (нержавеющие, дуплексные, суперсплавы)"
+  },
+  "APPROVED-PARTNER CASTING · SEMPA INSPECTION & MACHINING": {
+    "tr": "ONAYLI İŞ ORTAĞI DÖKÜMÜ · SEMPA KONTROLÜ VE İŞLEMESİ",
+    "es": "FUNDICIÓN POR SOCIOS HOMOLOGADOS · INSPECCIÓN Y MECANIZADO SEMPA",
+    "ru": "ЛИТЬЁ У ОДОБРЕННЫХ ПАРТНЁРОВ · КОНТРОЛЬ И ОБРАБОТКА SEMPA"
+  },
+  "Stainless Steel": {
+    "tr": "Paslanmaz Çelik",
+    "es": "Acero inoxidable",
+    "ru": "Нержавеющая сталь"
+  },
+  "Stainless steel · approved-partner route": {
+    "tr": "Paslanmaz çelik · onaylı iş ortağı rotası",
+    "es": "Acero inoxidable · producción por socios homologados",
+    "ru": "Нержавеющая сталь · маршрут одобренных партнёров"
+  },
+  "Sourced through Sempa’s approved-partner network and fully inspected and machined by Sempa.": {
+    "tr": "Sempa’nın onaylı iş ortağı ağı üzerinden tedarik edilir; tüm kontrol ve işleme süreçleri Sempa tarafından gerçekleştirilir.",
+    "es": "Suministrado a través de la red de socios homologados de Sempa, con inspección y mecanizado completos a cargo de Sempa.",
+    "ru": "Поставляется через сеть одобренных партнёров Sempa и проходит полный контроль и механическую обработку в Sempa."
+  },
+  "Approved-partner sourcing": {
+    "tr": "Onaylı iş ortağından tedarik",
+    "es": "Suministro por socios homologados",
+    "ru": "Поставка одобренными партнёрами"
+  },
+  "Sempa inspection": {
+    "tr": "Sempa kontrolü",
+    "es": "Inspección Sempa",
+    "ru": "Контроль Sempa"
+  },
+  "Documented acceptance": {
+    "tr": "Belgeli kabul",
+    "es": "Aceptación documentada",
+    "ru": "Документированная приёмка"
+  },
+  "Duplex Alloys": {
+    "tr": "Dubleks Alaşımlar",
+    "es": "Aleaciones dúplex",
+    "ru": "Дуплексные сплавы"
+  },
+  "Duplex · approved-partner route": {
+    "tr": "Dubleks · onaylı iş ortağı rotası",
+    "es": "Dúplex · producción por socios homologados",
+    "ru": "Дуплекс · маршрут одобренных партнёров"
+  },
+  "Project requirements, grade selection, inspection scope and documentation are agreed before production release.": {
+    "tr": "Proje gereklilikleri, malzeme sınıfı, kontrol kapsamı ve dokümantasyon, üretim onayından önce kararlaştırılır.",
+    "es": "Los requisitos del proyecto, la selección del material, el alcance de la inspección y la documentación se acuerdan antes de autorizar la producción.",
+    "ru": "Требования проекта, выбор марки материала, объём контроля и документация согласовываются до разрешения на производство."
+  },
+  "Project-specific grade selection": {
+    "tr": "Projeye özel malzeme sınıfı seçimi",
+    "es": "Selección del material según el proyecto",
+    "ru": "Выбор марки материала под проект"
+  },
+  "Inspection and machining": {
+    "tr": "Kontrol ve işleme",
+    "es": "Inspección y mecanizado",
+    "ru": "Контроль и механическая обработка"
+  },
+  "Single-interface coordination": {
+    "tr": "Tek noktadan koordinasyon",
+    "es": "Coordinación con un único interlocutor",
+    "ru": "Координация через единого исполнителя"
+  },
+  "Superalloys": {
+    "tr": "Süper Alaşımlar",
+    "es": "Superaleaciones",
+    "ru": "Суперсплавы"
+  },
+  "Special alloys · approved-partner route": {
+    "tr": "Özel alaşımlar · onaylı iş ortağı rotası",
+    "es": "Aleaciones especiales · producción por socios homologados",
+    "ru": "Специальные сплавы · маршрут одобренных партнёров"
+  },
+  "Special-alloy castings follow the same coordinated inspection, machining and documented release process.": {
+    "tr": "Özel alaşımlı dökümler aynı koordineli kontrol, işleme ve belgeli teslim onayı sürecini izler.",
+    "es": "Las piezas de aleaciones especiales siguen el mismo proceso coordinado de inspección, mecanizado y liberación documentada.",
+    "ru": "Отливки из специальных сплавов проходят тот же согласованный процесс контроля, механической обработки и документированного выпуска."
+  },
+  "Coordinated machining": {
+    "tr": "Koordineli işleme",
+    "es": "Mecanizado coordinado",
+    "ru": "Согласованная механическая обработка"
+  },
+  "Documented release": {
+    "tr": "Belgeli teslim onayı",
+    "es": "Liberación documentada",
+    "ru": "Документированный выпуск"
+  },
+  "Cast. Machine. Inspect. Deliver.": {
+    "tr": "Dök. İşle. Kontrol Et. Teslim Et.",
+    "es": "Fundir. Mecanizar. Inspeccionar. Entregar.",
+    "ru": "Отливаем. Обрабатываем. Проверяем. Поставляем."
+  },
+  "Sempa’s in-house machining infrastructure converts castings into finished, assembly-ready components according to approved customer drawings. Horizontal and vertical turning and milling support both serial production and customized components.": {
+    "tr": "Sempa’nın kendi işleme altyapısı, onaylı müşteri çizimlerine göre dökümleri bitmiş ve montaja hazır bileşenlere dönüştürür. Yatay ve dikey tornalama ile frezeleme, hem seri üretimi hem de özel bileşenleri destekler.",
+    "es": "La infraestructura de mecanizado propia de Sempa transforma las piezas fundidas en componentes terminados y listos para el montaje según los planos aprobados del cliente. El torneado y fresado horizontal y vertical permiten tanto la producción en serie como los componentes a medida.",
+    "ru": "Собственная инфраструктура механической обработки Sempa превращает отливки в готовые к сборке детали по утверждённым чертежам заказчика. Горизонтальная и вертикальная токарная и фрезерная обработка обеспечивают как серийное производство, так и изготовление специальных компонентов."
+  },
+  "AS-CAST": {
+    "tr": "HAM DÖKÜM",
+    "es": "EN BRUTO DE FUNDICIÓN",
+    "ru": "НЕОБРАБОТАННАЯ ОТЛИВКА"
+  },
+  "Visual & receipt check": {
+    "tr": "Görsel ve giriş kontrolü",
+    "es": "Inspección visual y de recepción",
+    "ru": "Визуальный и входной контроль"
+  },
+  "DATUM": {
+    "tr": "REFERANS",
+    "es": "REFERENCIA",
+    "ru": "БАЗИРОВАНИЕ"
+  },
+  "Rough alignment": {
+    "tr": "Kaba hizalama",
+    "es": "Alineación inicial",
+    "ru": "Предварительное выравнивание"
+  },
+  "FULL CNC": {
+    "tr": "TAM CNC İŞLEME",
+    "es": "MECANIZADO CNC COMPLETO",
+    "ru": "ПОЛНАЯ ОБРАБОТКА НА ЧПУ"
+  },
+  "Critical tolerances": {
+    "tr": "Kritik toleranslar",
+    "es": "Tolerancias críticas",
+    "ru": "Критические допуски"
+  },
+  "CMM METRO": {
+    "tr": "CMM ÖLÇÜMÜ",
+    "es": "METROLOGÍA CMM",
+    "ru": "МЕТРОЛОГИЯ НА КИМ"
+  },
+  "Examples of Casting Parts.": {
+    "tr": "Döküm Parça Örnekleri.",
+    "es": "Ejemplos de piezas fundidas.",
+    "ru": "Примеры литых деталей."
+  },
+  "Precision-engineered cast components manufactured for demanding hydraulic, municipal, and industrial rotating machinery applications.": {
+    "tr": "Zorlu hidrolik uygulamalar, belediye hizmetleri ve endüstriyel döner ekipmanlar için hassas mühendislikle üretilmiş döküm bileşenler.",
+    "es": "Componentes fundidos de precisión para aplicaciones hidráulicas exigentes, servicios municipales y maquinaria rotativa industrial.",
+    "ru": "Прецизионные литые компоненты для сложных гидравлических систем, коммунального хозяйства и промышленного вращающегося оборудования."
+  },
+  "All Castings": {
+    "tr": "Tüm Dökümler",
+    "es": "Todas las piezas",
+    "ru": "Все отливки"
+  },
+  "Casing": {
+    "tr": "Gövde",
+    "es": "Carcasa",
+    "ru": "Корпус"
+  },
+  "Impeller": {
+    "tr": "Çark",
+    "es": "Impulsor",
+    "ru": "Рабочее колесо"
+  },
+  "Bracket": {
+    "tr": "Braket",
+    "es": "Soporte",
+    "ru": "Кронштейн"
+  },
+  "Special": {
+    "tr": "Özel",
+    "es": "Especial",
+    "ru": "Специальные"
+  },
+  "End-Suction Volute Pump Casing": {
+    "tr": "Uçtan Emişli Salyangoz Pompa Gövdesi",
+    "es": "Carcasa de voluta de bomba de aspiración axial",
+    "ru": "Спиральный корпус насоса с осевым входом"
+  },
+  "INSPECTION: 100% CMM": {
+    "tr": "KONTROL: %100 CMM",
+    "es": "INSPECCIÓN: 100% CMM",
+    "ru": "КОНТРОЛЬ: 100% НА КИМ"
+  },
+  "Ductile Iron EN-GJS-500-7": {
+    "tr": "Sfero Dökme Demir EN-GJS-500-7",
+    "es": "Hierro dúctil EN-GJS-500-7",
+    "ru": "Высокопрочный чугун EN-GJS-500-7"
+  },
+  "DN 150 × DN 100 · 650 mm outer dia": {
+    "tr": "DN 150 × DN 100 · 650 mm dış çap",
+    "es": "DN 150 × DN 100 · diámetro exterior de 650 mm",
+    "ru": "DN 150 × DN 100 · наружный диаметр 650 mm"
+  },
+  "Single-stage volute pump casing per ISO 2858. Molded on the resin line with core assembly for optimized hydraulic flow and minimum wall friction.": {
+    "tr": "ISO 2858’e uygun tek kademeli salyangoz pompa gövdesi. Optimize edilmiş hidrolik akış ve minimum cidar sürtünmesi için maça grubu kullanılarak reçineli hatta kalıplanır.",
+    "es": "Carcasa de voluta de una etapa conforme con ISO 2858. Moldeada en la línea de resina con un conjunto de machos para optimizar el flujo hidráulico y minimizar la fricción en las paredes.",
+    "ru": "Одноступенчатый спиральный корпус насоса по ISO 2858. Изготавливается на линии со смоляным связующим с комплектом стержней для оптимального гидравлического потока и минимального трения о стенки."
+  },
+  "Contact our engineering team for {category} casting examples and project requirements.": {
+    "tr": "{category} döküm örnekleri ve proje gereksinimleri için mühendislik ekibimizle iletişime geçin.",
+    "es": "Contacte con nuestro equipo de ingeniería para conocer ejemplos de piezas de {category} y los requisitos de su proyecto.",
+    "ru": "Свяжитесь с нашей инженерной командой, чтобы узнать о примерах отливок категории «{category}» и требованиях к проекту."
+  },
+  "Contact Sempa": {
+    "tr": "Sempa ile İletişime Geç",
+    "es": "Contactar con Sempa",
+    "ru": "Связаться с Sempa"
+  },
+  "Show all castings": {
+    "tr": "Tüm dökümleri göster",
+    "es": "Mostrar todas las piezas",
+    "ru": "Показать все отливки"
+  },
+  "Quality designed into the quotation.": {
+    "tr": "Teklif Aşamasından Başlayan Kalite.",
+    "es": "La calidad se define en la oferta.",
+    "ru": "Качество закладывается в предложение."
+  },
+  "The governing standard, critical dimensions, test methods, acceptance criteria, witness points, and documentation package are aligned and agreed before production release.": {
+    "tr": "İlgili standart, kritik ölçüler, test yöntemleri, kabul kriterleri, gözetim noktaları ve dokümantasyon paketi üretim onayından önce birlikte netleştirilir ve kararlaştırılır.",
+    "es": "La norma aplicable, las dimensiones críticas, los métodos de ensayo, los criterios de aceptación, los puntos de presencia y el paquete documental se definen y acuerdan antes de autorizar la producción.",
+    "ru": "Применимый стандарт, критические размеры, методы испытаний, критерии приёмки, контрольные точки с участием заказчика и комплект документации согласовываются до разрешения на производство."
+  },
+  "CATEGORY": {
+    "tr": "KATEGORİ",
+    "es": "CATEGORÍA",
+    "ru": "КАТЕГОРИЯ"
+  },
+  "METHOD / EVIDENCE": {
+    "tr": "YÖNTEM / KANIT",
+    "es": "MÉTODO / EVIDENCIA",
+    "ru": "МЕТОД / ПОДТВЕРЖДЕНИЕ"
+  },
+  "APPLICATION SCOPE": {
+    "tr": "UYGULAMA KAPSAMI",
+    "es": "ÁMBITO DE APLICACIÓN",
+    "ru": "ОБЛАСТЬ ПРИМЕНЕНИЯ"
+  },
+  "DELIVERABLE DOCUMENT": {
+    "tr": "TESLİM EDİLECEK DOKÜMAN",
+    "es": "DOCUMENTO ENTREGABLE",
+    "ru": "ПРЕДОСТАВЛЯЕМЫЙ ДОКУМЕНТ"
+  },
+  "Chemical Composition": {
+    "tr": "Kimyasal Bileşim",
+    "es": "Composición química",
+    "ru": "Химический состав"
+  },
+  "Spectrometric analysis, Optical Emission Spectroscopy (OES), PMI": {
+    "tr": "Spektrometrik analiz, Optik Emisyon Spektroskopisi (OES), PMI",
+    "es": "Análisis espectrométrico, espectroscopia de emisión óptica (OES), PMI",
+    "ru": "Спектрометрический анализ, оптико-эмиссионная спектроскопия (OES), PMI"
+  },
+  "Every melt ladle and heat lot against EN/ASTM chemical limits": {
+    "tr": "Her ergitme potası ve döküm partisi için EN/ASTM kimyasal sınırlarına göre kontrol",
+    "es": "Cada cuchara y lote de colada, según los límites químicos EN/ASTM",
+    "ru": "Каждый ковш и партия плавки проверяются по допустимому химическому составу EN/ASTM"
+  },
+  "Spectro analysis report & Melt heat log": {
+    "tr": "Spektro analiz raporu ve ergitme parti kaydı",
+    "es": "Informe de análisis espectrométrico y registro de colada",
+    "ru": "Отчёт спектрального анализа и журнал плавки"
+  },
+  "Mechanical Properties": {
+    "tr": "Mekanik Özellikler",
+    "es": "Propiedades mecánicas",
+    "ru": "Механические свойства"
+  },
+  "Tensile test, yield strength, elongation, Brinell hardness (HBW), Charpy impact": {
+    "tr": "Çekme testi, akma dayanımı, uzama, Brinell sertliği (HBW), Charpy darbe testi",
+    "es": "Ensayo de tracción, límite elástico, alargamiento, dureza Brinell (HBW), impacto Charpy",
+    "ru": "Испытание на растяжение, предел текучести, относительное удлинение, твёрдость по Бринеллю (HBW), ударное испытание по Шарпи"
+  },
+  "Test bars poured in the same heat lot as the castings": {
+    "tr": "Döküm parçalarıyla aynı ergitme partisinde dökülen test çubukları",
+    "es": "Probetas coladas en el mismo lote que las piezas",
+    "ru": "Образцы, отлитые из той же плавки, что и детали"
+  },
+  "Mechanical test certificate per EN 10204 3.1": {
+    "tr": "EN 10204 3.1’e göre mekanik test sertifikası",
+    "es": "Certificado de ensayos mecánicos según EN 10204 3.1",
+    "ru": "Сертификат механических испытаний по EN 10204 3.1"
+  },
+  "Microstructure Review": {
+    "tr": "Mikroyapı İncelemesi",
+    "es": "Análisis de microestructura",
+    "ru": "Исследование микроструктуры"
+  },
+  "Metallographic microscope inspection, nodularity percent, pearlite/ferrite ratio": {
+    "tr": "Metalografik mikroskop incelemesi, küresellik yüzdesi, perlit/ferrit oranı",
+    "es": "Inspección con microscopio metalográfico, porcentaje de nodularidad y relación perlita/ferrita",
+    "ru": "Исследование на металлографическом микроскопе, степень шаровидности графита, соотношение перлита и феррита"
+  },
+  "Critical ductile iron grades to ensure spheroidal graphite nodularity": {
+    "tr": "Küresel grafit yapısını doğrulamak için kritik sfero döküm sınıfları",
+    "es": "Calidades críticas de hierro dúctil para verificar la nodularidad del grafito",
+    "ru": "Критические марки высокопрочного чугуна для подтверждения шаровидной формы графита"
+  },
+  "Microstructure micrographs & evaluation": {
+    "tr": "Mikroyapı görüntüleri ve değerlendirme",
+    "es": "Micrografías y evaluación de la microestructura",
+    "ru": "Микрофотографии структуры и заключение"
+  },
+  "Non-Destructive Testing (NDT)": {
+    "tr": "Tahribatsız Muayene (NDT)",
+    "es": "Ensayos no destructivos (NDT)",
+    "ru": "Неразрушающий контроль (NDT)"
+  },
+  "Visual (VT), Liquid Penetrant (PT), Magnetic Particle (MT), Ultrasonic (UT), Radiographic (RT)": {
+    "tr": "Görsel (VT), Sıvı Penetrant (PT), Manyetik Parçacık (MT), Ultrasonik (UT), Radyografik (RT)",
+    "es": "Visual (VT), líquidos penetrantes (PT), partículas magnéticas (MT), ultrasonidos (UT), radiografía (RT)",
+    "ru": "Визуальный (VT), капиллярный (PT), магнитопорошковый (MT), ультразвуковой (UT), радиографический (RT)"
+  },
+  "Pressure-retaining walls, impeller vanes, and critical hydraulic zones": {
+    "tr": "Basınca dayanımlı cidarlar, çark kanatları ve kritik hidrolik bölgeler",
+    "es": "Paredes sometidas a presión, álabes de impulsores y zonas hidráulicas críticas",
+    "ru": "Стенки под давлением, лопатки рабочих колёс и критические гидравлические зоны"
+  },
+  "Level I/II certified NDT inspection sheets": {
+    "tr": "Seviye I/II sertifikalı NDT kontrol formları",
+    "es": "Registros de inspección NDT certificados de nivel I/II",
+    "ru": "Протоколы NDT, оформленные сертифицированными специалистами I/II уровня"
+  },
+  "Dimensional Metrology": {
+    "tr": "Boyutsal Metroloji",
+    "es": "Metrología dimensional",
+    "ru": "Размерная метрология"
+  },
+  "Precision CMM, 3D blue laser optical scanning": {
+    "tr": "Hassas CMM, 3D mavi lazer optik tarama",
+    "es": "CMM de precisión y escaneado óptico 3D con láser azul",
+    "ru": "Прецизионная КИМ, оптическое 3D-сканирование синим лазером"
+  },
+  "Critical machining datums, wall thickness, flange bolt circles, runner profiles": {
+    "tr": "Kritik işleme referansları, et kalınlığı, flanş cıvata daireleri, yolluk profilleri",
+    "es": "Referencias críticas de mecanizado, espesores de pared, círculos de pernos de bridas y perfiles de canales",
+    "ru": "Критические базы обработки, толщины стенок, окружности расположения болтов фланцев, профили каналов"
+  },
+  "Full CMM dimensional report & CAD deviation color map": {
+    "tr": "Tam CMM boyutsal raporu ve CAD renkli sapma haritası",
+    "es": "Informe dimensional CMM completo y mapa cromático de desviaciones respecto al CAD",
+    "ru": "Полный отчёт измерений на КИМ и цветовая карта отклонений от CAD-модели"
+  },
+  "Pressure & Hydrostatic": {
+    "tr": "Basınç ve Hidrostatik Test",
+    "es": "Ensayos de presión e hidrostáticos",
+    "ru": "Испытания давлением и гидростатические испытания"
+  },
+  "Hydrostatic pressure testing up to 100 bar, helium leak testing": {
+    "tr": "100 bar’a kadar hidrostatik basınç testi, helyum sızdırmazlık testi",
+    "es": "Ensayo hidrostático hasta 100 bar y prueba de fugas con helio",
+    "ru": "Гидростатические испытания до 100 bar, проверка герметичности гелием"
+  },
+  "100% of pressure-bearing casings and hydraulic assemblies": {
+    "tr": "Basınca maruz kalan gövdelerin ve hidrolik grupların tamamı",
+    "es": "El 100% de las carcasas y conjuntos hidráulicos sometidos a presión",
+    "ru": "100% корпусов и гидравлических узлов, работающих под давлением"
+  },
+  "Calibrated hydrostatic pressure test certificate": {
+    "tr": "Kalibre edilmiş hidrostatik basınç testi sertifikası",
+    "es": "Certificado de ensayo hidrostático con equipos calibrados",
+    "ru": "Сертификат гидростатических испытаний с применением поверенного оборудования"
+  },
+  "DOCUMENT PACKAGE OPTIONS:": {
+    "tr": "DOKÜMAN PAKETİ SEÇENEKLERİ:",
+    "es": "OPCIONES DEL PAQUETE DOCUMENTAL:",
+    "ru": "ВАРИАНТЫ КОМПЛЕКТА ДОКУМЕНТАЦИИ:"
+  },
+  "SEMPA CoC": {
+    "tr": "SEMPA Uygunluk Beyanı (CoC)",
+    "es": "Certificado de conformidad SEMPA (CoC)",
+    "ru": "Сертификат соответствия SEMPA (CoC)"
+  },
+  "CMM DIMENSIONAL": {
+    "tr": "CMM BOYUTSAL RAPORU",
+    "es": "INFORME DIMENSIONAL CMM",
+    "ru": "ОТЧЁТ ИЗМЕРЕНИЙ НА КИМ"
+  },
+  "NDT REPORTS": {
+    "tr": "NDT RAPORLARI",
+    "es": "INFORMES NDT",
+    "ru": "ОТЧЁТЫ NDT"
+  },
+  "From shakeout to the level of completion you need.": {
+    "tr": "Kalıp Bozumundan İhtiyacınız Olan Tamamlanma Seviyesine.",
+    "es": "Del desmoldeo al nivel de acabado que necesita.",
+    "ru": "От выбивки до необходимой степени готовности."
+  },
+  "Finishing, external processing and delivery condition are defined in the quotation so the customer knows exactly what arrives.": {
+    "tr": "Son işlemler, dış işlemler ve teslimat durumu teklifte tanımlanır; böylece müşteri ne teslim alacağını tam olarak bilir.",
+    "es": "El acabado, los procesos externos y el estado de entrega se definen en la oferta para que el cliente sepa exactamente qué recibirá.",
+    "ru": "Финишные операции, внешняя обработка и состояние при поставке указываются в предложении, чтобы заказчик точно знал, что получит."
+  },
+  "SHAKE OUT": {
+    "tr": "KALIP BOZUMU",
+    "es": "DESMOLDEO",
+    "ru": "ВЫБИВКА"
+  },
+  "Mold removal and initial separation.": {
+    "tr": "Kalıbın uzaklaştırılması ve ilk ayırma işlemi.",
+    "es": "Retirada del molde y separación inicial.",
+    "ru": "Удаление формы и первичное отделение."
+  },
+  "SHOT BLASTING": {
+    "tr": "KUMLAMA",
+    "es": "GRANALLADO",
+    "ru": "ДРОБЕМЁТНАЯ ОЧИСТКА"
+  },
+  "FETTLING": {
+    "tr": "ÇAPAK ALMA",
+    "es": "DESBARBADO",
+    "ru": "ОБРУБКА"
+  },
+  "GRINDING": {
+    "tr": "TAŞLAMA",
+    "es": "RECTIFICADO",
+    "ru": "ШЛИФОВАНИЕ"
+  },
+  "EXTERNAL PROCESSING": {
+    "tr": "DIŞ İŞLEMLER",
+    "es": "PROCESOS EXTERNOS",
+    "ru": "ВНЕШНЯЯ ОБРАБОТКА"
+  },
+  "SURFACE FINISHING": {
+    "tr": "YÜZEY İŞLEMLERİ",
+    "es": "ACABADO SUPERFICIAL",
+    "ru": "ФИНИШНАЯ ОБРАБОТКА ПОВЕРХНОСТИ"
+  },
+  "Foundry Capabilities Catalog · 2026 Edition": {
+    "tr": "Dökümhane Yetkinlik Kataloğu · 2026 Baskısı",
+    "es": "Catálogo de capacidades de fundición · Edición 2026",
+    "ru": "Каталог возможностей литейного производства · Издание 2026"
+  },
+  "Download the Complete 20-Page PDF Document.": {
+    "tr": "20 Sayfalık PDF Dokümanının Tamamını İndirin.",
+    "es": "Descargue el documento PDF completo de 20 páginas.",
+    "ru": "Скачайте полный PDF-документ объёмом 20 страниц."
+  },
+  "Includes full metallurgical tables, furnace power logs, machine park coordinates, and quality procedures.": {
+    "tr": "Tüm metalürji tablolarını, ocak güç kayıtlarını, makine parkı koordinatlarını ve kalite prosedürlerini içerir.",
+    "es": "Incluye tablas metalúrgicas completas, registros de potencia de los hornos, coordenadas del parque de maquinaria y procedimientos de calidad.",
+    "ru": "Содержит полные металлургические таблицы, журналы мощности печей, координаты станочного парка и процедуры качества."
+  },
+  "DOWNLOAD PDF (2026 v1)": {
+    "tr": "PDF İNDİR (2026 v1)",
+    "es": "DESCARGAR PDF (2026 v1)",
+    "ru": "СКАЧАТЬ PDF (2026 v1)"
+  }
+}

@@ -1,8 +1,10 @@
 "use client";
 
+import {useOptionalProductData} from "@/features/products/ProductData";
 import ApplyButton from "@/components/ui/ApplyButton";
 import { useEffect, useRef } from "react";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
+import {useVisualComponents} from "@/components/VisualComponentsData";
 import SolutionsMap from "@/components/solutions/SolutionsMap";
 
 
@@ -90,7 +92,7 @@ function CatalogVideo({
       (entries) => {
         if (loaded || !entries.some((e) => e.isIntersecting)) return;
         loaded = true;
-        video.src = `${assetBase}/${file}`;
+        video.src = file.startsWith("/")||/^https?:/.test(file)?file:`${assetBase}/${file}`;
         video.preload = "auto";
         video.load();
         near.disconnect();
@@ -133,6 +135,7 @@ function CatalogVideo({
 
 /** Sliding circular CTA, matching the SmartPump home-section button. */
 export function JoinSempaGlobal({ assetBase, applyLabel = "Apply" }: { assetBase: string; applyLabel?: string }) {
+  const data=useOptionalProductData(),copy=data?.value[assetBase==="/pump-series"?"series_join":"catalog_join"];
   const reduced = useReducedMotion() ?? false;
   return (
     <section
@@ -144,9 +147,7 @@ export function JoinSempaGlobal({ assetBase, applyLabel = "Apply" }: { assetBase
           {...reveal("left", 0, reduced, 0.26)}
           className="text-[24px] leading-none font-[300] tracking-[-.04em] max-md:mb-6 max-md:text-center md:text-right md:text-[24px] lg:text-[clamp(24px,1.75vw,34px)] [font-variation-settings:'wdth'_125,'wght'_300]"
         >
-          Join Now
-          <br />
-          Sempa Global
+          {copy?.heading.title??<>Join Now<br/>Sempa Global</>}
         </motion.h2>
         <motion.div
           {...reveal("up", 0.06, reduced, 0.24)}
@@ -155,13 +156,13 @@ export function JoinSempaGlobal({ assetBase, applyLabel = "Apply" }: { assetBase
           <div className="aspect-square overflow-hidden rounded-full">
             <CatalogVideo
               assetBase={assetBase}
-              file="sempa-global.webm"
+              file={copy?.videos.animation??"sempa-global.webm"}
               className="size-full scale-[1.16] object-cover"
             />
           </div>
           <ApplyButton
-            label={applyLabel}
-            href="/global#global-partnership-desk"
+            label={copy?.button.text??applyLabel}
+            href={copy?.button.href??"/global#global-partnership-desk"}
             width="var(--join-apply-width)"
             height={43}
             fontSize={15}
@@ -172,8 +173,7 @@ export function JoinSempaGlobal({ assetBase, applyLabel = "Apply" }: { assetBase
           {...reveal("right", 0.12, reduced, 0.26)}
           className="text-[12px] leading-[1.12] text-[#1d2049] max-md:mt-8 max-md:max-w-[300px] max-md:text-center md:col-span-1 md:text-[12px] lg:text-[clamp(12px,.9vw,16px)]"
         >
-          Sempa, a manufacturer and investor of pump technologies, invites you
-          to the world pump movement.
+          {copy?.description??"Sempa, a manufacturer and investor of pump technologies, invites you to the world pump movement."}
         </motion.p>
       </div>
     </section>
@@ -181,6 +181,7 @@ export function JoinSempaGlobal({ assetBase, applyLabel = "Apply" }: { assetBase
 }
 
 export function CatalogSolutions({ assetBase }: { assetBase: string }) {
+  const heading=useVisualComponents().solutions_map.heading;
   const reduced = useReducedMotion() ?? false;
   return (
     <section
@@ -195,11 +196,10 @@ export function CatalogSolutions({ assetBase }: { assetBase: string }) {
           id="catalog-solutions-title"
           className="text-[clamp(36px,4vw,50px)] leading-none tracking-[-.04em] text-[#005eff]"
         >
-          Solutions
+          {heading.title}
         </h2>
         <p className="mx-auto mt-4 max-w-[730px] text-[15px] leading-[1.12] text-[#4887b8]">
-          Explore our wide range of high-performance pumps and choose the ideal
-          solution tailored to your specific operational needs.
+          {heading.description}
         </p>
       </motion.div>
       <motion.div

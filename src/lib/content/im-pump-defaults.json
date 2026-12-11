@@ -1,0 +1,918 @@
+{
+  "en": {
+    "hero": {
+      "badge": "I'M PUMP TECHNOLOGY · THE SEMPA ENGINEERING PHILOSOPHY",
+      "title": "Every Pump is a Mechanical Product; But Every Pump Produced by Sempa is a Commitment",
+      "description": "Sempa does not merely fabricate machinery; we deliver technology backed by human intellect, engineering excellence, and future responsibility. Moving not just fluids, but global industries.",
+      "videos": {
+        "background": "/im-pump/im-pump-hero.webm",
+        "scroll": "/im-pump/scroll-down.webm"
+      }
+    },
+    "engineering_identity": {
+      "heading": {
+        "title": "Three Words, One Identity: Journey to the Core of Engineering",
+        "description": "Every single word in our philosophy represents an exact engineering commitment spanning raw metallurgy to real-time IoT monitoring."
+      },
+      "cards": [
+        {
+          "id": "identity",
+          "word": "I'M",
+          "eyebrow": "IDENTITY, UNIQUENESS & CHARACTER",
+          "title": "Every Pump Has Its Own Unique Identity",
+          "description": "Every single Sempa pump carries a unique identity like an individual; rigorously tested, certified, and engineered..."
+        },
+        {
+          "id": "pump",
+          "word": "PUMP",
+          "eyebrow": "CORE EXPERTISE & THE BEATING HEART",
+          "title": "Our Sole Core Focus and the Heart of Critical Systems",
+          "description": "To us, a pump is not just a spare component; it is our primary domain, our heritage, and the vital heart of entir..."
+        },
+        {
+          "id": "technology",
+          "word": "TECHNOLOGY",
+          "eyebrow": "INNOVATION, SIMULATION & DIGITAL FUTURE",
+          "title": "End-to-End Technological Engineering",
+          "description": "Technology at Sempa is not merely a machining process; it is an end-to-end digital discipline spanning advanced CF..."
+        }
+      ],
+      "proof": {
+        "title": "Far More Than a Serial Number: Purpose-Built Character",
+        "description": "No pump leaving Sempa's production floor is a generic commodity. Every unit's hydraulic profile, fluid chemistry, and operating temperature are tailored to precise specifications, backed by certified performance charts.",
+        "highlightsTitle": "ENGINEERING HIGHLIGHTS & PRACTICAL PROOFS",
+        "highlights": [
+          "Hydraulic optimization tailored to project specifications",
+          "EN 10204 3.1 certified material metallurgical traceability",
+          "Individual hydraulic test performance curve & digital QR passport",
+          "Customized metallurgy and mechanical seal configurations"
+        ]
+      },
+      "images": {
+        "identity": "/im-pump/icons/identity.svg",
+        "pump": "/im-pump/icons/pump.svg",
+        "technology": "/im-pump/icons/technology.svg"
+      }
+    },
+    "core_promises": {
+      "heading": {
+        "eyebrow": "THE 4 CORE ENGINEERING PROMISES",
+        "title": "Efficiency, Durability, Compatibility & Reliability",
+        "description": "Reliability Our promises deliver measurable impact: slashing power bills, preventing catastrophic shutdowns, and delivering 30-year lifecycle confidence."
+      },
+      "cards": [
+        {
+          "id": "efficiency",
+          "eyebrow": "35%+ Energy Savings",
+          "title": "High Efficiency",
+          "description": "Targets reduced energy consumption to directly lower operational expenses.",
+          "highlights": [
+            "Zero turbulence and friction losses via advanced CFD",
+            "Full compliance with EU ErP Ecodesign directives"
+          ]
+        },
+        {
+          "id": "durability",
+          "eyebrow": "30+ Years of Service Life",
+          "title": "Heavy-Duty Durability",
+          "description": "Delivers proven operational longevity even under severe, aggressive operating conditions.",
+          "highlights": [
+            "High-purity metallurgies cast in our dedicated foundry",
+            "Heavy-duty oil/grease lubricated long-life bearing arrangements"
+          ]
+        },
+        {
+          "id": "compatibility",
+          "eyebrow": "Modular & Smart Integration",
+          "title": "System Compatibility",
+          "description": "Ensures fluid compatibility and seamless plug-and-play integration with automation systems.",
+          "highlights": [
+            "Variable speed drive (VFD) intelligent automation compatibility",
+            "Full integration with central SCADA and building management (BMS)"
+          ]
+        },
+        {
+          "id": "reliability",
+          "eyebrow": "100% Tested & Certified",
+          "title": "Certified Reliability",
+          "description": "Instills uncompromising confidence through 132,000 m² integrated production and global standards.",
+          "highlights": [
+            "132,000 m² integrated manufacturing eliminating third-party reliance",
+            "100% verified performance with ISO 9906 Grade 1 & 2 witnessed testing"
+          ]
+        }
+      ],
+      "images": {
+        "logo": "/im-pump/im-pump%20icon.png"
+      }
+    },
+    "international_standards": {
+      "heading": {
+        "eyebrow": "GLOBAL NORMS & ACCREDITATION MATRIX",
+        "title": "100% Conformance to International Standards"
+      },
+      "cards": [
+        {
+          "id": "ts-en-733",
+          "code": "TS EN 733",
+          "title": "End-Suction Centrifugal Pumps (10 bar)",
+          "description": "Rated operating points, principal dimensions, and modular casing standards.",
+          "applicationTitle": "SEMPA APPLICATION & PRODUCT SERIES",
+          "applicationDescription": "100% implemented across TKF and TKF-M series end-suction monoblock pumps.",
+          "filterId": "en733"
+        },
+        {
+          "id": "iso-2858-5199",
+          "code": "ISO 2858 / ISO 5199",
+          "title": "Chemical & Industrial Heavy-Duty Process Pumps",
+          "description": "16-bar heavy process benchmarks, shaft deflection, bearing life, and flange ratings.",
+          "applicationTitle": "SEMPA APPLICATION & PRODUCT SERIES",
+          "applicationDescription": "Standard baseline for petrochemical, industrial process, and aggressive liquid lines.",
+          "filterId": "iso2858"
+        },
+        {
+          "id": "nfpa-20-ul-fm",
+          "code": "NFPA 20 / UL / FM",
+          "title": "Stationary Pumps for Fire Protection Service",
+          "description": "Strict mandate guaranteeing at least 65% head at 150% rated flow capacity.",
+          "applicationTitle": "SEMPA APPLICATION & PRODUCT SERIES",
+          "applicationDescription": "Certified across SEMPA UL-listed and FM-approved split-case & end-suction fire sets.",
+          "filterId": "nfpa20"
+        },
+        {
+          "id": "iso-9906",
+          "code": "ISO 9906 Grade 1 & 2",
+          "title": "Hydraulic Flow Acceptance Performance Tests",
+          "description": "High-precision laboratory verification of flow rate, head, absorbed power and efficiency",
+          "applicationTitle": "SEMPA APPLICATION & PRODUCT SERIES",
+          "applicationDescription": "Applied to every manufactured pump in our 1,500 m³ SCADA-controlled test bay.",
+          "filterId": "iso9906"
+        }
+      ],
+      "filterLabel": "Filter international standards",
+      "nextFilterLabel": "Select next standard filter",
+      "resultsLabel": "standards shown.",
+      "emptyText": "No standards are available in this category.",
+      "standardFilters": [
+        {
+          "id": "all",
+          "label": "All"
+        },
+        {
+          "id": "en733",
+          "label": "EN 733"
+        },
+        {
+          "id": "iso2858",
+          "label": "ISO 2858"
+        },
+        {
+          "id": "nfpa20",
+          "label": "NFPA 20"
+        },
+        {
+          "id": "iso9906",
+          "label": "ISO 9906"
+        }
+      ]
+    },
+    "production_process": {
+      "heading": {
+        "eyebrow": "ENGINEERING LIFECYCLE · 6-STEP QUALITY JOURNEY",
+        "title": "From 3D CFD Simulation to 1,500 m³ Accredited Bay",
+        "description": "Every pump undergoes seamless digital CFD validation, in-house metallurgical verification, and full-scale hydrodynamic testing."
+      },
+      "cards": [
+        {
+          "id": "hydraulic-cfd",
+          "title": "Advanced Hydraulic Design & CFD Simulation",
+          "description": "Every pump genesis begins with 3D computational fluid simulations. Liquid velocity vectors through the impeller and volute casing are refined to eliminate cavitation (NPSH) and vortex turbulence."
+        },
+        {
+          "id": "foundry-spectrometry",
+          "title": "Dedicated Foundry Casting & Spectrometry Inspection",
+          "description": "Raw charges are melted in our induction furnaces. Prior to pouring, optical emission spectrometers confirm the exact chemical composition of grey iron, ductile iron, bronze, and stainless steels."
+        },
+        {
+          "id": "multi-axis-cnc",
+          "title": "360° Multi-Axis High-Precision CNC Machining",
+          "description": "Raw castings, impellers, and shafts pass into our 5-axis CNC machining bays, shaped to micron tolerances. This surgical alignment prevents mechanical seal wear and bearing runout."
+        },
+        {
+          "id": "dynamic-balancing",
+          "title": "Dynamic Balancing & Vibration Analysis (ISO 1940)",
+          "description": "Rotating assemblies—impellers, shafts, and flexible couplings—are dynamically balanced on electronic balancers under ISO 1940 criteria, securing vibration-free performance at maximum RPM."
+        },
+        {
+          "id": "accredited-test-bay",
+          "title": "100% Hydraulic Verification in 1,500 m³ Accredited Test Bay",
+          "description": "Prior to dispatch, every single pump is submerged and coupled in our 1,500 m³ accredited testing bay under ISO 9906 Grade 1/2 protocols, verifying flow, head, power, and NPSH curves."
+        },
+        {
+          "id": "digital-iot",
+          "title": "Digital Solutions, Selection Software & IoT Tracking",
+          "description": "Our proprietary digital pump sizing software calculates the ideal duty point. Furthermore, integrated smart sensors monitor real-time temperature, vibration, and flow for predictive maintenance."
+        }
+      ],
+      "images": {
+        "hydraulic-cfd": "/im-pump/photo-1.jpg",
+        "foundry-spectrometry": "/im-pump/photo-2.jpg",
+        "multi-axis-cnc": "/im-pump/photo-3.jpg",
+        "dynamic-balancing": "/im-pump/photo-4.jpg",
+        "accredited-test-bay": "/im-pump/photo-5.jpg",
+        "digital-iot": "/im-pump/photo-6.jpg"
+      },
+      "previousLabel": "Previous stage",
+      "nextLabel": "Next stage",
+      "stageLabel": "Stage",
+      "ofLabel": "of"
+    }
+  },
+  "tr": {
+    "hero": {
+      "badge": "I'M PUMP TECHNOLOGY · SEMPA MÜHENDİSLİK FELSEFESİ",
+      "title": "Her Pompa Mekanik Bir Üründür; Ama Sempa’nın Ürettiği Her Pompa Bir Taahhüttür",
+      "description": "Sempa yalnızca makine üretmez; insan zekâsı, mühendislik mükemmelliği ve geleceğe karşı sorumlulukla desteklenen teknoloji sunar. Yalnızca sıvıları değil, küresel endüstrileri harekete geçirir.",
+      "videos": {
+        "background": "/im-pump/im-pump-hero.webm",
+        "scroll": "/im-pump/scroll-down.webm"
+      }
+    },
+    "engineering_identity": {
+      "heading": {
+        "title": "Üç Kelime, Tek Kimlik: Mühendisliğin Özünden Bir Yolculuk",
+        "description": "Felsefemizdeki her kelime, ham metalürjiden gerçek zamanlı IoT takibine uzanan somut bir mühendislik taahhüdünü temsil eder."
+      },
+      "cards": [
+        {
+          "id": "identity",
+          "word": "I'M",
+          "eyebrow": "KİMLİK, BENZERSİZLİK VE KARAKTER",
+          "title": "Her Pompanın Kendine Özgü Bir Kimliği Vardır",
+          "description": "Her Sempa pompası bir birey gibi benzersiz bir kimlik taşır; titizlikle test edilir, sertifikalandırılır ve tasarlanır..."
+        },
+        {
+          "id": "pump",
+          "word": "PUMP",
+          "eyebrow": "TEMEL UZMANLIK VE ATAN KALP",
+          "title": "Tek Odak Noktamız ve Kritik Sistemlerin Kalbi",
+          "description": "Bizim için pompa yalnızca bir yedek parça değildir; temel uzmanlığımız, mirasımız ve sistemlerin yaşamsal kalbidir..."
+        },
+        {
+          "id": "technology",
+          "word": "TECHNOLOGY",
+          "eyebrow": "YENİLİK, SİMÜLASYON VE DİJİTAL GELECEK",
+          "title": "Uçtan Uca Teknolojik Mühendislik",
+          "description": "Sempa’da teknoloji yalnızca bir işleme süreci değildir; gelişmiş CFD’den dijital disiplinlere uzanan bütüncül bir yaklaşımdır..."
+        }
+      ],
+      "proof": {
+        "title": "Seri Numarasından Çok Daha Fazlası: Amaca Özel Karakter",
+        "description": "Sempa’nın üretim alanından çıkan hiçbir pompa sıradan bir ürün değildir. Her ünitenin hidrolik profili, akışkan kimyası ve çalışma sıcaklığı, sertifikalı performans eğrileriyle desteklenerek hassas gereksinimlere göre uyarlanır.",
+        "highlightsTitle": "MÜHENDİSLİK ÖZELLİKLERİ VE UYGULAMALI KANITLAR",
+        "highlights": [
+          "Proje gereksinimlerine özel hidrolik optimizasyon",
+          "EN 10204 3.1 sertifikalı malzemelerle metalürjik izlenebilirlik",
+          "Her pompaya özel hidrolik test eğrisi ve dijital QR pasaportu",
+          "Özelleştirilmiş metalürji ve mekanik salmastra konfigürasyonları"
+        ]
+      },
+      "images": {
+        "identity": "/im-pump/icons/identity.svg",
+        "pump": "/im-pump/icons/pump.svg",
+        "technology": "/im-pump/icons/technology.svg"
+      }
+    },
+    "core_promises": {
+      "heading": {
+        "eyebrow": "4 TEMEL MÜHENDİSLİK TAAHHÜDÜ",
+        "title": "Verimlilik, Dayanıklılık, Uyumluluk ve Güvenilirlik",
+        "description": "Taahhütlerimiz ölçülebilir fayda sağlar: enerji giderlerini düşürür, ağır arızaları önler ve 30 yıllık yaşam döngüsü güveni sunar."
+      },
+      "cards": [
+        {
+          "id": "efficiency",
+          "eyebrow": "%35+ Enerji Tasarrufu",
+          "title": "Yüksek Verimlilik",
+          "description": "İşletme giderlerini doğrudan düşürmek için enerji tüketimini azaltmayı hedefler.",
+          "highlights": [
+            "Gelişmiş CFD ile türbülans ve sürtünme kayıplarının azaltılması",
+            "AB ErP Ekotasarım direktiflerine tam uyum"
+          ]
+        },
+        {
+          "id": "durability",
+          "eyebrow": "30+ Yıl Hizmet Ömrü",
+          "title": "Ağır Hizmet Dayanıklılığı",
+          "description": "Zorlu ve agresif çalışma koşullarında dahi kanıtlanmış uzun işletme ömrü sunar.",
+          "highlights": [
+            "Kendi dökümhanemizde üretilen yüksek saflıkta metalürjik alaşımlar",
+            "Ağır hizmet tipi yağ/gres yağlamalı uzun ömürlü yatak düzenleri"
+          ]
+        },
+        {
+          "id": "compatibility",
+          "eyebrow": "Modüler ve Akıllı Entegrasyon",
+          "title": "Sistem Uyumluluğu",
+          "description": "Akışkan uyumluluğu ve otomasyon sistemleriyle sorunsuz tak-çalıştır entegrasyonu sağlar.",
+          "highlights": [
+            "Değişken hızlı sürücü (VFD) ile akıllı otomasyon uyumluluğu",
+            "Merkezi SCADA ve bina yönetim sistemleriyle (BMS) tam entegrasyon"
+          ]
+        },
+        {
+          "id": "reliability",
+          "eyebrow": "%100 Test Edilmiş ve Sertifikalı",
+          "title": "Sertifikalı Güvenilirlik",
+          "description": "132.000 m² entegre üretim ve küresel standartlarla tavizsiz güven sağlar.",
+          "highlights": [
+            "Dışa bağımlılığı azaltan 132.000 m² entegre üretim",
+            "ISO 9906 Sınıf 1 ve 2 şahitli testleriyle %100 doğrulanmış performans"
+          ]
+        }
+      ],
+      "images": {
+        "logo": "/im-pump/im-pump%20icon.png"
+      }
+    },
+    "international_standards": {
+      "heading": {
+        "eyebrow": "KÜRESEL NORMLAR VE AKREDİTASYON MATRİSİ",
+        "title": "Uluslararası Standartlara %100 Uyum"
+      },
+      "cards": [
+        {
+          "id": "ts-en-733",
+          "code": "TS EN 733",
+          "title": "Uçtan Emişli Santrifüj Pompalar (10 bar)",
+          "description": "Nominal çalışma noktaları, ana boyutlar ve modüler gövde standartları.",
+          "applicationTitle": "SEMPA UYGULAMASI VE ÜRÜN SERİLERİ",
+          "applicationDescription": "TKF ve TKF-M serisi uçtan emişli monoblok pompalarda %100 uygulanır.",
+          "filterId": "en733"
+        },
+        {
+          "id": "iso-2858-5199",
+          "code": "ISO 2858 / ISO 5199",
+          "title": "Kimyasal ve Endüstriyel Ağır Hizmet Proses Pompaları",
+          "description": "16 bar ağır proses kriterleri, mil sapması, yatak ömrü ve flanş sınıfları.",
+          "applicationTitle": "SEMPA UYGULAMASI VE ÜRÜN SERİLERİ",
+          "applicationDescription": "Petrokimya, endüstriyel proses ve agresif sıvı hatları için temel standart.",
+          "filterId": "iso2858"
+        },
+        {
+          "id": "nfpa-20-ul-fm",
+          "code": "NFPA 20 / UL / FM",
+          "title": "Yangından Korunma Hizmeti İçin Sabit Pompalar",
+          "description": "Nominal debinin %150’sinde en az %65 basma yüksekliği sağlayan katı gereklilik.",
+          "applicationTitle": "SEMPA UYGULAMASI VE ÜRÜN SERİLERİ",
+          "applicationDescription": "SEMPA’nın UL listeli ve FM onaylı ayrılabilir gövdeli ve uçtan emişli yangın setlerinde sertifikalıdır.",
+          "filterId": "nfpa20"
+        },
+        {
+          "id": "iso-9906",
+          "code": "ISO 9906 Grade 1 & 2",
+          "title": "Hidrolik Debi Kabul Performans Testleri",
+          "description": "Debi, basma yüksekliği, çekilen güç ve verimliliğin yüksek hassasiyetli laboratuvar doğrulaması.",
+          "applicationTitle": "SEMPA UYGULAMASI VE ÜRÜN SERİLERİ",
+          "applicationDescription": "1.500 m³ SCADA kontrollü test havuzumuzda üretilen her pompaya uygulanır.",
+          "filterId": "iso9906"
+        }
+      ],
+      "filterLabel": "Uluslararası standartları filtrele",
+      "nextFilterLabel": "Sonraki standart filtresini seç",
+      "resultsLabel": "standart gösteriliyor.",
+      "emptyText": "Bu kategoride standart bulunmuyor.",
+      "standardFilters": [
+        {
+          "id": "all",
+          "label": "Tümü"
+        },
+        {
+          "id": "en733",
+          "label": "EN 733"
+        },
+        {
+          "id": "iso2858",
+          "label": "ISO 2858"
+        },
+        {
+          "id": "nfpa20",
+          "label": "NFPA 20"
+        },
+        {
+          "id": "iso9906",
+          "label": "ISO 9906"
+        }
+      ]
+    },
+    "production_process": {
+      "heading": {
+        "eyebrow": "MÜHENDİSLİK YAŞAM DÖNGÜSÜ · 6 ADIMLIK KALİTE YOLCULUĞU",
+        "title": "3D CFD Simülasyonundan 1.500 m³ Akredite Test Havuzuna",
+        "description": "Her pompa kesintisiz dijital CFD doğrulamasından, şirket içi metalürjik kontrolden ve tam ölçekli hidrodinamik testlerden geçer."
+      },
+      "cards": [
+        {
+          "id": "hydraulic-cfd",
+          "title": "Gelişmiş Hidrolik Tasarım ve CFD Simülasyonu",
+          "description": "Her pompanın doğuşu 3D hesaplamalı akışkan simülasyonlarıyla başlar. Çark ve salyangoz gövde içindeki hız vektörleri, kavitasyon (NPSH) ve girdap türbülansını azaltmak için iyileştirilir."
+        },
+        {
+          "id": "foundry-spectrometry",
+          "title": "Şirket İçi Döküm ve Spektrometri Kontrolü",
+          "description": "Ham malzemeler indüksiyon fırınlarımızda eritilir. Döküm öncesinde optik emisyon spektrometreleri; gri döküm, sfero döküm, bronz ve paslanmaz çeliklerin kimyasal bileşimini doğrular."
+        },
+        {
+          "id": "multi-axis-cnc",
+          "title": "360° Çok Eksenli Yüksek Hassasiyetli CNC İşleme",
+          "description": "Ham dökümler, çarklar ve miller 5 eksenli CNC alanlarında mikron toleranslarında işlenir. Hassas hizalama, mekanik salmastra aşınmasını ve yatak salgısını önler."
+        },
+        {
+          "id": "dynamic-balancing",
+          "title": "Dinamik Balans ve Titreşim Analizi (ISO 1940)",
+          "description": "Çarklar, miller ve esnek kaplinlerden oluşan döner gruplar, maksimum devirde titreşimsiz performans için ISO 1940 kriterlerine göre elektronik cihazlarda dinamik olarak dengelenir."
+        },
+        {
+          "id": "accredited-test-bay",
+          "title": "1.500 m³ Akredite Test Havuzunda %100 Hidrolik Doğrulama",
+          "description": "Sevkiyattan önce her pompa, ISO 9906 Sınıf 1/2 protokolleriyle 1.500 m³ akredite test havuzunda sınanarak debi, basınç, güç ve NPSH eğrileri doğrulanır."
+        },
+        {
+          "id": "digital-iot",
+          "title": "Dijital Çözümler, Seçim Yazılımı ve IoT Takibi",
+          "description": "Özgün pompa seçim yazılımımız ideal çalışma noktasını hesaplar. Entegre akıllı sensörler, kestirimci bakım için sıcaklık, titreşim ve debiyi gerçek zamanlı izler."
+        }
+      ],
+      "images": {
+        "hydraulic-cfd": "/im-pump/photo-1.jpg",
+        "foundry-spectrometry": "/im-pump/photo-2.jpg",
+        "multi-axis-cnc": "/im-pump/photo-3.jpg",
+        "dynamic-balancing": "/im-pump/photo-4.jpg",
+        "accredited-test-bay": "/im-pump/photo-5.jpg",
+        "digital-iot": "/im-pump/photo-6.jpg"
+      },
+      "previousLabel": "Önceki aşama",
+      "nextLabel": "Sonraki aşama",
+      "stageLabel": "Aşama",
+      "ofLabel": "/"
+    }
+  },
+  "es": {
+    "hero": {
+      "badge": "I'M PUMP TECHNOLOGY · LA FILOSOFÍA DE INGENIERÍA SEMPA",
+      "title": "Toda Bomba es un Producto Mecánico; Pero Cada Bomba Producida por Sempa es un Compromiso",
+      "description": "Sempa no solo fabrica maquinaria; ofrecemos tecnología respaldada por el intelecto humano, la excelencia en ingeniería y la responsabilidad hacia el futuro. Movemos no solo fluidos, sino industrias globales.",
+      "videos": {
+        "background": "/im-pump/im-pump-hero.webm",
+        "scroll": "/im-pump/scroll-down.webm"
+      }
+    },
+    "engineering_identity": {
+      "heading": {
+        "title": "Tres Palabras, Una Identidad: Viaje al Núcleo de la Ingeniería",
+        "description": "Cada palabra de nuestra filosofía representa un compromiso de ingeniería preciso, desde la metalurgia hasta la monitorización IoT en tiempo real."
+      },
+      "cards": [
+        {
+          "id": "identity",
+          "word": "I'M",
+          "eyebrow": "IDENTIDAD, SINGULARIDAD Y CARÁCTER",
+          "title": "Cada Bomba Tiene Su Propia Identidad",
+          "description": "Cada bomba Sempa posee una identidad única, como una persona; se ensaya, certifica y diseña rigurosamente..."
+        },
+        {
+          "id": "pump",
+          "word": "PUMP",
+          "eyebrow": "EXPERIENCIA CENTRAL Y CORAZÓN VITAL",
+          "title": "Nuestro Enfoque Principal y el Corazón de los Sistemas Críticos",
+          "description": "Para nosotros, una bomba no es solo un repuesto; es nuestra especialidad, nuestro legado y el corazón vital de los sistemas..."
+        },
+        {
+          "id": "technology",
+          "word": "TECHNOLOGY",
+          "eyebrow": "INNOVACIÓN, SIMULACIÓN Y FUTURO DIGITAL",
+          "title": "Ingeniería Tecnológica Integral",
+          "description": "La tecnología en Sempa no es solo un proceso de mecanizado; es una disciplina digital integral que abarca la simulación CFD avanzada..."
+        }
+      ],
+      "proof": {
+        "title": "Mucho Más que un Número de Serie: Carácter Diseñado a Medida",
+        "description": "Ninguna bomba que sale de Sempa es un producto genérico. El perfil hidráulico, la química del fluido y la temperatura de funcionamiento de cada unidad se adaptan a especificaciones precisas, respaldadas por curvas de rendimiento certificadas.",
+        "highlightsTitle": "ASPECTOS DE INGENIERÍA Y PRUEBAS PRÁCTICAS",
+        "highlights": [
+          "Optimización hidráulica adaptada a las especificaciones del proyecto",
+          "Trazabilidad metalúrgica de materiales certificados EN 10204 3.1",
+          "Curva individual de ensayo hidráulico y pasaporte digital QR",
+          "Metalurgia y configuraciones de sellos mecánicos personalizadas"
+        ]
+      },
+      "images": {
+        "identity": "/im-pump/icons/identity.svg",
+        "pump": "/im-pump/icons/pump.svg",
+        "technology": "/im-pump/icons/technology.svg"
+      }
+    },
+    "core_promises": {
+      "heading": {
+        "eyebrow": "LOS 4 COMPROMISOS CENTRALES DE INGENIERÍA",
+        "title": "Eficiencia, Durabilidad, Compatibilidad y Fiabilidad",
+        "description": "Nuestros compromisos ofrecen resultados medibles: reducen el consumo eléctrico, evitan paradas graves y aportan confianza durante un ciclo de vida de 30 años."
+      },
+      "cards": [
+        {
+          "id": "efficiency",
+          "eyebrow": "Más del 35% de Ahorro Energético",
+          "title": "Alta Eficiencia",
+          "description": "Reduce el consumo energético para disminuir directamente los gastos operativos.",
+          "highlights": [
+            "Reducción de turbulencias y pérdidas por fricción mediante CFD avanzado",
+            "Pleno cumplimiento de las directivas europeas ErP de diseño ecológico"
+          ]
+        },
+        {
+          "id": "durability",
+          "eyebrow": "Más de 30 Años de Servicio",
+          "title": "Durabilidad para Servicio Pesado",
+          "description": "Ofrece una vida operativa prolongada incluso en condiciones severas y agresivas.",
+          "highlights": [
+            "Aleaciones de alta pureza obtenidas en nuestra propia fundición",
+            "Rodamientos de larga duración lubricados con aceite o grasa"
+          ]
+        },
+        {
+          "id": "compatibility",
+          "eyebrow": "Integración Modular e Inteligente",
+          "title": "Compatibilidad de Sistemas",
+          "description": "Garantiza compatibilidad con fluidos e integración sencilla con sistemas de automatización.",
+          "highlights": [
+            "Compatibilidad con automatización inteligente de variadores de frecuencia (VFD)",
+            "Integración completa con SCADA central y gestión de edificios (BMS)"
+          ]
+        },
+        {
+          "id": "reliability",
+          "eyebrow": "100% Ensayado y Certificado",
+          "title": "Fiabilidad Certificada",
+          "description": "Genera confianza mediante 132.000 m² de fabricación integrada y estándares globales.",
+          "highlights": [
+            "132.000 m² de fabricación integrada que reduce la dependencia externa",
+            "Rendimiento verificado al 100% mediante ensayos presenciados ISO 9906 Grados 1 y 2"
+          ]
+        }
+      ],
+      "images": {
+        "logo": "/im-pump/im-pump%20icon.png"
+      }
+    },
+    "international_standards": {
+      "heading": {
+        "eyebrow": "MATRIZ GLOBAL DE NORMAS Y ACREDITACIÓN",
+        "title": "100% de Conformidad con los Estándares Internacionales"
+      },
+      "cards": [
+        {
+          "id": "ts-en-733",
+          "code": "TS EN 733",
+          "title": "Bombas Centrífugas de Aspiración Axial (10 bar)",
+          "description": "Puntos nominales de funcionamiento, dimensiones principales y estándares modulares de carcasa.",
+          "applicationTitle": "APLICACIÓN SEMPA Y SERIES DE PRODUCTOS",
+          "applicationDescription": "Aplicado al 100% en bombas monobloque de aspiración axial TKF y TKF-M.",
+          "filterId": "en733"
+        },
+        {
+          "id": "iso-2858-5199",
+          "code": "ISO 2858 / ISO 5199",
+          "title": "Bombas de Proceso Químico e Industrial de Servicio Pesado",
+          "description": "Criterios de proceso de 16 bar, deflexión del eje, vida de rodamientos y clasificación de bridas.",
+          "applicationTitle": "APLICACIÓN SEMPA Y SERIES DE PRODUCTOS",
+          "applicationDescription": "Base normativa para petroquímica, procesos industriales y líneas de líquidos agresivos.",
+          "filterId": "iso2858"
+        },
+        {
+          "id": "nfpa-20-ul-fm",
+          "code": "NFPA 20 / UL / FM",
+          "title": "Bombas Estacionarias para Protección Contra Incendios",
+          "description": "Exigencia estricta de al menos un 65% de altura al 150% del caudal nominal.",
+          "applicationTitle": "APLICACIÓN SEMPA Y SERIES DE PRODUCTOS",
+          "applicationDescription": "Certificado en conjuntos contra incendios SEMPA de cámara partida y aspiración axial, listados UL y aprobados FM.",
+          "filterId": "nfpa20"
+        },
+        {
+          "id": "iso-9906",
+          "code": "ISO 9906 Grade 1 & 2",
+          "title": "Ensayos de Aceptación del Rendimiento Hidráulico",
+          "description": "Verificación de alta precisión de caudal, altura, potencia absorbida y eficiencia.",
+          "applicationTitle": "APLICACIÓN SEMPA Y SERIES DE PRODUCTOS",
+          "applicationDescription": "Aplicado a cada bomba fabricada en nuestro banco de ensayos de 1.500 m³ controlado por SCADA.",
+          "filterId": "iso9906"
+        }
+      ],
+      "filterLabel": "Filtrar estándares internacionales",
+      "nextFilterLabel": "Seleccionar el siguiente filtro",
+      "resultsLabel": "estándares mostrados.",
+      "emptyText": "No hay estándares disponibles en esta categoría.",
+      "standardFilters": [
+        {
+          "id": "all",
+          "label": "Todos"
+        },
+        {
+          "id": "en733",
+          "label": "EN 733"
+        },
+        {
+          "id": "iso2858",
+          "label": "ISO 2858"
+        },
+        {
+          "id": "nfpa20",
+          "label": "NFPA 20"
+        },
+        {
+          "id": "iso9906",
+          "label": "ISO 9906"
+        }
+      ]
+    },
+    "production_process": {
+      "heading": {
+        "eyebrow": "CICLO DE INGENIERÍA · RECORRIDO DE CALIDAD EN 6 ETAPAS",
+        "title": "De la Simulación CFD 3D al Banco Acreditado de 1.500 m³",
+        "description": "Cada bomba pasa por validación digital CFD, verificación metalúrgica interna y ensayos hidrodinámicos a escala real."
+      },
+      "cards": [
+        {
+          "id": "hydraulic-cfd",
+          "title": "Diseño Hidráulico Avanzado y Simulación CFD",
+          "description": "Cada bomba nace de simulaciones de fluidos computacionales en 3D. Los vectores de velocidad en el impulsor y la voluta se optimizan para reducir la cavitación (NPSH) y las turbulencias."
+        },
+        {
+          "id": "foundry-spectrometry",
+          "title": "Fundición Propia e Inspección Espectrométrica",
+          "description": "Las cargas se funden en nuestros hornos de inducción. Antes de la colada, la espectrometría de emisión óptica verifica la composición exacta de hierro gris, hierro dúctil, bronce y acero inoxidable."
+        },
+        {
+          "id": "multi-axis-cnc",
+          "title": "Mecanizado CNC Multieje de Alta Precisión 360°",
+          "description": "Las piezas fundidas, impulsores y ejes se mecanizan en centros CNC de 5 ejes con tolerancias micrométricas. La alineación precisa evita desgaste de sellos y desviaciones de rodamientos."
+        },
+        {
+          "id": "dynamic-balancing",
+          "title": "Equilibrado Dinámico y Análisis de Vibraciones (ISO 1940)",
+          "description": "Los conjuntos giratorios se equilibran dinámicamente en equipos electrónicos conforme a ISO 1940, para asegurar un funcionamiento sin vibraciones a máxima velocidad."
+        },
+        {
+          "id": "accredited-test-bay",
+          "title": "Verificación Hidráulica al 100% en Banco Acreditado de 1.500 m³",
+          "description": "Antes del envío, cada bomba se ensaya en nuestro banco acreditado de 1.500 m³ bajo protocolos ISO 9906 Grado 1/2, verificando caudal, altura, potencia y curvas NPSH."
+        },
+        {
+          "id": "digital-iot",
+          "title": "Soluciones Digitales, Software de Selección y Seguimiento IoT",
+          "description": "Nuestro software de selección calcula el punto de servicio ideal. Sensores inteligentes integrados monitorizan temperatura, vibración y caudal en tiempo real para mantenimiento predictivo."
+        }
+      ],
+      "images": {
+        "hydraulic-cfd": "/im-pump/photo-1.jpg",
+        "foundry-spectrometry": "/im-pump/photo-2.jpg",
+        "multi-axis-cnc": "/im-pump/photo-3.jpg",
+        "dynamic-balancing": "/im-pump/photo-4.jpg",
+        "accredited-test-bay": "/im-pump/photo-5.jpg",
+        "digital-iot": "/im-pump/photo-6.jpg"
+      },
+      "previousLabel": "Etapa anterior",
+      "nextLabel": "Etapa siguiente",
+      "stageLabel": "Etapa",
+      "ofLabel": "de"
+    }
+  },
+  "ru": {
+    "hero": {
+      "badge": "I'M PUMP TECHNOLOGY · ИНЖЕНЕРНАЯ ФИЛОСОФИЯ SEMPA",
+      "title": "Каждый Насос — Механическое Изделие; Но Каждый Насос Sempa — Это Обязательство",
+      "description": "Sempa не просто производит оборудование; мы предлагаем технологии, основанные на человеческом интеллекте, инженерном совершенстве и ответственности перед будущим. Мы приводим в движение не только жидкости, но и мировую промышленность.",
+      "videos": {
+        "background": "/im-pump/im-pump-hero.webm",
+        "scroll": "/im-pump/scroll-down.webm"
+      }
+    },
+    "engineering_identity": {
+      "heading": {
+        "title": "Три Слова, Одна Идентичность: Путь к Основам Инженерии",
+        "description": "Каждое слово нашей философии отражает конкретное инженерное обязательство: от металлургии до мониторинга IoT в реальном времени."
+      },
+      "cards": [
+        {
+          "id": "identity",
+          "word": "I'M",
+          "eyebrow": "ИДЕНТИЧНОСТЬ, УНИКАЛЬНОСТЬ И ХАРАКТЕР",
+          "title": "Каждый Насос Имеет Собственную Уникальную Идентичность",
+          "description": "Каждый насос Sempa уникален, как личность; он проходит строгие испытания, сертификацию и инженерную разработку..."
+        },
+        {
+          "id": "pump",
+          "word": "PUMP",
+          "eyebrow": "КЛЮЧЕВАЯ ЭКСПЕРТИЗА И БЬЮЩЕЕСЯ СЕРДЦЕ",
+          "title": "Наша Главная Специализация и Сердце Критически Важных Систем",
+          "description": "Для нас насос — не просто запасная часть; это наша основная специализация, наследие и жизненно важное сердце систем..."
+        },
+        {
+          "id": "technology",
+          "word": "TECHNOLOGY",
+          "eyebrow": "ИННОВАЦИИ, МОДЕЛИРОВАНИЕ И ЦИФРОВОЕ БУДУЩЕЕ",
+          "title": "Сквозная Технологическая Инженерия",
+          "description": "Технологии Sempa — не просто механическая обработка, а комплексная цифровая дисциплина, охватывающая передовое CFD-моделирование..."
+        }
+      ],
+      "proof": {
+        "title": "Гораздо Больше Серийного Номера: Характер Под Конкретную Задачу",
+        "description": "Ни один насос Sempa не является безликим серийным товаром. Гидравлический профиль, химия жидкости и рабочая температура каждого агрегата адаптируются к точным требованиям и подтверждаются сертифицированными характеристиками.",
+        "highlightsTitle": "ИНЖЕНЕРНЫЕ ОСОБЕННОСТИ И ПРАКТИЧЕСКИЕ ДОКАЗАТЕЛЬСТВА",
+        "highlights": [
+          "Гидравлическая оптимизация под требования проекта",
+          "Металлургическая прослеживаемость материалов по EN 10204 3.1",
+          "Индивидуальная кривая гидравлических испытаний и цифровой QR-паспорт",
+          "Специальные сплавы и конфигурации торцевых уплотнений"
+        ]
+      },
+      "images": {
+        "identity": "/im-pump/icons/identity.svg",
+        "pump": "/im-pump/icons/pump.svg",
+        "technology": "/im-pump/icons/technology.svg"
+      }
+    },
+    "core_promises": {
+      "heading": {
+        "eyebrow": "4 ОСНОВНЫХ ИНЖЕНЕРНЫХ ОБЯЗАТЕЛЬСТВА",
+        "title": "Эффективность, Долговечность, Совместимость и Надёжность",
+        "description": "Наши обязательства дают измеримый результат: снижают энергозатраты, предотвращают серьёзные остановки и обеспечивают уверенность в течение 30-летнего жизненного цикла."
+      },
+      "cards": [
+        {
+          "id": "efficiency",
+          "eyebrow": "Экономия Энергии Более 35%",
+          "title": "Высокая Эффективность",
+          "description": "Снижение энергопотребления непосредственно уменьшает эксплуатационные расходы.",
+          "highlights": [
+            "Снижение турбулентности и потерь на трение с помощью передового CFD",
+            "Полное соответствие европейским директивам экодизайна ErP"
+          ]
+        },
+        {
+          "id": "durability",
+          "eyebrow": "Срок Службы Более 30 Лет",
+          "title": "Долговечность в Тяжёлых Условиях",
+          "description": "Обеспечивает длительный срок эксплуатации даже в тяжёлых и агрессивных условиях.",
+          "highlights": [
+            "Высокочистые сплавы собственного литейного производства",
+            "Долговечные усиленные подшипники с масляной или консистентной смазкой"
+          ]
+        },
+        {
+          "id": "compatibility",
+          "eyebrow": "Модульная Интеллектуальная Интеграция",
+          "title": "Совместимость Систем",
+          "description": "Обеспечивает совместимость с жидкостями и простую интеграцию с автоматизированными системами.",
+          "highlights": [
+            "Совместимость с интеллектуальной автоматикой частотных приводов (VFD)",
+            "Полная интеграция с центральной SCADA и управлением зданиями (BMS)"
+          ]
+        },
+        {
+          "id": "reliability",
+          "eyebrow": "100% Испытано и Сертифицировано",
+          "title": "Подтверждённая Надёжность",
+          "description": "Обеспечивает доверие благодаря 132 000 м² комплексного производства и мировым стандартам.",
+          "highlights": [
+            "132 000 м² комплексного производства, снижающего зависимость от подрядчиков",
+            "100% проверка характеристик испытаниями по ISO 9906 Классов 1 и 2"
+          ]
+        }
+      ],
+      "images": {
+        "logo": "/im-pump/im-pump%20icon.png"
+      }
+    },
+    "international_standards": {
+      "heading": {
+        "eyebrow": "МЕЖДУНАРОДНЫЕ НОРМЫ И МАТРИЦА АККРЕДИТАЦИИ",
+        "title": "100% Соответствие Международным Стандартам"
+      },
+      "cards": [
+        {
+          "id": "ts-en-733",
+          "code": "TS EN 733",
+          "title": "Консольные Центробежные Насосы (10 бар)",
+          "description": "Номинальные рабочие точки, основные размеры и модульные стандарты корпусов.",
+          "applicationTitle": "ПРИМЕНЕНИЕ SEMPA И СЕРИИ ПРОДУКЦИИ",
+          "applicationDescription": "На 100% применяется в консольных моноблочных насосах серий TKF и TKF-M.",
+          "filterId": "en733"
+        },
+        {
+          "id": "iso-2858-5199",
+          "code": "ISO 2858 / ISO 5199",
+          "title": "Химические и Промышленные Насосы для Тяжёлых Процессов",
+          "description": "Требования для процессов 16 бар, прогиб вала, ресурс подшипников и классы фланцев.",
+          "applicationTitle": "ПРИМЕНЕНИЕ SEMPA И СЕРИИ ПРОДУКЦИИ",
+          "applicationDescription": "Базовый стандарт для нефтехимии, промышленных процессов и агрессивных жидкостей.",
+          "filterId": "iso2858"
+        },
+        {
+          "id": "nfpa-20-ul-fm",
+          "code": "NFPA 20 / UL / FM",
+          "title": "Стационарные Насосы для Противопожарной Защиты",
+          "description": "Строгое требование: не менее 65% напора при 150% номинальной подачи.",
+          "applicationTitle": "ПРИМЕНЕНИЕ SEMPA И СЕРИИ ПРОДУКЦИИ",
+          "applicationDescription": "Сертифицировано для противопожарных установок SEMPA с допусками UL и FM.",
+          "filterId": "nfpa20"
+        },
+        {
+          "id": "iso-9906",
+          "code": "ISO 9906 Grade 1 & 2",
+          "title": "Приёмочные Испытания Гидравлических Характеристик",
+          "description": "Высокоточная лабораторная проверка подачи, напора, потребляемой мощности и КПД.",
+          "applicationTitle": "ПРИМЕНЕНИЕ SEMPA И СЕРИИ ПРОДУКЦИИ",
+          "applicationDescription": "Применяется к каждому насосу на испытательном стенде объёмом 1 500 м³ с управлением SCADA.",
+          "filterId": "iso9906"
+        }
+      ],
+      "filterLabel": "Фильтр международных стандартов",
+      "nextFilterLabel": "Выбрать следующий фильтр",
+      "resultsLabel": "стандартов показано.",
+      "emptyText": "В этой категории нет стандартов.",
+      "standardFilters": [
+        {
+          "id": "all",
+          "label": "Все"
+        },
+        {
+          "id": "en733",
+          "label": "EN 733"
+        },
+        {
+          "id": "iso2858",
+          "label": "ISO 2858"
+        },
+        {
+          "id": "nfpa20",
+          "label": "NFPA 20"
+        },
+        {
+          "id": "iso9906",
+          "label": "ISO 9906"
+        }
+      ]
+    },
+    "production_process": {
+      "heading": {
+        "eyebrow": "ИНЖЕНЕРНЫЙ ЦИКЛ · 6 ЭТАПОВ КАЧЕСТВА",
+        "title": "От 3D CFD-Моделирования до Аккредитованного Стенда 1 500 м³",
+        "description": "Каждый насос проходит цифровую CFD-проверку, внутренний металлургический контроль и полномасштабные гидродинамические испытания."
+      },
+      "cards": [
+        {
+          "id": "hydraulic-cfd",
+          "title": "Передовое Гидравлическое Проектирование и CFD-Моделирование",
+          "description": "Создание каждого насоса начинается с трёхмерного моделирования потоков. Векторы скорости в рабочем колесе и спиральном корпусе оптимизируются для снижения кавитации (NPSH) и вихревой турбулентности."
+        },
+        {
+          "id": "foundry-spectrometry",
+          "title": "Собственное Литьё и Спектрометрический Контроль",
+          "description": "Сырьё плавится в индукционных печах. Перед заливкой оптико-эмиссионные спектрометры проверяют химический состав серого и высокопрочного чугуна, бронзы и нержавеющих сталей."
+        },
+        {
+          "id": "multi-axis-cnc",
+          "title": "Высокоточная Многоосевая Обработка CNC 360°",
+          "description": "Отливки, рабочие колёса и валы обрабатываются на 5-осевых станках с микронными допусками. Точная соосность предотвращает износ уплотнений и биение подшипников."
+        },
+        {
+          "id": "dynamic-balancing",
+          "title": "Динамическая Балансировка и Анализ Вибраций (ISO 1940)",
+          "description": "Вращающиеся узлы динамически балансируются на электронном оборудовании по ISO 1940 для работы без вибраций при максимальной частоте вращения."
+        },
+        {
+          "id": "accredited-test-bay",
+          "title": "100% Гидравлическая Проверка на Стенде 1 500 м³",
+          "description": "Перед отправкой каждый насос испытывается на аккредитованном стенде объёмом 1 500 м³ по ISO 9906 Класс 1/2 с проверкой подачи, напора, мощности и кривых NPSH."
+        },
+        {
+          "id": "digital-iot",
+          "title": "Цифровые Решения, ПО Подбора и Мониторинг IoT",
+          "description": "Наше программное обеспечение рассчитывает оптимальную рабочую точку. Интеллектуальные датчики в реальном времени измеряют температуру, вибрацию и расход для прогнозного обслуживания."
+        }
+      ],
+      "images": {
+        "hydraulic-cfd": "/im-pump/photo-1.jpg",
+        "foundry-spectrometry": "/im-pump/photo-2.jpg",
+        "multi-axis-cnc": "/im-pump/photo-3.jpg",
+        "dynamic-balancing": "/im-pump/photo-4.jpg",
+        "accredited-test-bay": "/im-pump/photo-5.jpg",
+        "digital-iot": "/im-pump/photo-6.jpg"
+      },
+      "previousLabel": "Предыдущий этап",
+      "nextLabel": "Следующий этап",
+      "stageLabel": "Этап",
+      "ofLabel": "из"
+    }
+  }
+}

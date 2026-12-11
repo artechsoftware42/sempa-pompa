@@ -1,0 +1,814 @@
+{
+  "en": {
+    "hero": {
+      "heading": {
+        "title": "Quality Management Certifications",
+        "description": "Quality standards verified and audited by international independent certification bodies from design to dispatch."
+      },
+      "badge": "TÜV NORD • TÜRKAK • TSE • CE",
+      "labels": [
+        "ISO 14001",
+        "TSE",
+        "NFPA",
+        "EAC"
+      ],
+      "cards": [
+        {
+          "id": "metric-1",
+          "value": "%100",
+          "title": "Hydraulic Test Coverage",
+          "description": "Every manufactured pump is verified in our ISO 9906 closed-loop test facility."
+        },
+        {
+          "id": "metric-2",
+          "value": "14+",
+          "title": "Global Type Approvals & Systems",
+          "description": "TÜV NORD, TÜRKAK, TSE, CE, ErP, NFPA 20, EAC, SASO certified."
+        },
+        {
+          "id": "metric-3",
+          "value": "EN 10204",
+          "title": "3.1 / 3.2 Material Traceability",
+          "description": "Full chemical and mechanical traceability from melt heat to finished pump."
+        },
+        {
+          "id": "metric-4",
+          "value": "Class 1 & 2",
+          "title": "ISO 9906 Grade 1 & 2 Testing",
+          "description": "TÜV NORD, TÜRKAK, TSE, CE, ErP, NFPA 20, EAC, SASO certified."
+        }
+      ],
+      "images": {
+        "background": "/quality/kalite-yonetimi.webp",
+        "iso1": "/quality/ISO.png",
+        "iso2": "/quality/ISO.png",
+        "iso3": "/quality/ISO.png",
+        "badgeIcon": "/quality/Frame%202398.png"
+      }
+    },
+    "inspection": {
+      "heading": {
+        "title": "5-Stage Zero-Defect Quality Inspection & Verification Journey",
+        "description": "Rigorous tolerances and digital verification from ingot spectrometry to dynamic balancing and final test certificates."
+      },
+      "selectText": "Select a Stage to Explore",
+      "previousLabel": "Previous inspection stage",
+      "nextLabel": "Next inspection stage",
+      "cards": [
+        {
+          "title": "Spectrometric & Metallurgical Ingot Analysis",
+          "description": "In-house chemical composition and microstructure verification before casting",
+          "equipment": "Optical Emission Spectrometer & Metallurgical Microstructure Analyzer",
+          "checks": [
+            "Calibrated Metrology & SCADA Logging",
+            "Lifetime Digital Traceability & Archiving"
+          ],
+          "standards": [
+            "ASTM A890 / A995",
+            "EN 1561 / EN 1563",
+            "DIN 17007 / All Standards"
+          ],
+          "caption": "Before induction melting, optical emission spectrometers verify the exact alloy composition of ductile iron, bronze, duplex stainless, and alloy steels in compliance with EN and ASTM standards.",
+          "id": "stage-1",
+          "equipmentLabel": "TESTING METROLOGY & EQUIPMENT",
+          "standardsLabel": "APPLIED STANDARTS"
+        },
+        {
+          "title": "Spectrometric & Metallurgical Ingot Analysis",
+          "description": "In-house chemical composition and microstructure verification before casting",
+          "equipment": "Optical Emission Spectrometer & Metallurgical Microstructure Analyzer",
+          "checks": [
+            "Calibrated Metrology & SCADA Logging",
+            "Lifetime Digital Traceability & Archiving"
+          ],
+          "standards": [
+            "ASTM A890 / A995",
+            "EN 1561 / EN 1563",
+            "DIN 17007 / All Standards"
+          ],
+          "caption": "Before induction melting, optical emission spectrometers verify the exact alloy composition of ductile iron, bronze, duplex stainless, and alloy steels in compliance with EN and ASTM standards.",
+          "id": "stage-2",
+          "equipmentLabel": "TESTING METROLOGY & EQUIPMENT",
+          "standardsLabel": "APPLIED STANDARTS"
+        }
+      ],
+      "images": {
+        "stage-1": "/quality/Kalite kontrol-01.webp",
+        "stage-2": "/quality/Kalite kontrol-01.webp"
+      }
+    },
+    "certificates": {
+      "heading": {
+        "title": "Accredited Certificates & Compliance Portfolio"
+      },
+      "cards": [
+        {
+          "id": "certificate-1",
+          "title": "ISO 9001:2015",
+          "description": "Quality Management System Certificate"
+        },
+        {
+          "id": "certificate-2",
+          "title": "ISO 14001:2015",
+          "description": "Environmental Management System Certificate"
+        },
+        {
+          "id": "certificate-3",
+          "title": "ISO 45001:2018",
+          "description": "Occupational Health & Safety Management System"
+        },
+        {
+          "id": "certificate-4",
+          "title": "ISO 50001:2018",
+          "description": "Energy Management System Certificate"
+        },
+        {
+          "id": "certificate-5",
+          "title": "ISO 14064-1:2018",
+          "description": "Corporate GHG (Carbon Footprint) Verification Statement"
+        },
+        {
+          "id": "certificate-6",
+          "title": "CE 2006/42/AT",
+          "description": "EU Machinery Directive 2006/42/EC Declaration of Conformity"
+        },
+        {
+          "id": "certificate-7",
+          "title": "ErP 2009/125/EC",
+          "description": "Ecodesign Directive & MEI Minimum Efficiency Index"
+        },
+        {
+          "id": "certificate-8",
+          "title": "TSE & TSEK",
+          "description": "Turkish Standards Institute (TSE) Product Conformity"
+        },
+        {
+          "id": "certificate-9",
+          "title": "NFPA 20 & UL/FM",
+          "description": "Fire Protection Systems & NFPA 20 Standards Compliance"
+        },
+        {
+          "id": "certificate-10",
+          "title": "EAC & GOST-R",
+          "description": "Eurasian Customs Union (EAC) & GOST-R Conformity"
+        }
+      ],
+      "button": {
+        "text": "Load More"
+      },
+      "allDisplayedText": "All certificates are displayed.",
+      "countPrefix": "Showing",
+      "countSuffix": "Certificates",
+      "images": {
+        "icons": {
+          "certificate-1": "/quality/ISO.png",
+          "certificate-2": "/quality/ISO.png",
+          "certificate-3": "/quality/ISO.png",
+          "certificate-4": "/quality/ISO.png",
+          "certificate-5": "/quality/ISO.png",
+          "certificate-6": "/quality/Group%20(4).png",
+          "certificate-7": "/quality/ErP%202009%20125%20EC%201.png",
+          "certificate-8": "/quality/Group%20(6).png",
+          "certificate-9": "/quality/NFPA_logo%201.png",
+          "certificate-10": "/quality/EAC_b-on-w%201.png"
+        },
+        "loadMoreIcon": "/quality/icons/load-more.svg"
+      }
+    },
+    "policies": {
+      "cards": [
+        {
+          "id": "quality-management-1",
+          "title": "Quality Management System",
+          "statements": [
+            "To be a reliable and sought-after company in all processes, adopting an approach that fully meets customer needs and expectations,",
+            "To closely follow and implement technological developments in order to reduce costs and increase market share and profitability,",
+            "To continuously improve the quality management system within the framework of quality systems by emphasizing teamwork, enabling all employees to become more competent individuals who can utilize their abilities at the highest level,",
+            "To establish awareness of quality, environment, and occupational health and safety among all employees,",
+            "To maintain strong cooperation based on commercial relationships with customers and suppliers,",
+            "To produce the most appropriate, most accurate, and most economical solutions in the fastest way possible and to prevent potential nonconformities,",
+            "To complete every order undertaken in a timely manner, using the highest level of technical methods and in accordance with the required quality standards,",
+            "To comply with nuclear safety requirements and ensure that other priorities do not compromise nuclear safety,",
+            "To be an exemplary organization that commits to fulfilling all applicable requirements with respect for the society and the environment in which we operate, has adopted this as its QUALITY POLICY."
+          ],
+          "signatoryRole": "Chairman of the Board",
+          "signatory": "Seyit Mehmet Ferahkaya"
+        }
+      ],
+      "previousLabel": "Previous quality policy",
+      "nextLabel": "Next quality policy",
+      "images": {
+        "quality-management-1": "/quality/policy.webp"
+      }
+    }
+  },
+  "tr": {
+    "hero": {
+      "heading": {
+        "title": "Kalite Yönetim Sertifikaları",
+        "description": "Tasarımdan sevkiyata kadar uluslararası bağımsız belgelendirme kuruluşlarınca doğrulanan ve denetlenen kalite standartları."
+      },
+      "badge": "TÜV NORD • TÜRKAK • TSE • CE",
+      "labels": [
+        "ISO 14001",
+        "TSE",
+        "NFPA",
+        "EAC"
+      ],
+      "cards": [
+        {
+          "id": "metric-1",
+          "value": "%100",
+          "title": "Hidrolik Test Kapsamı",
+          "description": "Üretilen her pompa, ISO 9906 kapalı devre test tesisimizde doğrulanır."
+        },
+        {
+          "id": "metric-2",
+          "value": "14+",
+          "title": "Küresel Tip Onayları ve Sistemler",
+          "description": "TÜV NORD, TÜRKAK, TSE, CE, ErP, NFPA 20, EAC, SASO belgeli."
+        },
+        {
+          "id": "metric-3",
+          "value": "EN 10204",
+          "title": "3.1 / 3.2 Malzeme İzlenebilirliği",
+          "description": "Ergitme partisinden bitmiş pompaya kadar tam kimyasal ve mekanik izlenebilirlik."
+        },
+        {
+          "id": "metric-4",
+          "value": "Class 1 & 2",
+          "title": "ISO 9906 Sınıf 1 ve 2 Testleri",
+          "description": "TÜV NORD, TÜRKAK, TSE, CE, ErP, NFPA 20, EAC, SASO belgeli."
+        }
+      ],
+      "images": {
+        "background": "/quality/kalite-yonetimi.webp",
+        "iso1": "/quality/ISO.png",
+        "iso2": "/quality/ISO.png",
+        "iso3": "/quality/ISO.png",
+        "badgeIcon": "/quality/Frame%202398.png"
+      }
+    },
+    "inspection": {
+      "heading": {
+        "title": "5 Aşamalı Sıfır Hata Kalite Kontrol ve Doğrulama Yolculuğu",
+        "description": "Külçe spektrometrisinden dinamik balans ve nihai test sertifikalarına kadar hassas toleranslar ve dijital doğrulama."
+      },
+      "selectText": "Keşfetmek İçin Bir Aşama Seçin",
+      "previousLabel": "Önceki kontrol aşaması",
+      "nextLabel": "Sonraki kontrol aşaması",
+      "cards": [
+        {
+          "title": "Spektrometrik ve Metalurjik Külçe Analizi",
+          "description": "Döküm öncesinde kurum içi kimyasal bileşim ve mikroyapı doğrulaması",
+          "equipment": "Optik Emisyon Spektrometresi ve Metalurjik Mikroyapı Analiz Cihazı",
+          "checks": [
+            "Kalibre Metroloji ve SCADA Kaydı",
+            "Ömür Boyu Dijital İzlenebilirlik ve Arşivleme"
+          ],
+          "standards": [
+            "ASTM A890 / A995",
+            "EN 1561 / EN 1563",
+            "DIN 17007 / Tüm Standartlar"
+          ],
+          "caption": "İndüksiyonla ergitme öncesinde optik emisyon spektrometreleri, sfero döküm, bronz, dubleks paslanmaz çelik ve alaşımlı çeliklerin tam alaşım bileşimini EN ve ASTM standartlarına uygun olarak doğrular.",
+          "id": "stage-1",
+          "equipmentLabel": "TEST METROLOJİSİ VE EKİPMANLAR",
+          "standardsLabel": "UYGULANAN STANDARTLAR"
+        },
+        {
+          "title": "Spektrometrik ve Metalurjik Külçe Analizi",
+          "description": "Döküm öncesinde kurum içi kimyasal bileşim ve mikroyapı doğrulaması",
+          "equipment": "Optik Emisyon Spektrometresi ve Metalurjik Mikroyapı Analiz Cihazı",
+          "checks": [
+            "Kalibre Metroloji ve SCADA Kaydı",
+            "Ömür Boyu Dijital İzlenebilirlik ve Arşivleme"
+          ],
+          "standards": [
+            "ASTM A890 / A995",
+            "EN 1561 / EN 1563",
+            "DIN 17007 / Tüm Standartlar"
+          ],
+          "caption": "İndüksiyonla ergitme öncesinde optik emisyon spektrometreleri, sfero döküm, bronz, dubleks paslanmaz çelik ve alaşımlı çeliklerin tam alaşım bileşimini EN ve ASTM standartlarına uygun olarak doğrular.",
+          "id": "stage-2",
+          "equipmentLabel": "TEST METROLOJİSİ VE EKİPMANLAR",
+          "standardsLabel": "UYGULANAN STANDARTLAR"
+        }
+      ],
+      "images": {
+        "stage-1": "/quality/Kalite kontrol-01.webp",
+        "stage-2": "/quality/Kalite kontrol-01.webp"
+      }
+    },
+    "certificates": {
+      "heading": {
+        "title": "Akredite Sertifikalar ve Uygunluk Portföyü"
+      },
+      "cards": [
+        {
+          "id": "certificate-1",
+          "title": "ISO 9001:2015",
+          "description": "Kalite Yönetim Sistemi Sertifikası"
+        },
+        {
+          "id": "certificate-2",
+          "title": "ISO 14001:2015",
+          "description": "Çevre Yönetim Sistemi Sertifikası"
+        },
+        {
+          "id": "certificate-3",
+          "title": "ISO 45001:2018",
+          "description": "İş Sağlığı ve Güvenliği Yönetim Sistemi"
+        },
+        {
+          "id": "certificate-4",
+          "title": "ISO 50001:2018",
+          "description": "Enerji Yönetim Sistemi Sertifikası"
+        },
+        {
+          "id": "certificate-5",
+          "title": "ISO 14064-1:2018",
+          "description": "Kurumsal Sera Gazı (Karbon Ayak İzi) Doğrulama Beyanı"
+        },
+        {
+          "id": "certificate-6",
+          "title": "CE 2006/42/AT",
+          "description": "AB Makine Direktifi 2006/42/EC Uygunluk Beyanı"
+        },
+        {
+          "id": "certificate-7",
+          "title": "ErP 2009/125/EC",
+          "description": "Eko Tasarım Direktifi ve MEI Minimum Verimlilik Endeksi"
+        },
+        {
+          "id": "certificate-8",
+          "title": "TSE & TSEK",
+          "description": "Türk Standardları Enstitüsü (TSE) Ürün Uygunluğu"
+        },
+        {
+          "id": "certificate-9",
+          "title": "NFPA 20 & UL/FM",
+          "description": "Yangından Korunma Sistemleri ve NFPA 20 Standartlarına Uygunluk"
+        },
+        {
+          "id": "certificate-10",
+          "title": "EAC & GOST-R",
+          "description": "Avrasya Gümrük Birliği (EAC) ve GOST-R Uygunluğu"
+        }
+      ],
+      "button": {
+        "text": "Daha Fazla Yükle"
+      },
+      "allDisplayedText": "Tüm sertifikalar gösteriliyor.",
+      "countPrefix": "Gösterilen",
+      "countSuffix": "Sertifika",
+      "images": {
+        "icons": {
+          "certificate-1": "/quality/ISO.png",
+          "certificate-2": "/quality/ISO.png",
+          "certificate-3": "/quality/ISO.png",
+          "certificate-4": "/quality/ISO.png",
+          "certificate-5": "/quality/ISO.png",
+          "certificate-6": "/quality/Group%20(4).png",
+          "certificate-7": "/quality/ErP%202009%20125%20EC%201.png",
+          "certificate-8": "/quality/Group%20(6).png",
+          "certificate-9": "/quality/NFPA_logo%201.png",
+          "certificate-10": "/quality/EAC_b-on-w%201.png"
+        },
+        "loadMoreIcon": "/quality/icons/load-more.svg"
+      }
+    },
+    "policies": {
+      "cards": [
+        {
+          "id": "quality-management-1",
+          "title": "Kalite Yönetim Sistemi",
+          "statements": [
+            "Müşteri ihtiyaç ve beklentilerini tam karşılayan bir anlayışla tüm süreçlerde güvenilir ve tercih edilen bir şirket olmak,",
+            "Maliyetleri azaltmak, pazar payını ve kârlılığı artırmak için teknolojik gelişmeleri yakından takip edip uygulamak,",
+            "Ekip çalışmasını öne çıkararak tüm çalışanların yeteneklerini en üst düzeyde kullanabilen daha yetkin bireyler olmasını sağlamak ve kalite sistemleri çerçevesinde kalite yönetim sistemini sürekli iyileştirmek,",
+            "Tüm çalışanlarda kalite, çevre, iş sağlığı ve güvenliği bilinci oluşturmak,",
+            "Müşteriler ve tedarikçilerle ticari ilişkilere dayanan güçlü iş birliğini sürdürmek,",
+            "En uygun, en doğru ve en ekonomik çözümleri en kısa sürede üretmek ve olası uygunsuzlukları önlemek,",
+            "Üstlenilen her siparişi en üst düzey teknik yöntemlerle ve gerekli kalite standartlarına uygun biçimde zamanında tamamlamak,",
+            "Nükleer güvenlik gereklerine uymak ve diğer önceliklerin nükleer güvenliği tehlikeye atmamasını sağlamak,",
+            "Faaliyet gösterdiğimiz topluma ve çevreye saygılı, geçerli tüm gereklilikleri yerine getirmeyi taahhüt eden örnek bir kuruluş olmayı KALİTE POLİTİKAMIZ olarak benimsemek."
+          ],
+          "signatoryRole": "Yönetim Kurulu Başkanı",
+          "signatory": "Seyit Mehmet Ferahkaya"
+        }
+      ],
+      "previousLabel": "Önceki kalite politikası",
+      "nextLabel": "Sonraki kalite politikası",
+      "images": {
+        "quality-management-1": "/quality/policy.webp"
+      }
+    }
+  },
+  "es": {
+    "hero": {
+      "heading": {
+        "title": "Certificaciones de Gestión de Calidad",
+        "description": "Normas de calidad verificadas y auditadas por organismos internacionales independientes, desde el diseño hasta el envío."
+      },
+      "badge": "TÜV NORD • TÜRKAK • TSE • CE",
+      "labels": [
+        "ISO 14001",
+        "TSE",
+        "NFPA",
+        "EAC"
+      ],
+      "cards": [
+        {
+          "id": "metric-1",
+          "value": "%100",
+          "title": "Cobertura de Pruebas Hidráulicas",
+          "description": "Cada bomba fabricada se verifica en nuestras instalaciones de ensayo de circuito cerrado ISO 9906."
+        },
+        {
+          "id": "metric-2",
+          "value": "14+",
+          "title": "Homologaciones y Sistemas Globales",
+          "description": "Certificaciones TÜV NORD, TÜRKAK, TSE, CE, ErP, NFPA 20, EAC y SASO."
+        },
+        {
+          "id": "metric-3",
+          "value": "EN 10204",
+          "title": "Trazabilidad de Materiales 3.1 / 3.2",
+          "description": "Trazabilidad química y mecánica completa, desde la colada hasta la bomba terminada."
+        },
+        {
+          "id": "metric-4",
+          "value": "Class 1 & 2",
+          "title": "Pruebas ISO 9906 Grados 1 y 2",
+          "description": "Certificaciones TÜV NORD, TÜRKAK, TSE, CE, ErP, NFPA 20, EAC y SASO."
+        }
+      ],
+      "images": {
+        "background": "/quality/kalite-yonetimi.webp",
+        "iso1": "/quality/ISO.png",
+        "iso2": "/quality/ISO.png",
+        "iso3": "/quality/ISO.png",
+        "badgeIcon": "/quality/Frame%202398.png"
+      }
+    },
+    "inspection": {
+      "heading": {
+        "title": "Inspección y Verificación de Calidad Sin Defectos en 5 Etapas",
+        "description": "Tolerancias rigurosas y verificación digital, desde la espectrometría de lingotes hasta el equilibrado dinámico y los certificados finales."
+      },
+      "selectText": "Seleccione una Etapa para Explorar",
+      "previousLabel": "Etapa de inspección anterior",
+      "nextLabel": "Siguiente etapa de inspección",
+      "cards": [
+        {
+          "title": "Análisis Espectrométrico y Metalúrgico de Lingotes",
+          "description": "Verificación interna de la composición química y la microestructura antes de la fundición",
+          "equipment": "Espectrómetro de Emisión Óptica y Analizador de Microestructura Metalúrgica",
+          "checks": [
+            "Metrología Calibrada y Registro SCADA",
+            "Trazabilidad Digital y Archivo de por Vida"
+          ],
+          "standards": [
+            "ASTM A890 / A995",
+            "EN 1561 / EN 1563",
+            "DIN 17007 / Todas las Normas"
+          ],
+          "caption": "Antes de la fusión por inducción, los espectrómetros de emisión óptica verifican la composición exacta del hierro dúctil, el bronce, el acero inoxidable dúplex y los aceros aleados conforme a las normas EN y ASTM.",
+          "id": "stage-1",
+          "equipmentLabel": "METROLOGÍA Y EQUIPOS DE ENSAYO",
+          "standardsLabel": "NORMAS APLICADAS"
+        },
+        {
+          "title": "Análisis Espectrométrico y Metalúrgico de Lingotes",
+          "description": "Verificación interna de la composición química y la microestructura antes de la fundición",
+          "equipment": "Espectrómetro de Emisión Óptica y Analizador de Microestructura Metalúrgica",
+          "checks": [
+            "Metrología Calibrada y Registro SCADA",
+            "Trazabilidad Digital y Archivo de por Vida"
+          ],
+          "standards": [
+            "ASTM A890 / A995",
+            "EN 1561 / EN 1563",
+            "DIN 17007 / Todas las Normas"
+          ],
+          "caption": "Antes de la fusión por inducción, los espectrómetros de emisión óptica verifican la composición exacta del hierro dúctil, el bronce, el acero inoxidable dúplex y los aceros aleados conforme a las normas EN y ASTM.",
+          "id": "stage-2",
+          "equipmentLabel": "METROLOGÍA Y EQUIPOS DE ENSAYO",
+          "standardsLabel": "NORMAS APLICADAS"
+        }
+      ],
+      "images": {
+        "stage-1": "/quality/Kalite kontrol-01.webp",
+        "stage-2": "/quality/Kalite kontrol-01.webp"
+      }
+    },
+    "certificates": {
+      "heading": {
+        "title": "Certificados Acreditados y Portafolio de Conformidad"
+      },
+      "cards": [
+        {
+          "id": "certificate-1",
+          "title": "ISO 9001:2015",
+          "description": "Certificado del Sistema de Gestión de Calidad"
+        },
+        {
+          "id": "certificate-2",
+          "title": "ISO 14001:2015",
+          "description": "Certificado del Sistema de Gestión Ambiental"
+        },
+        {
+          "id": "certificate-3",
+          "title": "ISO 45001:2018",
+          "description": "Sistema de Gestión de Seguridad y Salud en el Trabajo"
+        },
+        {
+          "id": "certificate-4",
+          "title": "ISO 50001:2018",
+          "description": "Certificado del Sistema de Gestión de la Energía"
+        },
+        {
+          "id": "certificate-5",
+          "title": "ISO 14064-1:2018",
+          "description": "Declaración de Verificación de GEI Corporativos (Huella de Carbono)"
+        },
+        {
+          "id": "certificate-6",
+          "title": "CE 2006/42/AT",
+          "description": "Declaración de Conformidad con la Directiva de Máquinas de la UE 2006/42/EC"
+        },
+        {
+          "id": "certificate-7",
+          "title": "ErP 2009/125/EC",
+          "description": "Directiva de Ecodiseño e Índice de Eficiencia Mínima MEI"
+        },
+        {
+          "id": "certificate-8",
+          "title": "TSE & TSEK",
+          "description": "Conformidad de Producto del Instituto Turco de Normas (TSE)"
+        },
+        {
+          "id": "certificate-9",
+          "title": "NFPA 20 & UL/FM",
+          "description": "Conformidad con Sistemas de Protección Contra Incendios y NFPA 20"
+        },
+        {
+          "id": "certificate-10",
+          "title": "EAC & GOST-R",
+          "description": "Conformidad con la Unión Aduanera Euroasiática (EAC) y GOST-R"
+        }
+      ],
+      "button": {
+        "text": "Cargar Más"
+      },
+      "allDisplayedText": "Se muestran todos los certificados.",
+      "countPrefix": "Mostrando",
+      "countSuffix": "Certificados",
+      "images": {
+        "icons": {
+          "certificate-1": "/quality/ISO.png",
+          "certificate-2": "/quality/ISO.png",
+          "certificate-3": "/quality/ISO.png",
+          "certificate-4": "/quality/ISO.png",
+          "certificate-5": "/quality/ISO.png",
+          "certificate-6": "/quality/Group%20(4).png",
+          "certificate-7": "/quality/ErP%202009%20125%20EC%201.png",
+          "certificate-8": "/quality/Group%20(6).png",
+          "certificate-9": "/quality/NFPA_logo%201.png",
+          "certificate-10": "/quality/EAC_b-on-w%201.png"
+        },
+        "loadMoreIcon": "/quality/icons/load-more.svg"
+      }
+    },
+    "policies": {
+      "cards": [
+        {
+          "id": "quality-management-1",
+          "title": "Sistema de Gestión de Calidad",
+          "statements": [
+            "Ser una empresa fiable y preferida en todos los procesos, satisfaciendo plenamente las necesidades y expectativas de los clientes,",
+            "Seguir e implementar los avances tecnológicos para reducir costes y aumentar la cuota de mercado y la rentabilidad,",
+            "Mejorar continuamente el sistema de gestión de calidad mediante el trabajo en equipo, permitiendo que cada empleado desarrolle sus competencias y utilice al máximo sus capacidades,",
+            "Crear conciencia de calidad, medioambiente y seguridad y salud en el trabajo entre todos los empleados,",
+            "Mantener una cooperación sólida con clientes y proveedores basada en las relaciones comerciales,",
+            "Producir las soluciones más adecuadas, precisas y económicas en el menor tiempo posible y prevenir posibles no conformidades,",
+            "Completar cada pedido a tiempo, con los métodos técnicos más avanzados y conforme a las normas de calidad requeridas,",
+            "Cumplir los requisitos de seguridad nuclear y garantizar que otras prioridades no comprometan dicha seguridad,",
+            "Adoptar como POLÍTICA DE CALIDAD ser una organización ejemplar, respetuosa con la sociedad y el medioambiente, comprometida con todos los requisitos aplicables."
+          ],
+          "signatoryRole": "Presidente del Consejo de Administración",
+          "signatory": "Seyit Mehmet Ferahkaya"
+        }
+      ],
+      "previousLabel": "Política de calidad anterior",
+      "nextLabel": "Siguiente política de calidad",
+      "images": {
+        "quality-management-1": "/quality/policy.webp"
+      }
+    }
+  },
+  "ru": {
+    "hero": {
+      "heading": {
+        "title": "Сертификаты Управления Качеством",
+        "description": "Стандарты качества, проверяемые независимыми международными органами сертификации от проектирования до отгрузки."
+      },
+      "badge": "TÜV NORD • TÜRKAK • TSE • CE",
+      "labels": [
+        "ISO 14001",
+        "TSE",
+        "NFPA",
+        "EAC"
+      ],
+      "cards": [
+        {
+          "id": "metric-1",
+          "value": "%100",
+          "title": "Охват Гидравлических Испытаний",
+          "description": "Каждый насос проверяется на нашем испытательном стенде с замкнутым контуром ISO 9906."
+        },
+        {
+          "id": "metric-2",
+          "value": "14+",
+          "title": "Международные Одобрения и Системы",
+          "description": "Сертификация TÜV NORD, TÜRKAK, TSE, CE, ErP, NFPA 20, EAC, SASO."
+        },
+        {
+          "id": "metric-3",
+          "value": "EN 10204",
+          "title": "Прослеживаемость Материалов 3.1 / 3.2",
+          "description": "Полная химическая и механическая прослеживаемость от плавки до готового насоса."
+        },
+        {
+          "id": "metric-4",
+          "value": "Class 1 & 2",
+          "title": "Испытания ISO 9906 Классов 1 и 2",
+          "description": "Сертификация TÜV NORD, TÜRKAK, TSE, CE, ErP, NFPA 20, EAC, SASO."
+        }
+      ],
+      "images": {
+        "background": "/quality/kalite-yonetimi.webp",
+        "iso1": "/quality/ISO.png",
+        "iso2": "/quality/ISO.png",
+        "iso3": "/quality/ISO.png",
+        "badgeIcon": "/quality/Frame%202398.png"
+      }
+    },
+    "inspection": {
+      "heading": {
+        "title": "5 Этапов Контроля и Проверки Бездефектного Качества",
+        "description": "Строгие допуски и цифровая проверка: от спектрометрии слитков до динамической балансировки и итоговых протоколов испытаний."
+      },
+      "selectText": "Выберите Этап для Изучения",
+      "previousLabel": "Предыдущий этап контроля",
+      "nextLabel": "Следующий этап контроля",
+      "cards": [
+        {
+          "title": "Спектрометрический и Металлургический Анализ Слитков",
+          "description": "Внутренняя проверка химического состава и микроструктуры перед литьём",
+          "equipment": "Оптико-эмиссионный Спектрометр и Анализатор Металлургической Микроструктуры",
+          "checks": [
+            "Калиброванная Метрология и Запись SCADA",
+            "Пожизненная Цифровая Прослеживаемость и Архивирование"
+          ],
+          "standards": [
+            "ASTM A890 / A995",
+            "EN 1561 / EN 1563",
+            "DIN 17007 / Все Стандарты"
+          ],
+          "caption": "Перед индукционной плавкой оптико-эмиссионные спектрометры проверяют точный состав высокопрочного чугуна, бронзы, дуплексной нержавеющей и легированной стали в соответствии со стандартами EN и ASTM.",
+          "id": "stage-1",
+          "equipmentLabel": "МЕТРОЛОГИЯ И ИСПЫТАТЕЛЬНОЕ ОБОРУДОВАНИЕ",
+          "standardsLabel": "ПРИМЕНЯЕМЫЕ СТАНДАРТЫ"
+        },
+        {
+          "title": "Спектрометрический и Металлургический Анализ Слитков",
+          "description": "Внутренняя проверка химического состава и микроструктуры перед литьём",
+          "equipment": "Оптико-эмиссионный Спектрометр и Анализатор Металлургической Микроструктуры",
+          "checks": [
+            "Калиброванная Метрология и Запись SCADA",
+            "Пожизненная Цифровая Прослеживаемость и Архивирование"
+          ],
+          "standards": [
+            "ASTM A890 / A995",
+            "EN 1561 / EN 1563",
+            "DIN 17007 / Все Стандарты"
+          ],
+          "caption": "Перед индукционной плавкой оптико-эмиссионные спектрометры проверяют точный состав высокопрочного чугуна, бронзы, дуплексной нержавеющей и легированной стали в соответствии со стандартами EN и ASTM.",
+          "id": "stage-2",
+          "equipmentLabel": "МЕТРОЛОГИЯ И ИСПЫТАТЕЛЬНОЕ ОБОРУДОВАНИЕ",
+          "standardsLabel": "ПРИМЕНЯЕМЫЕ СТАНДАРТЫ"
+        }
+      ],
+      "images": {
+        "stage-1": "/quality/Kalite kontrol-01.webp",
+        "stage-2": "/quality/Kalite kontrol-01.webp"
+      }
+    },
+    "certificates": {
+      "heading": {
+        "title": "Аккредитованные Сертификаты и Соответствие"
+      },
+      "cards": [
+        {
+          "id": "certificate-1",
+          "title": "ISO 9001:2015",
+          "description": "Сертификат Системы Менеджмента Качества"
+        },
+        {
+          "id": "certificate-2",
+          "title": "ISO 14001:2015",
+          "description": "Сертификат Системы Экологического Менеджмента"
+        },
+        {
+          "id": "certificate-3",
+          "title": "ISO 45001:2018",
+          "description": "Система Менеджмента Охраны Здоровья и Безопасности Труда"
+        },
+        {
+          "id": "certificate-4",
+          "title": "ISO 50001:2018",
+          "description": "Сертификат Системы Энергетического Менеджмента"
+        },
+        {
+          "id": "certificate-5",
+          "title": "ISO 14064-1:2018",
+          "description": "Подтверждение Корпоративных Выбросов Парниковых Газов (Углеродный След)"
+        },
+        {
+          "id": "certificate-6",
+          "title": "CE 2006/42/AT",
+          "description": "Декларация Соответствия Директиве ЕС по Машинам 2006/42/EC"
+        },
+        {
+          "id": "certificate-7",
+          "title": "ErP 2009/125/EC",
+          "description": "Директива по Экодизайну и Минимальный Индекс Эффективности MEI"
+        },
+        {
+          "id": "certificate-8",
+          "title": "TSE & TSEK",
+          "description": "Соответствие Продукции Турецкого Института Стандартов (TSE)"
+        },
+        {
+          "id": "certificate-9",
+          "title": "NFPA 20 & UL/FM",
+          "description": "Соответствие Систем Пожарной Защиты Стандарту NFPA 20"
+        },
+        {
+          "id": "certificate-10",
+          "title": "EAC & GOST-R",
+          "description": "Соответствие Евразийскому Таможенному Союзу (EAC) и ГОСТ-Р"
+        }
+      ],
+      "button": {
+        "text": "Загрузить Ещё"
+      },
+      "allDisplayedText": "Показаны все сертификаты.",
+      "countPrefix": "Показано",
+      "countSuffix": "Сертификатов",
+      "images": {
+        "icons": {
+          "certificate-1": "/quality/ISO.png",
+          "certificate-2": "/quality/ISO.png",
+          "certificate-3": "/quality/ISO.png",
+          "certificate-4": "/quality/ISO.png",
+          "certificate-5": "/quality/ISO.png",
+          "certificate-6": "/quality/Group%20(4).png",
+          "certificate-7": "/quality/ErP%202009%20125%20EC%201.png",
+          "certificate-8": "/quality/Group%20(6).png",
+          "certificate-9": "/quality/NFPA_logo%201.png",
+          "certificate-10": "/quality/EAC_b-on-w%201.png"
+        },
+        "loadMoreIcon": "/quality/icons/load-more.svg"
+      }
+    },
+    "policies": {
+      "cards": [
+        {
+          "id": "quality-management-1",
+          "title": "Система Менеджмента Качества",
+          "statements": [
+            "Быть надёжной и востребованной компанией во всех процессах, полностью удовлетворяя потребности и ожидания клиентов,",
+            "Следить за технологическими разработками и внедрять их для снижения затрат, увеличения доли рынка и рентабельности,",
+            "Постоянно совершенствовать систему менеджмента качества через командную работу и развитие компетенций сотрудников для максимального использования их способностей,",
+            "Формировать у всех сотрудников осознание требований к качеству, охране окружающей среды, здоровью и безопасности труда,",
+            "Поддерживать прочное сотрудничество с клиентами и поставщиками на основе деловых отношений,",
+            "Находить наиболее подходящие, точные и экономичные решения в кратчайшие сроки и предупреждать возможные несоответствия,",
+            "Выполнять каждый заказ своевременно, применяя передовые технические методы и соблюдая необходимые стандарты качества,",
+            "Соблюдать требования ядерной безопасности и не допускать, чтобы другие приоритеты ставили её под угрозу,",
+            "Принять в качестве ПОЛИТИКИ КАЧЕСТВА стремление быть образцовой организацией, уважающей общество и окружающую среду и выполняющей все применимые требования."
+          ],
+          "signatoryRole": "Председатель Совета Директоров",
+          "signatory": "Seyit Mehmet Ferahkaya"
+        }
+      ],
+      "previousLabel": "Предыдущая политика качества",
+      "nextLabel": "Следующая политика качества",
+      "images": {
+        "quality-management-1": "/quality/policy.webp"
+      }
+    }
+  }
+}

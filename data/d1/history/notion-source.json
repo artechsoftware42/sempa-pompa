@@ -1,0 +1,34 @@
+[
+  {
+    "metadata": {
+      "type": "page"
+    },
+    "title": "Giriş",
+    "url": "https://app.notion.com/p/41d20a19942a8030ada1ca892c5c3e32?pvs=204",
+    "text": "Here is the result of \"fetch\" for the Page with URL https://app.notion.com/p/41d20a19942a8030ada1ca892c5c3e32 as of 2026-11-19T11:30:57.192Z:\n<page url=\"https://app.notion.com/p/41d20a19942a8030ada1ca892c5c3e32\">\n<ancestor-path>\n<parent-data-source url=\"collection://cd157488-3dac-424a-bac2-08e5c6970b33\" name=\"Page Sections\"/>\n<ancestor-2-database url=\"https://app.notion.com/p/41d20a19942a807892c1d6287ef4aef1\" title=\"SEMPA\"/>\n<ancestor-3-page url=\"https://app.notion.com/p/41d20a19942a80359066e99331d22faf\" title=\"SEMPA-POMPA MONGO\"/>\n</ancestor-path>\n<properties>\n{\"Admin Panel Screen / Group\":\"\",\"Description / Purpose\":\"\",\"Section Name\":\"Giriş\",\"Website Page\":[\"https://app.notion.com/p/41d20a19942a80ee82a3c1b8d05d1c22\"],\"url\":\"https://app.notion.com/p/41d20a19942a8030ada1ca892c5c3e32\"}\n</properties>\n<iconMetadata>null</iconMetadata>\n<content>\n- Başlık\n  - Başlık Metni (Our Historical Milestones)\n  - Başlık Cümlesi (Chronicle of growth from our initial 1972 foundry in Konya to an international pump manufacturing leader.)\n  - Tecrübe Yazısı (”SINCE 1972 •” bu kısma yazılan şey küçük fontta yazılacak yani şuanki gibi)(”50+ YEARS OF ENGINEERING HERITAGE” Bu kısımda font şuanki gibi olmalı ama son kelime her zaman ince fontla yani HERITAGE in kullandığı font ile yazılmalı otomatik olarak. Mevcut yapıyı koruyalım yani)\n</content>\n</page>\n\n<parent-data-source-schema url=\"collection://cd157488-3dac-424a-bac2-08e5c6970b33\">\nThe SQLite table definition for this page's parent data source. Use these column names and option values to set this page's properties, create sibling pages, or query the data source.\n<sqlite-table>\nCREATE TABLE IF NOT EXISTS \"collection://cd157488-3dac-424a-bac2-08e5c6970b33\" (\n\turl TEXT UNIQUE,\n\tcreatedTime TEXT, -- ISO-8601 datetime string, automatically set. This is the canonical time for when the page was created.\n\t\"Website Page\" TEXT, -- JSON array of page URLs relating to {{collection://8021fb82-11ce-4346-ac9a-a641f5fe742e}} data source, you must \"view\" {{collection://8021fb82-11ce-4346-ac9a-a641f5fe742e}} to query this column\n\t\"Admin Panel Screen / Group\" TEXT,\n\t\"Fields\" TEXT, -- JSON array of page URLs relating to {{collection://0b56ce6a-706f-4a75-8669-fa243d601930}} data source, you must \"view\" {{collection://0b56ce6a-706f-4a75-8669-fa243d601930}} to query this column\n\t\"Position\" FLOAT,\n\t\"Description / Purpose\" TEXT,\n\t\"Section Limit\" FLOAT,\n\t\"Section Name\" TEXT\n)\n</sqlite-table>\n</parent-data-source-schema>",
+    "cover": null,
+    "icon": null,
+    "full_width": false,
+    "path": "SEMPA-POMPA MONGO / SEMPA / Page Sections",
+    "verification": {
+      "state": "unverified"
+    },
+    "page_last_edited_at": "2026-11-19T11:30:00.011Z"
+  },
+  {
+    "metadata": {
+      "type": "page"
+    },
+    "title": "Dönüm Noktaları",
+    "url": "https://app.notion.com/p/41d20a19942a80f7b109e030d834f82d?pvs=204",
+    "text": "Here is the result of \"fetch\" for the Page with URL https://app.notion.com/p/41d20a19942a80f7b109e030d834f82d as of 2026-11-19T14:48:15.605Z:\n<page url=\"https://app.notion.com/p/41d20a19942a80f7b109e030d834f82d\">\n<ancestor-path>\n<parent-data-source url=\"collection://cd157488-3dac-424a-bac2-08e5c6970b33\" name=\"Page Sections\"/>\n<ancestor-2-database url=\"https://app.notion.com/p/41d20a19942a807892c1d6287ef4aef1\" title=\"SEMPA\"/>\n<ancestor-3-page url=\"https://app.notion.com/p/41d20a19942a80359066e99331d22faf\" title=\"SEMPA-POMPA MONGO\"/>\n</ancestor-path>\n<properties>\n{\"Admin Panel Screen / Group\":\"\",\"Description / Purpose\":\"\",\"Section Name\":\"Dönüm Noktaları\",\"Website Page\":[\"https://app.notion.com/p/41d20a19942a80ee82a3c1b8d05d1c22\"],\"url\":\"https://app.notion.com/p/41d20a19942a80f7b109e030d834f82d\"}\n</properties>\n<iconMetadata>null</iconMetadata>\n<content>\n- Dönüm Noktaları\n  <ul>\n  <li>\n  <p />\n\n  1. Dönüm Noktası\n\n  - Dönüm Noktası Başlığı (80’S)\n  - Dönüm Noktası Etiketi (EXPANSION)\n  - Dönüm Noktası Yazısı (Expansion into Industrial & Agricultural Pumps)\n  - Kartlar\n    <ul>\n    <li>\n    <p />\n\n    1. Kart\n\n    - Yıl (1972)\n    - Kart Başlığı (Sempa (under the name MSM) was established in Konya.)\n    - Kart Yazısı (SEMPA was founded in 1972 under the name MSM in Konya, Turkey, initially established to meet the surface water pump requirements of the Konya region.)\n    </li>\n    <li>\n    <p />\n\n    2. Kart … (buradakiler diğer bu yıla ait kartlardan oluşmalı. Kullanıcı admin panelinde istediği gibi kart oluşturabilmelidir. Dönüm noktası oluşturamayacak ama dönüm noktasına bağlı bu kartlar oluşturabilecek)\n    </li>\n    </ul>\n  </li>\n  <li>\n  <p />\n\n  2. Dönüm Noktası\n\n  - Dönüm Noktası Başlığı (90’S)\n  - Dönüm Noktası Etiketi (EXPANSION)\n  - Dönüm Noktası Yazısı (Expansion into Industrial & Agricultural Pumps)\n  </li>\n  <li>\n  <p />\n\n  3. Dönüm Noktası\n\n  - Dönüm Noktası Başlığı (20’S)\n  - Dönüm Noktası Etiketi (EXPANSION)\n  - Dönüm Noktası Yazısı (Expansion into Industrial & Agricultural Pumps)\n  </li>\n  <li>\n  <p />\n\n  4. Dönüm Noktası\n\n  - Dönüm Noktası Başlığı (NOW)\n  - Dönüm Noktası Etiketi (EXPANSION)\n  - Dönüm Noktası Yazısı (Expansion into Industrial & Agricultural Pumps)\n  </li>\n  </ul>\n</content>\n</page>\n\n<parent-data-source-schema url=\"collection://cd157488-3dac-424a-bac2-08e5c6970b33\">\nThe SQLite table definition for this page's parent data source. Use these column names and option values to set this page's properties, create sibling pages, or query the data source.\n<sqlite-table>\nCREATE TABLE IF NOT EXISTS \"collection://cd157488-3dac-424a-bac2-08e5c6970b33\" (\n\turl TEXT UNIQUE,\n\tcreatedTime TEXT, -- ISO-8601 datetime string, automatically set. This is the canonical time for when the page was created.\n\t\"Website Page\" TEXT, -- JSON array of page URLs relating to {{collection://8021fb82-11ce-4346-ac9a-a641f5fe742e}} data source, you must \"view\" {{collection://8021fb82-11ce-4346-ac9a-a641f5fe742e}} to query this column\n\t\"Admin Panel Screen / Group\" TEXT,\n\t\"Fields\" TEXT, -- JSON array of page URLs relating to {{collection://0b56ce6a-706f-4a75-8669-fa243d601930}} data source, you must \"view\" {{collection://0b56ce6a-706f-4a75-8669-fa243d601930}} to query this column\n\t\"Position\" FLOAT,\n\t\"Description / Purpose\" TEXT,\n\t\"Section Limit\" FLOAT,\n\t\"Section Name\" TEXT\n)\n</sqlite-table>\n</parent-data-source-schema>",
+    "cover": null,
+    "icon": null,
+    "full_width": false,
+    "path": "SEMPA-POMPA MONGO / SEMPA / Page Sections",
+    "verification": {
+      "state": "unverified"
+    },
+    "page_last_edited_at": "2026-11-19T14:48:15.605Z"
+  }
+]

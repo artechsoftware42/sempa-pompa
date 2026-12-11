@@ -1,8 +1,11 @@
 "use client";
+
 import Image from "next/image";
+import {useBlog,blogCard,blogUi} from "./BlogData";
+import {BLOG_PAGE_SIZE,orderedBlogs,blogHashtag} from "@/lib/content/blog";
 import ViewAllButton from "@/components/ui/ViewAllButton";
-import { FiArrowUpRight } from "react-icons/fi";
-import { useState, type ReactNode } from "react";
+import { FiArrowLeft,FiArrowRight } from "react-icons/fi";
+import { useLayoutEffect, useRef, useState } from "react";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
 import NewsletterSubscription from "@/components/newsletter/NewsletterSubscription";
 import useRepeatingTitle from "@/components/ui/useRepeatingTitle";
@@ -31,7 +34,7 @@ const styles = {
   cardContent:
     "tw-blog-cardContent flex flex-1 min-w-0 flex-col items-start [gap:16px] [padding:8px_12px_8px_0] [&_h2]:m-0 [&_h2]:[font-size:15px]! [&_h2]:[font-weight:540] [&_h2]:[font-variation-settings:'wght'_540,_'wdth'_125] [&_h2]:[line-height:1.3]! [&_time]:[font-size:12px]! [&_time]:[line-height:1.2]! [&_time]:[color:#9eb7d0]! [@media(width<768px)]:[gap:24px] [@media(width<768px)]:p-0 [@media(width<768px)]:[&_h2]:[font-size:16px]! [@media(width<768px)]:[&_h2]:[line-height:1.07]!",
   excerpt:
-    "tw-blog-excerpt [display:-webkit-box] [-webkit-line-clamp:3] [-webkit-box-orient:vertical] overflow-hidden m-0 [font-size:12px]! [line-height:1.4]! [@media(width<768px)]:block [@media(width<768px)]:[-webkit-line-clamp:unset] [@media(width<768px)]:overflow-visible [@media(width<768px)]:[font-size:13px]! [@media(width<768px)]:[line-height:1.12]!",
+    "tw-blog-excerpt [display:-webkit-box] [-webkit-line-clamp:3] [-webkit-box-orient:vertical] overflow-hidden m-0 [font-size:12px]! [line-height:1.4]! max-md:text-[13px]! max-md:leading-[1.12]!",
   newsletter:
     "tw-blog-newsletter [--newsletter-spacing-unit:1.5px] w-full [max-width:1200px] [margin-inline:auto] [@media(width<768px)]:[padding-top:16px]",
   loadMore:
@@ -87,40 +90,6 @@ function reveal(
 
 // Based on SmartPump.tsx: frosted pill, 650ms circular slide and text slide.
 // The orb remains at the right end until hover or keyboard focus.
-const blogActionClass =
-  "group/blog-action relative inline-flex h-[43px] min-h-[43px] w-[140px] shrink-0 items-center overflow-hidden rounded-[19px] border-[0.5px] border-[#9eb7d0] bg-white/20 text-left text-[#252525] backdrop-blur-[11px] transition-[background-color] duration-[350ms] hover:bg-[#f7f7f7] focus-visible:bg-[#f7f7f7] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#005eff] motion-reduce:transition-none";
-
-function BlogActionContents({ children }: { children: ReactNode }) {
-  return (
-    <>
-      <span
-        className="absolute left-[14px] top-1/2 z-[2] -translate-y-1/2 whitespace-nowrap text-[15px] transition-transform duration-[650ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/blog-action:translate-x-[36px] group-focus-visible/blog-action:translate-x-[36px] motion-reduce:transition-none"
-        style={{
-          fontFamily: "var(--font-sf-pro), sans-serif",
-          fontWeight: 410,
-          fontVariationSettings: '"wght" 410, "wdth" 125',
-          lineHeight: 1.07,
-          letterSpacing: "-0.04em",
-        }}
-      >
-        {children}
-      </span>
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute left-[calc(100%_-_38px)] top-1/2 z-[3] flex size-[33px] -translate-y-1/2 items-center justify-center rounded-full bg-[linear-gradient(180deg,#005eff_0%,#001ea2_100%)] shadow-[0_0_15px_rgba(0,94,255,0.25)] transition-[left] duration-[650ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/blog-action:left-[5px] group-focus-visible/blog-action:left-[5px] motion-reduce:transition-none"
-      >
-        <FiArrowUpRight
-          size={20}
-          strokeWidth={3.2}
-          className="scale-[0.8] text-white opacity-0 transition-[opacity,transform] duration-[350ms] group-hover/blog-action:scale-100 group-hover/blog-action:opacity-100 group-focus-visible/blog-action:scale-100 group-focus-visible/blog-action:opacity-100 motion-reduce:transition-none"
-        />
-      </span>
-    </>
-  );
-}
-
-const blogTitle = "Discover Everything About Flow";
-const blogTitleWords = Array.from(blogTitle.matchAll(/\S+/g));
 export type BlogPost = {
   id: string;
   slug: string;
@@ -135,40 +104,14 @@ export type BlogStatistics = {
   currentPage: number;
   totalPages: number;
 };
-const previewPost: Omit<BlogPost, "id" | "slug"> = {
-  title:
-    "Corrosion-Resistant Pump Materials and Applications: A Comprehensive Guide",
-  description:
-    "Corrosion is a common issue in industrial processes that can significantly reduce the lifespan of equipment. Pumps, particularly those used in liquid transport processes, are among the most susceptible equipment to corrosion. For this reason, pumps made from corrosion-resistant",
-  date: "2025-06-10",
-  image: "/blog/news1.jpg",
-};
-// Repeated reference content and Figma counters are presentation placeholders.
-// Supply posts and statistics together when a real data source is introduced.
-const previewPosts: BlogPost[] = Array.from({ length: 4 }, (_, index) => ({
-  ...previewPost,
-  id: `corrosion-preview-${index + 1}`,
-  slug: `corrosion-preview-${index + 1}`,
-}));
-const previewStatistics: BlogStatistics = {
-  totalPosts: 68,
-  totalCategories: 18,
-  currentPage: 1,
-  totalPages: 16,
-};
-const hashtags = [
-  "#PompaTeknolojileri",
-  "#MühendislikNotları",
-  "#ArGeVeİnovasyon",
-  "#TeknikRehber",
-];
 function BlogStats({ statistics }: { statistics: BlogStatistics }) {
+  const {content}=useBlog();
   const groups = [
-    { value: statistics.totalPosts, label: "Total Text" },
-    { value: statistics.totalCategories, label: "Category" },
+    { value: statistics.totalPosts, label: content.blog_hero.labels.totalPosts },
+    { value: statistics.totalCategories, label: content.blog_hero.labels.categories },
     {
       value: `${statistics.currentPage}/${statistics.totalPages}`,
-      label: "Page",
+      label: content.blog_hero.labels.page,
     },
   ];
   const reduced = useReducedMotion() ?? false;
@@ -178,8 +121,8 @@ function BlogStats({ statistics }: { statistics: BlogStatistics }) {
       className={styles.statistics}
       aria-label="Blog statistics"
     >
-      {groups.map(({ value, label }) => (
-        <div className={styles.statistic} key={label}>
+      {groups.map(({ value, label },index) => (
+        <div className={styles.statistic} key={index}>
           <dt>{label}</dt>
           <dd>{value}</dd>
         </div>
@@ -198,18 +141,21 @@ export function BlogCard({
   mobileHidden?: boolean;
   index?: number;
 }) {
+  const {content}=useBlog();
   const reduced = useReducedMotion() ?? false;
   const [year, month, day] = post.date.split("-");
   return (
     <motion.article
       {...reveal(index % 2 === 0 ? "left" : "right", 0, reduced, 0.22)}
       className={`${styles.card}${mobileHidden ? ` ${styles.mobileHidden}` : ""}`}
+      data-blog-id={post.id}
       aria-labelledby={`blog-post-${post.id}`}
     >
       <div className={styles.cardMedia}>
         <div className={styles.photoFrame}>
           <Image
             src={post.image}
+            unoptimized
             alt="Sempa pumps on display at an industrial exhibition"
             fill
             sizes="(min-width: 768px) 350px, calc(100vw - 100px)"
@@ -232,19 +178,24 @@ export function BlogCard({
         <time dateTime={post.date}>
           {day}/{month}/{year}
         </time>
-        <ViewAllButton label="View All" href={`/blog-detail?slug=${encodeURIComponent(post.slug)}`} />
+        <ViewAllButton label={content.blog_common.viewAll.text} href={`/blog-detail?slug=${encodeURIComponent(post.slug)}`} />
       </div>
     </motion.article>
   );
 }
-export default function BlogPage({
-  posts = previewPosts,
-  statistics = previewStatistics,
-}: {
-  posts?: BlogPost[];
-  statistics?: BlogStatistics;
-}) {
-  const [visibleMobilePosts, setVisibleMobilePosts] = useState(3);
+export default function BlogPage() {
+  const {content,locale}=useBlog(),ui=blogUi[locale];
+  const [selection,setSelection]=useState({category:"",page:1});
+  const all=orderedBlogs(content.blog_articles.articles),categories=content.blog_categories.categories,filtered=selection.category?all.filter(article=>article.categoryIds.includes(selection.category)):all;
+  const totalPages=Math.max(1,Math.ceil(filtered.length/BLOG_PAGE_SIZE)),currentPage=Math.min(selection.page,totalPages),posts=filtered.slice((currentPage-1)*BLOG_PAGE_SIZE,currentPage*BLOG_PAGE_SIZE).map(article=>blogCard(article,content));
+  const previousPage = useRef(currentPage);
+  useLayoutEffect(() => {
+    if (previousPage.current === currentPage) return;
+    previousPage.current = currentPage;
+    window.dispatchEvent(new CustomEvent("sempa:scene-scroll-reset", { detail: { top: 0 } }));
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [currentPage]);
+  const statistics={totalPosts:all.length,totalCategories:categories.length,currentPage,totalPages},blogTitle=content.blog_hero.heading.title,blogTitleWords=Array.from(blogTitle.matchAll(/\S+/g));
   const reduced = useReducedMotion() ?? false;
   const headingRef = useRepeatingTitle(1550);
   return (
@@ -264,7 +215,7 @@ export default function BlogPage({
             <h1 ref={headingRef} aria-label={blogTitle}>
               <span aria-hidden="true">
                 {blogTitleWords.map(({ 0: word, index }) => (
-                  <span key={word}>
+                  <span key={String(index)+word}>
                     {index > 0 && " "}
                     <span className="inline-block whitespace-nowrap">
                       {Array.from(word, (letter, letterIndex) => (
@@ -308,18 +259,14 @@ export default function BlogPage({
             }
           `}</style>
           <motion.p {...reveal("up", 0.08, reduced, 0.18)}>
-            From engineering tips to technical guides, check out our blogs{" "}
-            <br className={styles.desktopBreak} />
-            to read the latest content shaping the world of pumps.
+            {content.blog_hero.heading.description}
           </motion.p>
           <motion.ul
             {...reveal("up", 0.12, reduced, 0.18)}
             className={styles.hashtags}
             aria-label="Blog topics"
           >
-            {hashtags.map((hashtag) => (
-              <li key={hashtag}>{hashtag}</li>
-            ))}
+            {categories.map(category=><li key={category.id}><button type="button" aria-pressed={selection.category===category.id} onClick={()=>setSelection({category:selection.category===category.id?"":category.id,page:1})} className="cursor-pointer rounded-full px-2 py-1 text-[#0d5792] transition-colors aria-pressed:bg-[#005eff] aria-pressed:text-white">{blogHashtag(category.title)}</button></li>)}
           </motion.ul>
         </header>
         <div
@@ -332,39 +279,12 @@ export default function BlogPage({
               key={post.id}
               post={post}
               first={index === 0}
-              mobileHidden={index >= visibleMobilePosts}
               index={index}
             />
           ))}
         </div>
-        {visibleMobilePosts < posts.length && (
-          <motion.div
-            {...reveal("up", 0, reduced, 0.15)}
-            className="hidden justify-center max-[767px]:flex"
-          >
-            <button
-              type="button"
-              className={`${blogActionClass} ${styles.loadMore}`}
-              aria-controls="blog-articles"
-              onClick={() =>
-                setVisibleMobilePosts((count) =>
-                  Math.min(count + 3, posts.length),
-                )
-              }
-            >
-              <BlogActionContents>Load More</BlogActionContents>
-            </button>
-          </motion.div>
-        )}
-        <p
-          className={`${styles.mobileStatus} sr-only`}
-          role="status"
-          aria-live="polite"
-        >
-          {visibleMobilePosts > 3
-            ? "Additional blog articles are now visible."
-            : ""}
-        </p>
+        {!posts.length&&<p role="status" className="my-10 text-center text-sm text-[#0d5792]">{ui.empty}</p>}
+        {totalPages>1&&<nav aria-label="Blog pagination" className="my-10 flex items-center justify-center gap-6 text-[#0d5792]"><button type="button" aria-label={ui.previous} disabled={currentPage<=1} onClick={()=>setSelection(previous=>({...previous,page:currentPage-1}))} className="cursor-pointer rounded-full bg-white/70 p-3 disabled:cursor-not-allowed disabled:opacity-30"><FiArrowLeft size={22}/></button><span aria-live="polite">{currentPage}/{totalPages}</span><button type="button" aria-label={ui.next} disabled={currentPage>=totalPages} onClick={()=>setSelection(previous=>({...previous,page:currentPage+1}))} className="cursor-pointer rounded-full bg-white/70 p-3 disabled:cursor-not-allowed disabled:opacity-30"><FiArrowRight size={22}/></button></nav>}
         <motion.div
           {...reveal("up", 0, reduced, 0.12)}
           className={styles.newsletter}

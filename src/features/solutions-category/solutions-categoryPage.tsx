@@ -1,7 +1,8 @@
 "use client";
+import {useSolutions} from "@/features/solutions-detail/SolutionsData";
 import { solutionHref } from "@/features/solutions-detail/solutions";
 import RelatedProducts from "@/components/related-products/RelatedProducts";
-import Link from "next/link";
+import Link from "@/components/routing/SiteLink";
 import ViewAllButton from "@/components/ui/ViewAllButton";
 import NewsletterSubscription from "@/components/newsletter/NewsletterSubscription";
 import useScrollReveal from "@/components/ui/useScrollReveal";
@@ -9,63 +10,13 @@ import useViewportVideo from "@/components/media/useViewportVideo";
 import { useRef } from "react";
 import { FiArrowDownRight } from "react-icons/fi";
 
-const categoryDescription =
-  "Developing sustainable solutions and creating integrated systems is our area of expertise.";
-type CategoryLink = {
-  title: string;
-  href: string;
-};
-type SolutionCategory = {
-  id: string;
-  title: string[];
-  videoSrc: string;
-  href: string;
-  subcategories: CategoryLink[];
-};
-const solutionCategories: SolutionCategory[] = [
-  {
-    id: "special-area",
-    title: ["SPECIAL AREA"],
-    videoSrc: "/solutions-category/solutions-detail-special-area.webm",
-    href: solutionHref("industry"),
-    subcategories: [
-      { title: "Industry", href: solutionHref("industry") },
-      { title: "Snowmaking", href: solutionHref("snowmaking") },
-      { title: "Mining", href: solutionHref("mining") },
-      { title: "Offshore", href: solutionHref("offshore") },
-    ],
-  },
-  {
-    id: "infrastructure",
-    title: ["INFRASTRUCTURE", "SUPERSTRUCTURE"],
-    videoSrc: "/solutions-category/solutions-detail-infrastructure.webm",
-    href: solutionHref("construction-sites"),
-    subcategories: [
-      { title: "Construction Sites", href: solutionHref("construction-sites") },
-      { title: "Transport", href: solutionHref("transport") },
-      { title: "Civil Construction", href: solutionHref("civil-construction") },
-      { title: "Road Construction Sites", href: solutionHref("road-construction-sites") },
-    ],
-  },
-  {
-    id: "wastewater",
-    title: ["WASTEWATER", "MANAGEMENT"],
-    videoSrc: "/solutions-category/solutions-detail-wastewater.webm",
-    href: solutionHref("wastewater"),
-    subcategories: [],
-  },
-  {
-    id: "agriculture",
-    title: ["AGRICULTURE"],
-    videoSrc: "/solutions-category/solutions-detail-agriculture.webm",
-    href: solutionHref("agriculture"),
-    subcategories: [],
-  },
-];
-function CategoryBackgroundVideo({ source }: { source: string }) {
+type CategoryLink={title:string;href:string};
+type SolutionCategory={id:string;title:string[];description:string;videoSrc:string;poster:string;href:string;subcategories:CategoryLink[]};
+function CategoryBackgroundVideo({ source,poster }: { source: string;poster:string }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   useViewportVideo(videoRef);
-  const firstVideo = source === solutionCategories[0].videoSrc;
+  const {content}=useSolutions();
+  const firstVideo = source === Object.values(content.solution_categories.images)[0]?.video;
   return (
     <video
       ref={videoRef}
@@ -74,7 +25,7 @@ function CategoryBackgroundVideo({ source }: { source: string }) {
       muted
       loop
       playsInline
-      poster={source.replace(/\.webm$/, "-poster.webp")}
+      poster={poster||undefined}
       preload={firstVideo ? "auto" : "none"}
       disablePictureInPicture
       disableRemotePlayback
@@ -96,8 +47,9 @@ function CategoryViewAll({
   href: string;
   title: string;
 }) {
+  const {content}=useSolutions();
   const appearance = {
-    width: "calc(140 * var(--category-unit))",
+    width: "max(calc(140 * var(--category-unit)), 13em)",
     height: "var(--category-view-height)",
     fontSize: "calc(15 * var(--category-unit))",
     className:
@@ -106,6 +58,7 @@ function CategoryViewAll({
   return (
     <ViewAllButton
       {...appearance}
+      label={content.solution_buttons.viewAll.text}
       href={href}
       aria-label={`View all ${title}`}
     />
@@ -147,10 +100,11 @@ function CategorySubLink({ link }: { link: CategoryLink }) {
 function SolutionCategoryCard({ category }: { category: SolutionCategory }) {
   return (
     <section
+      id={`solution-${category.id}`}
       className="solution-category-card [.solutions-category-page_&]:[position:relative] [.solutions-category-page_&]:[isolation:isolate] [.solutions-category-page_&]:[overflow:hidden] [.solutions-category-page_&]:[min-height:calc(490_*_var(--category-unit))] [.solutions-category-page_&]:[border:0.5px_solid_#ffffffb3] [.solutions-category-page_&]:[border-radius:calc(30_*_var(--category-unit))] [.solutions-category-page_&]:[background:#f7f7f7] [.solutions-category-page_&]:[box-shadow:0_calc(15_*_var(--category-unit))_calc(40_*_var(--category-unit))_#005eff0d]"
       aria-labelledby={`category-title-${category.id}`}
     >
-      <CategoryBackgroundVideo source={category.videoSrc} />
+      {category.videoSrc&&<CategoryBackgroundVideo source={category.videoSrc} poster={category.poster} />}
       <div
         className="category-video-fade [.solutions-category-page_&]:[position:absolute] [.solutions-category-page_&]:[top:0] [.solutions-category-page_&]:[right:0] [.solutions-category-page_&]:[bottom:0] [.solutions-category-page_&]:[left:0] [.solutions-category-page_&]:[z-index:-1] [.solutions-category-page_&]:[pointer-events:none] [.solutions-category-page_&]:[background:linear-gradient(90deg,_#f7f7f7_0%,_#f7f7f7fa_24%,_#f7f7f7c7_43%,_#f7f7f71f_68%,_#ffffff00_100%)] max-md:[.solutions-category-page_&]:[background:linear-gradient(180deg,_#f7f7f7f2_0%,_#f7f7f7cc_30%,_#f7f7f74d_58%,_#f7f7f70d_100%),_linear-gradient(90deg,_#f7f7f7b3,_#f7f7f726_70%,_transparent)]"
         aria-hidden="true"
@@ -162,12 +116,12 @@ function SolutionCategoryCard({ category }: { category: SolutionCategory }) {
               <span key={line}>{line}</span>
             ))}
           </h2>
-          <p>{categoryDescription}</p>
+          <p>{category.description}</p>
         </div>
-        <CategoryViewAll
+        {category.subcategories.length>0&&<CategoryViewAll
           href={category.href}
           title={category.title.join(" ")}
-        />
+        />}
         {category.subcategories.length > 0 && (
           <div className="category-sub-links [.solutions-category-page_&]:[display:flex]! [.solutions-category-page_&]:[flex-wrap:wrap] [.solutions-category-page_&]:[gap:calc(12_*_var(--category-unit))] max-md:[.solutions-category-page_&]:[flex-direction:column] max-md:[.solutions-category-page_&]:[align-items:flex-start] max-md:[.solutions-category-page_&]:[gap:12px] max-md:[.solutions-category-page_&]:[margin-top:auto] max-md:[.solutions-category-page_&]:[padding-top:36px]">
             {category.subcategories.map((link) => (
@@ -180,6 +134,8 @@ function SolutionCategoryCard({ category }: { category: SolutionCategory }) {
   );
 }
 export default function SolutionsCategoryPage() {
+  const {content}=useSolutions();
+  const solutionCategories:SolutionCategory[]=content.solution_categories.categories.map(category=>{const records=content.solution_records.solutions.filter(s=>s.categoryId===category.id);const media=(content.solution_categories.images as Record<string,{video:string;poster:string}>)[category.id];return {id:category.id,title:[category.title],description:category.description,videoSrc:media?.video??'',poster:media?.poster??'',href:records.length?solutionHref(records[0].slug):'#solution-'+category.id,subcategories:records.map(s=>({title:s.title,href:solutionHref(s.slug)}))};});
   const pageRef = useScrollReveal(
     ".category-card-copy, .category-view-all, .category-sub-links, .category-related-header, .category-product-viewport, [data-category-newsletter]",
   );
@@ -200,7 +156,7 @@ export default function SolutionsCategoryPage() {
             <SolutionCategoryCard key={category.id} category={category} />
           ))}
         </div>
-        <RelatedProducts title={<>Related Other<br />Products</>} />
+        <RelatedProducts title={content.solution_category_related.heading.title} description={content.solution_category_related.heading.description} />
         <div data-category-newsletter>
           <NewsletterSubscription scaled requireValidInput />
         </div>

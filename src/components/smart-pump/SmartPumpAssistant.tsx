@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
-import Link from "next/link";
+import Link from "@/components/routing/SiteLink";
 import { useId, useRef, type CSSProperties, type ReactNode } from "react";
 import { FiArrowUpRight } from "react-icons/fi";
 import useViewportVideo from "@/components/media/useViewportVideo";

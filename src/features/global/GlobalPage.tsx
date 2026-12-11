@@ -1,10 +1,20 @@
 "use client";
+import {usePageContentLayout} from "@/hooks/usePageContentLayout";
+import {SiteAnchor} from "@/components/routing/SiteLink";
+
 
 import Image from "next/image";
+import HumanVerification from "@/components/security/HumanVerification";
+import {FORM_SECURITY_COPY} from "@/lib/content/form-security";
+import {GLOBAL_FORM_LIMITS} from "@/lib/content/global-form";
+import GlobalCertificateViewer from "./GlobalCertificateViewer";
+import {useGlobalContent,useGlobalFormConfig,GlobalCopy,globalHeadingLines} from "./GlobalData";
+import {caseStudyLineLayout,corridorIconLayout} from "./global-layout";
+import type {GlobalContent} from "@/lib/content/digital-pages";
 import { FiArrowUpRight } from "react-icons/fi";
 import SempaGlobal from "@/components/sempa-global/SempaGlobal";
 import WaveButton from "@/components/ui/WaveButton";
-import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import gsap from "gsap";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
 
@@ -70,6 +80,7 @@ function GlobalRouteHeading({
   className: string;
   style: CSSProperties;
 }) {
+  const {hero}=useGlobalContent();
   const ref = useRef<HTMLHeadingElement>(null);
   const glowId = useId().replace(/:/g, "");
   useEffect(() => {
@@ -254,16 +265,16 @@ function GlobalRouteHeading({
       motion.removeEventListener("change", build);
       document.removeEventListener("visibilitychange", visibility);
     };
-  }, []);
+  }, [hero.heading.title]);
   return (
     <h1
       ref={ref}
       className={`relative ${className}`}
       style={style}
-      aria-label="Global Export & Distribution Network"
+      aria-label={hero.heading.title}
     >
       <span aria-hidden="true">
-        {["Global Export", "& Distribution", "Network"].map((line) => (
+        {globalHeadingLines(hero.heading.title).map((line) => (
           <span key={line} className="ocean-line block whitespace-nowrap">
             {Array.from(line, (letter, index) => (
               <span key={index} className="ocean-letter inline-block">
@@ -388,7 +399,7 @@ const statCaptionStyle = {
 // EUROPE MAP
 // ============================================================
 
-function EuropeMap() {
+function EuropeMap({src}:{src:string}) {
   return (
     <div
       className="pointer-events-none absolute right-[4%] top-[7%] select-none max-xl:w-[42%]!"
@@ -398,7 +409,7 @@ function EuropeMap() {
       }}
     >
       <Image
-        src="/global/europe.png"
+        src={src}
         alt=""
         fill
         unoptimized
@@ -414,7 +425,7 @@ function EuropeMap() {
 // ISIB LOGO
 // ============================================================
 
-function IsibLogo() {
+function IsibLogo({src}:{src:string}) {
   return (
     <div
       className="pointer-events-none absolute right-[7%] top-[12%] select-none"
@@ -424,7 +435,7 @@ function IsibLogo() {
       }}
     >
       <Image
-        src="/global/isib.png"
+        src={src}
         alt=""
         fill
         unoptimized
@@ -464,6 +475,7 @@ function GlassReflection() {
 // ============================================================
 
 function ExportStatisticsCards() {
+ const {hero}=useGlobalContent();
   const reduced = useReducedMotion() ?? false;
   return (
     <div
@@ -482,27 +494,25 @@ function ExportStatisticsCards() {
         className={`${statCardClassName} min-h-[185px] lg:min-h-0 max-xl:min-h-0! max-xl:h-[176px]! max-sm:h-[calc((100vw-24px)*0.5)]! max-sm:p-[7%]! max-xl:px-5! max-xl:py-5! max-xl:rounded-[28px]! max-xl:order-2`}
       >
         <GlassReflection />
-        <EuropeMap />
+        <EuropeMap src={hero.images.statisticIcons.destinations}/>
         <div className="relative z-10 flex h-full flex-col items-start">
           <div
             className="max-w-full max-sm:text-[clamp(36px,9.5vw,54px)]! sm:max-xl:text-[32px]!"
             style={statNumberStyle}
           >
-            100+
+            {hero.statistics[0].value}
           </div>
           <div
             className="mt-[2px] max-w-full max-sm:text-[clamp(20px,5.25vw,30px)]! sm:max-xl:text-[17px]! sm:max-xl:w-[130px]!"
             style={{ ...statLabelStyle, width: "142px" }}
           >
-            Export
-            <br />
-            Destinations
+            <GlobalCopy text={hero.statistics[0].title} lines={["Export","Destinations"]}/>
           </div>
           <p
             className="mt-auto max-w-full max-sm:w-full! max-sm:text-[clamp(12px,3.15vw,18px)]! sm:max-xl:text-[11px]!"
             style={{ ...statCaptionStyle, width: "242px" }}
           >
-            Active footprint across 5 continents
+            {hero.statistics[0].description}
           </p>
         </div>
       </motion.div>
@@ -513,29 +523,25 @@ function ExportStatisticsCards() {
         className={`${statCardClassName} min-h-[185px] lg:min-h-0 max-xl:min-h-0! max-xl:h-[176px]! max-sm:h-[calc((100vw-24px)*0.5)]! max-sm:p-[7%]! max-xl:px-5! max-xl:py-5! max-xl:rounded-[28px]! max-xl:order-1`}
       >
         <GlassReflection />
-        <IsibLogo />
+        <IsibLogo src={hero.images.statisticIcons.leader}/>
         <div className="relative z-10 flex h-full flex-col items-start">
           <div
             className="max-w-full max-sm:text-[clamp(36px,9.5vw,54px)]! sm:max-xl:text-[32px]!"
             style={statNumberStyle}
           >
-            1.
+            {hero.statistics[1].value}
           </div>
           <div
             className="mt-[2px] max-w-full max-sm:text-[clamp(20px,5.25vw,30px)]! sm:max-xl:text-[17px]! sm:max-xl:w-[130px]!"
             style={{ ...statLabelStyle, width: "142px" }}
           >
-            2023 Export
-            <br />
-            Leader
+            <GlobalCopy text={hero.statistics[1].title} lines={["2023 Export","Leader"]}/>
           </div>
           <p
             className="mt-auto max-w-full max-sm:w-full! max-sm:text-[clamp(12px,3.15vw,18px)]! sm:max-xl:text-[11px]!"
             style={{ ...statCaptionStyle, width: "242px" }}
           >
-            Ranked #1 in Pumps &amp; Components
-            <br />
-            by ISIB
+            <GlobalCopy text={hero.statistics[1].description} lines={["Ranked #1 in Pumps & Components","by ISIB"]}/>
           </p>
         </div>
       </motion.div>
@@ -546,29 +552,25 @@ function ExportStatisticsCards() {
         className={`${statCardClassName} min-h-[185px] lg:min-h-0 max-xl:min-h-0! max-xl:h-[176px]! max-sm:h-[calc((100vw-24px)*0.5)]! max-sm:p-[7%]! max-xl:px-5! max-xl:py-5! max-xl:rounded-[28px]! max-xl:order-3`}
       >
         <GlassReflection />
-        <EuropeMap />
+        <EuropeMap src={hero.images.statisticIcons.continents}/>
         <div className="relative z-10 flex h-full flex-col items-start">
           <div
             className="max-w-full max-sm:text-[clamp(36px,9.5vw,54px)]! sm:max-xl:text-[32px]!"
             style={statNumberStyle}
           >
-            5
+            {hero.statistics[2].value}
           </div>
           <div
             className="mt-[2px] max-w-full max-sm:text-[clamp(20px,5.25vw,30px)]! sm:max-xl:text-[17px]! sm:max-xl:w-[130px]!"
             style={{ ...statLabelStyle, width: "142px" }}
           >
-            Continents
-            <br />
-            Covered
+            <GlobalCopy text={hero.statistics[2].title} lines={["Continents","Covered"]}/>
           </div>
           <p
             className="mt-auto max-w-full max-sm:w-full! max-sm:text-[clamp(12px,3.15vw,18px)]! sm:max-xl:text-[11px]!"
             style={{ ...statCaptionStyle, width: "242px" }}
           >
-            Europe, Asia, Africa, Americas,
-            <br />
-            Oceania
+            <GlobalCopy text={hero.statistics[2].description} lines={["Europe, Asia, Africa, Americas,","Oceania"]}/>
           </p>
         </div>
       </motion.div>
@@ -580,77 +582,14 @@ function ExportStatisticsCards() {
 // SECTOR FILTERS
 // ============================================================
 
-const sectorFilters = [
-  "All Sector",
-  "Irrigation",
-  "Fire Protection",
-  "Chemical Industry",
-  "District HVAC",
-  "Infrastructure",
-] as const;
-
-type SectorFilter = (typeof sectorFilters)[number];
-
-// ============================================================
-// CASE STUDY DATA
-// ============================================================
-
-const hoverSample = {
-  model: "SCM & SPS Series NFPA 20 Compliant Diesel + Electric Fire Sets",
-  summary:
-    "Engineered and supplied redundant diesel and electric driven SEMPA NFPA 20 compliant fire pump skids protecting critical aircraft hangar infrastructure at Ashgabat Military Airport.",
-  specification:
-    "2,500 GPM @ 14 Bar · Dual-Battery Fully Automated PLC Fire Control System",
-};
-
-const caseStudies = [
-  {
-    id: 1,
-    country: "Türkmenistan",
-    year: "2022",
-    categoryLines: ["Aviation & Military Defense"],
-    descriptionLines: [
-      "Ashgabat Military Airport Aircraft",
-      "Hangars Fire Pumping Station",
-    ],
-    image: "/global/sector-img.jpg",
-    hover: hoverSample,
-  },
-  {
-    id: 2,
-    country: "Russia",
-    year: "2021 - 2023",
-    categoryLines: ["District Heating &", "Municipal Utilities"],
-    descriptionLines: [
-      "Russian Federation District",
-      "Heating (HVAC) & Industrial",
-      "Dewatering",
-    ],
-    image: "/global/sector-img.jpg",
-    hover: hoverSample,
-  },
-  {
-    id: 3,
-    country: "Azerbaijan",
-    year: "2022",
-    categoryLines: ["Municipal Infrastructure", "& Potable Water"],
-    descriptionLines: [
-      "Azerbaijan Shusha & Karabakh",
-      "Regional Water Transmission",
-      "Network",
-    ],
-    image: "/global/sector-img.jpg",
-    hover: hoverSample,
-  },
-];
-
-type CaseStudy = (typeof caseStudies)[number];
+type CaseStudy=GlobalContent["case_studies"]["projects"][number]&{image:string;categoryLines:string[];descriptionLines:string[]};
 
 // ============================================================
 // CASE STUDY CARD
 // ============================================================
 
 function CaseStudyCard({ study }: { study: CaseStudy }) {
+ const {case_studies:data}=useGlobalContent();
   return (
     <div
       className="
@@ -844,7 +783,7 @@ function CaseStudyCard({ study }: { study: CaseStudy }) {
                   lineHeight: "110%",
                 }}
               >
-                Pump Model &amp; Specification
+                {study.hover.title}
               </p>
               <p
                 className="mb-0 mt-[9px] tracking-[-0.04em] text-[#0D5792]"
@@ -886,9 +825,9 @@ function CaseStudyCard({ study }: { study: CaseStudy }) {
             </p>
 
             {/* VIEW ALL */}
-            <div
+            <SiteAnchor href={study.href || "/news"}
               className="
-                group/cta relative mt-auto flex h-[43px] w-[140px]
+                group/cta relative mt-auto flex min-h-[43px] w-fit min-w-[140px] max-w-full py-2
                 shrink-0 cursor-pointer items-center
                 overflow-hidden rounded-[19px]
                 border border-[#c8d7e5]
@@ -912,7 +851,7 @@ function CaseStudyCard({ study }: { study: CaseStudy }) {
               />
               <span
                 className="
-                  relative z-[2] ml-[16px] whitespace-nowrap text-[#27272A]
+                  relative z-[2] ml-[16px] mr-[54px] min-w-0 whitespace-normal break-words text-[#27272A]
                   transition-[transform,color] duration-[650ms]
                   ease-[cubic-bezier(0.22,1,0.36,1)]
                   group-hover/cta:translate-x-[37px]
@@ -920,7 +859,7 @@ function CaseStudyCard({ study }: { study: CaseStudy }) {
                 "
                 style={ctaTextStyle}
               >
-                View All
+                {data.button.text}
               </span>
               <span
                 className="
@@ -945,7 +884,7 @@ function CaseStudyCard({ study }: { study: CaseStudy }) {
                   "
                 />
               </span>
-            </div>
+</SiteAnchor>
           </div>
         </div>
       </article>
@@ -957,7 +896,11 @@ function CaseStudyCard({ study }: { study: CaseStudy }) {
 // CASE STUDIES GRID
 // ============================================================
 
-function CaseStudiesGrid() {
+function CaseStudiesGrid({sector,search}:{sector:string;search:string}) {
+ const {case_studies:data}=useGlobalContent();
+ const normalize=(value:string)=>value.normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+ const query=normalize(search.trim());
+ const caseStudies=data.projects.filter(study=>(sector==="all"||study.sectorId===sector)&&(!query||normalize([study.country,study.year,study.category,study.description,...Object.values(study.hover),data.sectors.find(item=>item.id===study.sectorId)?.label??""].join(" ")).includes(query))).map(study=>{const lines=caseStudyLineLayout[study.id as keyof typeof caseStudyLineLayout];return {...study,image:data.images.projectImages[study.id as keyof typeof data.images.projectImages]||"/global/sector-img.jpg",categoryLines:lines&&lines.category.join(" ")===study.category?lines.category:[study.category],descriptionLines:lines&&lines.description.join(" ")===study.description?lines.description:[study.description]};});
   const reduced = useReducedMotion() ?? false;
   return (
     <div
@@ -1075,6 +1018,7 @@ function PartnershipHotspot({ spot, compact = false }: { spot: PartnershipHotspo
 // ============================================================
 
 function GlobalPartnershipSection() {
+ const {partnership_logistics:data}=useGlobalContent();
   const reduced = useReducedMotion() ?? false;
   return (
     <section
@@ -1103,9 +1047,7 @@ function GlobalPartnershipSection() {
           color: "#0D5792",
         }}
       >
-        Global &amp; Partnership
-        <br />
-        Logistics
+        <GlobalCopy balanced text={data.heading.title} lines={["Global & Partnership","Logistics"]}/>
       </motion.h2>
 
       {/* CONTENT STAGE */}
@@ -1119,7 +1061,7 @@ function GlobalPartnershipSection() {
            max-xl:w-[min(100%,500px)]! max-sm:w-[calc(100%+11.5vw)]! max-sm:max-w-none max-sm:-ml-[5.75vw]! sm:max-xl:col-span-2"
         >
           <Image
-            src="/global/global-partnership.webp"
+            src={data.images.hero}
             alt="SEMPA global partnership and international logistics"
             width={1600}
             height={1600}
@@ -1138,7 +1080,7 @@ function GlobalPartnershipSection() {
           className="
             relative z-10 mx-auto mt-[24px] w-full max-w-[520px]
             xl:absolute xl:left-[7.6%] xl:top-[145px]
-            xl:mt-0 xl:w-auto xl:max-w-none
+            xl:mt-0 xl:w-[35%] xl:max-w-[520px]
            max-xl:relative! max-xl:mt-8! max-sm:mt-[clamp(20px,4.9vw,28px)]! max-xl:pr-0 max-xl:pb-2 sm:max-xl:col-span-2"
         >
           <PartnershipHotspot spot={partnershipHotspots[0]} compact />
@@ -1147,31 +1089,16 @@ function GlobalPartnershipSection() {
             className="m-0 max-xl:text-[20px]! max-sm:text-[clamp(20px,5.25vw,30px)]! max-xl:leading-[1.05]! max-xl:pr-14 max-sm:pr-[clamp(56px,16.84vw,96px)]!"
             style={gpBlockTitleStyle}
           >
-            <span className="block xl:whitespace-nowrap">
-              Sempa Global
-              <br className="hidden max-sm:block" /> Partnership &amp;
-            </span>
-            <span className="block xl:whitespace-nowrap">
-              Authorized Distribution Network
-            </span>
+
+            <GlobalCopy balanced text={data.blocks[0].title} lines={["Sempa Global Partnership &","Authorized Distribution Network"]}/>
           </motion.h3>
           <motion.p
             {...entrance("up", 0.12, reduced, 0.12, 20)}
-            className="mb-0 mt-[20px] max-xl:mt-3! max-sm:mt-4! max-xl:text-[15px]! max-sm:text-[clamp(15px,4.02vw,23px)]! max-xl:leading-[1.03]! max-xl:[&_span]:inline! max-xl:[&_span]:after:content-['_']"
+            className="mb-0 mt-[20px] max-xl:mt-3! max-sm:mt-4! max-xl:text-[15px]! max-sm:text-[clamp(15px,4.02vw,23px)]! max-xl:leading-[1.03]! max-xl:[&_span]:inline! [overflow-wrap:anywhere] max-xl:[&_span]:after:content-['_']"
             style={gpBlockBodyStyle}
           >
-            <span className="block xl:whitespace-nowrap">
-              Under the Sempa Global Partnership System (SGPS)
-            </span>
-            <span className="block xl:whitespace-nowrap">
-              established since 1972, we collaborate with
-            </span>
-            <span className="block xl:whitespace-nowrap">
-              technically trained regional distributors and service
-            </span>
-            <span className="block xl:whitespace-nowrap">
-              partners across all continents.
-            </span>
+
+            <GlobalCopy balanced text={data.blocks[0].description} lines={["Under the Sempa Global Partnership System (SGPS)","established since 1972, we collaborate with","technically trained regional distributors and service","partners across all continents."]}/>
           </motion.p>
         </div>
 
@@ -1180,7 +1107,7 @@ function GlobalPartnershipSection() {
           className="
             relative z-10 mx-auto mt-[38px] w-full max-w-[520px]
             xl:absolute xl:left-[68%] xl:top-[285px]
-            xl:mt-0 xl:w-auto xl:max-w-none
+            xl:mt-0 xl:w-[30%] xl:max-w-[500px]
            max-xl:relative! max-xl:mt-14! max-sm:mt-[clamp(56px,14.7vw,84px)]! max-xl:pr-0 max-xl:pb-2"
         >
           <PartnershipHotspot spot={partnershipHotspots[1]} compact />
@@ -1189,39 +1116,22 @@ function GlobalPartnershipSection() {
             className="m-0 max-xl:text-[20px]! max-sm:text-[clamp(20px,5.25vw,30px)]! max-xl:leading-[1.05]! max-xl:pr-0 max-xl:pl-16 max-sm:pl-[clamp(64px,16.84vw,96px)]! max-sm:[&_span]:inline! max-sm:[&_span]:after:content-['_']"
             style={gpBlockTitleStyle}
           >
-            <span className="block xl:whitespace-nowrap">
-              International Logistics Corridors &amp;
-            </span>
-            <span className="block xl:whitespace-nowrap">
-              Expedited Shipping
-            </span>
+
+            <GlobalCopy balanced text={data.blocks[1].title} lines={["International Logistics Corridors &","Expedited Shipping"]}/>
           </motion.h3>
           <motion.p
             {...entrance("up", 0.12, reduced, 0.12, 20)}
-            className="mb-0 mt-[20px] max-xl:mt-3! max-sm:mt-4! max-xl:text-[15px]! max-sm:text-[clamp(15px,4.02vw,23px)]! max-xl:leading-[1.03]! max-xl:[&_span]:inline! max-xl:[&_span]:after:content-['_']"
+            className="mb-0 mt-[20px] max-xl:mt-3! max-sm:mt-4! max-xl:text-[15px]! max-sm:text-[clamp(15px,4.02vw,23px)]! max-xl:leading-[1.03]! max-xl:[&_span]:inline! [overflow-wrap:anywhere] max-xl:[&_span]:after:content-['_']"
             style={gpBlockBodyStyle}
           >
-            <span className="block xl:whitespace-nowrap">
-              Our 132,000 m² mega complex in Konya 4th
-            </span>
-            <span className="block xl:whitespace-nowrap">
-              Industrial Zone connects directly with Turkish
-            </span>
-            <span className="block xl:whitespace-nowrap">
-              maritime ports, rail corridors, and air cargo
-            </span>
-            <span className="block xl:whitespace-nowrap">
-              terminals. All shipments comply with
-            </span>
-            <span className="block xl:whitespace-nowrap">
-              international seaworthy ISPM-15 crating.
-            </span>
+
+            <GlobalCopy balanced text={data.blocks[1].description} lines={["Our 132,000 m² mega complex in Konya 4th","Industrial Zone connects directly with Turkish","maritime ports, rail corridors, and air cargo","terminals. All shipments comply with","international seaworthy ISPM-15 crating."]}/>
           </motion.p>
 
           {/* VIEW ISPM CERTIFICATE */}
-          <div className="mt-[28px] flex items-center gap-[12px] xl:ml-[42px] max-xl:mt-6!">
+          <GlobalCertificateViewer source={data.files.certificate || data.images.certificatePreview} label={data.certificateText} className="mt-[28px] flex w-fit max-w-full cursor-pointer items-center gap-[12px] border-0 bg-transparent p-0 text-left xl:ml-[42px] max-xl:mt-6!">
             <span
-              className="text-right text-[clamp(13px,0.95vw,18px)]"
+              className="min-w-0 max-w-[12em] text-right text-[clamp(13px,0.95vw,18px)]"
               style={{
                 fontFamily: "var(--font-sf-pro)",
                 fontWeight: 410,
@@ -1232,15 +1142,11 @@ function GlobalPartnershipSection() {
                 color: "#27272A",
               }}
             >
-              View
-              <br />
-              ISPM
-              <br />
-              Certificate
+              <GlobalCopy balanced fitText={false} text={data.certificateText} lines={["View","ISPM","Certificate"]}/>
             </span>
             <div className="relative h-[clamp(42px,3.6vw,65px)] w-[clamp(42px,3.6vw,65px)] shrink-0">
               <Image
-                src="/global/document.png"
+                src={data.images.certificatePreview}
                 alt="ISPM certificate document"
                 fill
                 unoptimized
@@ -1249,7 +1155,7 @@ function GlobalPartnershipSection() {
                 className="pointer-events-none select-none object-contain"
               />
             </div>
-          </div>
+          </GlobalCertificateViewer>
         </div>
 
         {/* LEFT BOTTOM TEXT */}
@@ -1257,7 +1163,7 @@ function GlobalPartnershipSection() {
           className="
             relative z-10 mx-auto mt-[38px] w-full max-w-[520px]
             xl:absolute xl:left-[7%] xl:top-[510px]
-            xl:mt-0 xl:w-auto xl:max-w-none
+            xl:mt-0 xl:w-[35%] xl:max-w-[520px]
            max-xl:relative! max-xl:mt-14! max-sm:mt-[clamp(56px,14.7vw,84px)]! max-xl:pr-0 max-xl:pb-2"
         >
           <PartnershipHotspot spot={partnershipHotspots[2]} compact />
@@ -1266,33 +1172,16 @@ function GlobalPartnershipSection() {
             className="m-0 max-xl:text-[20px]! max-sm:text-[clamp(20px,5.25vw,30px)]! max-xl:leading-[1.05]! max-xl:pr-14 max-sm:pr-[clamp(56px,16.84vw,96px)]!"
             style={gpBlockTitleStyle}
           >
-            <span className="block xl:whitespace-nowrap">
-              Tailored Metallurgy &amp; Regional
-            </span>
-            <span className="block xl:whitespace-nowrap">
-              Standard Compliance
-            </span>
+
+            <GlobalCopy balanced text={data.blocks[2].title} lines={["Tailored Metallurgy & Regional","Standard Compliance"]}/>
           </motion.h3>
           <motion.p
             {...entrance("up", 0.12, reduced, 0.12, 20)}
-            className="mb-0 mt-[20px] max-xl:mt-3! max-sm:mt-4! max-xl:text-[15px]! max-sm:text-[clamp(15px,4.02vw,23px)]! max-xl:leading-[1.03]! max-xl:[&_span]:inline! max-xl:[&_span]:after:content-['_']"
+            className="mb-0 mt-[20px] max-xl:mt-3! max-sm:mt-4! max-xl:text-[15px]! max-sm:text-[clamp(15px,4.02vw,23px)]! max-xl:leading-[1.03]! max-xl:[&_span]:inline! [overflow-wrap:anywhere] max-xl:[&_span]:after:content-['_']"
             style={gpBlockBodyStyle}
           >
-            <span className="block xl:whitespace-nowrap">
-              To meet differing regional fluid chemistry,
-            </span>
-            <span className="block xl:whitespace-nowrap">
-              temperatures, and statutory regulations,
-            </span>
-            <span className="block xl:whitespace-nowrap">
-              we cast ductile iron, tin bronze, duplex
-            </span>
-            <span className="block xl:whitespace-nowrap">
-              (1.4462), and super duplex stainless alloys
-            </span>
-            <span className="block xl:whitespace-nowrap">
-              directly in our proprietary foundry.
-            </span>
+
+            <GlobalCopy balanced text={data.blocks[2].description} lines={["To meet differing regional fluid chemistry,","temperatures, and statutory regulations,","we cast ductile iron, tin bronze, duplex","(1.4462), and super duplex stainless alloys","directly in our proprietary foundry."]}/>
           </motion.p>
         </div>
       </div>
@@ -1307,6 +1196,8 @@ function GlobalPartnershipSection() {
 // ============================================================
 
 function StrategicExportCorridorsSection() {
+ const {export_corridors:data}=useGlobalContent();
+ const cards=data.cards.map(card=>{const layout=corridorIconLayout[card.id as keyof typeof corridorIconLayout],icon=data.images.icons[card.id as keyof typeof data.images.icons];return {...card,...layout,icon,iconScale:icon===layout.icon?layout.iconScale:1};});
   const reduced = useReducedMotion() ?? false;
   return (
     <section
@@ -1337,7 +1228,7 @@ function StrategicExportCorridorsSection() {
          max-xl:min-h-0! max-xl:aspect-auto! max-xl:w-full! max-xl:rounded-[28px]! max-xl:pb-9!"
       >
         <Image
-          src="/global/global-cta.webp"
+          src={data.images.background}
           alt="SEMPA global logistics and export corridors"
           fill
           unoptimized
@@ -1384,7 +1275,7 @@ function StrategicExportCorridorsSection() {
               color: "#4687B8",
             }}
           >
-            STRATEGIC EXPORT CORRIDORS
+            {data.heading.label}
           </p>
 
           {/* ==================================================
@@ -1414,7 +1305,7 @@ function StrategicExportCorridorsSection() {
               color: "#F7F7F7",
             }}
           >
-            Direct Intermodal Connectivity from Konya HQ to Global Ports
+            {data.heading.title}
           </motion.h2>
         </div>
 
@@ -1453,41 +1344,7 @@ function StrategicExportCorridorsSection() {
             lg:w-[65%] lg:grid-cols-3
            max-xl:relative! max-xl:left-auto! max-xl:top-auto! max-xl:ml-auto! max-xl:mt-[100px]! max-xl:h-auto! max-xl:w-[88%]! max-xl:grid-cols-1! sm:max-xl:mt-[180px]! sm:max-xl:grid-cols-3!"
         >
-          {[
-            {
-              id: "sea",
-              title: "Mersin & İzmir Deniz Limanları",
-              description:
-                "Weekly scheduled container and bulk cargo ship services from the Mediterranean and Aegean routes via the Suez Canal and the Strait of Gibraltar to ports in the Americas, the Gulf, Asia, and Africa.",
-              icon: "/global/pin.png",
-              // Visible image enlarged by roughly 30% compared with previous version.
-              iconWidth: "clamp(34px,2.3611vw,55px)",
-              iconHeight: "clamp(36px,2.5vw,55px)",
-              iconScale: 5.2,
-            },
-            {
-              id: "road",
-              title: "Europe & the Balkans Road",
-              description:
-                "Direct door-to-door delivery to Germany, Italy, Austria, and all Central European countries in 3-7 days via the Kapıkule, Hamzabeyli, and Pendik/Çeşme Ro-Ro routes.",
-              icon: "/global/truck.png",
-              // Original PNG contains wide transparent margins. Magnify the image,
-              // not its positioned wrapper, to align the actual truck with the pin.
-              iconWidth: "clamp(36px,2.5vw,32px)",
-              iconHeight: "clamp(36px,2.5vw,32px)",
-              iconScale: 2.45,
-            },
-            {
-              id: "air",
-              title: "48-Hour Express Air Cargo Service",
-              description:
-                "A protocol for shipping original spare parts and emergency hydraulic equipment from the Istanbul and Konya airports to locations worldwide within 48 hours for critical industrial facilities.",
-              icon: "/global/plane.png",
-              iconWidth: "clamp(36px,2.5vw,32px)",
-              iconHeight: "clamp(36px,2.5vw,32px)",
-              iconScale: 2.45,
-            },
-          ].map((card) => (
+          {cards.map((card) => (
             <div
               key={card.id}
               className="
@@ -1544,7 +1401,7 @@ function StrategicExportCorridorsSection() {
                 <div className="relative flex min-h-[clamp(30px,2.0833vw,40px)] items-start">
                   {/* CARD HEADING — ICON IS ANCHORED TO THE OUTER CARD */}
                   <h3
-                    className="m-0 max-w-[calc(100%-44px)] max-xl:text-[15px]!"
+                    className="m-0 max-w-[calc(100%-44px)] [overflow-wrap:anywhere] max-xl:text-[15px]!"
                     style={{
                       fontFamily: "var(--font-sf-pro)",
                       fontSize: "clamp(15px,1.041667vw,20px)",
@@ -1666,48 +1523,40 @@ const inquiryFieldTypography: CSSProperties = {
 };
 
 const inquiryInputs = [
-  {
-    name: "companyName",
-    placeholder: "Company Name",
-    autoComplete: "organization",
-    type: "text",
-  },
-  {
-    name: "countryCity",
-    placeholder: "Country / City",
-    autoComplete: "address-level2",
-    type: "text",
-  },
-  {
-    name: "contactPerson",
-    placeholder: "Contact Person Full Name",
-    autoComplete: "name",
-    type: "text",
-  },
-  {
-    name: "businessEmail",
-    placeholder: "Business Email",
-    autoComplete: "email",
-    type: "email",
-  },
-  {
-    name: "phone",
-    placeholder: "Phone / WhatsApp",
-    autoComplete: "tel",
-    type: "tel",
-  },
-  {
-    name: "inquiryType",
-    placeholder: "Inquiry Type",
-    autoComplete: "off",
-    type: "text",
-  },
+ {name:"companyName",autoComplete:"organization",type:"text"},
+ {name:"countryCity",autoComplete:"address-level2",type:"text"},
+ {name:"contactPerson",autoComplete:"name",type:"text"},
+ {name:"businessEmail",autoComplete:"email",type:"email"},
+ {name:"phone",autoComplete:"tel",type:"tel"},
+ {name:"inquiryType",autoComplete:"off",type:"text"},
 ] as const;
 
 function GlobalPartnershipInquirySection() {
+ const {export_inquiry:data}=useGlobalContent();
   const reduced = useReducedMotion() ?? false;
   const [privacyAgreed, setPrivacyAgreed] = useState(false);
   const [inquiryFeedback, setInquiryFeedback] = useState("");
+  const {locale,siteKey}=useGlobalFormConfig();
+  const [token,setToken]=useState(""),[resetKey,setResetKey]=useState(0),[sending,setSending]=useState(false),[submitted,setSubmitted]=useState(false);
+  const sendLock=useRef(false),requestRef=useRef<{id:string;fingerprint:string}|null>(null);
+  async function submitInquiry(event:FormEvent<HTMLFormElement>){
+    event.preventDefault();if(sendLock.current||submitted)return;
+    const formElement=event.currentTarget;
+    if(!formElement.reportValidity())return;
+    if(!token){setInquiryFeedback(FORM_SECURITY_COPY[locale].required);return;}
+    const form=new FormData(formElement);form.set("privacyAgreement",String(privacyAgreed));
+    const fingerprint=JSON.stringify({values:Object.fromEntries(form),locale});
+    if(requestRef.current?.fingerprint!==fingerprint)requestRef.current={id:crypto.randomUUID(),fingerprint};
+    form.set("requestId",requestRef.current.id);
+    sendLock.current=true;setSending(true);setInquiryFeedback(data.submission.sendingMessage);
+    try{
+      const response=await fetch('/api/global/inquiries',{method:'POST',headers:{'x-form-locale':locale,'x-turnstile-token':token},body:form});
+      const body=await response.json();if(!response.ok||!body.ok)throw Error(body.error??data.submission.errorMessage);
+      setSubmitted(true);formElement.reset();setPrivacyAgreed(false);setToken('');requestRef.current=null;setInquiryFeedback(data.submission.successMessage);
+    }catch(error){setInquiryFeedback(error instanceof Error?error.message:data.submission.errorMessage);setToken('');setResetKey(value=>value+1);}
+    finally{sendLock.current=false;setSending(false);}
+  }
+
 
   return (
     <section
@@ -1740,14 +1589,14 @@ function GlobalPartnershipInquirySection() {
               letterSpacing: "-0.04em",
             }}
           >
-            GLOBAL PARTNERSHIP DESK
+            {data.heading.label}
           </p>
 
           {/* Figma heading 50px scaled by 90% (45px at 1440px) */}
           <motion.h2
             {...entrance("left", 0.02, reduced, 0.14, 42)}
             id="global-partnership-desk-heading"
-            className="m-0 mt-[clamp(21.6px,1.5vw,28.8px)] max-xl:mt-5! max-xl:text-[clamp(28px,7.7vw,42px)]! max-xl:leading-[1]! max-xl:[&_span]:inline!"
+            className="m-0 mt-[clamp(21.6px,1.5vw,28.8px)] max-xl:mt-5! max-xl:text-[clamp(28px,7.7vw,42px)]! max-xl:leading-[1]! max-xl:[&_span]:inline! [overflow-wrap:anywhere]"
             style={{
               ...inquiryGradientTextStyle,
               fontFamily: "var(--font-sf-pro)",
@@ -1760,9 +1609,7 @@ function GlobalPartnershipInquirySection() {
               letterSpacing: "-0.04em",
             }}
           >
-            <span className="block">International</span>{" "}
-            <span className="block">Distribution &amp;</span>{" "}
-            <span className="block">Export Inquiries</span>
+            <GlobalCopy text={data.heading.title} lines={["International","Distribution &","Export Inquiries"]}/>
           </motion.h2>
 
           {/* Font size is always 30% of the heading, at every viewport. */}
@@ -1781,10 +1628,7 @@ function GlobalPartnershipInquirySection() {
               color: "#27272A",
             }}
           >
-            Submit your inquiry to become an authorized SEMPA distributor in
-            your country, request tailored technical tender assistance, or
-            receive formal export quotations. Our export division responds
-            within 24 hours.
+            {data.heading.description}
           </motion.p>
         </motion.div>
 
@@ -1808,7 +1652,7 @@ function GlobalPartnershipInquirySection() {
               color: "#005EFF",
             }}
           >
-            Contact Information
+            {data.contactTitle}
           </h3>
           {/* ===================================================
               INQUIRY FORM — FIGMA REFERENCE 1440px
@@ -1827,23 +1671,22 @@ function GlobalPartnershipInquirySection() {
           <form
             aria-label="Global export inquiry"
             className="mt-[clamp(28.8px,2vw,38.7px)] w-[90%] max-xl:mt-10! max-xl:w-full!"
-            onSubmit={(event) => {
-              event.preventDefault();
-              // No submission endpoint has been provided. Do not imply delivery.
-              setInquiryFeedback(
-                "Form submission is not connected yet; your inquiry has not been sent.",
-              );
-            }}
+            aria-busy={sending}
+            onSubmit={submitInquiry}
+            onInput={()=>{if(submitted){setSubmitted(false);setInquiryFeedback("");}}}
           >
+            <fieldset disabled={sending} className="contents">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-[clamp(11.7px,0.8125vw,16.2px)] gap-y-[clamp(19.8px,1.375vw,26.1px)] max-sm:grid-cols-1! max-xl:gap-y-[10px]! sm:max-xl:gap-4!">
               {inquiryInputs.map((field) => (
                 <input
                   key={field.name}
                   name={field.name}
+                  required
+                  maxLength={GLOBAL_FORM_LIMITS[field.name]}
                   type={field.type}
                   autoComplete={field.autoComplete}
-                  aria-label={field.placeholder}
-                  placeholder={field.placeholder}
+                  aria-label={data.fields[field.name]}
+                  placeholder={data.fields[field.name]}
                   className={`${inquiryFieldClassName} h-[clamp(40.5px,2.8125vw,54px)] px-[clamp(21.6px,2.3125vw,44.1px)] max-xl:h-[46px]! max-xl:px-9! max-xl:text-[16px]! max-xl:font-[410]! sm:max-xl:h-14!`}
                   style={inquiryFieldTypography}
                 />
@@ -1853,8 +1696,10 @@ function GlobalPartnershipInquirySection() {
             {/* Full-width specification box; starts 22px after row 3. */}
             <textarea
               name="projectSpecifications"
-              aria-label="Project and pump specifications"
-              placeholder="Project & Pump Specifications (Flow, Head, Fluid, Qty)"
+              required
+              maxLength={GLOBAL_FORM_LIMITS.projectSpecifications}
+              aria-label={data.fields.projectSpecifications}
+              placeholder={data.fields.projectSpecifications}
               rows={5}
               className={`${inquiryFieldClassName} mt-[clamp(19.8px,1.375vw,26.1px)] block h-[clamp(150.3px,10.4375vw,200.7px)] resize-none px-[clamp(21.6px,2.3125vw,44.1px)] pt-[clamp(24.3px,1.6875vw,32.4px)] pb-[clamp(24.3px,1.6875vw,32.4px)] max-xl:mt-[10px]! max-xl:h-[170px]! max-xl:px-9! max-xl:py-7! max-xl:text-[16px]! sm:max-xl:mt-4! sm:max-xl:h-[220px]!`}
               style={{ ...inquiryFieldTypography, lineHeight: "112%" }}
@@ -1887,10 +1732,11 @@ function GlobalPartnershipInquirySection() {
                 checked={privacyAgreed}
                 onChange={(event) => {
                   setPrivacyAgreed(event.target.checked);
+                  setToken("");setResetKey(value=>value+1);setSubmitted(false);
                   setInquiryFeedback("");
                 }}
                 className="peer sr-only"
-                aria-label="I have read and agree to the Privacy Policy"
+                aria-label={data.submission.privacyText}
               />
               <span
                 aria-hidden="true"
@@ -1913,15 +1759,17 @@ function GlobalPartnershipInquirySection() {
                   </svg>
                 )}
               </span>
-              <span>I have read and agree to the Privacy Policy.</span>
+              <span>{data.submission.privacyText}</span>
             </label>
 
+            {privacyAgreed&&!submitted&&<div className="mt-5 w-full min-w-0"><HumanVerification siteKey={siteKey} locale={locale} action="global" enabled={privacyAgreed&&!submitted} resetKey={resetKey} onTokenChange={setToken}/></div>}
             {/* SEND — same View All dimensions and movement, with independent hover CSS. */}
             <button
               type="submit"
-              aria-label="Send export inquiry"
+              aria-label={data.submission.buttonText}
+              disabled={sending||!token||submitted}
               className="
-                gp-send-button relative mt-[clamp(22.5px,1.5625vw,30px)]
+                gp-send-button disabled:cursor-not-allowed disabled:opacity-50 disabled:pointer-events-none relative mt-[clamp(22.5px,1.5625vw,30px)]
                 flex h-[43px] w-[140px] shrink-0 cursor-pointer items-center
                 overflow-hidden rounded-[19px]
                 border border-[#c8d7e5]
@@ -1946,10 +1794,10 @@ function GlobalPartnershipInquirySection() {
               />
 
               <span
-                className="gp-send-label relative z-[2] ml-[16px] whitespace-nowrap text-[#27272A]"
+                className="gp-send-label relative z-[2] ml-[16px] mr-[54px] min-w-0 whitespace-normal break-words text-[#27272A]"
                 style={ctaTextStyle}
               >
-                Send
+                {data.submission.buttonText}
               </span>
 
               <span
@@ -1977,6 +1825,7 @@ function GlobalPartnershipInquirySection() {
               </span>
             </button>
 
+            </fieldset>
             {inquiryFeedback && (
               <p role="status" className="mt-3 text-[12px] text-[#27272A]">
                 {inquiryFeedback}
@@ -2045,11 +1894,17 @@ function GlobalPartnershipInquirySection() {
 // ============================================================
 
 export default function GlobalPage() {
+ usePageContentLayout("global");
+
+ const {hero,case_studies:data}=useGlobalContent();
   const reduced = useReducedMotion() ?? false;
-  const [activeSector, setActiveSector] = useState<SectorFilter>("All Sector");
+  const [selectedSector,setActiveSector]=useState("all");
+ const [search,setSearch]=useState("");
+ const activeSector=selectedSector==="all"||data.sectors.some(item=>item.id===selectedSector)?selectedSector:"all";
+ const sectorFilters=[{id:"all",label:data.allSectors},...data.sectors];
 
   return (
-    <main
+    <main data-content-page="global"
       data-header-underlay
       className="-mt-[var(--site-header-height,97px)] w-full bg-black overflow-x-clip [font-family:var(--font-sf-pro),sans-serif]"
     >
@@ -2063,7 +1918,7 @@ export default function GlobalPage() {
          max-xl:min-h-0! max-xl:h-auto! max-xl:bg-[#001b29]"
       >
         <Image
-          src="/global/global-hero.webp"
+          src={hero.images.background}
           alt="Global export and distribution network"
           fill
           priority
@@ -2129,11 +1984,7 @@ export default function GlobalPage() {
                 fontOpticalSizing: "auto",
               }}
             >
-              Leveraging our comprehensive in-house foundry and hydraulic
-              engineering heritage since 1972—from our milestone first export to
-              the USA in 1997—SEMPA delivers heavy-duty pump solutions for
-              municipal water, heavy industries, agricultural irrigation, and
-              NFPA 20 fire protection across 100+ countries worldwide.
+              {hero.heading.description}
             </motion.p>
 
             {/* GLOBAL INFO BADGE */}
@@ -2150,7 +2001,7 @@ export default function GlobalPage() {
             >
               <div className="relative h-[43.89px] w-[46.33px] shrink-0 max-xl:h-8! max-xl:w-8!">
                 <Image
-                  src="/global/hero-icon.png"
+                  src={hero.images.badgeIcon}
                   alt="Global distribution"
                   fill
                   unoptimized
@@ -2160,7 +2011,7 @@ export default function GlobalPage() {
                 />
               </div>
               <p
-                className="m-0 min-w-0 flex-1 text-[clamp(12px,0.833333vw,16px)] max-xl:text-[10px]!"
+                className="m-0 min-w-0 flex-1 whitespace-normal break-words text-[clamp(12px,0.833333vw,16px)] max-xl:text-[10px]!"
                 style={{
                   fontFamily: "var(--font-sf-pro)",
                   fontWeight: 410,
@@ -2173,8 +2024,7 @@ export default function GlobalPage() {
                   fontOpticalSizing: "auto",
                 }}
               >
-                100+ COUNTRIES ACROSS
-                <span className="block">5 CONTINENTS</span>
+                {hero.badge}
               </p>
             </div>
           </div>
@@ -2210,7 +2060,7 @@ export default function GlobalPage() {
               color: "#0D5792",
             }}
           >
-            International Case Studies
+            {data.heading.title}
           </motion.h2>
 
           {/* SEARCH + SECTOR FILTERS */}
@@ -2235,7 +2085,9 @@ export default function GlobalPage() {
                 type="search"
                 name="case-study-search"
                 aria-label="Search international case studies"
-                placeholder="Search countries, sectors, certs..."
+                placeholder={data.searchPlaceholder}
+                value={search}
+                onChange={event=>setSearch(event.target.value)}
                 autoComplete="off"
                 className="
                   h-full min-w-0 flex-1 appearance-none
@@ -2257,7 +2109,7 @@ export default function GlobalPage() {
                 }}
               />
               <Image
-                src="/global/search.png"
+                src={data.images.searchIcon}
                 alt=""
                 width={24}
                 height={24}
@@ -2278,7 +2130,7 @@ export default function GlobalPage() {
             >
               <div className="flex shrink-0 items-center gap-[10px]">
                 <Image
-                  src="/global/filter.png"
+                  src={data.images.filterIcon}
                   alt=""
                   width={24}
                   height={24}
@@ -2295,20 +2147,20 @@ export default function GlobalPage() {
                     letterSpacing: "-0.04em",
                   }}
                 >
-                  Filter by Sector
+                  {data.filterTitle}
                 </span>
               </div>
 
               {/* FILTER BUTTONS */}
-              <div className="flex w-max shrink-0 items-center gap-[9px] max-xl:w-full! max-xl:flex-wrap! max-xl:gap-2! max-sm:gap-x-[2%]! max-sm:gap-y-[clamp(6px,1.75vw,10px)]! max-sm:[&>button:nth-child(1)]:basis-[28.3%] max-sm:[&>button:nth-child(2)]:basis-[27%] max-sm:[&>button:nth-child(3)]:basis-[40.7%] max-sm:[&>button:nth-child(4)]:basis-[53%] max-sm:[&>button:nth-child(5)]:basis-[45%] max-sm:[&>button:nth-child(6)]:basis-[32.5%]">
+              <div data-sector-filters className="flex w-max shrink-0 items-center gap-[9px] max-xl:w-full! max-xl:flex-wrap! max-xl:gap-2! max-sm:gap-x-[2%]! max-sm:gap-y-[clamp(6px,1.75vw,10px)]! max-sm:[&>button:nth-child(1)]:basis-[28.3%] max-sm:[&>button:nth-child(2)]:basis-[27%] max-sm:[&>button:nth-child(3)]:basis-[40.7%] max-sm:[&>button:nth-child(4)]:basis-[53%] max-sm:[&>button:nth-child(5)]:basis-[45%] max-sm:[&>button:nth-child(6)]:basis-[32.5%]">
                 {sectorFilters.map((sector) => {
-                  const isActive = activeSector === sector;
+                  const isActive = activeSector === sector.id;
                   return (
                     <button
-                      key={sector}
+                      key={sector.id}
                       type="button"
                       aria-pressed={isActive}
-                      onClick={() => setActiveSector(sector)}
+                      onClick={() => setActiveSector(sector.id)}
                       className={`
                         inline-flex h-[28px] w-max min-w-max shrink-0
                         cursor-pointer items-center justify-center whitespace-nowrap
@@ -2336,7 +2188,7 @@ export default function GlobalPage() {
                         letterSpacing: "-0.04em",
                       }}
                     >
-                      {sector}
+                      {sector.label}
                     </button>
                   );
                 })}
@@ -2344,7 +2196,7 @@ export default function GlobalPage() {
             </div>
           </motion.div>
 
-          <CaseStudiesGrid />
+          <CaseStudiesGrid sector={activeSector} search={search}/>
         </div>
       </section>
 
@@ -2365,7 +2217,6 @@ export default function GlobalPage() {
         style={{ backgroundImage: globalLightBackground }}
       >
         <SempaGlobal
-          compactApplyHref="#global-partnership-desk"
           className="max-xl:[&>section]:bg-none! max-xl:[&>section]:bg-transparent! max-xl:bg-[linear-gradient(180deg,transparent_0%,#d6eafb33_25%,#d6eafb66_50%,#d6eafb33_75%,transparent_100%)]"
         />
 
