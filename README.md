@@ -51,7 +51,7 @@ Deploy this repository as a **Next.js / Node.js web app**, rather than a static 
 - Start: `npm run start` (uses the hosting environment's `PORT`)
 - Domain: `testartech.site`; configure the domain and HTTPS in Hostinger hPanel.
 
-The repository includes all required `public` assets. `node_modules`, `.next`, local environment files and temporary work files are excluded from Git and must not be uploaded manually.
+The repository includes only the Home Hero 3D assets under `public/`. Assets absent from the deployed filesystem are served from the existing private Cloudflare R2 bucket via the checked-in site media manifest. Configure `CLOUDFLARE_ACCOUNT_ID`, `R2_BUCKET_NAME`, `R2_ACCESS_KEY_ID`, and `R2_SECRET_ACCESS_KEY` on the hosting service. Keep `node_modules`, `.next`, local environment files and temporary work files outside Git.
 
 Hostinger's Node.js Web Apps hosting or a configured Node.js VPS is required. A static-only hosting plan does not support all routes and Next.js image optimization in this project.
 

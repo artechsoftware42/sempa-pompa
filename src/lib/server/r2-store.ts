@@ -1,5 +1,5 @@
 import "server-only";
-import { S3Client, ListObjectsV2Command, PutObjectCommand, GetObjectCommand, DeleteObjectsCommand } from "@aws-sdk/client-s3";
+import { S3Client, ListObjectsV2Command, PutObjectCommand, HeadObjectCommand, GetObjectCommand, DeleteObjectsCommand } from "@aws-sdk/client-s3";
 import { randomUUID } from "node:crypto";
 import {MEDIA_FILE_TYPES,type LibraryAsset} from '@/lib/content/media-library';
 export type {LibraryAsset} from '@/lib/content/media-library';
@@ -40,3 +40,10 @@ export async function removeContactAttachments(id:string,count:number){const {cl
 export async function putNewsletterAttachment(id:string,body:Buffer){const {client,bucket}=connection();await client.send(new PutObjectCommand({Bucket:bucket,Key:`newsletter-attachments/${id}.bin`,Body:body,ContentType:'application/octet-stream',CacheControl:'no-store'}));}
 export async function readNewsletterAttachment(id:string){const {client,bucket}=connection();const result=await client.send(new GetObjectCommand({Bucket:bucket,Key:`newsletter-attachments/${id}.bin`}));if(!result.Body)throw Error('Dosya bulunamadı.');return Buffer.from(await result.Body.transformToByteArray());}
 export async function removeNewsletterAttachment(id:string){const {client,bucket}=connection();await client.send(new DeleteObjectsCommand({Bucket:bucket,Delete:{Objects:[{Key:`newsletter-attachments/${id}.bin`}]}}));}
+
+export function readSiteObject(key: string, method: "GET" | "HEAD", range?: string, ifNoneMatch?: string) {
+ const {client,bucket}=connection();
+ const input={Bucket:bucket,Key:key,IfNoneMatch:ifNoneMatch};
+ if(method==="HEAD") return client.send(new HeadObjectCommand(input));
+ return client.send(new GetObjectCommand({...input,Range:range}));
+}
