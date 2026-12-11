@@ -1,4 +1,6 @@
 "use client";
+
+import SiteBreadcrumb from "@/components/layout/SiteBreadcrumb";
 import Image from "next/image";
 import SiteLink from "@/components/routing/SiteLink";
 import {useSolutions,solutionViews} from "./SolutionsData";
@@ -340,7 +342,7 @@ function SolutionDetailsHero({ solution }: { solution: Solution }) {
       />
       <motion.div
         {...heroEnter(reduced, 0.1)}
-        className="industry-hero-heading [.solutions-detail-page_&]:[text-align:center] [.solutions-detail-page_&_h1]:[margin-top:0] [.solutions-detail-page_&_h1]:[margin-right:0] [.solutions-detail-page_&_h1]:[margin-bottom:0] [.solutions-detail-page_&_h1]:[margin-left:0] [.solutions-detail-page_&_h1]:[font-size:calc(50_*_var(--industry-unit))]! [.solutions-detail-page_&_h1]:[font-weight:410]! [.solutions-detail-page_&_h1]:[line-height:1]! [.solutions-detail-page_&_h1]:[color:#0d5792]! [.solutions-detail-page_&_>_p]:[width:calc(690_*_var(--industry-unit))] [.solutions-detail-page_&_>_p]:[max-width:100%] [.solutions-detail-page_&_>_p]:[margin-top:calc(36_*_var(--industry-unit))] [.solutions-detail-page_&_>_p]:[margin-right:auto] [.solutions-detail-page_&_>_p]:[margin-bottom:0] [.solutions-detail-page_&_>_p]:[margin-left:auto] [.solutions-detail-page_&_>_p]:[font-size:calc(15_*_var(--industry-unit))]! [.solutions-detail-page_&_>_p]:[line-height:1]! [.solutions-detail-page_&_>_p]:[color:#27272a]! max-xl:[.solutions-detail-page_&_h1]:[font-size:clamp(30px,_4.1vw,_50px)]! max-xl:[.solutions-detail-page_&_>_p]:[line-height:1.2]! max-md:[.solutions-detail-page_&_h1]:[font-size:clamp(27px,_7.5vw,_40px)]! max-md:[.solutions-detail-page_&_h1]:[line-height:1.1]!"
+        className="industry-hero-heading [.solutions-detail-page_&]:[text-align:center] [.solutions-detail-page_&_h1]:[margin-top:0] [.solutions-detail-page_&_h1]:[margin-right:0] [.solutions-detail-page_&_h1]:[margin-bottom:0] [.solutions-detail-page_&_h1]:[margin-left:0] [.solutions-detail-page_&_h1]:[font-size:calc(50_*_var(--industry-unit))]! [.solutions-detail-page_&_h1]:[font-weight:410]! [.solutions-detail-page_&_h1]:[line-height:1]! [.solutions-detail-page_&_h1]:[color:#0d5792]! [.solutions-detail-page_&_>_p]:[width:calc(690_*_var(--industry-unit))] [.solutions-detail-page_&_>_p]:[max-width:100%] [.solutions-detail-page_&_>_p]:[margin-top:calc(28_*_var(--industry-unit))] [.solutions-detail-page_&_>_p]:[margin-right:auto] [.solutions-detail-page_&_>_p]:[margin-bottom:0] [.solutions-detail-page_&_>_p]:[margin-left:auto] [.solutions-detail-page_&_>_p]:[font-size:calc(15_*_var(--industry-unit))]! [.solutions-detail-page_&_>_p]:[line-height:1]! [.solutions-detail-page_&_>_p]:[color:#27272a]! max-xl:[.solutions-detail-page_&_h1]:[font-size:clamp(30px,_4.1vw,_50px)]! max-xl:[.solutions-detail-page_&_>_p]:[line-height:1.2]! max-md:[.solutions-detail-page_&_h1]:[font-size:clamp(27px,_7.5vw,_40px)]! max-md:[.solutions-detail-page_&_h1]:[line-height:1.1]!"
       >
         <h1
           ref={flowTitle}
@@ -392,6 +394,7 @@ function SolutionDetailsHero({ solution }: { solution: Solution }) {
             />
           </svg>
         </h1>
+        <SiteBreadcrumb title={solution.title} placement="centered" />
         <style>{`
           @media (prefers-reduced-motion: no-preference) {
             #industry-page-title[data-title-revealing] .industry-flow-letter { animation: industry-flow-form 950ms cubic-bezier(.2,.7,.25,1) var(--flow-delay) both; }

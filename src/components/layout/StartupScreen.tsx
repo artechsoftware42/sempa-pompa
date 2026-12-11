@@ -1,8 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
-import { useSitePathname } from "@/components/routing/RoutingProvider";
-import { STARTUP_SESSION_KEY } from "@/lib/startup-status";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import styles from "./StartupScreen.module.css";
 
@@ -48,10 +46,8 @@ function fluidSurface(level: number, amplitude: number, time: number) {
   return { edge, fill: edge + 'L1.05 1.1H-.05Z', ribbon: ribbon + 'Z' };
 }
 
-/** First-document introduction; client-side navigation never restarts it. */
+/** Replays each time the home page is entered. */
 export default function StartupScreen() {
-  const pathname = useSitePathname();
-  const initialPath = useRef(pathname);
   const hostRef = useRef<HTMLDivElement>(null);
   const brandRef = useRef<HTMLDivElement>(null);
   const brandDryClipRef = useRef<SVGPathElement>(null);
@@ -67,14 +63,20 @@ export default function StartupScreen() {
   const [phase, setPhase] = useState<"loading" | "revealing" | "done">("loading");
   const [progress, setProgress] = useState(0);
 
+  useLayoutEffect(() => {
+    const markers = document.documentElement.dataset;
+    delete markers.startupReady;
+    delete markers.startupComplete;
+    return () => {
+      delete markers.startupReady;
+      delete markers.startupComplete;
+    };
+  }, []);
+
   useEffect(() => {
     const host = hostRef.current;
     if (!host) return;
     const root = document.documentElement;
-    if (root.dataset.startupComplete === "true") {
-      setPhase("done");
-      return;
-    }
     const preference = matchMedia("(prefers-reduced-motion: reduce)");
     const started = performance.now();
     let revealTimeline: gsap.core.Timeline | null = null;
@@ -138,7 +140,6 @@ export default function StartupScreen() {
       restorePage();
       announceReady();
       root.dataset.startupComplete = "true";
-      try { sessionStorage.setItem(STARTUP_SESSION_KEY, "true"); } catch { /* Storage can be disabled. */ }
       window.dispatchEvent(new Event("sempa:startup-complete"));
       setPhase("done");
     };
@@ -206,7 +207,7 @@ export default function StartupScreen() {
         const elapsed = (now - flightStarted) / 1000;
         if (elapsed >= (reduced ? 0 : .24)) announceReady();
         revealTimeline?.time(elapsed, true);
-        const assembly = initialPath.current === "/" && !location.hash && root.dataset.heroReady === "true"
+        const assembly = !location.hash && root.dataset.heroReady === "true"
           ? root.dataset.heroAssemblyProgress : undefined;
         // Follow the rendered pump on slower GPUs as well. A bounded final
         // dissolve still releases the page if WebGL stops producing frames.
@@ -221,7 +222,7 @@ export default function StartupScreen() {
       // Also complete in background tabs, where animation frames may pause.
       timers.push(window.setTimeout(finish, duration + 3000));
     };
-    const ready = () => fontsReady && (initialPath.current !== "/" || root.dataset.heroReady === "true" || window.scrollY > window.innerHeight * 1.5);
+    const ready = () => fontsReady && (root.dataset.heroReady === "true" || window.scrollY > window.innerHeight * 1.5);
     const tick = (now: number) => {
       if (disposed || revealing) return;
       const elapsed = now - started;

@@ -1,4 +1,6 @@
 "use client";
+
+import SiteBreadcrumb from "@/components/layout/SiteBreadcrumb";
 import HumanVerification from "@/components/security/HumanVerification";
 import {FORM_SECURITY_COPY} from "@/lib/content/form-security";
 import {useCareerSiteKey} from "./CareerData";
@@ -1189,11 +1191,12 @@ export default function CareerPage() {
         <div data-career-intro className="xl:w-[1200px] xl:[zoom:calc(100cqw/1200px)]">
         <motion.header
           {...reveal("left", 0, reduced, 0.25)}
-          className="hidden md:mb-24 md:block xl:mb-[120px]"
+          className="mx-auto mb-6 w-fit max-w-full text-left md:mx-0 md:mb-24 xl:mb-[120px]"
         >
-          <p className="text-[30px] leading-none text-[#0d5792] md:text-[36px]">
+          <p className="m-0 text-2xl leading-none text-[#0d5792] md:text-[36px]">
             {hero.heading.label}
           </p>
+          <SiteBreadcrumb title={hero.heading.label} />
         </motion.header>
 
         <section

@@ -1,4 +1,6 @@
 "use client";
+
+import SiteBreadcrumb from "@/components/layout/SiteBreadcrumb";
 import {SiteAnchor} from "@/components/routing/SiteLink";
 
 
@@ -296,13 +298,12 @@ function EServiceHero() {
         )}
       </div>
 
-      <motion.h1
-        {...revealOnLoad(0.04, reduced)}
-        id="service-page-heading"
-        className="service-page-title"
-      >
-        {hero.heading.label}
-      </motion.h1>
+      <motion.div {...revealOnLoad(0.04, reduced)} className="service-page-title">
+        <h1 id="service-page-heading" className="m-0 font-[inherit] [font-size:inherit] [line-height:inherit]">
+          {hero.heading.label}
+        </h1>
+        <SiteBreadcrumb title={hero.heading.label} lightText />
+      </motion.div>
 
       <div className="service-inner">
         <div className="hero-introduction">

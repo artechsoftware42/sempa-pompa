@@ -1,4 +1,6 @@
 "use client";
+
+import SiteBreadcrumb from "@/components/layout/SiteBreadcrumb";
 import {SiteAnchor} from "@/components/routing/SiteLink";
 
 
@@ -1059,22 +1061,13 @@ export default function MediaPage({
           data-media-reveal
           className="flex flex-col items-center gap-6 text-center xl:flex-row xl:items-center xl:justify-between xl:gap-[calc(24*var(--media-unit))] xl:text-left"
         >
-          <div className="min-w-0 xl:shrink-0">
+          <div className="min-w-0 text-left xl:shrink-0">
             <h1
-              className={`m-0 text-[clamp(28px,7.4vw,40px)] leading-[1.02] tracking-[-0.04em] xl:text-[calc(36*var(--media-unit))] ${tab === "pump-control-panel" ? "max-xl:mx-auto max-xl:max-w-[8.3em]" : ""}`}
+              className={`m-0 text-[clamp(28px,7.4vw,40px)] leading-[1.02] tracking-[-0.04em] xl:text-[calc(36*var(--media-unit))] ${tab === "pump-control-panel" ? "max-xl:max-w-[8.3em]" : ""}`}
             >
               {title}
             </h1>
-            <nav
-              aria-label="Breadcrumb"
-              className="mt-[calc(12*var(--media-unit))] hidden text-[calc(12*var(--media-unit))] leading-tight text-[#9EB7D0] xl:block"
-            >
-              <Link href={"/?lang="+locale}>{mediaUi[locale].home}</Link> &gt;<Link href={"/media?lang="+locale}>{content.hero.heading.title}</Link>{" "}
-              &gt;{" "}
-              <span aria-current="page">
-                {title}
-              </span>
-            </nav>
+            <SiteBreadcrumb title={title} />
           </div>
           <p className="m-0 max-w-[36ch] text-[clamp(16px,3.9vw,21px)] leading-[1.05] tracking-[-0.04em] text-[#9EB7D0] xl:max-w-none xl:text-right xl:text-[calc(15*var(--media-unit))]">
             {content.hero.heading.description}

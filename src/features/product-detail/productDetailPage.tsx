@@ -1,4 +1,6 @@
 "use client";
+
+import SiteBreadcrumb from "@/components/layout/SiteBreadcrumb";
 import {SiteAnchor} from "@/components/routing/SiteLink";
 
 
@@ -1151,6 +1153,7 @@ export default function ProductDetailPage({slug,views=0}:{slug:string;views?:num
             >
               {productTitle}
             </h1>
+            <SiteBreadcrumb title={productTitle} />
 
             <div className="mt-5 flex items-center gap-2 text-[12px]!">
               <Image

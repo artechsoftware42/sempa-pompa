@@ -9,7 +9,7 @@
   isolation: isolate;
 }
 
-:global(html[data-startup-complete="true"]) .screen { display: none; }
+.screen[data-state="loading"] ~ :global(.site-header) { visibility: hidden; }
 
 .backdrop, .heroVeil, .content, .water, .immersed { position: absolute; inset: 0; width: 100%; height: 100%; }
 .backdrop { background: #f7f7f7; will-change: opacity; }

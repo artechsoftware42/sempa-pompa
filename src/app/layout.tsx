@@ -1,5 +1,5 @@
 import "@/styles/page-content-safety.css";
-import {SCROLL_RESET_BOOT,STARTUP_SESSION_BOOT} from "@/lib/startup-status";
+import {SCROLL_RESET_BOOT} from "@/lib/startup-status";
 import {readVisualComponents} from '@/lib/server/visual-components-store';
 import {VisualComponentsProvider} from '@/components/VisualComponentsData';
 import {readRelatedProductImages} from '@/lib/server/related-products-store';
@@ -56,7 +56,7 @@ export default async function RootLayout({
   return (
     <html lang={locale} suppressHydrationWarning>
       <body className={sfPro.variable}>
-        <script dangerouslySetInnerHTML={{__html:SCROLL_RESET_BOOT+STARTUP_SESSION_BOOT}} />
+        <script dangerouslySetInnerHTML={{__html:SCROLL_RESET_BOOT}} />
         {canonicalOrigin && h.get("x-sempa-page") === "home" && (
           <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeSchema({
             "@context": "https://schema.org", "@graph": [

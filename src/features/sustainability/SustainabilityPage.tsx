@@ -13,7 +13,6 @@ import {
   type PointerEvent as SustainabilityImpactCardstsx_PointerEvent,
 } from "react";
 import Image from "next/image";
-import Link from "@/components/routing/SiteLink";
 import NewsletterSubscription from "@/components/newsletter/NewsletterSubscription";
 import useRepeatingTitle from "@/components/ui/useRepeatingTitle";
 import useScrollReveal from "@/components/ui/useScrollReveal";
@@ -347,25 +346,7 @@ export default function SustainabilityPage() {
         className="h-[var(--site-header-height,97px)] shrink-0"
       />
       <div className="mx-auto w-[calc(100%-40px)] max-w-[calc(1200*var(--sustain-unit))] sm:w-[calc(100%-48px)]">
-        <nav
-          aria-label="Breadcrumb"
-          className="hidden pt-7 text-[10px] text-[#9eb7d0] xl:block xl:pt-9"
-        >
-          <ol className="flex flex-wrap items-center gap-1.5">
-            <li>
-              <Link
-                href="/"
-                className="transition-colors hover:text-[#0d5792] focus-visible:outline-2 focus-visible:outline-[#005eff]"
-              >
-                {hero.breadcrumb.home}
-              </Link>
-            </li>
-            <li aria-hidden="true">›</li>
-            <li>{hero.breadcrumb.corporate}</li>
-            <li aria-hidden="true">›</li>
-            <li aria-current="page">{hero.breadcrumb.current}</li>
-          </ol>
-        </nav>
+        <div aria-hidden="true" className="hidden h-[49px] xl:block" />
 
         <section aria-labelledby="sustainability-title" className="pt-12">
           <header className="text-center">

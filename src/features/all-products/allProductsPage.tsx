@@ -1,4 +1,6 @@
 "use client";
+
+import SiteBreadcrumb from "@/components/layout/SiteBreadcrumb";
 import {usePageContentLayout} from "@/hooks/usePageContentLayout";
 
 import {useProductData,useCatalogProducts} from "@/features/products/ProductData";
@@ -263,31 +265,20 @@ export default function AllProductsPage({
               max-md:text-center
             "
           >
-            <h1
-              id="catalog-title"
-              className="
-                m-0 text-[25px]
-                font-[650]
-                leading-none
-                [font-variation-settings:'wdth'_125,'wght'_650]
-              "
-            >
-              {copy.heading.title}
-            </h1>
-            <nav
-              aria-label="Breadcrumb"
-              className="
-                mt-2 text-[11px]
-                text-[#8ba9c0]
-                max-md:hidden
-              "
-            >
-              <Link href="/" className="hover:text-[#005eff]">
-                Home
-              </Link>
-              <span aria-hidden="true"> &gt; </span>
-              <span>{copy.heading.title}</span>
-            </nav>
+            <div className="mx-auto w-fit max-w-full text-left md:mx-0">
+              <h1
+                id="catalog-title"
+                className="
+                  m-0 text-[25px]
+                  font-[650]
+                  leading-none
+                  [font-variation-settings:'wdth'_125,'wght'_650]
+                "
+              >
+                {copy.heading.title}
+              </h1>
+              <SiteBreadcrumb title={copy.heading.title} />
+            </div>
           </motion.div>
           {/* RESULTS */}
           <motion.output

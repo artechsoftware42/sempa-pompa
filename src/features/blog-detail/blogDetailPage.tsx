@@ -548,7 +548,7 @@ export default function BlogDetailPage({ slug,views }: { slug: string;views:numb
         -mt-[var(--site-header-height,97px)]
         w-full overflow-x-clip
         bg-[radial-gradient(ellipse_at_88%_8%,#c9e3ff80,transparent_65%),radial-gradient(ellipse_at_20%_65%,#d6ebff70,transparent_68%),linear-gradient(110deg,#eaf5ff,#ddeeff_58%,#d0e7ff)]
-        px-8 pt-8 pb-28
+        px-8 pt-12 pb-28
         font-sans text-[#27272a]
         [font-weight:410]
         [font-stretch:125%]

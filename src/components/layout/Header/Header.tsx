@@ -1,4 +1,6 @@
 "use client";
+
+import { OPEN_HEADER_GROUP } from "@/components/layout/header-menu-events";
 import {useSitePathname,useSiteRouting} from "@/components/routing/RoutingProvider";
 import {SiteAnchor} from "@/components/routing/SiteLink";
 
@@ -669,26 +671,52 @@ export default function Header(options: HeaderOptions = {}) {
     const header = headerRef.current;
     if (!header) return;
     const documentStyle = document.documentElement.style;
-    const previous = documentStyle.getPropertyValue("--site-header-height");
+    const properties = ["--site-header-height", "--site-breadcrumb-left", "--site-breadcrumb-header-height"];
+    const previous = properties.map((name) => documentStyle.getPropertyValue(name));
+    const logo = header.querySelector(".site-header__logos > a:first-child");
     let disposed = false;
     const measure = () => {
-      if (!disposed)
-        documentStyle.setProperty(
-          "--site-header-height",
-          `${Math.ceil(header.getBoundingClientRect().height)}px`,
-        );
+      if (disposed) return;
+      const height = Math.ceil(header.getBoundingClientRect().height);
+      documentStyle.setProperty("--site-header-height", height + "px");
+      if (logo) {
+        const image = Array.from(logo.querySelectorAll<HTMLImageElement>(".site-header__original-logo img"))
+          .find((candidate) => candidate.getBoundingClientRect().width > 0);
+        const bounds = (image ?? logo).getBoundingClientRect();
+        const url = image && new URL(image.src);
+        const originalPath = url?.pathname === "/_next/image" ? url.searchParams.get("url") : url?.pathname;
+        // The stock blue and gray PNGs have transparent margins before the wordmark.
+        const leftPadding = originalPath === "/header/sempa-blue.png" ? 59 / 2172
+          : originalPath === "/header/sempa-gray.png" ? 25 / 2172
+          : 0;
+        const artworkWidth = image?.naturalWidth && getComputedStyle(image).objectFit === "contain"
+          ? Math.min(bounds.width, bounds.height * image.naturalWidth / image.naturalHeight)
+          : bounds.width;
+        const left = bounds.left + (bounds.width - artworkWidth) / 2 + artworkWidth * leftPadding;
+        documentStyle.setProperty("--site-breadcrumb-left", left + "px");
+      }
+      if (header.dataset.headerScrolled === "false") {
+        documentStyle.setProperty("--site-breadcrumb-header-height", height + "px");
+      }
     };
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(header);
+    if (logo) observer.observe(logo);
+    logo?.addEventListener("load", measure, true);
+    window.addEventListener("resize", measure);
     document.fonts.ready.then(measure);
     return () => {
       disposed = true;
       observer.disconnect();
-      if (previous) documentStyle.setProperty("--site-header-height", previous);
-      else documentStyle.removeProperty("--site-header-height");
+      logo?.removeEventListener("load", measure, true);
+      window.removeEventListener("resize", measure);
+      properties.forEach((name, index) => {
+        if (previous[index]) documentStyle.setProperty(name, previous[index]);
+        else documentStyle.removeProperty(name);
+      });
     };
-  }, []);
+  }, [pathname]);
   const isHomePage = pathname === "/";
   const isCatalogStylePage =
     pathname === "/all-products" ||
@@ -743,7 +771,7 @@ export default function Header(options: HeaderOptions = {}) {
   const usesLightMenuLabel =
     isHomePage || isAboutUsPage || isGlobalPage || isContactPage ||
     isImPumpPage || isEmissionPage || isEServicePage || isFoundryPage || isHistoryPage;
-  const menuLabelColor = isGreenPumpPage ? "#27272A" : usesLightMenuLabel ? "#f7f7f7" : "#0D5792";
+  const menuLabelColor = isScrolled || isGreenPumpPage ? "#27272A" : usesLightMenuLabel ? "#f7f7f7" : "#0D5792";
   const contactMatchesSelection =
     isFoundryPage || isGlobalPage || isHistoryPage || isImPumpPage;
   const useMatchingActionStyles = useMatchingButtonStyles || isContactPage;
@@ -761,6 +789,19 @@ export default function Header(options: HeaderOptions = {}) {
   const [hoveredSubItem, setHoveredSubItem] = useState<string | null>(null);
   const [languageOpen, setLanguageOpen] = useState(false);
   const languageRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const openGroup = (event: Event) => {
+      const group = menuItems.find((item) => item.id === (event as CustomEvent<string>).detail);
+      if (!group) return;
+      setMenuOpened(true);
+      setLanguageOpen(false);
+      setActiveMenu(group.label);
+      setHoveredSubItem(null);
+      setMenuOpen(true);
+    };
+    window.addEventListener(OPEN_HEADER_GROUP, openGroup);
+    return () => window.removeEventListener(OPEN_HEADER_GROUP, openGroup);
+  }, [menuItems]);
   const activeMenuData = activeMenu
     ? menuItems.find((item) => item.label === activeMenu)
     : undefined;

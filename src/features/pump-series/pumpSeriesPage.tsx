@@ -1,5 +1,7 @@
 "use client";
 
+import SiteBreadcrumb from "@/components/layout/SiteBreadcrumb";
+
 import {useProductData} from "@/features/products/ProductData";
 import Image from "next/image";
 import Link from "@/components/routing/SiteLink";
@@ -99,13 +101,9 @@ export default function PumpSeriesPage() {
           >
             {value.series_hero.heading.title}
           </motion.h1>
-          <motion.nav
-            {...seriesHeroEnter(reduced, 0.18, 16)}
-            aria-label="Breadcrumb"
-            className="text-[11px] text-[#9eb7d0]"
-          >
-            <Link href="/">Home</Link> &gt; Products
-          </motion.nav>
+          <motion.div {...seriesHeroEnter(reduced, 0.18, 16)}>
+            <SiteBreadcrumb title={value.series_hero.heading.title} placement="inline" />
+          </motion.div>
           <motion.div
             {...seriesHeroEnter(reduced, 0.28, 18)}
             className="relative w-full md:ml-auto md:w-[280px]"

@@ -14,13 +14,14 @@ const agencyLogoUrl = "https://www.triocreative.com.tr/";
 const whiteLogoUrl = "https://www.artechyazilim.com/";
 
 function FooterPartnerLogos({ className = "" }: { className?: string }) {
+  const linkClassName = "block shrink-0 transition-[transform,opacity] duration-300 ease-out hover:-translate-y-[3px] hover:opacity-75 focus-visible:opacity-75 motion-reduce:transition-none";
   return (
     <div data-footer-partner-logos className={`flex items-center justify-between gap-4 sm:justify-end ${className}`}>
-      <a href={agencyLogoUrl} className="block size-12 shrink-0 sm:size-14">
+      <a href={agencyLogoUrl} className={linkClassName + " size-12 sm:size-14"}>
         <Image src="/footer/agency-logo.svg" alt="Trio Creative" width={56} height={56} unoptimized className="size-full object-contain" />
       </a>
       <span aria-hidden="true" className="h-6 w-px shrink-0 bg-white/30" />
-      <a href={whiteLogoUrl} className="block w-[3.625rem] shrink-0 sm:w-[4.25rem]">
+      <a href={whiteLogoUrl} className={linkClassName + " w-[3.625rem] sm:w-[4.25rem]"}>
         <Image src="/footer/white-logo.png" alt="Artech Yazılım" width={926} height={549} unoptimized className="h-auto w-full" />
       </a>
     </div>

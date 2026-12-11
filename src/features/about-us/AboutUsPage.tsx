@@ -552,28 +552,7 @@ export default function AboutUsPage() {
         <div
           className={`${frame} relative flex h-full flex-col pb-[214px] pt-7 min-[1200px]:pb-[calc(242*var(--about-unit))] min-[1200px]:pt-[calc(55*var(--about-unit))]`}
         >
-          <motion.nav
-            {...heroEnter(reduced, 0.05, 10)}
-            aria-label="Breadcrumb"
-            className="mb-6 flex items-center gap-2 text-[10px] text-white/65 min-[1200px]:mb-[calc(20*var(--about-unit))] min-[1200px]:text-[calc(12*var(--about-unit))]"
-          >
-            <Link
-              href="/"
-              className="relative inline-block pb-0.5 transition-colors duration-300 hover:text-white focus-visible:text-white after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 after:ease-out hover:after:scale-x-100 focus-visible:after:scale-x-100"
-            >
-              Home
-            </Link>
-            <span aria-hidden="true">&gt;</span>
-            <span>Corporate</span>
-            <span aria-hidden="true">&gt;</span>
-            <Link
-              href="/about-us"
-              aria-current="page"
-              className="relative inline-block pb-0.5 transition-colors duration-300 hover:text-white focus-visible:text-white after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 after:ease-out hover:after:scale-x-100 focus-visible:after:scale-x-100"
-            >
-              About Us
-            </Link>
-          </motion.nav>
+          <div aria-hidden="true" className="mb-6 h-[17px] shrink-0 xl:mb-[calc(20*var(--about-unit))] xl:h-[calc(20*var(--about-unit))]" />
           <motion.h1
             id="about-hero-title"
             aria-label={hero.heading.title}

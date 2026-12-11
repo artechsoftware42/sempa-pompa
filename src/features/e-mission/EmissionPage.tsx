@@ -1,10 +1,11 @@
 "use client";
+
+import SiteBreadcrumb from "@/components/layout/SiteBreadcrumb";
 import {usePageContentLayout} from "@/hooks/usePageContentLayout";
 
 import Image from "next/image";
 import {useEmission} from "@/features/digital-pages/DigitalData";
 import {headingLines} from "@/lib/content/digital-pages";
-import Link from "@/components/routing/SiteLink";
 
 import NewsletterSubscription from "@/components/newsletter/NewsletterSubscription";
 
@@ -100,34 +101,15 @@ function EmissionHero() {
         }}
       />
 
-      <motion.h1
+      <motion.div
         {...entrance("left", 0.08, reduced, 0.12, 36)}
-        id="emission-title"
         className="emission-title [.emission-page_&]:[position:absolute] [.emission-page_&]:[top:calc(182_*_var(--emission-unit))] [.emission-page_&]:[left:calc(102_*_var(--emission-x-unit))] [.emission-page_&]:[margin-top:0] [.emission-page_&]:[margin-right:0] [.emission-page_&]:[margin-bottom:0] [.emission-page_&]:[margin-left:0] [.emission-page_&]:[color:#9eb7d0]! [.emission-page_&]:[font-size:calc(36_*_var(--emission-unit))]! [.emission-page_&]:[font-weight:410]! [.emission-page_&]:[line-height:1]! [.emission-page_&]:[letter-spacing:0] min-[768px]:max-[1200px]:[.emission-page_&]:[top:150px] min-[768px]:max-[1200px]:[.emission-page_&]:[font-size:clamp(28px,_2.5vw,_36px)]! max-[768px]:[.emission-page_&]:[top:154px] max-[768px]:[.emission-page_&]:[left:24px] max-[768px]:[.emission-page_&]:[font-size:28px]!"
       >
-        {hero.heading.label}
-      </motion.h1>
-
-      <motion.nav
-        {...entrance("up", 0.18, reduced, 0.12, 12)}
-        aria-label="Breadcrumb"
-        className="absolute left-[calc(102*var(--emission-x-unit))] top-[calc(233*var(--emission-unit))] z-10 flex items-center gap-2.5 text-[calc(13*var(--emission-unit))] text-[#9eb7d0] min-[768px]:max-[1200px]:top-[196px] min-[768px]:max-[1200px]:text-[12px] max-[768px]:left-[24px] max-[768px]:top-[199px] max-[768px]:text-[12px]"
-      >
-        <Link
-          href="/"
-          className="relative inline-block cursor-pointer pb-1 transition-colors duration-300 hover:text-[#f7f7f7] focus-visible:text-[#f7f7f7] after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 after:ease-out hover:after:scale-x-100 focus-visible:after:scale-x-100"
-        >
-          {hero.heading.homeText}
-        </Link>
-        <span aria-hidden="true">&gt;</span>
-        <Link
-          href="/e-mission"
-          aria-current="page"
-          className="relative inline-block cursor-pointer pb-1 transition-colors duration-300 hover:text-[#f7f7f7] focus-visible:text-[#f7f7f7] after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 after:ease-out hover:after:scale-x-100 focus-visible:after:scale-x-100"
-        >
+        <h1 id="emission-title" className="m-0 font-[inherit] [font-size:inherit] [line-height:inherit]">
           {hero.heading.label}
-        </Link>
-      </motion.nav>
+        </h1>
+        <SiteBreadcrumb title={hero.heading.label} lightText />
+      </motion.div>
 
       <div className="emission-introduction [.emission-page_&]:[position:absolute] [.emission-page_&]:[top:calc(756_*_var(--emission-unit))] [.emission-page_&]:[left:calc(183_*_var(--emission-x-unit))] [.emission-page_&]:[width:calc(877_*_var(--emission-x-unit))] [.emission-page_&]:[max-width:calc(100%_-_48px)] [.emission-page_&]:[letter-spacing:-0.04em] [.emission-page_&_h2]:[margin-top:0] [.emission-page_&_h2]:[margin-right:0] [.emission-page_&_h2]:[margin-bottom:0] [.emission-page_&_h2]:[margin-left:0] [.emission-page_&_h2]:[color:#f7f7f7]! [.emission-page_&_h2]:[font-size:calc(50_*_var(--emission-unit))]! [.emission-page_&_h2]:[font-weight:410]! [.emission-page_&_h2]:[line-height:1]! [.emission-page_&_p]:[width:calc(869_*_var(--emission-x-unit))] [.emission-page_&_p]:[max-width:100%] [.emission-page_&_p]:[margin-top:calc(11_*_var(--emission-unit))] [.emission-page_&_p]:[margin-right:0] [.emission-page_&_p]:[margin-bottom:0] [.emission-page_&_p]:[margin-left:calc(8_*_var(--emission-x-unit))] [.emission-page_&_p]:[color:#9eb7d0]! [.emission-page_&_p]:[font-size:calc(20_*_var(--emission-unit))]! [.emission-page_&_p]:[line-height:1.07]! min-[768px]:max-[1200px]:[.emission-page_&]:[top:auto] min-[768px]:max-[1200px]:[.emission-page_&]:[bottom:76px] min-[768px]:max-[1200px]:[.emission-page_&]:[left:8%] min-[768px]:max-[1200px]:[.emission-page_&]:[width:84%] min-[768px]:max-[1200px]:[.emission-page_&]:[max-width:none] min-[768px]:max-[1200px]:[.emission-page_&_h2]:[font-size:clamp(36px,_4vw,_50px)]! min-[768px]:max-[1200px]:[.emission-page_&_p]:[width:min(869px,_100%)] min-[768px]:max-[1200px]:[.emission-page_&_p]:[margin-left:0] min-[768px]:max-[1200px]:[.emission-page_&_p]:[font-size:18px]! min-[768px]:max-[1200px]:[.emission-page_&_p]:[line-height:1.2]! max-[768px]:[.emission-page_&]:[position:relative] max-[768px]:[.emission-page_&]:[top:auto] max-[768px]:[.emission-page_&]:[bottom:auto] max-[768px]:[.emission-page_&]:[left:auto] max-[768px]:[.emission-page_&]:[width:100%] max-[768px]:[.emission-page_&]:[max-width:none] max-[768px]:[.emission-page_&_h2]:[max-width:7em] max-[768px]:[.emission-page_&_h2]:[font-size:clamp(27px,_7.8vw,_40px)]! max-[768px]:[.emission-page_&_h2]:[line-height:1]! max-[768px]:[.emission-page_&_p]:[width:100%] max-[768px]:[.emission-page_&_p]:[margin-top:24px] max-[768px]:[.emission-page_&_p]:[margin-right:0] max-[768px]:[.emission-page_&_p]:[margin-bottom:0] max-[768px]:[.emission-page_&_p]:[margin-left:0] max-[768px]:[.emission-page_&_p]:[font-size:16px]! max-[768px]:[.emission-page_&_p]:[line-height:1.07]!">
         <h2 aria-label={emissionQuestion}>
