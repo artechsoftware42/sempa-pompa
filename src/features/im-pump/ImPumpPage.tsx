@@ -996,15 +996,19 @@ function LifecycleEdgeBlur() {
   );
 }
 export function EngineeringLifecycleCarousel({
-  steps = lifecycleStages,
+  steps: sourceSteps = lifecycleStages,
   production = false,
 }: {
   steps?: LifecycleStepData[];
   production?: boolean;
 }) {
   const {production_process:data}=useImPump();
+  // Production opens on the same card while its ruler starts at the left edge.
+  const steps = useMemo(() => production && sourceSteps.length > 1
+    ? [sourceSteps[sourceSteps.length - 1], ...sourceSteps.slice(0, -1)]
+    : sourceSteps, [production, sourceSteps]);
   const lastIndex = Math.max(0, steps.length - 1);
-  const initialIndex = production ? lastIndex : Math.min(2, lastIndex);
+  const initialIndex = production ? 0 : Math.min(2, lastIndex);
   const [selectedIndex, setSelectedIndex] = useState(initialIndex);
   const [moving, setMoving] = useState(false);
   const movement = useRef(false);
@@ -1024,8 +1028,7 @@ export function EngineeringLifecycleCarousel({
   }, []);
 
   const productionLastIndex = Math.max(0, steps.length - 1);
-  // The visual ruler runs in the opposite order from the wrapping card track.
-  const [productionControlValue, setProductionControlValue] = useState(() => productionLastIndex - selectedIndex);
+  const [productionControlValue, setProductionControlValue] = useState(initialIndex);
   const productionTarget = useRef(initialIndex);
   const productionCurrent = useRef(initialIndex);
   const productionWake = useRef<() => void>(() => {});
@@ -1062,7 +1065,7 @@ export function EngineeringLifecycleCarousel({
     productionTarget.current = position;
     const index = Math.round(position);
     setSelectedIndex((current) => current === index ? current : index);
-    if (syncControl) setProductionControlValue(productionLastIndex - position);
+    if (syncControl) setProductionControlValue(position);
     productionWake.current();
   }, [productionLastIndex]);
   useLayoutEffect(() => {
@@ -1322,7 +1325,11 @@ export function EngineeringLifecycleCarousel({
   const navigate = (direction: -1 | 1) => {
     if (production) {
       if (movement.current) return;
-      setProductionPosition((Math.round(productionTarget.current) + direction + steps.length) % steps.length);
+      const next = Math.round(productionTarget.current) + direction;
+      // Move to the identical copy of the track before crossing its boundary.
+      if (next < 0) productionCurrent.current += steps.length;
+      else if (next >= steps.length) productionCurrent.current -= steps.length;
+      setProductionPosition((next + steps.length) % steps.length);
     } else advance(direction);
   };
   if (!steps.length) return null;
@@ -1398,8 +1405,8 @@ export function EngineeringLifecycleCarousel({
         >
           <LifecycleNavigation
             canRotate={steps.length > 1}
-            onPrevious={() => navigate(1)}
-            onNext={() => navigate(-1)}
+            onPrevious={() => navigate(-1)}
+            onNext={() => navigate(1)}
           />
         </div>
         {!production && <LifecycleEdgeBlur />}
@@ -1410,7 +1417,7 @@ export function EngineeringLifecycleCarousel({
           count={steps.length}
           label="Engineering gallery position"
           blueThumb
-          onChange={(position) => setProductionPosition(productionLastIndex - position, false)}
+          onChange={(position) => setProductionPosition(position, false)}
         />
       </div>}
       {!production && <div

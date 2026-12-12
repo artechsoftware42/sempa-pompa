@@ -1678,10 +1678,10 @@ function ManufacturingBenefitsCarouseltsx_ManufacturingBenefitsCarousel() {
           style={{opacity:moving?0:1,pointerEvents:moving?"none":undefined,transition:reduced?"none":`opacity ${moving?400:180}ms ease-in-out`}}
           className="absolute left-1/2 top-[240px] z-10 flex -translate-x-1/2 gap-5"
         >
-          <button type="button" aria-label="Previous manufacturing benefit" aria-disabled={moving} onClick={() => moveTo(position + 1)} className="grid size-11 cursor-pointer place-items-center rounded-full text-[#9eb7d0] hover:text-[#2c7e4e] focus-visible:outline-2 focus-visible:outline-[#2c7e4e]">
+          <button type="button" aria-label="Previous manufacturing benefit" aria-disabled={moving} onClick={() => moveTo(position - 1)} className="grid size-11 cursor-pointer place-items-center rounded-full text-[#9eb7d0] hover:text-[#2c7e4e] focus-visible:outline-2 focus-visible:outline-[#2c7e4e]">
             <ManufacturingBenefitsCarouseltsx_FiArrowLeft className="size-7 md:size-8" strokeWidth={3} />
           </button>
-          <button type="button" aria-label="Next manufacturing benefit" aria-disabled={moving} onClick={() => moveTo(position - 1)} className="grid size-11 cursor-pointer place-items-center rounded-full text-[#9eb7d0] hover:text-[#2c7e4e] focus-visible:outline-2 focus-visible:outline-[#2c7e4e]">
+          <button type="button" aria-label="Next manufacturing benefit" aria-disabled={moving} onClick={() => moveTo(position + 1)} className="grid size-11 cursor-pointer place-items-center rounded-full text-[#9eb7d0] hover:text-[#2c7e4e] focus-visible:outline-2 focus-visible:outline-[#2c7e4e]">
             <ManufacturingBenefitsCarouseltsx_FiArrowRight className="size-7 md:size-8" strokeWidth={3} />
           </button>
         </nav>

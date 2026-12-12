@@ -5,6 +5,7 @@ import HomeMediaVideo from "@/features/home/HomeMediaVideo";
 
 
 import Image from "next/image";
+import trioLogo from "@/assets/trio-logo.png";
 import {useChromeContent} from "../ChromeContent";
 import type {ChromeColumn} from "@/lib/content/site-chrome";
 
@@ -14,11 +15,11 @@ const agencyLogoUrl = "https://www.triocreative.com.tr/";
 const whiteLogoUrl = "https://www.artechyazilim.com/";
 
 function FooterPartnerLogos({ className = "" }: { className?: string }) {
-  const linkClassName = "block shrink-0 transition-[transform,opacity] duration-300 ease-out hover:-translate-y-[3px] hover:opacity-75 focus-visible:opacity-75 motion-reduce:transition-none";
+  const linkClassName = "block shrink-0 transition-opacity duration-300 ease-out hover:opacity-75 focus-visible:opacity-75 motion-reduce:transition-none";
   return (
     <div data-footer-partner-logos className={`flex items-center justify-between gap-4 sm:justify-end ${className}`}>
       <a href={agencyLogoUrl} className={linkClassName + " size-12 sm:size-14"}>
-        <Image src="/footer/agency-logo.svg" alt="Trio Creative" width={56} height={56} unoptimized className="size-full object-contain" />
+        <Image src={trioLogo} alt="Trio Creative" sizes="(min-width: 640px) 56px, 48px" className="size-full scale-[1.12] object-contain" />
       </a>
       <span aria-hidden="true" className="h-6 w-px shrink-0 bg-white/30" />
       <a href={whiteLogoUrl} className={linkClassName + " w-[3.625rem] sm:w-[4.25rem]"}>
@@ -66,25 +67,13 @@ type FooterProps = {
   variant?: FooterVariant;
 };
 
-const footerAssets = {
-  default: {
-    video: null,
-    image: "/footer/footer1.png",
-    socialPrefix: "",
-  },
-
-  "green-pump": {
-    video: "/footer/green-pump/background.mp4",
-    image: null,
-    socialPrefix: "white-",
-  },
-
-  foundry: {
-    video: "/footer/foundry/background.mp4",
-    image: null,
-    socialPrefix: "red-",
-  },
+const footerThemes = {
+  default: { directory: "/footer", accent: "#6DB7E0", navigation: "#9EB7D0", legal: "#9EB7D0", copyright: "#4687B8" },
+  "green-pump": { directory: "/footer/green-pump", accent: "#488fba", navigation: "#fff", legal: "#488fba", copyright: "#fff" },
+  foundry: { directory: "/footer/foundry", accent: "#ed0014", navigation: "#ed0014", legal: "#ed0014", copyright: "#ed0014" },
 } as const;
+
+const foundryHeading = "bg-linear-to-b from-[#ff0018] via-[#e40012] to-[#79000b] bg-clip-text text-transparent!";
 
 // ============================================================
 // SOCIAL LINKS
@@ -120,9 +109,10 @@ type FooterNavColumnProps = {
   title: string;
   links: ChromeColumn["children"];
   className: string;
+  variant: FooterVariant;
 };
 
-function FooterNavColumn({ title, links, className }: FooterNavColumnProps) {
+function FooterNavColumn({ title, links, className, variant }: FooterNavColumnProps) {
   return (
     <nav
       aria-label={title}
@@ -140,9 +130,9 @@ function FooterNavColumn({ title, links, className }: FooterNavColumnProps) {
           text-[12px]
           leading-[139%]
           tracking-[-0.1em]
-          min-[1600px]:text-[13.1px]
+          2xl:text-[13.1px]
         "
-        style={footerNavTitleStyle}
+        style={variant === "default" ? footerNavTitleStyle : { ...footerNavTitleStyle, color: footerThemes[variant].navigation }}
       >
         {title}
       </h3>
@@ -161,14 +151,14 @@ function FooterNavColumn({ title, links, className }: FooterNavColumnProps) {
                 tracking-[-0.1em]
                 transition-colors
                 duration-300 ease-out
-                min-[1600px]:text-[13.1px]
+                2xl:text-[13.1px]
               "
-              style={footerNavLinkStyle}
+              style={variant === "default" ? footerNavLinkStyle : { ...footerNavLinkStyle, color: footerThemes[variant].navigation }}
               onMouseEnter={(event) => {
                 event.currentTarget.style.color = "#FFFFFF";
               }}
               onMouseLeave={(event) => {
-                event.currentTarget.style.color = "#9EB7D0";
+                event.currentTarget.style.color = footerThemes[variant].navigation;
               }}
             >
               {link.label}
@@ -181,190 +171,80 @@ function FooterNavColumn({ title, links, className }: FooterNavColumnProps) {
 }
 
 
-// The Green Pump footer shares navigation content, with its own responsive artwork.
-function GreenPumpFooter() {
-  const {footer,footerAsset,columns,socialLinks,legalLinks}=useFooterData();
-  const asset = (name: string) => footerAsset(`/footer/green-pump/${name}`);
-
-  return (
-    <footer data-green-pump-footer className="relative isolate z-10 w-full bg-white font-sans" style={{ ...sfProRegular, fontWeight: 300, fontVariationSettings: '"wght" 300, "wdth" 132, "opsz" 12' }}>
-      <div aria-hidden="true" className="h-[18vw] sm:h-24 lg:h-[9.2vw]" />
-      <div className="pointer-events-none absolute left-1/2 top-[4.3vw] z-50 w-[19.7vw] -translate-x-1/2 sm:left-auto sm:right-[8.33%] sm:top-4 sm:w-[90px] sm:translate-x-0 lg:top-[2.6vw] lg:w-[8.33%]">
-        <Image src={asset("green-pump-logo.svg")} alt="Green Pump by SEMPA" width={119} height={189} unoptimized className="h-auto w-full" />
-      </div>
-      <div className="relative isolate bg-[#101905] sm:bg-[#e3e9e5]">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-          <Image src={asset("mobile-footer-green.jpg")} alt="" fill unoptimized sizes="100vw" className="object-cover object-top sm:hidden!" />
-          <HomeMediaVideo autoPlay muted loop playsInline disablePictureInPicture className="absolute inset-0 hidden! h-full w-full object-cover object-center sm:block! lg:scale-[1.02]">
-            <source src={asset("background.mp4")} type="video/mp4" />
-          </HomeMediaVideo>
-        </div>
-        <div className="relative h-[155vw] sm:h-[590px] lg:h-[42.3vw]">
-          <FooterHeading className="absolute left-1/2 top-[26vw] m-0 w-[84%] -translate-x-1/2 text-center text-[7.1vw] font-normal leading-[1.04] tracking-[-0.025em] text-[#00ff13] sm:left-[8.33%] sm:top-12 sm:w-[62%] sm:translate-x-0 sm:text-left sm:text-[28px] sm:text-[#488fba] lg:top-[4.6vw] lg:w-[41.67%] lg:text-[2.5vw] [--footer-title-height:56vw] sm:[--footer-title-height:137px] lg:[--footer-title-height:calc(14vw-24px)]">
-            {footer.title}
-          </FooterHeading>
-          <picture className="absolute left-1/2 top-[88vw] block w-[46%] -translate-x-1/2 sm:left-[8.33%] sm:top-[205px] sm:w-[19%] sm:[filter:brightness(.8)_saturate(2)] sm:translate-x-0 lg:top-[19.4vw]">
-            <source media="(min-width: 640px)" srcSet={asset("sempa-blue.png")} />
-            <Image src={asset("sempa-green.png")} alt="SEMPA" width={706} height={195} unoptimized className="h-auto w-full sm:-translate-x-[1.151%]" />
-          </picture>
-          <div className="absolute bottom-8 left-[8.33%] hidden text-[#488fba] sm:block lg:bottom-[3vw]">
-            <GreenFooterAddress />
-            <SiteAnchor href={"tel:"+footer.phone.replace(/[^+0-9]/g,"")} className="mt-4 inline-block text-[30px] leading-none underline! underline-offset-4 lg:text-[2.3vw]">{footer.phone}</SiteAnchor>
-          </div>
-        </div>
-        <div className="relative min-h-[278vw] bg-[linear-gradient(180deg,#0c1404a6_0%,#0c1404e6_65%,#0c1404_100%)] px-[10.5%] pb-[10vw] pt-[16vw] backdrop-blur-[8px] sm:min-h-0 sm:bg-[linear-gradient(180deg,#555b6059_0%,#4a4b4cd9_72%,#303232f2_100%)] sm:px-[8.33%] sm:pb-7 sm:pt-14 lg:min-h-[26.3vw] lg:pt-[4.4vw]">
-          <Image src={asset("slogan.png")} alt="I'm Pump Technology" width={908} height={176} unoptimized data-footer-seam-logo className="absolute left-1/2 top-0 z-20 h-auto w-[55%] -translate-x-1/2 -translate-y-1/2 sm:left-auto sm:right-[8.33%] sm:w-[19%] sm:translate-x-0" />
-          <div className="grid grid-cols-2 gap-x-[10vw] gap-y-[3vw] text-[3.05vw] tracking-[-0.025em] leading-[1.35] [font-variation-settings:'wght'_410,'wdth'_132,'opsz'_12] sm:tracking-[-0.065em] sm:leading-[1.25] sm:[font-variation-settings:'wght'_300,'wdth'_132,'opsz'_12] text-[#a6c83f] sm:w-[78%] sm:grid-cols-3 sm:gap-x-6 sm:gap-y-5 sm:text-[12px] sm:text-white lg:grid-cols-[1.25fr_1fr_1fr_1fr_.8fr_.8fr] lg:gap-x-[1.8vw] lg:text-[.91vw]">
-            {columns.map(([title, links]) => (
-              <nav key={title} aria-label={title} className="min-w-0">
-                <h3 className="m-0 font-bold text-[#00ff13] sm:text-white [font-variation-settings:'wght'_760,'wdth'_132,'opsz'_12]">{title}</h3>
-                <ul className="m-0 list-none p-0">
-                  {links.map((link) => <li key={link.id}><SiteAnchor href={link.href} className="font-light transition-opacity hover:opacity-70">{link.label}</SiteAnchor></li>)}
-                </ul>
-              </nav>
-            ))}
-          </div>
-          <Image src={asset("turkey-pump-industry.png")} alt="Turkey Pump Industry Export Leader" width={293} height={149} unoptimized className="mx-auto mt-[5.5vw] h-auto w-[25%] sm:absolute sm:right-[8.33%] sm:top-20 sm:mt-0 sm:w-[11%] lg:top-[5.6vw]" />
-          <div className="mt-[6vw] text-center text-[#00ff13] sm:hidden">
-            <GreenFooterAddress />
-            <SiteAnchor href={"tel:"+footer.phone.replace(/[^+0-9]/g,"")} className="mt-[3vw] inline-block text-[6vw] leading-none underline! underline-offset-2">{footer.phone}</SiteAnchor>
-          </div>
-          <div className="relative mt-[11vw] flex justify-center gap-[1.3vw] sm:mt-6 sm:justify-end sm:gap-1 lg:mt-[2vw] lg:pr-[13%]">
-            {[socialLinks[0], socialLinks[1], socialLinks[3], socialLinks[2]].map((social) => (
-              <SiteAnchor key={social.name} href={social.href} aria-label={social.name} className="block w-[6.4vw] transition-opacity hover:opacity-70 sm:w-6 lg:w-[1.8vw]">
-                <picture>
-                  <source media="(min-width: 640px)" srcSet={asset(`white-${social.file}.webp`)} />
-                  <Image src={asset(`${social.file}-green.png`)} alt="" width={97} height={104} unoptimized className="h-auto w-full" />
-                </picture>
-              </SiteAnchor>
-            ))}
-            <FooterPartnerLogos className="max-xl:hidden xl:absolute xl:-right-[6.4%] xl:top-1/2 xl:-translate-y-1/2" />
-          </div>
-          <div className="mt-[6vw] flex flex-col-reverse items-center gap-[3vw] text-center text-[3.05vw] leading-[1.2] tracking-[-0.06em] text-[#a6c83f] sm:mt-5 sm:flex-row sm:items-end sm:justify-between sm:gap-4 sm:text-left sm:text-[11px] lg:text-[.9vw]">
-            <div className="flex w-[66%] flex-col items-center underline! underline-offset-2 sm:w-auto sm:flex-row sm:flex-wrap sm:items-start sm:gap-x-1 sm:text-[#488fba]">
-              {legalLinks.map((link, index) => <SiteAnchor key={link.label} href={link.href}>{index > 0 && <span aria-hidden="true" className="hidden sm:inline"> · </span>}{link.label}</SiteAnchor>)}
-            </div>
-            <p className="m-0 max-w-[85%] sm:max-w-none sm:shrink-0 sm:text-white">{footer.copyright}</p>
-          </div>
-          <FooterPartnerLogos className="mt-6 xl:hidden" />
-        </div>
-      </div>
-    </footer>
-  );
-}
-
-function FoundryFooter() {
-  const {footer,footerAsset,columns,socialLinks,legalLinks}=useFooterData();
-  const asset = (name: string) => footerAsset(`/footer/foundry/${name}`);
-
-  return (
-    <footer data-foundry-footer className="relative isolate z-10 w-full bg-[#302e2f] font-sans" style={{ ...sfProRegular, fontWeight: 300, fontVariationSettings: '"wght" 300, "wdth" 132, "opsz" 12' }}>
-      <div aria-hidden="true" className="hidden sm:block sm:h-20 lg:h-[6.2vw]" />
-      <div className="pointer-events-none absolute left-1/2 top-[-12vw] z-50 w-[19.7vw] -translate-x-1/2 sm:left-auto sm:right-[8.33%] sm:top-4 sm:w-[90px] sm:translate-x-0 lg:top-[-.5vw] lg:w-[8.33%]">
-        <Image src={asset("green-pump-logo.svg")} alt="Green Pump by SEMPA" width={119} height={189} unoptimized className="h-auto w-full" />
-      </div>
-      <div className="relative isolate bg-[#030604]">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-          <HomeMediaVideo autoPlay muted loop playsInline disablePictureInPicture className="absolute inset-0 h-full w-full object-cover object-top sm:hidden!">
-            <source src={asset("mobile-footer-red.mp4")} type="video/mp4" />
-          </HomeMediaVideo>
-          <HomeMediaVideo autoPlay muted loop playsInline disablePictureInPicture className="absolute inset-0 hidden! h-full w-full object-cover object-right sm:block! sm:h-[590px] lg:h-full lg:object-center">
-            <source src={asset("background.mp4")} type="video/mp4" />
-          </HomeMediaVideo>
-        </div>
-        <div className="relative h-[155vw] sm:h-[590px] lg:h-[42.3vw]">
-          <FooterHeading className="absolute left-1/2 top-[25vw] m-0 w-[84%] -translate-x-1/2 text-center text-[7.1vw] font-normal leading-[1.04] tracking-[-0.025em] bg-linear-to-b from-[#ff0018] via-[#e40012] to-[#79000b] bg-clip-text text-transparent! sm:left-[8.33%] sm:top-12 sm:w-[62%] sm:translate-x-0 sm:text-left sm:text-[28px] sm:text-[#ed0014] lg:top-[4.6vw] lg:w-[41.67%] lg:text-[2.5vw] [--footer-title-height:56vw] sm:[--footer-title-height:137px] lg:[--footer-title-height:calc(14vw-24px)]">
-            {footer.title}
-          </FooterHeading>
-          <div role="img" aria-label="SEMPA" className="absolute left-1/2 top-[85vw] aspect-[706/195] w-[56%] -translate-x-1/2 bg-[#ed0014] sm:left-[8.33%] sm:top-[205px] sm:w-[27%] sm:-translate-x-[0.955%] sm:[--footer-sempa-mask-position:left_center] lg:top-[19vw] lg:w-[21.6%]" style={{ maskImage: `url('${asset("sempa-logo.png")}')`, maskSize: "contain", maskRepeat: "no-repeat", maskPosition: "var(--footer-sempa-mask-position, center)" }} />
-          <div className="absolute bottom-8 left-[8.33%] hidden text-[#ed0014] sm:block lg:bottom-[3vw]">
-            <GreenFooterAddress />
-            <SiteAnchor href={"tel:"+footer.phone.replace(/[^+0-9]/g,"")} className="mt-4 inline-block text-[30px] leading-none underline! underline-offset-4 lg:text-[2.3vw]">{footer.phone}</SiteAnchor>
-          </div>
-        </div>
-        <div className="relative min-h-[278vw] bg-[linear-gradient(180deg,#03060400_0%,#03060480_65%,#030604e6_100%)] px-[10.5%] pb-[10vw] pt-[16vw] sm:backdrop-blur-[8px] sm:min-h-0 sm:bg-[linear-gradient(180deg,#03060440_0%,#030604c9_72%,#030604f2_100%)] sm:px-[8.33%] sm:pb-7 sm:pt-14 lg:min-h-[26.3vw] lg:pt-[4.4vw]">
-          <Image src={asset("slogan.png")} alt="I'm Pump Technology" width={908} height={176} unoptimized data-footer-seam-logo className="absolute left-1/2 top-0 z-20 h-auto w-[55%] -translate-x-1/2 -translate-y-1/2 sm:left-auto sm:right-[8.33%] sm:w-[19%] sm:translate-x-0" />
-          <div className="grid grid-cols-2 gap-x-[10vw] gap-y-[3vw] text-[3.05vw] tracking-[-0.025em] leading-[1.35] [font-variation-settings:'wght'_410,'wdth'_132,'opsz'_12] sm:tracking-[-0.065em] sm:leading-[1.25] sm:[font-variation-settings:'wght'_300,'wdth'_132,'opsz'_12] text-[#ed0014] sm:w-[78%] sm:grid-cols-3 sm:gap-x-6 sm:gap-y-5 sm:text-[12px] sm:text-[#ed0014] lg:grid-cols-[1.25fr_1fr_1fr_1fr_.8fr_.8fr] lg:gap-x-[1.8vw] lg:text-[.91vw]">
-            {columns.map(([title, links]) => (
-              <nav key={title} aria-label={title} className="min-w-0">
-                <h3 className="m-0 font-bold text-[#ed0014] [font-variation-settings:'wght'_760,'wdth'_132,'opsz'_12]">{title}</h3>
-                <ul className="m-0 list-none p-0">
-                  {links.map((link) => <li key={link.id}><SiteAnchor href={link.href} className="font-light transition-opacity hover:opacity-70">{link.label}</SiteAnchor></li>)}
-                </ul>
-              </nav>
-            ))}
-          </div>
-          <Image src={asset("turkey-pump-industry.png")} alt="Turkey Pump Industry Export Leader" width={293} height={149} unoptimized className="mx-auto mt-[5.5vw] h-auto w-[25%] sm:absolute sm:right-[8.33%] sm:top-20 sm:mt-0 sm:w-[11%] lg:top-[5.6vw]" />
-          <div className="mt-[6vw] text-center text-[#ed0014] sm:hidden">
-            <GreenFooterAddress />
-            <SiteAnchor href={"tel:"+footer.phone.replace(/[^+0-9]/g,"")} className="mt-[3vw] inline-block text-[6vw] leading-none underline! underline-offset-2">{footer.phone}</SiteAnchor>
-          </div>
-          <div className="mt-[11vw] flex justify-center gap-[1.3vw] sm:mt-6 sm:justify-end sm:gap-1 lg:mt-[2vw] lg:pr-[13%]">
-            {[socialLinks[0], socialLinks[1], socialLinks[3], socialLinks[2]].map((social) => (
-              <SiteAnchor key={social.name} href={social.href} aria-label={social.name} className="block w-[6.4vw] transition-opacity hover:opacity-70 sm:w-6 lg:w-[1.8vw]">
-                <Image src={asset(`red-${social.file}.webp`)} alt="" width={28} height={28} unoptimized className="h-auto w-full" />
-              </SiteAnchor>
-            ))}
-          </div>
-          <div className="mt-[6vw] flex flex-col-reverse items-center gap-[3vw] text-center text-[3.05vw] leading-[1.2] tracking-[-0.06em] text-[#ed0014] sm:mt-5 sm:flex-row sm:items-end sm:justify-between sm:gap-4 sm:text-left sm:text-[11px] lg:text-[.9vw]">
-            <div className="flex w-[66%] flex-col items-center underline! underline-offset-2 sm:w-auto sm:flex-row sm:flex-wrap sm:items-start sm:gap-x-1 sm:text-[#ed0014]">
-              {legalLinks.map((link, index) => <SiteAnchor key={link.label} href={link.href}>{index > 0 && <span aria-hidden="true" className="hidden sm:inline"> · </span>}{link.label}</SiteAnchor>)}
-            </div>
-            <p className="m-0 max-w-[85%] sm:max-w-none sm:shrink-0 sm:text-[#ed0014]">{footer.copyright}</p>
-          </div>
-          <FooterPartnerLogos className="mt-6" />
-        </div>
-      </div>
-    </footer>
-  );
-}
-
 function GreenFooterAddress() {
  const {chrome_footer:footer}=useChromeContent();
- return <address className="not-italic text-[2.7vw] leading-[1.15] sm:text-[11px] lg:text-[.91vw]"><span className="whitespace-pre-line">{footer.address}</span><br/><SiteAnchor href={"mailto:"+footer.email} className="underline! underline-offset-2">{footer.email}</SiteAnchor></address>;
+ return <address className="not-italic text-[2.7vw] leading-[1.15] sm:text-[11px] lg:text-[.91vw] xl:text-xs 2xl:text-[13.1px]"><span className="whitespace-pre-line">{footer.address}</span><br/><SiteAnchor href={"mailto:"+footer.email} className="underline! underline-offset-2">{footer.email}</SiteAnchor></address>;
 }
 
 
-function ResponsiveDefaultFooter({ continueAboutBackground = false }: { continueAboutBackground?: boolean }) {
+function ResponsiveFooter({ variant, continueAboutBackground = false }: { variant: FooterVariant; continueAboutBackground?: boolean }) {
   const {footer,footerAsset,columns,socialLinks,legalLinks}=useFooterData();
+  const theme = footerThemes[variant];
+  const asset = (name: string) => footerAsset(theme.directory + "/" + name);
+  const green = variant === "green-pump";
+  const foundry = variant === "foundry";
+  const themed = variant !== "default";
   return (
-    <footer data-default-responsive-footer className={`relative isolate z-50 w-full overflow-visible font-sans xl:hidden ${continueAboutBackground ? "-mt-[20vw] bg-transparent sm:-mt-24" : "bg-white"}`} style={sfProRegular}>
+    <footer data-default-responsive-footer={!themed || undefined} data-green-pump-footer={green || undefined} data-foundry-footer={foundry || undefined} className={`relative isolate z-50 w-full overflow-visible font-sans xl:hidden ${continueAboutBackground ? "-mt-[20vw] bg-transparent sm:-mt-24" : "bg-white"}`} style={sfProRegular}>
       {continueAboutBackground&&<div aria-hidden="true" className="h-[20vw] sm:h-24" />}
-      <Image src={footerAsset("/footer/green-pump-logo.svg")} alt="Green Pump by SEMPA" width={119} height={189} unoptimized className={`pointer-events-none absolute left-1/2 z-30 h-auto w-[20vw] -translate-x-1/2 -translate-y-1/2 sm:w-24 ${continueAboutBackground ? "top-[20vw] sm:top-24" : "top-0"}`} />
-      <div className="relative isolate bg-[#002536]">
-        <Image src={footerAsset("/footer/footer-mobile.jpg")} alt="" fill unoptimized sizes="100vw" className="pointer-events-none -z-10 object-fill" />
+      <Image src={asset("green-pump-logo.svg")} alt="Green Pump by SEMPA" width={119} height={189} unoptimized className={`pointer-events-none absolute left-1/2 z-30 h-auto w-[20vw] -translate-x-1/2 -translate-y-1/2 sm:w-24 ${continueAboutBackground ? "top-[20vw] sm:top-24" : "top-0"}`} />
+      <div className={"relative isolate " + (green ? "bg-[#101905] sm:bg-[#e3e9e5]" : foundry ? "bg-[#030604]" : "bg-[#002536]")}>
+        {foundry ? (
+          <HomeMediaVideo src={asset("mobile-footer-red.mp4")} autoPlay muted loop playsInline disablePictureInPicture className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover object-top sm:hidden!" />
+        ) : (
+          <Image src={asset(green ? "mobile-footer-green.jpg" : "footer-mobile.jpg")} alt="" fill unoptimized sizes="100vw" className={green ? "pointer-events-none -z-10 object-cover object-top sm:hidden!" : "pointer-events-none -z-10 object-fill"} />
+        )}
+        {themed && (
+          <HomeMediaVideo src={asset("background.mp4")} autoPlay muted loop playsInline disablePictureInPicture className="pointer-events-none absolute inset-0 -z-10 hidden! h-full w-full object-cover object-center sm:block!" />
+        )}
         <div className="relative h-[155vw] sm:h-[90vw] md:h-[76vw]">
-          <FooterHeading className="absolute left-1/2 top-[26vw] m-0 w-[84%] -translate-x-1/2 text-center text-[7.1vw] font-normal leading-[1.04] tracking-[-0.025em] text-[#6db7e0] sm:top-24 sm:w-[84%] sm:text-[40px] md:top-20 md:text-[42px] [--footer-title-height:58vw] sm:[--footer-title-height:calc(43vw-120px)] md:[--footer-title-height:calc(35vw-104px)]">
+          <FooterHeading className={"absolute left-1/2 top-[26vw] m-0 w-[84%] -translate-x-1/2 text-center text-[7.1vw] font-normal leading-[1.04] tracking-[-0.025em] sm:top-24 sm:w-[84%] sm:text-[40px] md:top-20 md:text-[42px] [--footer-title-height:58vw] sm:[--footer-title-height:calc(43vw-120px)] md:[--footer-title-height:calc(35vw-104px)] " + (green ? "text-[#00ff13] sm:text-[#488fba]" : foundry ? foundryHeading : "text-[#6db7e0]")}>
             {footer.title}
           </FooterHeading>
+          {foundry ? (
+            <div role="img" aria-label="SEMPA" className="absolute left-1/2 top-[88vw] aspect-[706/195] w-[46%] -translate-x-1/2 sm:top-[43vw] sm:w-[32%] md:top-[35vw] bg-[#ed0014]" style={{ mask: "url('" + asset("sempa-logo.png") + "') center / contain no-repeat" }} />
+          ) : green ? (
+            <picture>
+              <source media="(min-width: 640px)" srcSet={asset("sempa-blue.png")} />
+              <Image src={asset("sempa-green.png")} alt="SEMPA" width={706} height={195} unoptimized className="absolute left-1/2 top-[88vw] h-auto w-[46%] -translate-x-1/2 sm:top-[43vw] sm:w-[32%] md:top-[35vw] sm:[filter:brightness(.8)_saturate(2)]" />
+            </picture>
+          ) : (
           <Image src={footerAsset("/footer/sempa-gray.png")} alt="SEMPA" width={706} height={195} unoptimized className="absolute left-1/2 top-[88vw] h-auto w-[46%] -translate-x-1/2 sm:top-[43vw] sm:w-[32%] md:top-[35vw]" />
+          )}
         </div>
-        <div className="relative min-h-[278vw] bg-[linear-gradient(180deg,#00253650_0%,#001a25b3_30%,#020a0bed_100%)] px-[10.5%] pb-[10vw] pt-[16vw] backdrop-blur-[8px] sm:min-h-0 sm:px-[9%] sm:pb-16 sm:pt-20">
-          <Image src={footerAsset("/footer/slogan.png")} alt="I'm Pump Technology" width={908} height={176} unoptimized className="absolute left-1/2 top-[-5.6vw] h-auto w-[65%] -translate-x-1/2 sm:top-[-24px] sm:w-[40%]" />
-          <div className="grid grid-cols-2 gap-x-[10vw] gap-y-[3vw] text-[3.05vw] leading-[1.35] tracking-[-0.025em] text-[#9eb7d0] sm:gap-x-12 sm:gap-y-6 sm:text-[14px] md:grid-cols-3 md:gap-x-10">
+        <div className={"relative min-h-[278vw] px-[10.5%] pb-[10vw] pt-[16vw] sm:backdrop-blur-[8px] sm:min-h-0 sm:px-[9%] sm:pb-16 sm:pt-20 " + (green ? "backdrop-blur-[8px] bg-[linear-gradient(180deg,#0c1404a6_0%,#0c1404e6_65%,#0c1404_100%)] sm:bg-[linear-gradient(180deg,#555b6059_0%,#4a4b4cd9_72%,#303232f2_100%)]" : foundry ? "bg-[linear-gradient(180deg,#03060400_0%,#03060480_65%,#030604e6_100%)] sm:bg-[linear-gradient(180deg,#03060440_0%,#030604c9_72%,#030604f2_100%)]" : "backdrop-blur-[8px] bg-[linear-gradient(180deg,#00253650_0%,#001a25b3_30%,#020a0bed_100%)]")}>
+          <Image src={asset("slogan.png")} alt="I'm Pump Technology" width={908} height={176} unoptimized className="absolute left-1/2 top-[-5.6vw] h-auto w-[65%] -translate-x-1/2 sm:top-[-24px] sm:w-[40%]" />
+          <div className={"grid grid-cols-2 gap-x-[10vw] gap-y-[3vw] text-[3.05vw] leading-[1.35] tracking-[-0.025em]  sm:gap-x-12 sm:gap-y-6 sm:text-[14px] md:grid-cols-3 md:gap-x-10 " + (green ? "text-[#a6c83f] sm:text-white" : foundry ? "text-[#ed0014]" : "text-[#9eb7d0]")}>
             {columns.map(([title, links]) => (
               <nav key={title} aria-label={title} className="min-w-0">
-                <h3 className="m-0 text-[#6db7e0]" style={{ fontWeight: 760, fontVariationSettings: '\"wght\" 760, \"wdth\" 132, \"opsz\" 12' }}>{title}</h3>
+                <h3 className={"m-0 " + (green ? "text-[#00ff13] sm:text-white" : foundry ? "text-[#ed0014]" : "text-[#6db7e0]")} style={{ fontWeight: 760, fontVariationSettings: '\"wght\" 760, \"wdth\" 132, \"opsz\" 12' }}>{title}</h3>
                 <ul className="m-0 list-none p-0">
                   {links.map((link) => <li key={link.id}><SiteAnchor href={link.href} className="transition-opacity hover:opacity-70">{link.label}</SiteAnchor></li>)}
                 </ul>
               </nav>
             ))}
           </div>
-          <Image src={footerAsset("/footer/turkey-pump-industry.png")} alt="Turkey Pump Industry Export Leader" width={293} height={149} unoptimized className="mx-auto mt-[5.5vw] h-auto w-[25%] sm:mt-10 sm:w-28" />
-          <div className="mt-[6vw] text-center text-[#6db7e0] sm:mt-7">
+          <Image src={asset("turkey-pump-industry.png")} alt="Turkey Pump Industry Export Leader" width={293} height={149} unoptimized className="mx-auto mt-[5.5vw] h-auto w-[25%] sm:mt-10 sm:w-28" />
+          <div className={"mt-[6vw] text-center  sm:mt-7 " + (green ? "text-[#00ff13] sm:text-[#488fba]" : foundry ? "text-[#ed0014]" : "text-[#6db7e0]")}>
             <GreenFooterAddress />
             <SiteAnchor href={"tel:"+footer.phone.replace(/[^+0-9]/g,"")} className="mt-[3vw] inline-block text-[6vw] leading-none underline! underline-offset-2 sm:mt-4 sm:text-3xl">{footer.phone}</SiteAnchor>
           </div>
           <div className="mt-[11vw] flex justify-center gap-[1.3vw] sm:mt-9 sm:gap-2">
             {[socialLinks[0], socialLinks[1], socialLinks[3], socialLinks[2]].map((social) => (
               <SiteAnchor key={social.name} href={social.href} aria-label={social.name} className="block w-[6.4vw] transition-opacity hover:opacity-70 sm:w-7">
-                <Image src={footerAsset(`/footer/${social.file}.webp`)} alt="" width={26} height={26} unoptimized className="h-auto w-full" />
+                {green ? (
+                  <picture>
+                    <source media="(min-width: 640px)" srcSet={asset("white-" + social.file + ".webp")} />
+                    <Image src={asset(social.file + "-green.png")} alt="" width={26} height={26} unoptimized className={`w-full object-contain ${social.file === "facebook" ? "aspect-[100/104]" : "aspect-[101/104]"}`} />
+                  </picture>
+                ) : (
+                  <Image src={asset((foundry ? "red-" : "") + social.file + ".webp")} alt="" width={26} height={26} unoptimized className="h-auto w-full" />
+                )}
               </SiteAnchor>
             ))}
           </div>
-          <p className="mx-auto mb-0 mt-[6vw] max-w-[90%] text-center text-[3.05vw] leading-[1.2] text-[#6db7e0] sm:mt-6 sm:text-xs">{footer.copyright}</p>
-          <div className="mx-auto mt-[3vw] flex w-[85%] flex-col items-center text-center text-[3.05vw] leading-[1.35] tracking-[-0.04em] text-[#9eb7d0] underline! underline-offset-2 sm:mt-4 sm:text-xs">
+          <p className={"mx-auto mb-0 mt-[6vw] max-w-[90%] text-center text-[3.05vw] leading-[1.2]  sm:mt-6 sm:text-xs " + (green ? "text-[#a6c83f] sm:text-white" : foundry ? "text-[#ed0014]" : "text-[#6db7e0]")}>{footer.copyright}</p>
+          <div className={"mx-auto mt-[3vw] flex w-[85%] flex-col items-center text-center text-[3.05vw] leading-[1.35] tracking-[-0.04em]  underline! underline-offset-2 sm:mt-4 sm:text-xs " + (green ? "text-[#a6c83f] sm:text-[#488fba]" : foundry ? "text-[#ed0014]" : "text-[#9eb7d0]")}>
             {legalLinks.map((link) => <SiteAnchor key={link.label} href={link.href}>{link.label}</SiteAnchor>)}
           </div>
           <FooterPartnerLogos className="mt-6" />
@@ -396,16 +276,20 @@ export default function Footer({ variant }: FooterProps) {
 
   const activeVariant = variant ?? detectedVariant;
 
-  const originalAssets=footerAssets[activeVariant];
-  const assets={...originalAssets,video:originalAssets.video?footerAsset(originalAssets.video):null,image:originalAssets.image?footerAsset(originalAssets.image):null};
-
-  if (activeVariant === "green-pump") return <GreenPumpFooter />;
-  if (activeVariant === "foundry") return <FoundryFooter />;
+  const theme = footerThemes[activeVariant];
+  const green = activeVariant === "green-pump";
+  const foundry = activeVariant === "foundry";
+  const themed = green || foundry;
+  const asset = (name: string) => footerAsset(theme.directory + "/" + name);
+  const video = themed ? asset("background.mp4") : null;
 
   return (
     <>
-    <ResponsiveDefaultFooter continueAboutBackground={pathname === "/about-us"} />
+    <ResponsiveFooter variant={activeVariant} continueAboutBackground={pathname === "/about-us"} />
     <footer
+      data-green-pump-footer={green || undefined}
+      data-foundry-footer={foundry || undefined}
+      style={themed ? { backgroundColor: foundry ? "#030604" : "#e3e9e5" } : undefined}
       className="
         hidden xl:block font-sans
         relative isolate z-50
@@ -414,7 +298,7 @@ export default function Footer({ variant }: FooterProps) {
         overflow-visible
         bg-[#031725]
         xl:h-[988px]
-        min-[1600px]:h-[1080px]
+        2xl:h-[1080px]
       "
     >
       {/* =====================================================
@@ -439,9 +323,9 @@ export default function Footer({ variant }: FooterProps) {
           overflow-hidden
         "
       >
-        {assets.video ? (
+        {video ? (
           <HomeMediaVideo
-            key={assets.video}
+            key={video}
             autoPlay
             muted
             loop
@@ -452,11 +336,10 @@ export default function Footer({ variant }: FooterProps) {
               h-full w-full
               object-cover
               object-center
-
-
+              ${green ? "scale-[1.025]" : ""}
             `}
           >
-            <source src={assets.video} type="video/mp4" />
+            <source src={video} type="video/mp4" />
           </HomeMediaVideo>
         ) : (
           <div
@@ -467,7 +350,7 @@ export default function Footer({ variant }: FooterProps) {
               bg-no-repeat
             "
             style={{
-              backgroundImage: `url('${assets.image}')`,
+              backgroundImage: "url('" + asset("footer1.png") + "')",
             }}
           />
         )}
@@ -476,20 +359,16 @@ export default function Footer({ variant }: FooterProps) {
       {/* =====================================================
           FIGMA BLUR
 
-          Top: 62.4%
+          Top: slogan top plus half its height (width × 22/227)
           Blur: 15px
           Background: #000000 / 20%
       ===================================================== */}
 
       <div
         aria-hidden="true"
-        className="
-          pointer-events-none
-          absolute inset-x-0 bottom-0
-          top-[62.4%] z-[1]
-          bg-black/20
-          backdrop-blur-[15px]
-        "
+        className={"pointer-events-none absolute inset-x-0 bottom-0 top-[59.413%] z-[1] mt-[calc(15.7639%*22/227)] " + (themed
+          ? "backdrop-blur-[8px] " + (foundry ? "bg-[linear-gradient(180deg,#03060440_0%,#030604c9_72%,#030604f2_100%)]" : "bg-[linear-gradient(180deg,#555b6059_0%,#4a4b4cd9_72%,#303232f2_100%)]")
+          : "bg-black/20 backdrop-blur-[15px]")}
       />
 
       {/* =====================================================
@@ -519,7 +398,7 @@ export default function Footer({ variant }: FooterProps) {
         }}
       >
         <Image
-          src={footerAsset("/footer/green-pump-logo.svg")}
+          src={asset("green-pump-logo.svg")}
           alt="Green Pump"
           fill
           unoptimized
@@ -545,7 +424,7 @@ export default function Footer({ variant }: FooterProps) {
         "
       >
         <FooterHeading
-          className="
+          className={`
             m-0 font-sans [--footer-title-height:180px]
             text-[28px]
             font-normal
@@ -555,12 +434,13 @@ export default function Footer({ variant }: FooterProps) {
 
             sm:text-[32px]
             xl:text-[2.5vw]
-          "
+          ` + (foundry ? foundryHeading : "")}
           style={{
             fontFamily: "var(--font-sf-pro), Arial, sans-serif",
             fontWeight: 410,
             fontVariationSettings: '"wght" 410, "wdth" 132, "opsz" 28',
             letterSpacing: 0,
+            color: green ? theme.accent : undefined,
           }}
         >
           <span className="block">{footer.title}</span>
@@ -586,14 +466,18 @@ export default function Footer({ variant }: FooterProps) {
           xl:w-[19%]
         "
       >
+        {foundry ? (
+          <div role="img" aria-label="SEMPA" className="absolute inset-0 bg-[#ed0014] xl:-translate-x-[1.151%]" style={{ mask: "url('" + asset("sempa-logo.png") + "') left center / contain no-repeat" }} />
+        ) : (
         <Image
-          src={footerAsset("/footer/sempa-gray.png")}
+          src={asset(green ? "sempa-blue.png" : "sempa-gray.png")}
           alt="SEMPA"
           fill
           unoptimized
           sizes="(min-width: 1280px) 19vw, 253px"
-          className="object-contain object-left xl:-translate-x-[1.151%]"
+          className={`object-contain object-left xl:-translate-x-[1.151%] ${green ? "[filter:brightness(.8)_saturate(2)]" : ""}`}
         />
+        )}
       </div>
 
       {/* =====================================================
@@ -623,10 +507,11 @@ export default function Footer({ variant }: FooterProps) {
             leading-[109%]
             tracking-normal
             text-[#6DB7E0]
-            min-[1600px]:text-[13.1px]
+            2xl:text-[13.1px]
           "
           style={{
             ...sfProRegular,
+            color: theme.accent,
             letterSpacing: 0,
           }}
         >
@@ -639,7 +524,7 @@ export default function Footer({ variant }: FooterProps) {
               transition-colors duration-300
             "
             style={{
-              color: "#6DB7E0",
+              color: theme.accent,
               textDecorationLine: "underline",
               textDecorationStyle: "solid",
               textDecorationColor: "currentColor",
@@ -680,16 +565,16 @@ export default function Footer({ variant }: FooterProps) {
             text-[28px]
             leading-[139%]
             xl:text-[30px]
-            min-[1600px]:text-[32.8px]
+            2xl:text-[32.8px]
           "
           style={{
             fontFamily: "var(--font-sf-pro), Arial, sans-serif",
             fontWeight: 410,
             fontVariationSettings: '"wght" 410, "wdth" 132, "opsz" 30',
             letterSpacing: "-0.1em",
-            color: "#6DB7E0",
+            color: theme.accent,
             textDecoration: "none",
-            borderBottom: "1px solid #6DB7E0",
+            borderBottom: "1px solid " + theme.accent,
             paddingBottom: "0px",
           }}
         >
@@ -721,7 +606,7 @@ export default function Footer({ variant }: FooterProps) {
         }}
       >
         <Image
-          src={footerAsset("/footer/slogan.png")}
+          src={asset("slogan.png")}
           alt="I'm Pump Technology"
           fill
           unoptimized
@@ -754,7 +639,7 @@ export default function Footer({ variant }: FooterProps) {
         }}
       >
         <Image
-          src={footerAsset("/footer/turkey-pump-industry.png")}
+          src={asset("turkey-pump-industry.png")}
           alt="Turkey Pump Industry Export Leader"
           fill
           unoptimized
@@ -768,6 +653,7 @@ export default function Footer({ variant }: FooterProps) {
       ===================================================== */}
 
       <FooterNavColumn
+        variant={activeVariant}
         title={columns[0][0]}
         links={columns[0][1]}
         className="
@@ -779,6 +665,7 @@ export default function Footer({ variant }: FooterProps) {
       />
 
       <FooterNavColumn
+        variant={activeVariant}
         title={columns[1][0]}
         links={columns[1][1]}
         className="
@@ -789,6 +676,7 @@ export default function Footer({ variant }: FooterProps) {
       />
 
       <FooterNavColumn
+        variant={activeVariant}
         title={columns[2][0]}
         links={columns[2][1]}
         className="
@@ -799,6 +687,7 @@ export default function Footer({ variant }: FooterProps) {
       />
 
       <FooterNavColumn
+        variant={activeVariant}
         title={columns[3][0]}
         links={columns[3][1]}
         className="
@@ -810,6 +699,7 @@ export default function Footer({ variant }: FooterProps) {
       />
 
       <FooterNavColumn
+        variant={activeVariant}
         title={columns[4][0]}
         links={columns[4][1]}
         className="
@@ -821,6 +711,7 @@ export default function Footer({ variant }: FooterProps) {
       />
 
       <FooterNavColumn
+        variant={activeVariant}
         title={columns[5][0]}
         links={columns[5][1]}
         className="
@@ -867,7 +758,7 @@ export default function Footer({ variant }: FooterProps) {
         "
       >
         {socialLinks.map((social) => {
-          const iconSrc = `/footer/${assets.socialPrefix}${social.file}.webp`;
+          const iconSrc = asset((foundry ? "red-" : green ? "white-" : "") + social.file + ".webp");
 
           return (
             <SiteAnchor
@@ -887,7 +778,7 @@ export default function Footer({ variant }: FooterProps) {
               "
             >
               <Image
-                src={footerAsset(iconSrc)}
+                src={iconSrc}
                 alt={social.name}
                 fill
                 unoptimized
@@ -932,14 +823,14 @@ export default function Footer({ variant }: FooterProps) {
 
             xl:flex-nowrap
             xl:whitespace-nowrap
-            min-[1600px]:text-[13.1px]
+            2xl:text-[13.1px]
           "
           style={{
             fontFamily: "var(--font-sf-pro), Arial, sans-serif",
             fontWeight: 300,
             fontVariationSettings: '"wght" 300, "wdth" 132, "opsz" 12',
             letterSpacing: "-0.1em",
-            color: "#9EB7D0",
+            color: theme.legal,
           }}
         >
           {legalLinks.map((link, index) => (
@@ -951,12 +842,12 @@ export default function Footer({ variant }: FooterProps) {
                 <span
                   aria-hidden="true"
                   style={{
-                    color: "#9EB7D0",
+                    color: theme.legal,
                     textDecoration: "none",
                     fontWeight: 300,
                   }}
                 >
-                  •
+                  {themed ? "·" : "•"}
                 </span>
               )}
 
@@ -968,11 +859,11 @@ export default function Footer({ variant }: FooterProps) {
                   hover:opacity-70
                 "
                 style={{
-                  color: "#9EB7D0",
+                  color: theme.legal,
                   fontWeight: 300,
                   textDecorationLine: "underline",
                   textDecorationStyle: "solid",
-                  textDecorationColor: "#9EB7D0",
+                  textDecorationColor: theme.legal,
                   textDecorationThickness: "0.6px",
                   textUnderlineOffset: "2px",
                   textDecorationSkipInk: "none",
@@ -1011,14 +902,14 @@ export default function Footer({ variant }: FooterProps) {
             text-[12px]
             leading-[109%]
             tracking-normal
-            min-[1600px]:text-[13.1px]
+            2xl:text-[13.1px]
           "
           style={{
             fontFamily: "var(--font-sf-pro), Arial, sans-serif",
             fontWeight: 410,
             fontVariationSettings: '"wght" 410, "wdth" 132, "opsz" 12',
             letterSpacing: 0,
-            color: "#4687B8",
+            color: theme.copyright,
           }}
         >
           {footer.copyright}

@@ -849,11 +849,11 @@ export function IndustryCarousel({
           style={{ opacity: moving ? 0 : 1, pointerEvents: moving ? "none" : undefined, transition: `opacity ${moving ? 240 : 500}ms ease-in-out` }}
           className="absolute left-1/2 top-[calc(284*var(--industry-unit))] z-3 flex -translate-x-1/2 justify-center gap-[calc(15*var(--industry-unit))] pt-[calc(15*var(--industry-unit))]"
         >
-          <button type="button" aria-label="Rotate industries left" onClick={() => navigate(1)}
+          <button type="button" aria-label="Rotate industries left" onClick={() => navigate(-1)}
             className="grid size-[max(32px,calc(30*var(--industry-unit)))] cursor-pointer place-items-center border-0 bg-transparent p-0 text-[#9eb7d0] transition-colors hover:text-[#0d5792] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#005eff]">
             <FiArrowLeft className="size-[90%]" aria-hidden="true" />
           </button>
-          <button type="button" aria-label="Rotate industries right" onClick={() => navigate(-1)}
+          <button type="button" aria-label="Rotate industries right" onClick={() => navigate(1)}
             className="grid size-[max(32px,calc(30*var(--industry-unit)))] cursor-pointer place-items-center border-0 bg-transparent p-0 text-[#9eb7d0] transition-colors hover:text-[#0d5792] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#005eff]">
             <FiArrowRight className="size-[90%]" aria-hidden="true" />
           </button>
