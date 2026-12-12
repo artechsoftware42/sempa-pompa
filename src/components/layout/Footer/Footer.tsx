@@ -202,7 +202,7 @@ function ResponsiveFooter({ variant, continueAboutBackground = false }: { varian
             {footer.title}
           </FooterHeading>
           {foundry ? (
-            <div role="img" aria-label="SEMPA" className="absolute left-1/2 top-[88vw] aspect-[706/195] w-[46%] -translate-x-1/2 sm:top-[43vw] sm:w-[32%] md:top-[35vw] bg-[#ed0014]" style={{ mask: "url('" + asset("sempa-logo.png") + "') center / contain no-repeat" }} />
+            <div role="img" aria-label="SEMPA" className="absolute left-1/2 top-[88vw] aspect-[3/1] w-[46%] -translate-x-1/2 sm:top-[43vw] sm:w-[32%] md:top-[35vw] bg-[#ed0014]" style={{ mask: "url('" + asset("sempa-logo.png") + "') center / contain no-repeat" }} />
           ) : green ? (
             <picture>
               <source media="(min-width: 640px)" srcSet={asset("sempa-blue.png")} />
